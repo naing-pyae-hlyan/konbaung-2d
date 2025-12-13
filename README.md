@@ -1,6 +1,13 @@
-## Shwebo2D-V2
 
-# 13/12/2025 (2.0.0+20)
-1. Init: init the project.
-2. NEW: Project Structure.
-3. NEW: Dio Client.
+| <strong>Shwebo2D-V2 |          |
+| ------------------- | -------- |
+| Flutter             | (3.38.5) |
+| Dart                | (3.10.4) |
+
+
+| 13/12/2025 | (2.0.0+20)         |
+| ---------- | ------------------ |
+| INIT       | Init the project.  |
+| NEW        | Project Structure. |
+| NEW        | Dio Client.        |
+| UPDATE     | App icon pudated.  |
