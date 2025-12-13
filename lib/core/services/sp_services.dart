@@ -1,0 +1,85 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
+
+const PHONE = 'phone';
+const PASSWORD = 'password';
+const ACCESS_TOKEN = 'access_token';
+const FCM_TOKEN = 'fcm_token';
+const LOCALE = 'locale';
+
+class SpServices {
+  static Future<String?> getString(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(key);
+  }
+
+  static Future setString(String key, String value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, value);
+  }
+
+  static Future<int?> getInt(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(key);
+  }
+
+  static Future setInt(String key, int value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(key, value);
+  }
+
+  static Future<bool> getBool(String key, {bool defaultValue = false}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final res = prefs.getBool(key);
+
+    if (res != null) {
+      return res;
+    }
+    return defaultValue;
+  }
+
+  static Future setBool(String key, bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(key, value);
+  }
+
+  static Future<void> removeKey(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(key);
+  }
+
+  static Future setUserCredentials({
+    required String phone,
+    required String password,
+    required String token,
+  }) async {
+    await setString(PHONE, phone);
+    await setString(PASSWORD, password);
+    await setString(ACCESS_TOKEN, token);
+    printDebugLog(tag: 'User Credentials', log: 'Saved');
+  }
+
+  static Future<void> setFCMToken(String? fcmToken) async {
+    await setString(FCM_TOKEN, fcmToken ?? '');
+  }
+
+  static Future<void> setLocale(String locale) async {
+    await setString(LOCALE, locale);
+  }
+
+  static Future<String?> get token async => getString(ACCESS_TOKEN);
+
+  static Future<String?> get fcmToken async => getString(FCM_TOKEN);
+
+  static Future<String?> get phone async => getString(PHONE);
+
+  static Future<String?> get password async => getString(PASSWORD);
+
+  static Future<String?> get locale async => getString(LOCALE);
+
+  static Future clearSharePreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    printDebugLog(tag: 'User Credentials', log: 'Cleared');
+  }
+}
