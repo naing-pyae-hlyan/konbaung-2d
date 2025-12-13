@@ -1,0 +1,49 @@
+import 'dart:convert';
+
+import 'package:shwebo2d_v2/core_exp.dart';
+
+class AuthRepository {
+  final DioClient dioClient;
+  AuthRepository({required this.dioClient});
+
+  // 1. Login API
+  Future<LoginResp> login({
+    required String phone,
+    required String password,
+  }) async {
+    try {
+      var map = {"phone": phone, "password": password};
+
+      final dInfo = await DeviceInfoUtils.getDeviceInfo();
+      final fcmToken = await SpServices.fcmToken;
+      map['device_id'] = dInfo.udid;
+      map['fcm_token'] = fcmToken ?? "";
+
+      final response = await dioClient.post(
+        ApiConstants.login,
+        data: jsonEncode(map),
+      );
+
+      // Success API
+      final responseData = response.data;
+      final loginResp = LoginResp.fromJson(responseData);
+
+      return loginResp;
+    } catch (e) {
+      // DioClient ကနေ လာတဲ့ Custom Error တွေကို ပြန်ပစ်ထုတ်
+      rethrow;
+    }
+  }
+
+  // 2. Register API Call (api/register)
+  Future<void> register(/* RegisterRequest object */) async {
+    // ... Implement similar to login
+    throw UnimplementedError();
+  }
+
+  // 3. Forgot Password API Call (api/forgot-password)
+  Future<void> forgotPassword(String email) async {
+    // ... Implement
+    throw UnimplementedError();
+  }
+}

@@ -1,8 +1,8 @@
-
-| <strong>Shwebo2D-V2 |          |
-| ------------------- | -------- |
-| Flutter             | (3.38.5) |
-| Dart                | (3.10.4) |
+# Shwebo2D-V2
+| Tools   | Version  |
+| ------- | -------- |
+| Flutter | (3.38.5) |
+| Dart    | (3.10.4) |
 
 
 | 13/12/2025 | (2.0.0+20)         |
@@ -11,3 +11,4 @@
 | NEW        | Project Structure. |
 | NEW        | Dio Client.        |
 | UPDATE     | App icon pudated.  |
+| NEW        | Login API.         |

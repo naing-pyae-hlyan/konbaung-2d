@@ -38,26 +38,23 @@ class DioClient {
 
           // Console မှာ Request Info ကို ပြသခြင်း
           printDebugLog(
-            tag: "🌍 [REQUEST]",
-            log: "${options.method} ${options.path}",
+            tag: options.method,
+            log: "${options.baseUrl}${options.path}",
           );
 
-          printDebugLog(tag: "Headers", log: options.headers);
+          printDebugLog(tag: "Request Headers", log: options.headers);
 
           return handler.next(options);
         },
         onResponse: (response, handler) {
           // Console မှာ Response Info ကို ပြသခြင်း
-          printDebugLog(
-            tag: "✅ [RESPONSE] ${response.statusCode}",
-            log: response.requestOptions.path,
-          );
+          printDebugLog(tag: "${response.statusCode}", log: response.data);
           return handler.next(response);
         },
         onError: (DioException error, handler) {
           // Error တက်ပါက Global Handling (ApiException) အတွက် ပြင်ဆင်ခြင်း
           printDebugLog(
-            tag: "❌ [ERROR] ${error.response?.statusCode}",
+            tag: "❌ ${error.response?.statusCode}",
             log: error.message,
           );
           return handler.next(error);

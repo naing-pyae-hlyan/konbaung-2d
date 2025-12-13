@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
 
 Text headerText(
   String? text, {
@@ -42,5 +42,19 @@ Text normalText(
     overflow: TextOverflow.ellipsis,
     softWrap: true,
     textScaler: TextScaler.noScaling,
+  );
+}
+
+Widget versionText({Color? color}) {
+  return FutureBuilder(
+    future: PackageInfoUtils.appVersion,
+    builder: (_, snapshot) {
+      return normalText(
+        (snapshot.hasData && snapshot.data != null)
+            ? "ဗားရှင်း ${snapshot.data}"
+            : "ဗားရှင်း",
+        textColor: color ?? Colors.black,
+      );
+    },
   );
 }

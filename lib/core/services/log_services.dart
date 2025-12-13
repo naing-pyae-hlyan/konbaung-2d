@@ -8,7 +8,7 @@ void printDebugLog({String? tag, required dynamic log}) {
     if (kIsWeb) {
       print("$tag: ${getPrettyJSONString(log)}");
     } else {
-      dev.log(getPrettyJSONString(log), name: "$tag");
+      dev.log(getPrettyJSONString(log), name: "$tag:");
     }
   }
 }
