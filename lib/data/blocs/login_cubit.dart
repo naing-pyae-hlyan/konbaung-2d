@@ -5,7 +5,6 @@ class LoginCubit extends Cubit<LoginState> {
   final AuthRepository authRepository;
   LoginCubit({required this.authRepository}) : super(LoginInitial());
 
-
   Future<void> login(String? phone, String? password) async {
     String ph = phone ?? "";
     String pwd = password ?? "";
@@ -46,8 +45,6 @@ class LoginCubit extends Cubit<LoginState> {
         token: resp.loginData?.token ?? "",
       );
 
-      // Token သိမ်းဆည်းပြီး၊ UI ကို Success ပြန်ပို့
-      // await localAuthService.saveToken(response.token);
       emit(LoginSuccess());
     } catch (e) {
       emit(LoginFailure(ErrorResp(message: e.toString())));

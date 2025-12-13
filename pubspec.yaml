@@ -20,6 +20,7 @@ dependencies:
   provider: ^6.1.5+1
   package_info_plus: ^9.0.0
   device_info_plus: ^12.3.0
+  icons_plus: ^5.0.0
 
 dev_dependencies:
   flutter_test:

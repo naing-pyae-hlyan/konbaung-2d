@@ -1,0 +1,73 @@
+import "package:shwebo2d_v2/core_exp.dart";
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  int _selectedIndex = 0;
+
+  void _onItemTap(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  final List<Widget> _tabs = [
+    Container(),
+    Container(),
+    Container(),
+    Container(),
+    Container(),
+  ];
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: ThemeData(
+        iconTheme: const IconThemeData(color: Colors.white, size: 24),
+      ),
+      child: Scaffold(
+        appBar: MyAppBar(title: "Shwebo2D"),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+          child: _tabs[_selectedIndex],
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          // backgroundColor: backgroundColor,
+          type: BottomNavigationBarType.fixed,
+          currentIndex: _selectedIndex,
+          onTap: _onItemTap,
+          selectedItemColor: primaryColor,
+          items: [
+            BottomNavigationBarItem(
+              icon: const Icon(Bootstrap.house, size: 20),
+              activeIcon: Icon(Bootstrap.house_fill, color: primaryColor),
+              label: 'ပင်မ',
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Bootstrap.wallet, size: 20),
+              activeIcon: Icon(Bootstrap.wallet, color: primaryColor),
+              label: 'ပိုက်ဆံအိပ်',
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Bootstrap.file_earmark_text, size: 20),
+              activeIcon: Icon(
+                Bootstrap.file_earmark_text_fill,
+                color: primaryColor,
+              ),
+              label: 'စာရင်းချုပ်',
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Bootstrap.gear, size: 20),
+              activeIcon: Icon(Bootstrap.gear_fill, color: primaryColor),
+              label: 'ကျွန်ုပ်',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
