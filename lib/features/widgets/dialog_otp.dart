@@ -10,7 +10,7 @@ class DialogOtp {
   static int _startSeconds = otpDuration;
   static late ValueNotifier<int> _secondCounter;
 
-  static void show(
+  static void show<T>(
     BuildContext context, {
     required String? desc,
     required Function() onTapResend,
@@ -31,24 +31,27 @@ class DialogOtp {
         stopTimer();
         onTapProceed(otpCtrl.text.trim());
       },
-      headerLogo: Icon(Bootstrap.shield_lock, size: 72),
+      headerLogo: Icon(Bootstrap.shield_lock, size: defaultIconSize),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           verticalHeight8,
-          CommonInputWidget(
-            title: '',
-            editingController: otpCtrl,
-            textColor: primaryColor,
-            textInputType: TextInputType.number,
-            hintText: 'OTP ထည့်ပါ',
-            underLineInputColor: primaryColor,
-
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(6),
-              FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
-            ],
-            maxLines: 1,
+          BlocBuilder<AuthCubit, AuthState>(
+            builder: (context, state) {
+              return CommonInputWidget(
+                title: '',
+                editingController: otpCtrl,
+                textInputType: TextInputType.number,
+                hintText: 'OTP ထည့်ပါ',
+                underLineInputColor: primaryColor,
+                description: (state is T) ? state.error?.message : null,
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(6),
+                  FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
+                ],
+                maxLines: 1,
+              );
+            },
           ),
           verticalHeight32,
           normalText("OTP မရရှိဘူးလား?"),
@@ -60,8 +63,8 @@ class DialogOtp {
                 return InkWell(
                   borderRadius: BorderRadius.circular(defaultRadius),
                   onTap: () {
-                    startTimer();
                     onTapResend();
+                    startTimer();
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

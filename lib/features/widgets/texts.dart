@@ -4,7 +4,7 @@ Text headerText(
   String? text, {
   FontWeight? fontWeight,
   Color? textColor,
-  double fontSize = 16.0,
+  double fontSize = 18.0,
   int maxLine = 2,
   TextAlign? textAlign,
   List<Shadow>? shadows,

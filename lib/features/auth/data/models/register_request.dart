@@ -1,15 +1,15 @@
-class RegisterRequest {
+class AuthRequestParam {
   final String? name;
   final String? phone;
   final String? password;
   final String? deviceId;
-  final String? otp;
-  RegisterRequest({
+  final String? otp; 
+  AuthRequestParam({
     required this.name,
     required this.phone,
     required this.password,
     required this.deviceId,
-    required this.otp,
+    required this.otp, 
   });
 
   Map<String, dynamic> toJson() => {
@@ -20,17 +20,18 @@ class RegisterRequest {
     "device_id": deviceId,
   };
 
-  RegisterRequest copyWith({
+  AuthRequestParam copyWith({
     String? name,
     String? phone,
     String? password,
     String? deviceId,
     String? otp,
-  }) => RegisterRequest(
+    int? requestCount,
+  }) => AuthRequestParam(
     name: name ?? this.name,
     phone: phone ?? this.phone,
     password: password ?? this.password,
     deviceId: deviceId ?? this.deviceId,
-    otp: otp ?? this.otp,
+    otp: otp ?? this.otp, 
   );
 }

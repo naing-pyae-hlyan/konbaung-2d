@@ -37,9 +37,7 @@ class AuthRepository {
   }
 
   // 2. Register API Call (api/register)
-  Future<ErrorResp> registerRequestOtp({
-    required RegisterRequest request,
-  }) async {
+  Future<ErrorResp> register({required AuthRequestParam request}) async {
     try {
       final response = await dioClient.post(
         ApiConstants.register,
@@ -47,31 +45,25 @@ class AuthRepository {
       );
 
       final responseData = response.data;
-      final registerResp = ErrorResp.fromJson(responseData);
-      return registerResp;
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  Future<ErrorResp> registerActivate({required RegisterRequest request}) async {
-    try {
-      final response = await dioClient.post(
-        ApiConstants.register,
-        data: jsonEncode(request.toJson()),
-      );
-
-      final responseData = response.data;
-      final registerResp = ErrorResp.fromJson(responseData);
-      return registerResp;
+      final requestResp = ErrorResp.fromJson(responseData);
+      return requestResp;
     } catch (e) {
       rethrow;
     }
   }
 
   // 3. Forgot Password API Call (api/forgot-password)
-  Future<void> forgotPassword(String email) async {
-    // ... Implement
-    throw UnimplementedError();
+  Future<ErrorResp> forgotPassword({required AuthRequestParam request}) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.forget,
+        data: jsonEncode(request.toJson()),
+      );
+      final responseData = response.data;
+      final requestResp = ErrorResp.fromJson(responseData);
+      return requestResp;
+    } catch (e) {
+      rethrow;
+    }
   }
 }

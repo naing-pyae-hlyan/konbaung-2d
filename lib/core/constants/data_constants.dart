@@ -3,7 +3,6 @@ import 'package:shwebo2d_v2/core_exp.dart';
 const String dia = '💎';
 const String appName = 'Shwebo2D';
 const int atLeaseBetAmt = 50;
-const double defaultRadius = 8.0;
 const List<int> threeDNumbersList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const List<String> threeDddNumberList = [
   '111',

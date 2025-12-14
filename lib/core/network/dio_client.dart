@@ -69,11 +69,12 @@ class DioClient {
             log: "${options.baseUrl}${options.path}",
           );
           printDebugLog(tag: "Request Headers", log: options.headers);
+          printDebugLog(tag: "Request Body", log: options.data);
 
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          printDebugLog(tag: "${response.statusCode}", log: response.data);
+          printDebugLog(tag: "Response ${response.statusCode}", log: response.data);
           return handler.next(response);
         },
         onError: (DioException error, handler) {

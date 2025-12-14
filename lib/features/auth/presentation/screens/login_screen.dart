@@ -93,8 +93,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.next,
                             underLineInputColor: Colors.black,
                             description: (state is LoginFail)
-                                ? state.error.code == -1
-                                      ? state.error.message
+                                ? state.error?.code == -1
+                                      ? state.error?.message
                                       : null
                                 : null,
                             inputFormatters: [
@@ -113,8 +113,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             underlineInputColor: Colors.black,
                             textInputAction: TextInputAction.done,
                             description: (state is LoginFail)
-                                ? state.error.code != -1
-                                      ? state.error.message
+                                ? state.error?.code != -1
+                                      ? state.error?.message
                                       : null
                                 : null,
 

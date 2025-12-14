@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shwebo2d_v2/core/_exp.dart';
 
 class MyLinearProgressBar extends StatelessWidget {
   final double? width;
@@ -14,4 +15,4 @@ class MyLinearProgressBar extends StatelessWidget {
 }
 
 CircularProgressIndicator MyCircularProgress() =>
-    CircularProgressIndicator(color: Colors.black);
+    CircularProgressIndicator(color: primaryColor);

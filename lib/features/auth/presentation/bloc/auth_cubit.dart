@@ -15,7 +15,10 @@ class AuthCubit extends Cubit<AuthState> {
     if (ph.length < 8 || ph.length > 13) {
       emit(
         LoginFail(
-          ErrorResp(code: -1, message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။"),
+          error: ErrorResp(
+            code: -1,
+            message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
+          ),
           phone: null,
           password: null,
         ),
@@ -26,7 +29,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (pwd.length < 6) {
       emit(
         LoginFail(
-          ErrorResp(
+          error: ErrorResp(
             code: -2,
             message:
                 "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
@@ -56,90 +59,174 @@ class AuthCubit extends Cubit<AuthState> {
         emit(LoginSuccess());
       },
       catcH: (ErrorResp e) {
-        emit(LoginFail(e, phone: phone, password: password));
+        emit(LoginFail(error: e, phone: phone, password: password));
       },
     );
   }
 
   // 2. Request OTP for Register
-  Future<void> registerRequestOtp({required RegisterRequest request}) async {
-    String n = request.name ?? "";
-    String ph = request.phone ?? "";
-    String pwd = request.password ?? "";
-    if (n.length < 3) {
-      emit(
-        RegisterFail(ErrorResp(code: -1, message: "အမည် အပြည်အစုံထည့်ပေးပါ။")),
-      );
-      return;
-    }
-    if (ph.length < 8 || ph.length > 13) {
-      emit(
-        RegisterFail(
-          ErrorResp(code: -2, message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။"),
-        ),
-      );
-      return;
-    }
-    if (pwd.length < 6) {
-      emit(
-        RegisterFail(
-          ErrorResp(
-            code: -3,
-            message:
-                "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
+  Future<void> register({
+    required bool isActivate,
+    required AuthRequestParam request,
+  }) async {
+    if (isActivate) {
+      final o = request.otp ?? "";
+      if (o.isEmpty || o.length < 3) {
+        emit(
+          RegisterFail(
+            error: ErrorResp(
+              code: -4,
+              message: 'OTP ကုဒ်သည် ဂဏန်းခြောက်လုံးဖြစ်ရပါမည်။',
+            ),
           ),
-        ),
-      );
-      return;
+        );
+        return;
+      }
+    } else {
+      String n = request.name ?? "";
+      String ph = request.phone ?? "";
+      String pwd = request.password ?? "";
+      if (n.length < 3) {
+        emit(
+          RegisterFail(
+            error: ErrorResp(code: -1, message: "အမည် အပြည်အစုံထည့်ပေးပါ။"),
+          ),
+        );
+        return;
+      }
+      if (ph.length < 8 || ph.length > 13) {
+        emit(
+          RegisterFail(
+            error: ErrorResp(
+              code: -2,
+              message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
+            ),
+          ),
+        );
+        return;
+      }
+      if (pwd.length < 6) {
+        emit(
+          RegisterFail(
+            error: ErrorResp(
+              code: -3,
+              message:
+                  "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
+            ),
+          ),
+        );
+        return;
+      }
     }
 
     emit(RegisterLoading());
-
+    // Register request OTP and activate OTP of Both API call
     await tryCatchApiCall(
       trY: () async {
-        final response = await authRepository.registerRequestOtp(
-          request: request,
-        );
-        emit(
-          RegisterSuccess(
-            otpType: OtpType.requested,
-            request: request,
-            success: response,
-          ),
-        );
+        final response = await authRepository.register(request: request);
+        if (response.code != 201) {
+          emit(RegisterFail(error: response));
+          return;
+        }
+        if (isActivate) {
+          emit(
+            RegisterActivateSuccess(
+              otpType: OtpType.activated,
+              request: request,
+              response: response,
+            ),
+          );
+        } else {
+          emit(
+            RegisterRequestSuccess(
+              otpType: OtpType.requested,
+              request: request,
+              response: response,
+            ),
+          );
+        }
       },
       catcH: (ErrorResp e) {
-        emit(RegisterFail(e));
+        emit(RegisterFail(error: e));
       },
     );
   }
 
-  // 2b. Activate registration with OTP
-  Future<void> registerActivate({required RegisterRequest request}) async {
-    final o = request.otp ?? "";
-
-    if (o.isEmpty || o.length < 3) {
-      emit(
-        RegisterFail(
-          ErrorResp(
-            code: -4,
-            message: 'OTP ကုဒ်သည် ဂဏန်းခြောက်လုံးဖြစ်ရပါမည်။',
+  // 3. Forgot Password
+  Future<void> forgotPassword({
+    required bool isActivate,
+    required AuthRequestParam request,
+  }) async {
+    if (isActivate) {
+      final o = request.otp ?? "";
+      if (o.isEmpty || o.length < 3) {
+        emit(
+          ForgotFail(
+            error: ErrorResp(
+              code: -3,
+              message: 'OTP ကုဒ်သည် ဂဏန်းခြောက်လုံးဖြစ်ရပါမည်။',
+            ),
           ),
-        ),
-      );
-      return;
+        );
+        return;
+      }
+    } else {
+      String ph = request.phone ?? "";
+      String pwd = request.password ?? "";
+
+      if (ph.length < 8 || ph.length > 13) {
+        emit(
+          ForgotFail(
+            error: ErrorResp(
+              code: -1,
+              message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
+            ),
+          ),
+        );
+        return;
+      }
+      if (pwd.length < 6) {
+        emit(
+          ForgotFail(
+            error: ErrorResp(
+              code: -2,
+              message:
+                  "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
+            ),
+          ),
+        );
+        return;
+      }
     }
-
-    emit(RegisterLoading());
-
+    emit(ForgotLoading());
+    // Forgot request OTP and activate OTP of Both API call
     await tryCatchApiCall(
       trY: () async {
-        await authRepository.registerActivate(request: request);
-
-        emit(RegisterSuccess(otpType: OtpType.activated, request: request));
+        final response = await authRepository.forgotPassword(request: request);
+        if (response.code != 201) {
+          emit(ForgotFail(error: response));
+          return;
+        }
+        if (isActivate) {
+          emit(
+            ForgotActivateSuccess(
+              otpType: OtpType.activated,
+              request: request,
+              response: response,
+            ),
+          );
+        } else {
+          emit(
+            ForgotRequestSuccess(
+              otpType: OtpType.requested,
+              request: request,
+              response: response,
+            ),
+          );
+        }
       },
-      catcH: (ErrorResp e) {
-        emit(RegisterFail(e));
+      catcH: (e) {
+        emit(ForgotFail(error: e));
       },
     );
   }

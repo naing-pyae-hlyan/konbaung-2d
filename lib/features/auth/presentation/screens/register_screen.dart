@@ -18,11 +18,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _pwdFn = FocusNode();
   late AuthCubit authCubit;
   late DeviceInfo deviceInfo;
+  bool _isShowingOtpDialog = false;
 
   @override
   void initState() {
     super.initState();
     authCubit = context.read<AuthCubit>();
+    _isShowingOtpDialog = false;
     doAfterBuild(() {
       _nameFN.requestFocus();
     });
@@ -45,8 +47,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     phone = CommonUtils.parsePhone(phone);
     final password = _pwdCtrl.text;
     deviceInfo = await DeviceInfoUtils.getDeviceInfo();
-    await authCubit.registerRequestOtp(
-      request: RegisterRequest(
+
+    await authCubit.register(
+      isActivate: false,
+      request: AuthRequestParam(
         name: name,
         phone: phone,
         password: password,
@@ -57,34 +61,37 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void _registerListener(BuildContext context, AuthState state) {
-    if (state is RegisterSuccess) {
-      switch (state.otpType) {
-        case OtpType.requested:
-          DialogOtp.show(
-            context,
-            desc: state.success?.message,
-            onTapResend: () async {
-              await _doRegisterRequestOtp(context);
-            },
-            onTapProceed: (otp) async {
-              await authCubit.registerActivate(
-                request: state.request.copyWith(otp: otp),
-              );
-            },
+    if (state is RegisterRequestSuccess) {
+      if (_isShowingOtpDialog) return;
+      _isShowingOtpDialog = true;
+      DialogOtp.show<RegisterFail>(
+        context,
+        desc: state.response?.message,
+        onTapResend: () async {
+          await _doRegisterRequestOtp(context);
+        },
+        onTapProceed: (otp) async {
+          await authCubit.register(
+            isActivate: true,
+            request: state.request.copyWith(otp: otp),
           );
-          break;
-        case OtpType.activated:
-          context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
-          break;
-      }
+        },
+      );
+      return;
+    }
+    if (state is RegisterActivateSuccess) {
+      _isShowingOtpDialog = false;
+      // TODO: show success dialog.
+      context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
       return;
     }
     if (state is RegisterFail) {
-      if (state.error.code == -1) {
+      _isShowingOtpDialog = false;
+      if (state.error?.code == -1) {
         _nameFN.requestFocus();
-      } else if (state.error.code == -2) {
+      } else if (state.error?.code == -2) {
         _phoneFN.requestFocus();
-      } else if (state.error.code == -3) {
+      } else if (state.error?.code == -3) {
         _pwdFn.requestFocus();
       } else {
         context.hideKeyboard();
@@ -98,17 +105,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       appBar: MyAppBar(title: appName, automaticallyImplyLeading: true),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: _registerListener,
           builder: (context, state) {
             return Column(
               children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: headerText("အကောင့်သစ်ဖွင့်မည်"),
-                ),
-                verticalHeight32,
+                verticalHeight16,
+                Icon(Bootstrap.person_add, size: defaultIconSize),
+                verticalHeight16,
+                headerText("အကောင့်သစ်ဖွင့်မည်"),
+                verticalHeight24,
                 Form(
                   child: Column(
                     children: [
@@ -120,8 +127,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textInputType: TextInputType.name,
                         textInputAction: TextInputAction.next,
                         description: (state is RegisterFail)
-                            ? state.error.code == -1
-                                  ? state.error.message
+                            ? state.error?.code == -1
+                                  ? state.error?.message
                                   : null
                             : null,
                         inputFormatters: [
@@ -139,8 +146,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textInputType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
                         description: (state is RegisterFail)
-                            ? state.error.code == -2
-                                  ? state.error.message
+                            ? state.error?.code == -2
+                                  ? state.error?.message
                                   : null
                             : null,
                         inputFormatters: [
@@ -159,15 +166,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                         textInputAction: TextInputAction.done,
                         description: (state is RegisterFail)
-                            ? (state.error.code != -1 &&
-                                      state.error.code != -2 &&
-                                      state.error.code != -4)
-                                  ? state.error.message
+                            ? (state.error?.code != -1 &&
+                                      state.error?.code != -2 &&
+                                      state.error?.code != -4)
+                                  ? state.error?.message
                                   : null
                             : null,
-
-                        onFieldSubmitted: (str) =>
-                            _doRegisterRequestOtp(context),
                       ),
                       verticalHeight32,
                       if (state is RegisterLoading)
@@ -175,9 +179,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       else
                         ActionButton(
                           onPressed: () {
+                            _isShowingOtpDialog = false;
                             _doRegisterRequestOtp(context);
                           },
-                          label: "အကောင့်ဝင်မည်",
+                          label: "အကောင့်သစ်ဖွင့်မည်",
                         ),
                     ],
                   ),
