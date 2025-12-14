@@ -1,6 +1,6 @@
 import "package:shwebo2d_v2/core_exp.dart";
 import 'package:provider/single_child_widget.dart';
-import 'package:shwebo2d_v2/data/repositories/auth_injector.dart';
+import 'package:shwebo2d_v2/features/auth/auth_injector.dart';
 
 List<SingleChildWidget> globalProviders = [
   // =========================================================

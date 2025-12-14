@@ -1,4 +1,4 @@
-import 'package:shwebo2d_v2/data/models/error_resp.dart'; 
+import 'package:shwebo2d_v2/features/auth/data/models/error_resp.dart'; 
 abstract class LoginState {}
 
 class LoginInitial extends LoginState {}

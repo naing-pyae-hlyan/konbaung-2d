@@ -1,8 +1,15 @@
 import 'package:dio/dio.dart';
+import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
+
+// Conditional import: on IO platforms this resolves to the IO adapter, on web
+// it resolves to a stub that returns null. This avoids importing `dart:io`
+// on web builds which would fail compilation.
+import 'http_adapter_stub.dart' if (dart.library.io) 'http_adapter_io.dart';
 
 class DioClient {
   late Dio _dio;
+  String? _cachedToken;
 
   // Singleton Pattern ကို အသုံးပြုထားခြင်း
   static final DioClient _instance = DioClient._internal();
@@ -25,42 +32,81 @@ class DioClient {
 
     _dio = Dio(options);
 
+    // Create a platform-specific adapter when available (only on IO platforms).
+    final adapter = createAdapter();
+    if (adapter != null) {
+      _dio.httpClientAdapter = adapter;
+    }
+
     // Interceptors များကို ထည့်သွင်းခြင်း (Token ကိုင်တွယ်ခြင်း၊ Logging)
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          // SharedPreference မှ Token ကို ယူပြီး Header တွင် ထည့်သွင်းခြင်း
-          final String? token = await SpServices.token;
-
+          // Use cached token when available to avoid SharedPreferences I/O on
+          // every request. If not cached yet, fetch and cache it.
+          final String? token = _cachedToken ?? await SpServices.token;
           if (token != null) {
+            _cachedToken = token;
             options.headers['Token'] = token;
           }
 
-          // Console မှာ Request Info ကို ပြသခြင်း
-          printDebugLog(
-            tag: options.method,
-            log: "${options.baseUrl}${options.path}",
-          );
-
-          printDebugLog(tag: "Request Headers", log: options.headers);
+          // Console logs only in debug builds (avoid overhead in release)
+          if (kDebugMode) {
+            printDebugLog(
+              tag: options.method,
+              log: "${options.baseUrl}${options.path}",
+            );
+            printDebugLog(tag: "Request Headers", log: options.headers);
+          }
 
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          // Console မှာ Response Info ကို ပြသခြင်း
           printDebugLog(tag: "${response.statusCode}", log: response.data);
           return handler.next(response);
         },
         onError: (DioException error, handler) {
-          // Error တက်ပါက Global Handling (ApiException) အတွက် ပြင်ဆင်ခြင်း
           printDebugLog(
             tag: "❌ ${error.response?.statusCode}",
             log: error.message,
           );
+
           return handler.next(error);
         },
       ),
     );
+
+    _dio.interceptors.add(
+      RetryInterceptor(
+        dio: _dio,
+        retries: 2,
+        retryDelays: const [Duration(milliseconds: 300), Duration(seconds: 1)],
+        logPrint: print,
+        retryEvaluator: (DioException err, int attempt) {
+          // Don't retry non-idempotents:
+          final method = err.requestOptions.method.toUpperCase();
+          if (method != 'GET' && method != 'HEAD') return false;
+
+          // Retry network errors and server errors:
+          if (err.type == DioExceptionType.connectionTimeout ||
+              err.type == DioExceptionType.receiveTimeout ||
+              err.type == DioExceptionType.sendTimeout ||
+              err.type == DioExceptionType.connectionError) {
+            return true;
+          }
+
+          final status = err.response?.statusCode ?? 0;
+          if (status >= 500) return true; // server errors
+          return false; // no retry for 4xx client errors (e.g., 401, 422)
+        },
+      ),
+    );
+  }
+
+  /// Update the cached token (useful after login/logout so we avoid
+  /// SharedPreferences I/O on every request)
+  void updateToken(String? token) {
+    _cachedToken = token;
   }
 
   // =========================================================

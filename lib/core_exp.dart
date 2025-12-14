@@ -1,7 +1,6 @@
 export 'app/_exp.dart';
 export 'core/_exp.dart';
-export 'data/_exp.dart';
-export 'views/_exp.dart';
+export 'features/_exp.dart';
 
 // UI
 export 'package:flutter/material.dart';

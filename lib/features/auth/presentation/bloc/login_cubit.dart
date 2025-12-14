@@ -1,5 +1,4 @@
-import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/data/repositories/auth_repository.dart';
+import 'package:shwebo2d_v2/core_exp.dart'; 
 
 class LoginCubit extends Cubit<LoginState> {
   final AuthRepository authRepository;
