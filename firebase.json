@@ -1,0 +1,22 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "shwebo-2d-flutter",
+                    "appId": "1:465925568405:android:1d2135fed28eb3e08ca89c",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "shwebo-2d-flutter",
+                    "configurations": {
+                        "android": "1:465925568405:android:1d2135fed28eb3e08ca89c",
+                        "web": "1:465925568405:web:d5b4713e97d143b48ca89c"
+                    }
+                }
+            }
+        }
+    }
+}

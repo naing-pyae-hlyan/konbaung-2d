@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465925568405",
+    "project_id": "shwebo-2d-flutter",
+    "storage_bucket": "shwebo-2d-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465925568405:android:1d2135fed28eb3e08ca89c",
+        "android_client_info": {
+          "package_name": "site.ibetmm.shwebo2d"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXLiilUbhGn4b5lNXy9W70Aww-xBb4cPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
