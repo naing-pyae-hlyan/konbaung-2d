@@ -5,10 +5,11 @@
 | Dart    | (3.10.4) |
 
 
-| 14/12/2025 | (2.0.0+20)             |
-| ---------- | ---------------------- |
-| UPDATE     | Dio client is pudated. |
-| NEW        | FCM.                   |
+| 14/12/2025 | (2.0.0+20)                        |
+| ---------- | --------------------------------- |
+| UPDATE     | Dio client is pudated.            |
+| NEW        | FCM.                              |
+| NEW        | Register requestOTP & activateOTP |
 
 
 | 13/12/2025 | (2.0.0+20)         |

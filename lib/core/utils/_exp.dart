@@ -3,3 +3,4 @@ export 'device_info_utils.dart';
 export 'common_utils.dart';
 export 'fcm_utils.dart';
 export 'html_utils.dart';
+export 'regexp_utils.dart';

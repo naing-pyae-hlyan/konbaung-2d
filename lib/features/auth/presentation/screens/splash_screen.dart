@@ -8,7 +8,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  late LoginCubit _loginCubit;
+  late AuthCubit _loginCubit;
 
   Future<void> _checkCredentials() async {
     String? phone = await SpServices.phone;
@@ -16,24 +16,23 @@ class _SplashScreenState extends State<SplashScreen> {
     _loginCubit.login(phone, password);
   }
 
-  dynamic _loginStateListener(BuildContext context, LoginState state) {
+  void _loginStateListener(BuildContext context, AuthState state) {
     if (state is LoginSuccess) {
-      context.pushAndRemoveUntil(const MainScreen());
+      context.pushAndRemoveUntil(const LoginScreen());
       return;
     }
-    if (state is LoginFailure) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('အမှား: ${state.error}')));
-
-      context.pushAndRemoveUntil(const LoginScreen());
+    if (state is LoginFail) {
+      context.pushAndRemoveUntil(
+        LoginScreen(phone: state.phone, password: state.password),
+      );
+      return;
     }
   }
 
   @override
   void initState() {
     super.initState();
-    _loginCubit = context.read<LoginCubit>();
+    _loginCubit = context.read<AuthCubit>();
     doAfterBuild(() {
       _checkCredentials();
     });
@@ -51,14 +50,11 @@ class _SplashScreenState extends State<SplashScreen> {
             verticalHeight24,
             versionText(color: Colors.white),
             verticalHeight24,
-            BlocConsumer<LoginCubit, LoginState>(
+            BlocConsumer<AuthCubit, AuthState>(
               listener: _loginStateListener,
               builder: (_, state) {
                 if (state is LoginLoading) {
-                  return SizedBox(
-                    width: 96,
-                    child: LinearProgressIndicator(color: Colors.black),
-                  );
+                  return MyLinearProgressBar(width: 96);
                 }
                 return emptyUI;
               },

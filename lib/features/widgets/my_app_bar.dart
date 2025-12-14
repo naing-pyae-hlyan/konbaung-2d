@@ -84,7 +84,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
       //     ? agentBalance == null
       //           ? _balance(context)
       //           : _agentBalance(context, agentBalance!)
-          // : normalText(title, fontSize: 16, textColor: Colors.white),
+      title: headerText(title, fontSize: 16, textColor: Colors.white),
       centerTitle: centerTitle,
       leading: automaticallyImplyLeading
           ? IconButton(

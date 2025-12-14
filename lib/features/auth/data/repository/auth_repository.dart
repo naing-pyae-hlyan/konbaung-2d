@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/register_request.dart';
 
 class AuthRepository {
   final DioClient dioClient;
@@ -36,9 +37,36 @@ class AuthRepository {
   }
 
   // 2. Register API Call (api/register)
-  Future<void> register(/* RegisterRequest object */) async {
-    // ... Implement similar to login
-    throw UnimplementedError();
+  Future<ErrorResp> registerRequestOtp({
+    required RegisterRequest request,
+  }) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.register,
+        data: jsonEncode(request.toJson()),
+      );
+
+      final responseData = response.data;
+      final registerResp = ErrorResp.fromJson(responseData);
+      return registerResp;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ErrorResp> registerActivate({required RegisterRequest request}) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.register,
+        data: jsonEncode(request.toJson()),
+      );
+
+      final responseData = response.data;
+      final registerResp = ErrorResp.fromJson(responseData);
+      return registerResp;
+    } catch (e) {
+      rethrow;
+    }
   }
 
   // 3. Forgot Password API Call (api/forgot-password)

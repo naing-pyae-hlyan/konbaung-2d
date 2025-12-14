@@ -1,5 +1,5 @@
 import "package:provider/single_child_widget.dart";
-import "package:shwebo2d_v2/core_exp.dart"; 
+import "package:shwebo2d_v2/core_exp.dart";
 
 // App ရဲ့ main.dart မှာ ဒီ Providers တွေကို ထည့်သွင်းရပါမယ်
 List<SingleChildWidget> authProviders = [
@@ -11,6 +11,6 @@ List<SingleChildWidget> authProviders = [
   // 2. Cubit/BLoC
   BlocProvider(
     create: (context) =>
-        LoginCubit(authRepository: context.read<AuthRepository>()),
+        AuthCubit(authRepository: context.read<AuthRepository>()),
   ),
 ];

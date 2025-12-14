@@ -15,7 +15,10 @@ class ApiException implements Exception {
         message = "ဒေတာလက်ခံရရှိမှု ကြာမြင့်နေပါသည်။";
         break;
       case DioExceptionType.badResponse:
-        message = _handleError(dioError.response?.statusCode, dioError.response?.data);
+        message = _handleError(
+          dioError.response?.statusCode,
+          dioError.response?.data,
+        );
         break;
       case DioExceptionType.connectionError:
         message = "အင်တာနက် ကွန်ရက် ချိတ်ဆက်ထားခြင်း မရှိပါ။";
@@ -36,10 +39,10 @@ class ApiException implements Exception {
         return "ဤလုပ်ဆောင်ချက်ကို လုပ်ဆောင်ခွင့် မရှိပါ။";
       case 404:
         return "ရှာဖွေနေသော အချက်အလက် မတွေ့ရှိပါ။";
-      case 500:
+      case 500 || 502:
         return "ဆာဗာပိုင်းဆိုင်ရာ အမှားအယွင်း ဖြစ်ပေါ်နေပါသည်။";
       default:
-        return "အမှားတစ်ခု ဖြစ်ပေါ်နေပါသည်။";
+        return "အမှားအယွင်းတစ်ခုခု ဖြစ်ပေါ်နေပါသည်။";
     }
   }
 

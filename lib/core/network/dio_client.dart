@@ -49,15 +49,26 @@ class DioClient {
             _cachedToken = token;
             options.headers['Token'] = token;
           }
+          // 1. Default User-Agent ကို ရယူခြင်း (ရှိရင်)
+          final defaultUserAgent =
+              options.headers['User-Agent'] as String? ?? 'Flutter-Client';
+
+          // 2. တန်ဖိုးအသစ်ကို ပူးတွဲခြင်း
+          options.headers['User-Agent'] = '$defaultUserAgent (beo)';
+
+          // Console မှာ log ထုတ်ကြည့်ရင် ပိုရှင်းပါလိမ့်မယ်။
+          printDebugLog(
+            tag: "User-Agent",
+            log: "${options.headers['User-Agent']}",
+          );
 
           // Console logs only in debug builds (avoid overhead in release)
-          if (kDebugMode) {
-            printDebugLog(
-              tag: options.method,
-              log: "${options.baseUrl}${options.path}",
-            );
-            printDebugLog(tag: "Request Headers", log: options.headers);
-          }
+
+          printDebugLog(
+            tag: options.method,
+            log: "${options.baseUrl}${options.path}",
+          );
+          printDebugLog(tag: "Request Headers", log: options.headers);
 
           return handler.next(options);
         },

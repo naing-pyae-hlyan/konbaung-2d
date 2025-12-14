@@ -2,7 +2,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/main.dart';
 
 class MainApp extends StatefulWidget {
   const MainApp({super.key});

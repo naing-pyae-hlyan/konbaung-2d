@@ -6,6 +6,9 @@ Text headerText(
   Color? textColor,
   double fontSize = 16.0,
   int maxLine = 2,
+  TextAlign? textAlign,
+  List<Shadow>? shadows,
+  TextDecoration? decoration,
   String? fontFamily = "Pyidaungsu",
 }) => normalText(
   text,
@@ -13,7 +16,10 @@ Text headerText(
   fontSize: fontSize,
   textColor: textColor,
   maxLine: maxLine,
+  textAlign: textAlign,
   fontFamily: fontFamily,
+  shadows: shadows,
+  decoration: decoration,
 );
 
 Text normalText(
@@ -21,7 +27,7 @@ Text normalText(
   FontWeight? fontWeight,
   Color? textColor,
   int maxLine = 2,
-  double fontSize = 14,
+  double? fontSize = 14,
   TextAlign? textAlign,
   List<Shadow>? shadows,
   TextDecoration? decoration,
@@ -30,7 +36,7 @@ Text normalText(
   return Text(
     text ?? '',
     style: TextStyle(
-      fontSize: fontSize,
+      fontSize: fontSize ?? 14,
       fontWeight: fontWeight,
       color: textColor ?? Colors.black,
       shadows: shadows,

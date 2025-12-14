@@ -8,6 +8,9 @@ extension ContextExtensions on BuildContext {
     CustomPageRoute(page),
     // MaterialPageRoute(builder: (_) => page),
   );
+  
+  Future<dynamic> pushReplacement(Widget page) =>
+      Navigator.of(this).pushReplacement(CustomPageRoute(page));
 
   Future<dynamic> pushAndRemoveUntil(Widget page) => Navigator.of(
     this,
