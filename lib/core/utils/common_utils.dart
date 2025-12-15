@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_api_availability/google_api_availability.dart';
+import 'package:google_api_availability/google_api_availability.dart'; 
 
 void doAfterBuild(Function() callback) async {
   await Future.delayed(Duration.zero, callback);
@@ -35,7 +35,6 @@ class CommonUtils {
     }
   }
 
-  static Future<void> clearAllData({bool keepLoginCredentials = false}) async {}
 
   static String starWithLast7String(String? str) {
     if (str == null || str.length < 5) return '';

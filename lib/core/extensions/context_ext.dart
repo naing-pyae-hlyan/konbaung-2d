@@ -2,18 +2,27 @@ import 'dart:math';
 import 'package:shwebo2d_v2/core_exp.dart';
 
 extension ContextExtensions on BuildContext {
-  void pop({dynamic result}) => Navigator.of(this).pop(result);
+  void pop({dynamic result, bool rootNavigator = false}) =>
+      Navigator.of(this, rootNavigator: rootNavigator).pop(result);
 
-  Future<dynamic> push(Widget page) => Navigator.of(this).push(
-    CustomPageRoute(page),
-    // MaterialPageRoute(builder: (_) => page),
-  );
-  
-  Future<dynamic> pushReplacement(Widget page) =>
-      Navigator.of(this).pushReplacement(CustomPageRoute(page));
+  Future<dynamic> push(Widget page, {bool rootNavigator = false}) =>
+      Navigator.of(this, rootNavigator: rootNavigator).push(
+        CustomPageRoute(page),
+        // MaterialPageRoute(builder: (_) => page),
+      );
 
-  Future<dynamic> pushAndRemoveUntil(Widget page) => Navigator.of(
+  Future<dynamic> pushReplacement(Widget page, {bool rootNavigator = false}) =>
+      Navigator.of(
+        this,
+        rootNavigator: rootNavigator,
+      ).pushReplacement(CustomPageRoute(page));
+
+  Future<dynamic> pushAndRemoveUntil(
+    Widget page, {
+    bool rootNavigator = false,
+  }) => Navigator.of(
     this,
+    rootNavigator: rootNavigator,
   ).pushAndRemoveUntil(CustomPageRoute(page), (route) => false);
 
   MediaQueryData get queryData => MediaQuery.of(this);

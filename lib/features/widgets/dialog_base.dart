@@ -171,6 +171,7 @@ class BaseInputDialog {
     VoidCallback? onTapCloseButton,
     required String title,
     String? description,
+    ValueNotifier<String?>? descriptionNotifier,
     bool onTapActionButtonNeedPop = true,
     required String actionButtonLabel,
     required VoidCallback onTapActionButton,
@@ -194,17 +195,25 @@ class BaseInputDialog {
             verticalHeight8,
             if (headerLogo != null) ...[headerLogo, verticalHeight16],
             headerText(title, textAlign: TextAlign.center),
+            if (description?.isNotEmpty == true &&
+                descriptionNotifier == null) ...[
+              verticalHeight6,
+              normalText(
+                description,
+                fontSize: 12,
+                textAlign: TextAlign.center,
+              ),
+            ],
+            if (descriptionNotifier != null &&
+                descriptionNotifier.value?.isNotEmpty == true) ...[
+              verticalHeight6,
+              ValueListenableBuilder(
+                valueListenable: descriptionNotifier,
+                builder: (_, desc, _) =>
+                    normalText(desc, fontSize: 12, textAlign: TextAlign.center),
+              ),
+            ],
 
-            description == null
-                ? emptyUI
-                : Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: normalText(
-                      description,
-                      fontSize: 12,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
             verticalHeight32,
             child,
           ],

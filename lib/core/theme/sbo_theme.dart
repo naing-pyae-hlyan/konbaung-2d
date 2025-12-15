@@ -7,3 +7,7 @@ const Color currencyGreen = Color(0xff27be38);
 const Color darkBlue = Color(0xff2356A5);
 const Color waveMoneyColor = Color(0xffFFE50F);
 const Color kPayColor = Color(0xff004C98);
+const Color successColor = Color(0xff42b40f);
+const Color errorColor = Color(0xffff0000);
+const Color warningColor = Color(0xfff7af0b);
+const Color infoColor = Color(0xff484848);

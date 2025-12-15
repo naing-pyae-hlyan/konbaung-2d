@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -18,13 +19,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _loginStateListener(BuildContext context, AuthState state) {
     if (state is LoginSuccess) {
-      context.pushAndRemoveUntil(const LoginScreen());
+      context.pushAndRemoveUntil(const MainLayoutScreen());
       return;
     }
     if (state is LoginFail) {
-      context.pushAndRemoveUntil(
-        LoginScreen(phone: state.phone, password: state.password),
-      );
+      // Maybe server-error, saved password was changed issue
+      if (state.phone != null && state.password != null) {
+        context.pushAndRemoveUntil(
+          LoginScreen(phone: state.phone, password: state.password),
+        );
+        return;
+      }
+      context.pushAndRemoveUntil(const MainLayoutScreen());
       return;
     }
   }

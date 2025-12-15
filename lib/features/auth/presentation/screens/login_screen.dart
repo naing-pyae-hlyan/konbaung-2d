@@ -1,6 +1,7 @@
 import "package:flutter/gestures.dart";
 import "package:flutter/services.dart";
 import "package:shwebo2d_v2/core_exp.dart";
+import "package:shwebo2d_v2/features/main_layout/main_layout_screen.dart";
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.phone, this.password});
@@ -26,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _loginListener(BuildContext context, AuthState state) {
     if (state is LoginSuccess) {
-      // context.pushAndRemoveUntil(const MainScreen());
+      context.pushAndRemoveUntil(const MainLayoutScreen());
       return;
     }
   }

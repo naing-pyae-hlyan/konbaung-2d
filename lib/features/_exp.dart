@@ -1,3 +1,2 @@
-export 'auth/_exp.dart';
-export 'main_screen.dart';
+export 'auth/_exp.dart'; 
 export 'widgets/_exp.dart';

@@ -1,13 +1,13 @@
 import "package:shwebo2d_v2/core_exp.dart";
 
-class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+class MainLayoutScreen extends StatefulWidget {
+  const MainLayoutScreen({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  State<MainLayoutScreen> createState() => _MainLayoutScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _selectedIndex = 0;
 
   void _onItemTap(int index) {

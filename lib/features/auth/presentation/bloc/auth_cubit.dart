@@ -68,6 +68,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> register({
     required bool isActivate,
     required AuthRequestParam request,
+    Function()? isActivatedSuccess,
   }) async {
     if (isActivate) {
       final o = request.otp ?? "";
@@ -129,6 +130,8 @@ class AuthCubit extends Cubit<AuthState> {
           return;
         }
         if (isActivate) {
+          isActivatedSuccess?.call();
+
           emit(
             RegisterActivateSuccess(
               otpType: OtpType.activated,
@@ -156,6 +159,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> forgotPassword({
     required bool isActivate,
     required AuthRequestParam request,
+    Function()? isActivatedSuccess,
   }) async {
     if (isActivate) {
       final o = request.otp ?? "";
@@ -208,6 +212,7 @@ class AuthCubit extends Cubit<AuthState> {
           return;
         }
         if (isActivate) {
+          isActivatedSuccess?.call();
           emit(
             ForgotActivateSuccess(
               otpType: OtpType.activated,

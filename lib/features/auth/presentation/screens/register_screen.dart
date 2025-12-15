@@ -64,16 +64,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (state is RegisterRequestSuccess) {
       if (_isShowingOtpDialog) return;
       _isShowingOtpDialog = true;
-      DialogOtp.show<RegisterFail>(
+      OtpDialog.show<RegisterFail>(
         context,
         desc: state.response?.message,
         onTapResend: () async {
           await _doRegisterRequestOtp(context);
         },
-        onTapProceed: (otp) async {
+        onTapProceed: (context, otp) async {
           await authCubit.register(
             isActivate: true,
             request: state.request.copyWith(otp: otp),
+            isActivatedSuccess: () {
+              // Kill the OTP dialog after success the activated.
+              context.pop(rootNavigator: true);
+            },
           );
         },
       );
@@ -81,8 +85,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
     if (state is RegisterActivateSuccess) {
       _isShowingOtpDialog = false;
-      // TODO: show success dialog.
-      context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
+      doAfterBuild(() {
+        MyAlertDialog.show(
+          context,
+          type: AlertType.success,
+          title: "Success",
+          description: state.response?.message,
+          onTapActionButton: () {
+            context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
+          },
+        );
+      });
       return;
     }
     if (state is RegisterFail) {

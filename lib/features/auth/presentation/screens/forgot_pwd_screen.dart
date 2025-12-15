@@ -59,16 +59,20 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
     if (state is ForgotRequestSuccess) {
       if (_isShowingOtpDialog) return;
       _isShowingOtpDialog = true;
-      DialogOtp.show<ForgotFail>(
+      OtpDialog.show<ForgotFail>(
         context,
         desc: state.response?.message,
         onTapResend: () async {
           await _doForgotRequestOtp(context);
         },
-        onTapProceed: (otp) async {
+        onTapProceed: (context, otp) async {
           await authCubit.forgotPassword(
             isActivate: true,
             request: state.request.copyWith(otp: otp),
+            isActivatedSuccess: () {
+              // Kill the OTP dialog after success the activated.
+              context.pop(rootNavigator: true);
+            },
           );
         },
       );
@@ -76,8 +80,17 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
     }
     if (state is ForgotActivateSuccess) {
       _isShowingOtpDialog = false;
-      // TODO: show success dialog.
-      context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
+      doAfterBuild(() {
+        MyAlertDialog.show(
+          context,
+          type: AlertType.success,
+          title: "Success",
+          description: state.response?.message,
+          onTapActionButton: () {
+            context.pushAndRemoveUntil(LoginScreen(phone: state.request.phone));
+          },
+        );
+      });
       return;
     }
     if (state is ForgotFail) {

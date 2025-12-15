@@ -1,0 +1,109 @@
+import 'package:shwebo2d_v2/core_exp.dart';
+
+enum AlertType { success, fail, warning, info }
+
+Icon _getIcon(AlertType type) {
+  switch (type) {
+    case AlertType.success:
+      return Icon(Bootstrap.patch_check, color: successColor, size: 80);
+    case AlertType.fail:
+      return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
+    case AlertType.warning:
+      return Icon(
+        Bootstrap.exclamation_triangle,
+        color: warningColor,
+        size: 80,
+      );
+    default:
+      return Icon(Bootstrap.info_circle, color: infoColor, size: 80);
+  }
+}
+
+Color _getColor(AlertType type) {
+  switch (type) {
+    case AlertType.success:
+      return successColor;
+    case AlertType.fail:
+      return errorColor;
+    case AlertType.warning:
+      return warningColor;
+    default:
+      return infoColor;
+  }
+}
+
+class MyAlertDialog {
+  static void show(
+    BuildContext context, {
+    Key? key,
+    required AlertType type,
+    required String title,
+    required String? description,
+    String? subDescription,
+    String actionButtonLabel = 'OK',
+    TextStyle? titleStyle,
+    VoidCallback? onTapActionButton2,
+    String? actionButtonLabel2,
+    bool? addCloseButton,
+    TextAlign? descTextAlign,
+    int descMaxLine = 20,
+    required VoidCallback onTapActionButton,
+    bool onTapActionButtonNeedPop = true,
+  }) {
+    BaseDialog.show(
+      context,
+      onTapActionButton: onTapActionButton,
+      actionButtonLabel: actionButtonLabel,
+      onTapActionButton2: onTapActionButton2,
+      actionButtonLabel2: actionButtonLabel2,
+      addCloseButton: addCloseButton,
+      onTapActionButtonNeedPop: onTapActionButtonNeedPop,
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(left: 8, top: 8, right: 8),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Colors.white,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _getIcon(type),
+            verticalHeight8,
+            headerText(
+              title,
+              textAlign: TextAlign.center,
+              textColor: _getColor(type),
+            ),
+
+            verticalHeight16,
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: context.height - 300),
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  if (subDescription?.isNotEmpty == true) ...[
+                    normalText(
+                      subDescription,
+                      textAlign: TextAlign.start,
+                      textColor: Colors.red,
+                      maxLine: 20,
+                    ),
+                    verticalHeight2,
+                  ],
+                  normalText(
+                    description ?? '',
+                    textAlign: descTextAlign ?? TextAlign.center,
+                    textColor: infoColor,
+                    maxLine: descMaxLine,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

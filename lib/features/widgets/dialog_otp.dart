@@ -5,31 +5,32 @@ import 'package:shwebo2d_v2/core_exp.dart';
 
 const otpDuration = 10;
 
-class DialogOtp {
+class OtpDialog {
   static Timer? _timer;
   static int _startSeconds = otpDuration;
   static late ValueNotifier<int> _secondCounter;
 
   static void show<T>(
     BuildContext context, {
-    required String? desc,
+    String? desc,
+    ValueNotifier<String?>? descriptionNotifier,
     required Function() onTapResend,
-    required Function(String) onTapProceed,
+    required Function(BuildContext, String) onTapProceed,
   }) {
     startTimer();
     final otpCtrl = TextEditingController();
     BaseInputDialog.show(
       context,
-      title: "Verify OTP",
       description: desc,
+      descriptionNotifier: descriptionNotifier,
+      title: "Verify OTP",
       onTapActionButtonNeedPop: false,
       onTapCloseButton: () {
         stopTimer();
       },
       actionButtonLabel: "Verify",
       onTapActionButton: () {
-        stopTimer();
-        onTapProceed(otpCtrl.text.trim());
+        onTapProceed(context, otpCtrl.text.trim());
       },
       headerLogo: Icon(Bootstrap.shield_lock, size: defaultIconSize),
       child: Column(
