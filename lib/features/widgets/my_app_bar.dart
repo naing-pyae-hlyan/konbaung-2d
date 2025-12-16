@@ -8,6 +8,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = context.read<AuthCubit>();
     return AppBar(
       elevation: 1,
       backgroundColor: primaryColor,
@@ -16,37 +17,42 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
         onPressed: () => context.pop(),
         icon: Icon(Bootstrap.arrow_left, color: Colors.white),
       ),
-      // title: Consumer<AuthCtrl>(
-      //   builder: (__, auth, _) => normalText(
-      //     title ?? auth.profileData?.name,
-      //     textColor: Colors.white,
-      //     fontSize: 16,
-      //   ),
-      // ),
+      title: title != null
+          ? headerText(title, fontSize: 16, textColor: Colors.white)
+          : BlocBuilder<AuthCubit, AuthState>(
+              buildWhen: (previous, current) => (current is ProfileDataState),
+              builder: (_, state) {
+                return headerText(
+                  authCubit.profileData?.name,
+                  fontSize: 16,
+                  textColor: Colors.white,
+                );
+              },
+            ),
+
       actions: [
-        // BlocBuilder(builder: (_, state) {}),
-        // Consumer<AuthCtrl>(
-        //   builder: (__, auth, _) {
-        //     if (auth.zeroBet) return emptyUI;
-        //     return Row(
-        //       children: [
-        //         normalText(
-        //           agentBalance != null ? 'Agent Balance' : 'Balance',
-        //           textColor: Colors.white,
-        //           fontSize: 16,
-        //         ),
-        //         horizontalWidth4,
-        //         normalText(
-        //           "${auth.profileData!.gem.toString().toCurrencyFormat()}",
-        //           textColor: Colors.blueAccent,
-        //           fontSize: 16,
-        //           fontWeight: FontWeight.w600,
-        //         ).withDia(),
-        //       ],
-        //     );
-        //   },
-        // ),
-        horizontalWidth16,
+        BlocBuilder<AuthCubit, AuthState>(
+          buildWhen: (previous, current) => (current is ProfileDataState),
+          builder: (_, state) {
+            if (authCubit.can0Bet) return emptyUI;
+            return Row(
+              children: [
+                normalText(
+                  agentBalance != null ? "Agent Balance: " : "Balance: ",
+                  textColor: Colors.white,
+                  fontSize: 16,
+                ),
+                horizontalWidth4,
+                normalText(
+                  authCubit.profileData?.gem.toCurrencyFormat(),
+                  textColor: Colors.white,
+                  fontSize: 16,
+                ).withDia(),
+              ],
+            );
+          },
+        ),
+        horizontalWidth8,
       ],
     );
   }
@@ -80,10 +86,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       elevation: elevation,
       backgroundColor: primaryColor,
-      // title: balanceTitle
-      //     ? agentBalance == null
-      //           ? _balance(context)
-      //           : _agentBalance(context, agentBalance!)
       title: headerText(title, fontSize: 16, textColor: Colors.white),
       centerTitle: centerTitle,
       leading: automaticallyImplyLeading
@@ -95,41 +97,6 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [if (actions != null) ...actions ?? [], horizontalWidth8],
     );
   }
-
-  // Widget _balance(BuildContext context) => Consumer<AuthCtrl>(
-  //   builder: (__, auth, _) => Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //     children: [
-  //       normalText(title, textColor: Colors.white, fontSize: 16),
-  //       auth.zeroBet
-  //           ? emptyUI
-  //           : normalText(
-  //               'Balance' +
-  //                   ' : ${auth.profileData!.gem.toString().toCurrencyFormat()}',
-  //               textColor: Colors.white,
-  //               fontSize: 12,
-  //               fontWeight: FontWeight.w600,
-  //             ).withDia(),
-  //     ],
-  //   ),
-  // );
-
-  // Widget _agentBalance(BuildContext context, String balance) => Column(
-  //   crossAxisAlignment: CrossAxisAlignment.start,
-  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //   children: [
-  //     normalText(title, textColor: Colors.white, fontSize: 16),
-  //     context.read<AuthCtrl>().zeroBet
-  //         ? emptyUI
-  //         : normalText(
-  //             'Agent ' + 'Balance' + ' : ${balance.toCurrencyFormat()}',
-  //             textColor: Colors.white,
-  //             fontSize: 12,
-  //             fontWeight: FontWeight.w600,
-  //           ).withDia(),
-  //   ],
-  // );
 
   @override
   Size get preferredSize => const Size.fromHeight(54.0);

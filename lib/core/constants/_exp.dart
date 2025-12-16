@@ -1,2 +1,2 @@
-export 'ui_constants.dart';
-export 'data_constants.dart';
+export 'ui_const.dart';
+export 'data_const.dart';

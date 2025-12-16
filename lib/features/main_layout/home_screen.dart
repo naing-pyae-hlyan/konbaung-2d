@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   const MainHomeScreen({super.key});
@@ -10,6 +11,20 @@ class MainHomeScreen extends StatefulWidget {
 class _MainHomeScreenState extends State<MainHomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            ActionButton(
+              onPressed: () {
+                context.push(const GameScreen2D());
+              },
+              label: "2D",
+            ),
+            ActionButton(onPressed: () {}, label: "3D"),
+          ],
+        ),
+      ),
+    );
   }
 }

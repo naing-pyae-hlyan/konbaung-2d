@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shwebo2d_v2/core/_exp.dart';
 import 'package:shwebo2d_v2/features/widgets/texts.dart';
 
 class ActionButton extends StatelessWidget {
@@ -13,7 +14,7 @@ class ActionButton extends StatelessWidget {
     required this.onPressed,
     required this.label,
     this.labelColor,
-    this.backgroundColor,
+    this.backgroundColor = primaryColor,
     this.fontSize,
     this.width,
   });
@@ -24,7 +25,7 @@ class ActionButton extends StatelessWidget {
       width: width ?? double.infinity,
       child: ElevatedButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(backgroundColor: backgroundColor,),
+        style: ElevatedButton.styleFrom(backgroundColor: backgroundColor),
         child: normalText(
           label,
           fontSize: fontSize,

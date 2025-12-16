@@ -84,12 +84,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     _authCubit = context.read<AuthCubit>();
     super.initState();
     doAfterBuild(() {
-      _requestNotificationPermission(
-        onCompleted: () {
-          _checkNotificationPermission();
-        },
-      );
-      _checkVersionUpdate();
+      // _requestNotificationPermission(
+      //   onCompleted: () {
+      //     _checkNotificationPermission();
+      //   },
+      // );
+      // _checkVersionUpdate();
     });
   }
 
@@ -119,11 +119,16 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             if (_selectedIndex != 2)
               IconButton(
                 icon: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
-                onPressed: () async {},
+                onPressed: () async {
+                  // To Refresh the ProfileData
+                  _authCubit.profile();
+                },
               ),
             IconButton(
               icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
-              onPressed: () {},
+              onPressed: () {
+                // route to noti-page
+              },
             ),
           ],
         ),
