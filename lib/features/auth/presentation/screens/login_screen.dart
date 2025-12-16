@@ -52,8 +52,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void initState() {
-    super.initState();
     _authCubit = context.read<AuthCubit>();
+    super.initState();
     if (widget.phone != null && widget.password != null) {
       _phoneCtrl.text = widget.phone!;
       _pwdCtrl.text = widget.password!;

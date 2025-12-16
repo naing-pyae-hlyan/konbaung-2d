@@ -9,21 +9,13 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit({required this.authRepository}) : super(AuthInitial());
 
   // 0. Global Values
-  LoginData? _loginData;
-  LoginData? get loginData => _loginData;
-  set loginData(LoginData? loginData) {
-    _loginData = loginData;
-  }
+  LoginData? loginData;
 
-  ProfileData? _profileData;
-  ProfileData? get profileData => _profileData;
-  set profileData(ProfileData? data) {
-    _profileData = data;
-  }
+  ProfileData? profileData;
 
-  bool get can0Bet => _loginData?.zeroBet == 1;
-  bool get canBet2D => _profileData?.status2D ?? true;
-  bool get canBet3D => _profileData?.status3D ?? true;
+  bool get can0Bet => loginData?.zeroBet == 1;
+  bool get canBet2D => profileData?.status2D ?? true;
+  bool get canBet3D => profileData?.status3D ?? true;
 
   // 1. Login
   Future<void> login(String? phone, String? password) async {

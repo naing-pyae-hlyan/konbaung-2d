@@ -15,6 +15,83 @@ class MainLayoutScreen extends StatefulWidget {
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _selectedIndex = 0;
+  late AuthCubit _authCubit;
+
+  Future<void> _checkVersionUpdate() async {
+    if (!CommonUtils.isNativeAndroid) return;
+    String v = await PackageInfoUtils.appVersion;
+    if (v.isEmpty) v = "10.0.0";
+
+    Version current = Version.parse(v);
+    Version latest = Version.parse(_authCubit.loginData?.version ?? ("0.0.0"));
+    if (latest > current) {
+      // TODO: show version update dialog
+    }
+  }
+
+  Future<void> _requestNotificationPermission({
+    required Function() onCompleted,
+  }) async {
+    if (await FCMUtils.checkNotificationPermission()) {
+      onCompleted();
+      return;
+    }
+    if (!mounted) return;
+    MyAlertDialog.show(
+      context,
+      type: AlertType.info,
+      title: "Notification Permission",
+      description:
+          "Allow notification permission to receive important updates.",
+      onTapActionButtonNeedPop: true,
+      actionButtonLabel2: "Decline",
+      onTapActionButton2: onCompleted,
+      actionButtonLabel: "Allow",
+      onTapActionButton: () async {
+        context.pop();
+        await FCMUtils.requestNotificationPermission();
+        onCompleted();
+      },
+    );
+  }
+
+  Future<void> _checkNotificationPermission() async {
+    if (await FCMUtils.checkNotificationPermission()) {
+      final fcmToken = await FCMUtils.getFcmToken();
+      if (fcmToken != null) {
+        printDebugLog(tag: 'FCM', log: fcmToken);
+        await SpServices.setFCMToken(fcmToken);
+      }
+      NotificationHelper.configure();
+      return;
+    }
+
+    if (!mounted) return;
+    MyAlertDialog.show(
+      context,
+      type: AlertType.warning,
+      title: "Oops, Permission is Denied!",
+      description:
+          "Please allow notification permission \nSystem->Settings to receive important updates.",
+      onTapActionButton: () {},
+    );
+  }
+
+  Future<void> _configureNotification() async {}
+
+  @override
+  void initState() {
+    _authCubit = context.read<AuthCubit>();
+    super.initState();
+    doAfterBuild(() {
+      _requestNotificationPermission(
+        onCompleted: () {
+          _checkNotificationPermission();
+        },
+      );
+      _checkVersionUpdate();
+    });
+  }
 
   void _onItemTap(int index) {
     setState(() {
@@ -28,15 +105,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     MainSummaryScreen(),
     MainSettingScreen(),
   ];
-
-  Future<void> _checkVersionUPdate() async {
-    if (!CommonUtils.isNativeAndroid) return;
-    String v = await PackageInfoUtils.appVersion;
-    if (v.isEmpty) v = "10.0.0";
-
-    Version current = Version.parse(v);
-    // Version latest = Versio
-  }
 
   @override
   Widget build(BuildContext context) {

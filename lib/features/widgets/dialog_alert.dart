@@ -10,7 +10,7 @@ Icon _getIcon(AlertType type) {
       return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
     case AlertType.warning:
       return Icon(
-        Bootstrap.exclamation_triangle,
+        Bootstrap.exclamation_circle,
         color: warningColor,
         size: 80,
       );

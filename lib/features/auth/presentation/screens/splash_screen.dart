@@ -52,8 +52,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    super.initState();
     _authCubit = context.read<AuthCubit>();
+    super.initState();
     doAfterBuild(() {
       _checkCredentials();
     });
