@@ -10,18 +10,26 @@ abstract class AuthState {
 class AuthInitial extends AuthState {}
 
 // 1. Login
-class LoginLoading extends AuthState {}
+class LoginState extends AuthState {
+  LoginState({super.error});
+}
 
-class LoginSuccess extends AuthState {}
+class LoginLoading extends LoginState {}
 
-class LoginFail extends AuthState {
+class LoginSuccess extends LoginState {}
+
+class LoginFail extends LoginState {
   LoginFail({required super.error});
 }
 
 // 2. Register
-class RegisterLoading extends AuthState {}
+class RegisterState extends AuthState {
+  RegisterState({super.error});
+}
 
-class RegisterRequestSuccess extends AuthState {
+class RegisterLoading extends RegisterState {}
+
+class RegisterRequestSuccess extends RegisterState {
   final OtpType otpType;
   final AuthRequestParam request;
   final ErrorResp? response;
@@ -32,7 +40,7 @@ class RegisterRequestSuccess extends AuthState {
   });
 }
 
-class RegisterActivateSuccess extends AuthState {
+class RegisterActivateSuccess extends RegisterState {
   final OtpType otpType;
   final AuthRequestParam request;
   final ErrorResp? response;
@@ -43,14 +51,18 @@ class RegisterActivateSuccess extends AuthState {
   });
 }
 
-class RegisterFail extends AuthState {
+class RegisterFail extends RegisterState {
   RegisterFail({required super.error});
 }
 
 // 3. ForgotPassword
-class ForgotLoading extends AuthState {}
+class ForgotState extends AuthState {
+  ForgotState({super.error});
+}
 
-class ForgotRequestSuccess extends AuthState {
+class ForgotLoading extends ForgotState {}
+
+class ForgotRequestSuccess extends ForgotState {
   final OtpType otpType;
   final AuthRequestParam request;
   final ErrorResp? response;
@@ -61,7 +73,7 @@ class ForgotRequestSuccess extends AuthState {
   });
 }
 
-class ForgotActivateSuccess extends AuthState {
+class ForgotActivateSuccess extends ForgotState {
   final OtpType otpType;
   final AuthRequestParam request;
   final ErrorResp? response;
@@ -72,15 +84,19 @@ class ForgotActivateSuccess extends AuthState {
   });
 }
 
-class ForgotFail extends AuthState {
+class ForgotFail extends ForgotState {
   ForgotFail({required super.error});
 }
 
 // 4. Profile Data
-class ProfileDataLoading extends AuthState {}
+class ProfileDataState extends AuthState {
+  ProfileDataState({super.error});
+}
 
-class ProfileDataSuccess extends AuthState {}
+class ProfileDataLoading extends ProfileDataState {}
 
-class ProfileDataFail extends AuthState {
+class ProfileDataSuccess extends ProfileDataState {}
+
+class ProfileDataFail extends ProfileDataState {
   ProfileDataFail({super.error});
 }

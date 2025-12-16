@@ -66,7 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (state is RegisterRequestSuccess) {
       if (state.response?.otpCode?.isNotEmpty == true) {
         // awaitSecond will 1 >= and < 4.
-        final awaitSecond = Random().nextInt(3) ;
+        final awaitSecond = Random().nextInt(3);
         MyLocalNotificaton.show(
           context,
           title: appName,
@@ -137,6 +137,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: _registerListener,
+          buildWhen: (previous, current) => (current is RegisterState),
+          listenWhen: (previous, current) => (current is RegisterState),
           builder: (context, state) {
             return Column(
               children: [

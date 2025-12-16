@@ -78,6 +78,10 @@ class _LoginScreenState extends State<LoginScreen> {
             verticalHeight32,
             BlocConsumer<AuthCubit, AuthState>(
               listener: _loginListener,
+              buildWhen: (previous, current) =>
+                  (current is LoginState || current is ProfileDataState),
+              listenWhen: (previous, current) =>
+                  (current is LoginState || current is ProfileDataState),
               builder: (context, state) {
                 return Card(
                   margin: EdgeInsets.zero,

@@ -130,6 +130,8 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: _forgotListener,
+          buildWhen: (previous, current) => (current is ForgotState),
+          listenWhen: (previous, current) => (current is ForgotState),
           builder: (context, state) {
             return Column(
               children: [

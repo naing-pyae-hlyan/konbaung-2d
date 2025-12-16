@@ -73,6 +73,10 @@ class _SplashScreenState extends State<SplashScreen> {
             verticalHeight24,
             BlocConsumer<AuthCubit, AuthState>(
               listener: _authStateListener,
+              buildWhen: (previous, current) =>
+                  (current is LoginState || current is ProfileDataState),
+              listenWhen: (previous, current) =>
+                  (current is LoginState || current is ProfileDataState),
               builder: (_, state) {
                 if (state is LoginLoading) {
                   return MyLinearProgressBar(width: 96);
