@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:another_flushbar/flushbar.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
@@ -62,13 +61,12 @@ Future<void> _showLocalNotification(RemoteMessage remoteMessage) async {
 
   if (navigatorKey.currentContext == null) return;
 
-  Flushbar(
-    onTap: (flushbar) => onSelectNotification(payLoad),
-    flushbarPosition: FlushbarPosition.TOP,
+  MyLocalNotificaton.show(
+    navigatorKey.currentContext!,
     title: title,
     message: body,
-    duration: const Duration(seconds: 3),
-  ).show(navigatorKey.currentContext!);
+    onTap: () => onSelectNotification(payLoad),
+  );
 }
 
 Future<void> onSelectNotification(String? payload) async {

@@ -92,23 +92,21 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               icon: Icon(Bootstrap.arrow_left, color: Colors.white),
             )
           : emptyUI,
-      // actions: actions ?? _actions(context),
+      actions: actions ?? _actions(context),
     );
   }
 
-  // List<Widget> _actions(BuildContext context) => <Widget>[
-  //   IconButton(
-  //     icon: const Icon(
-  //       Icons.notifications_active_outlined,
-  //       size: 24,
-  //       color: Colors.white,
-  //     ),
-  //     onPressed: () => isNotRegisteredShowLoginDialog(
-  //       context,
-  //       alreadyRegistered: () => context.push(const NotificationPage()),
-  //     ),
-  //   ),
-  // ];
+  List<Widget> _actions(BuildContext context) => <Widget>[
+    IconButton(
+      icon: const Icon(Bootstrap.bell, size: 24, color: Colors.white),
+      onPressed: () {},
+      // onPressed: () => isNotRegisteredShowLoginDialog(
+      //   context,
+      //   alreadyRegistered: () => context.push(const NotificationPage()),
+      // ),
+    ),
+    horizontalWidth8,
+  ];
 
   // Widget _balance(BuildContext context) => Consumer<AuthCtrl>(
   //   builder: (__, auth, _) => Column(

@@ -74,13 +74,16 @@ class DioClient {
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          printDebugLog(tag: "Response ${response.statusCode}", log: response.data);
+          printDebugLog(
+            tag: "Response ${response.statusCode}",
+            log: response.data,
+          );
           return handler.next(response);
         },
         onError: (DioException error, handler) {
           printDebugLog(
-            tag: "❌ ${error.response?.statusCode}",
-            log: error.message,
+            tag: "Response Error ${error.response?.statusCode}",
+            log: error.response?.data ?? error.message,
           );
 
           return handler.next(error);

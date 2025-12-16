@@ -1,4 +1,8 @@
 import "package:shwebo2d_v2/core_exp.dart";
+import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
+import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
+import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
+import "package:shwebo2d_v2/features/main_layout/wallet_screen.dart";
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -16,12 +20,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     });
   }
 
-  final List<Widget> _tabs = [
-    Container(),
-    Container(),
-    Container(),
-    Container(),
-    Container(),
+  final List<Widget> _tabs = const [
+    MainHomeScreen(),
+    MainWalletScreen(),
+    MainSummaryScreen(),
+    MainSettingScreen(),
   ];
   @override
   Widget build(BuildContext context) {

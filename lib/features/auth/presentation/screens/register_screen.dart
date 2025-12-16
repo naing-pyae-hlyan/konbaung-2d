@@ -1,3 +1,5 @@
+import "dart:math";
+
 import "package:flutter/services.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/data/models/register_request.dart";
@@ -62,6 +64,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   void _registerListener(BuildContext context, AuthState state) {
     if (state is RegisterRequestSuccess) {
+      if (state.response?.otpCode?.isNotEmpty == true) {
+        // awaitSecond will 1 >= and < 4.
+        final awaitSecond = Random().nextInt(3) ;
+        MyLocalNotificaton.show(
+          context,
+          title: appName,
+          message: "Your verification code is %s .".replaceFirst(
+            "%s",
+            state.response?.otpCode ?? "",
+          ),
+          notiDurationSecond: 7,
+          awaitSecondBeforeShowNoti: awaitSecond,
+        );
+      }
       if (_isShowingOtpDialog) return;
       _isShowingOtpDialog = true;
       OtpDialog.show<RegisterFail>(
