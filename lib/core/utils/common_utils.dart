@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:google_api_availability/google_api_availability.dart'; 
+import 'package:google_api_availability/google_api_availability.dart';
 
 void doAfterBuild(Function() callback) async {
   await Future.delayed(Duration.zero, callback);
@@ -8,6 +8,10 @@ void doAfterBuild(Function() callback) async {
 
 class CommonUtils {
   static bool? _cachedAndroidGmsSupport;
+
+  static bool get isAndroid => defaultTargetPlatform == TargetPlatform.android;
+
+  static bool get isNativeAndroid => !kIsWeb && isAndroid;
 
   /// Returns true if running on Android and the device does NOT support
   /// Google Mobile Services (i.e., Google Play Services unavailable).
@@ -34,7 +38,6 @@ class CommonUtils {
       return true;
     }
   }
-
 
   static String starWithLast7String(String? str) {
     if (str == null || str.length < 5) return '';

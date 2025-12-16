@@ -5,11 +5,11 @@
 | Dart    | (3.10.4) |
 
 
-| 16/12/2025 | (2.0.0+20)                                           |
-| ---------- | ---------------------------------------------------- |
-| NEW        | OTP notificaton setup for register & forgotpassword. |
-| NEW        |                                                      |
-| NEW        |                                                      |
+| 16/12/2025 | (2.0.0+20)                                                                     |
+| ---------- | ------------------------------------------------------------------------------ |
+| NEW        | OTP notificaton setup for register & forgotpassword.                           |
+| NEW        | DioClient validated to set cacheToken for /login, /register and /verify route. |
+| NEW        |                                                                                |
 
 
 | 14/12/2025 | (2.0.0+20)                        |

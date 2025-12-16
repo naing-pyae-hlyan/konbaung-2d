@@ -9,18 +9,25 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  late AuthCubit _loginCubit;
+  late AuthCubit _authCubit;
 
   Future<void> _checkCredentials() async {
     String? phone = await SpServices.phone;
     String? password = await SpServices.password;
-    _loginCubit.login(phone, password);
+    _authCubit.login(phone, password);
   }
 
-  void _loginStateListener(BuildContext context, AuthState state) {
+  Future<void> _callProfileApi() async {
+    _authCubit.profile();
+  }
+
+  void _authStateListener(BuildContext context, AuthState state) {
     if (state is LoginSuccess) {
-      context.pushAndRemoveUntil(const MainLayoutScreen());
+      _callProfileApi();
       return;
+    }
+    if (state is ProfileDataSuccess) {
+      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: true));
     }
     if (state is LoginFail) {
       // Maybe server-error, saved password was changed issue
@@ -30,15 +37,19 @@ class _SplashScreenState extends State<SplashScreen> {
         );
         return;
       }
-      context.pushAndRemoveUntil(const MainLayoutScreen());
+      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: false));
       return;
+    }
+
+    if (state is ProfileDataFail) {
+      
     }
   }
 
   @override
   void initState() {
     super.initState();
-    _loginCubit = context.read<AuthCubit>();
+    _authCubit = context.read<AuthCubit>();
     doAfterBuild(() {
       _checkCredentials();
     });
@@ -57,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen> {
             versionText(color: Colors.white),
             verticalHeight24,
             BlocConsumer<AuthCubit, AuthState>(
-              listener: _loginStateListener,
+              listener: _authStateListener,
               builder: (_, state) {
                 if (state is LoginLoading) {
                   return MyLinearProgressBar(width: 96);

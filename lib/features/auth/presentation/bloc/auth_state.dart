@@ -77,3 +77,12 @@ class ForgotActivateSuccess extends AuthState {
 class ForgotFail extends AuthState {
   ForgotFail({required super.error});
 }
+
+// 4. Profile Data
+class ProfileDataLoading extends AuthState {}
+
+class ProfileDataSuccess extends AuthState {}
+
+class ProfileDataFail extends AuthState {
+  ProfileDataFail({super.error});
+}

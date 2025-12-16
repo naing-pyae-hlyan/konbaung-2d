@@ -17,17 +17,26 @@ class _LoginScreenState extends State<LoginScreen> {
   final _pwdCtrl = TextEditingController();
   final _phoneFN = FocusNode();
   final _pwdFN = FocusNode();
+  late AuthCubit _authCubit;
 
   void _submit(BuildContext context) {
     String phone = _phoneCtrl.text.trim();
     phone = CommonUtils.parsePhone(phone);
     final pwd = _pwdCtrl.text;
-    context.read<AuthCubit>().login(phone, pwd);
+    _authCubit.login(phone, pwd);
+  }
+
+  Future<void> _callProfileApi() async {
+    _authCubit.profile();
   }
 
   void _loginListener(BuildContext context, AuthState state) {
     if (state is LoginSuccess) {
-      context.pushAndRemoveUntil(const MainLayoutScreen());
+      _callProfileApi();
+      return;
+    }
+    if (state is ProfileDataSuccess) {
+      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: true));
       return;
     }
   }
@@ -44,6 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    _authCubit = context.read<AuthCubit>();
     if (widget.phone != null && widget.password != null) {
       _phoneCtrl.text = widget.phone!;
       _pwdCtrl.text = widget.password!;

@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/register_request.dart';
 
 enum OtpType { requested, activated }
@@ -6,6 +7,23 @@ enum OtpType { requested, activated }
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepository authRepository;
   AuthCubit({required this.authRepository}) : super(AuthInitial());
+
+  // 0. Global Values
+  LoginData? _loginData;
+  LoginData? get loginData => _loginData;
+  set loginData(LoginData? loginData) {
+    _loginData = loginData;
+  }
+
+  ProfileData? _profileData;
+  ProfileData? get profileData => _profileData;
+  set profileData(ProfileData? data) {
+    _profileData = data;
+  }
+
+  bool get can0Bet => _loginData?.zeroBet == 1;
+  bool get canBet2D => _profileData?.status2D ?? true;
+  bool get canBet3D => _profileData?.status3D ?? true;
 
   // 1. Login
   Future<void> login(String? phone, String? password) async {
@@ -55,6 +73,8 @@ class AuthCubit extends Cubit<AuthState> {
           password: pwd,
           token: resp.loginData?.token ?? "",
         );
+        // Store loginData on memory
+        loginData = resp.loginData;
 
         emit(LoginSuccess());
       },
@@ -232,6 +252,22 @@ class AuthCubit extends Cubit<AuthState> {
       },
       catcH: (e) {
         emit(ForgotFail(error: e));
+      },
+    );
+  }
+
+  Future<void> profile() async {
+    emit(ProfileDataLoading());
+    await tryCatchApiCall(
+      trY: () async {
+        final response = await authRepository.profile();
+
+        // Store profileData on memory
+        profileData = response.data;
+        emit(ProfileDataSuccess());
+      },
+      catcH: (e) {
+        emit(ProfileDataFail(error: e));
       },
     );
   }

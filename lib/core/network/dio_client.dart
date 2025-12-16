@@ -44,11 +44,16 @@ class DioClient {
         onRequest: (options, handler) async {
           // Use cached token when available to avoid SharedPreferences I/O on
           // every request. If not cached yet, fetch and cache it.
-          final String? token = _cachedToken ?? await SpServices.token;
-          if (token != null) {
-            _cachedToken = token;
-            options.headers['Token'] = token;
+          if (!options.path.endsWith("login") &&
+              !options.path.endsWith("register") &&
+              !options.path.endsWith("verify")) {
+            final String? token = _cachedToken ?? await SpServices.token;
+            if (token != null) {
+              _cachedToken = token;
+              options.headers['Token'] = token;
+            }
           }
+
           // 1. Default User-Agent ကို ရယူခြင်း (ရှိရင်)
           final defaultUserAgent =
               options.headers['User-Agent'] as String? ?? 'Flutter-Client';
@@ -58,7 +63,7 @@ class DioClient {
 
           // Console မှာ log ထုတ်ကြည့်ရင် ပိုရှင်းပါလိမ့်မယ်။
           printDebugLog(
-            tag: "User-Agent",
+            tag: "User-Agents",
             log: "${options.headers['User-Agent']}",
           );
 
