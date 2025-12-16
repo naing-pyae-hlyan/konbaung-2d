@@ -37,8 +37,6 @@ class AuthCubit extends Cubit<AuthState> {
             code: -1,
             message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
           ),
-          phone: null,
-          password: null,
         ),
       );
       return;
@@ -52,8 +50,6 @@ class AuthCubit extends Cubit<AuthState> {
             message:
                 "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
           ),
-          phone: null,
-          password: null,
         ),
       );
       return;
@@ -79,7 +75,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(LoginSuccess());
       },
       catcH: (ErrorResp e) {
-        emit(LoginFail(error: e, phone: phone, password: password));
+        emit(LoginFail(error: e));
       },
     );
   }

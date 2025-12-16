@@ -123,7 +123,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             focusNode: _pwdFN,
                             underlineInputColor: Colors.black,
                             textInputAction: TextInputAction.done,
-                            description: (state is LoginFail)
+                            description:
+                                (state is LoginFail || state is ProfileDataFail)
                                 ? state.error?.code != -1
                                       ? state.error?.message
                                       : null
@@ -132,7 +133,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             onFieldSubmitted: (str) => _submit(context),
                           ),
                           verticalHeight32,
-                          if (state is LoginLoading)
+                          if (state is LoginLoading ||
+                              state is ProfileDataLoading)
                             MyCircularProgress()
                           else
                             ActionButton(

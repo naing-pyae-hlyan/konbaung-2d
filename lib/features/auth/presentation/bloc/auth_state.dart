@@ -15,9 +15,7 @@ class LoginLoading extends AuthState {}
 class LoginSuccess extends AuthState {}
 
 class LoginFail extends AuthState {
-  final String? phone;
-  final String? password;
-  LoginFail({this.phone, this.password, required super.error});
+  LoginFail({required super.error});
 }
 
 // 2. Register

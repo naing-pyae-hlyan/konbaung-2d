@@ -10,11 +10,13 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   late AuthCubit _authCubit;
+  String? _phone;
+  String? _password;
 
   Future<void> _checkCredentials() async {
-    String? phone = await SpServices.phone;
-    String? password = await SpServices.password;
-    _authCubit.login(phone, password);
+    _phone = await SpServices.phone;
+    _password = await SpServices.password;
+    _authCubit.login(_phone, _password);
   }
 
   Future<void> _callProfileApi() async {
@@ -31,9 +33,9 @@ class _SplashScreenState extends State<SplashScreen> {
     }
     if (state is LoginFail) {
       // Maybe server-error, saved password was changed issue
-      if (state.phone != null && state.password != null) {
+      if (_phone != null && _password != null) {
         context.pushAndRemoveUntil(
-          LoginScreen(phone: state.phone, password: state.password),
+          LoginScreen(phone: _phone, password: _password),
         );
         return;
       }
@@ -42,7 +44,9 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     if (state is ProfileDataFail) {
-      
+      context.pushAndRemoveUntil(
+        LoginScreen(phone: _phone, password: _password),
+      );
     }
   }
 

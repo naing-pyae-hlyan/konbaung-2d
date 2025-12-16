@@ -52,6 +52,8 @@ class DioClient {
               _cachedToken = token;
               options.headers['Token'] = token;
             }
+          } else {
+            _cachedToken = null;
           }
 
           // 1. Default User-Agent ကို ရယူခြင်း (ရှိရင်)
