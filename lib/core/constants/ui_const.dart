@@ -5,7 +5,8 @@ const emptyUI = SizedBox.shrink();
 const double defaultPadding = 16.0;
 const double defaultMaxWidth = 600.0;
 const double defaultRadius = 8.0;
-const double defaultIconSize = 64;
+const double defaultHeaderIconSize = 64;
+const double defaultIconSize = 28;
 
 const verticalHeight2 = SizedBox(height: 2.0);
 const verticalHeight4 = SizedBox(height: 4.0);

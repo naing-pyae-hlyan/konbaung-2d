@@ -10,7 +10,7 @@ abstract class AuthState {
 class AuthInitial extends AuthState {}
 
 // 1. Login
-class LoginState extends AuthState {
+abstract class LoginState extends AuthState {
   LoginState({super.error});
 }
 
@@ -23,7 +23,7 @@ class LoginFail extends LoginState {
 }
 
 // 2. Register
-class RegisterState extends AuthState {
+abstract class RegisterState extends AuthState {
   RegisterState({super.error});
 }
 
@@ -56,7 +56,7 @@ class RegisterFail extends RegisterState {
 }
 
 // 3. ForgotPassword
-class ForgotState extends AuthState {
+abstract class ForgotState extends AuthState {
   ForgotState({super.error});
 }
 
@@ -89,7 +89,7 @@ class ForgotFail extends ForgotState {
 }
 
 // 4. Profile Data
-class ProfileDataState extends AuthState {
+abstract class ProfileDataState extends AuthState {
   ProfileDataState({super.error});
 }
 

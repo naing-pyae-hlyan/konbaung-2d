@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
-const otpDuration = 10;
+const otpDuration = 5;
 
 class OtpDialog {
   static Timer? _timer;
   static int _startSeconds = otpDuration;
   static late ValueNotifier<int> _secondCounter;
 
-  static void show<T>(
+  static void show<FailState, BuildWhen>(
     BuildContext context, {
     String? desc,
     ValueNotifier<String?>? descriptionNotifier,
@@ -38,6 +38,7 @@ class OtpDialog {
         children: [
           verticalHeight8,
           BlocBuilder<AuthCubit, AuthState>(
+            buildWhen: (previous, current) => current is BuildWhen,
             builder: (context, state) {
               return CommonInputWidget(
                 title: '',
@@ -45,7 +46,9 @@ class OtpDialog {
                 textInputType: TextInputType.number,
                 hintText: 'OTP ထည့်ပါ',
                 underLineInputColor: primaryColor,
-                description: (state is T) ? state.error?.message : null,
+                description: (state is FailState)
+                    ? (state as dynamic).error?.message
+                    : null,
                 inputFormatters: [
                   LengthLimitingTextInputFormatter(6),
                   FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),

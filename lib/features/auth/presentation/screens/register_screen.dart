@@ -70,7 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         MyLocalNotificaton.show(
           context,
           title: appName,
-          message: "Your verification code is %s .".replaceFirst(
+          message: "Your OTP code is %s .".replaceFirst(
             "%s",
             state.response?.otpCode ?? "",
           ),
@@ -80,7 +80,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       }
       if (_isShowingOtpDialog) return;
       _isShowingOtpDialog = true;
-      OtpDialog.show<RegisterFail>(
+      OtpDialog.show<RegisterFail, RegisterState>(
         context,
         desc: state.response?.message,
         onTapResend: () async {
@@ -92,6 +92,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             request: state.request.copyWith(otp: otp),
             isActivatedSuccess: () {
               // Kill the OTP dialog after success the activated.
+
+              _isShowingOtpDialog = false;
               context.pop(rootNavigator: true);
             },
           );
@@ -115,7 +117,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     if (state is RegisterFail) {
-      _isShowingOtpDialog = false;
       if (state.error?.code == -1) {
         _nameFN.requestFocus();
       } else if (state.error?.code == -2) {
@@ -143,7 +144,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             return Column(
               children: [
                 verticalHeight16,
-                Icon(Bootstrap.person_add, size: defaultIconSize),
+                Icon(Bootstrap.person_add, size: defaultHeaderIconSize),
                 verticalHeight16,
                 headerText("အကောင့်သစ်ဖွင့်မည်"),
                 verticalHeight24,

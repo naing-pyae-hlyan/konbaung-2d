@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:shwebo2d_v2/core/_exp.dart';
-import 'package:shwebo2d_v2/features/widgets/texts.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
 
 class ActionButton extends StatelessWidget {
   final Function() onPressed;
@@ -33,6 +31,37 @@ class ActionButton extends StatelessWidget {
           textColor: Colors.white,
         ),
       ),
+    );
+  }
+}
+
+class CircularIconButton extends StatelessWidget {
+  final Function() onPressed;
+  final Color? backgroundColor;
+  final double padding;
+  final Icon icon;
+  final double? iconSize;
+  const CircularIconButton({
+    super.key,
+    this.padding = 0,
+    this.backgroundColor = primaryColor,
+    required this.icon,
+    this.iconSize = defaultIconSize,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        shape: CircleBorder(),
+        iconSize: iconSize,
+        padding: EdgeInsets.all(padding),
+        foregroundColor: backgroundColor,
+        backgroundColor: backgroundColor,
+      ),
+      child: icon,
     );
   }
 }

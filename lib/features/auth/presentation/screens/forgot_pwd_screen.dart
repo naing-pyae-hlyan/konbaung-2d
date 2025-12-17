@@ -65,7 +65,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
         MyLocalNotificaton.show(
           context,
           title: appName,
-          message: "Your verification code is %s .".replaceFirst(
+          message: "Your OTP code is %s .".replaceFirst(
             "%s",
             state.response?.otpCode ?? "",
           ),
@@ -75,7 +75,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
       }
       if (_isShowingOtpDialog) return;
       _isShowingOtpDialog = true;
-      OtpDialog.show<ForgotFail>(
+      OtpDialog.show<ForgotFail, ForgotState>(
         context,
         desc: state.response?.message,
         onTapResend: () async {
@@ -87,6 +87,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
             request: state.request.copyWith(otp: otp),
             isActivatedSuccess: () {
               // Kill the OTP dialog after success the activated.
+              _isShowingOtpDialog = false;
               context.pop(rootNavigator: true);
             },
           );
@@ -110,7 +111,6 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
       return;
     }
     if (state is ForgotFail) {
-      _isShowingOtpDialog = false;
       if (state.error?.code == -1) {
         _phoneFN.requestFocus();
       } else if (state.error?.code == -2) {
@@ -136,7 +136,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
             return Column(
               children: [
                 verticalHeight16,
-                Icon(Bootstrap.unlock, size: defaultIconSize),
+                Icon(Bootstrap.unlock, size: defaultHeaderIconSize),
                 verticalHeight16,
                 headerText("လျှို့ဝှက်နံပါတ်ပြောင်းရန်"),
                 verticalHeight24,
