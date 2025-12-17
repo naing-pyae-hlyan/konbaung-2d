@@ -16,3 +16,12 @@ class MyLinearProgressBar extends StatelessWidget {
 
 CircularProgressIndicator MyCircularProgress() =>
     CircularProgressIndicator(color: primaryColor);
+
+class MyDivider extends StatelessWidget {
+  const MyDivider({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(thickness: 0.5, color: Colors.grey[400]);
+  }
+}

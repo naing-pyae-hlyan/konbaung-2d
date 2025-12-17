@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -14,6 +15,8 @@ class _SplashScreenState extends State<SplashScreen> {
   String? _password;
 
   Future<void> _checkCredentials() async {
+    context.pushAndRemoveUntil(const GameScreen2D());
+    return;
     _phone = await SpServices.phone;
     _password = await SpServices.password;
     _authCubit.login(_phone, _password);
@@ -52,8 +55,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    _authCubit = context.read<AuthCubit>();
     super.initState();
+    _authCubit = context.read<AuthCubit>();
     doAfterBuild(() {
       _checkCredentials();
     });

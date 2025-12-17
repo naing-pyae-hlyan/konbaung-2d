@@ -1,7 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_2d.dart';
-
 class MainHomeScreen extends StatefulWidget {
   const MainHomeScreen({super.key});
 
@@ -24,12 +22,6 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             ),
             ActionButton(onPressed: () {}, label: "3D"),
             verticalHeight32,
-            CircularIconButton(
-              icon: const Icon(Bootstrap.keyboard, color: Colors.white),
-              onPressed: () {
-                showKeyboard2D(context);
-              },
-            ),
           ],
         ),
       ),

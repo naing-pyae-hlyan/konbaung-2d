@@ -1,30 +1,30 @@
 class BetModelGroup {
-  String? gName;
+  String? name;
   String? gAmount;
   bool? isSelected;
   List<BetModel>? betList;
   BetModelGroup({
-    required this.gName,
+    required this.name,
     required this.gAmount,
     required this.betList,
     this.isSelected = false,
   });
 
   static BetModelGroup clone(BetModelGroup g) => BetModelGroup(
-    gName: g.gName,
+    name: g.name,
     gAmount: g.gAmount,
     betList: g.betList,
     isSelected: g.isSelected,
   );
 
   BetModelGroup copyWith({
-    String? gName,
-    String? gAmount,
+    String? name,
+    String? amount,
     bool? isSelected,
     List<BetModel>? betList,
   }) => BetModelGroup(
-    gName: gName ?? this.gName,
-    gAmount: gAmount ?? this.gAmount,
+    name: name ?? this.name,
+    gAmount: amount ?? this.gAmount,
     betList: betList ?? this.betList,
     isSelected: isSelected ?? this.isSelected,
   );

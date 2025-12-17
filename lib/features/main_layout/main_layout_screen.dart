@@ -81,8 +81,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   @override
   void initState() {
-    _authCubit = context.read<AuthCubit>();
     super.initState();
+    _authCubit = context.read<AuthCubit>();
     doAfterBuild(() {
       // _requestNotificationPermission(
       //   onCompleted: () {

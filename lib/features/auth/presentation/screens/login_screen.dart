@@ -52,8 +52,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void initState() {
-    _authCubit = context.read<AuthCubit>();
     super.initState();
+    _authCubit = context.read<AuthCubit>();
     if (widget.phone != null && widget.password != null) {
       _phoneCtrl.text = widget.phone!;
       _pwdCtrl.text = widget.password!;
@@ -161,7 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onTap: () => context.push(const ForgotPwdScreen()),
             ),
             verticalHeight16,
-            Divider(color: Colors.grey[300]),
+            const MyDivider(),
             verticalHeight16,
             _richText(
               title: 'အကောင့်သစ်ဖွင့်ရန် ',

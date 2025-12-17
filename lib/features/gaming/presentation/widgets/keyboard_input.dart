@@ -38,10 +38,9 @@ class KeyboardInputField extends StatelessWidget {
         verticalHeight8,
         BlocBuilder<KeyboardCubit2D, KeyboardState>(
           buildWhen: (previous, current) =>
-              (current is KeyboardStateFail ||
-              current is KeyboardStateResetError),
+              (current is KeyboardFail || current is KeyboardErrorRestart),
           builder: (_, state) {
-            if (state is KeyboardStateFail) {
+            if (state is KeyboardFail) {
               return Padding(
                 padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
                 child: normalText(

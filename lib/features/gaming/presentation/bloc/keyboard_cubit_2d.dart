@@ -29,7 +29,7 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
   void _emitIfChanged(KeyboardState next) {
     final nextType = next.runtimeType;
     int? nextFailCode;
-    if (next is KeyboardStateFail) {
+    if (next is KeyboardFail) {
       nextFailCode = next.err?.code;
     }
     if (_lastStateType == nextType && _lastFailCode == nextFailCode) {
@@ -47,12 +47,12 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     digitFn = FocusNode();
     amountFn = FocusNode();
     digitFn.requestFocus();
-    _emitIfChanged(KeyboardStateResetError());
+    _emitIfChanged(KeyboardErrorRestart());
   }
 
   // 1. Pressed KeyPad Button
   void setDigit(String text) {
-    _emitIfChanged(KeyboardStateResetError());
+    _emitIfChanged(KeyboardErrorRestart());
     final digit = digitTxtCtrl.text.trim();
     final digitLength = digit.replaceAll(" ", "").length;
     if (digit.length < MIN_BET_CHAR_LENGTH_2D_L2) {
@@ -96,7 +96,7 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
 
   // 3. Pressed R Button
   void onPressedR() {
-    _emitIfChanged(KeyboardStateResetError());
+    _emitIfChanged(KeyboardErrorRestart());
     digitFn.requestFocus();
     final digit = digitTxtCtrl.text;
     if (digit.length == 2 && !digit.contains("*")) {
@@ -122,47 +122,48 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
   }
 
   // 5. Pressed Bet Button
-  void onPressedBet() {
+  void onPressedBet({
+    required Function(BetModelGroup) enterCallback,
+    required Function() doBet,
+  }) {
     if (digitTxtCtrl.text.isNotEmpty && amountTxtCtrl.text.isNotEmpty) {
-      // Insert Digits to
-      onPressedEnter();
+      onPressedEnter(enterCallback: enterCallback);
       return;
+    }
+    ErrorResp? resp = doBet();
+
+    if (resp != null) {
+      _emitIfChanged(KeyboardFail(err: resp));
     }
   }
 
+  void setError(ErrorResp err) {}
+
   // 6. Pressed Enter Button
-  void onPressedEnter() {
-    _emitIfChanged(KeyboardStateResetError());
+  void onPressedEnter({required Function(BetModelGroup) enterCallback}) {
+    _emitIfChanged(KeyboardErrorRestart());
     final digit = digitTxtCtrl.text;
     final amount = amountTxtCtrl.text;
     if (digit.length < 2) {
-      _emitIfChanged(
-        KeyboardStateFail(err: simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ")),
-      );
+      _emitIfChanged(KeyboardFail(err: simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ")));
       digitFn.requestFocus();
       return;
     }
     if (amount.isEmpty) {
-      _emitIfChanged(
-        KeyboardStateFail(err: simpleError(-2, "ထိုးမည့်ပမာဏထည့်ပါ")),
-      );
+      _emitIfChanged(KeyboardFail(err: simpleError(-2, "ထိုးမည့်ပမာဏထည့်ပါ")));
       amountFn.requestFocus();
       return;
     }
     if (!amount.contains("/") &&
         (amount.length < 2 || parseInt(amount) < atLeaseBetAmt)) {
-      _emitIfChanged(
-        KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")),
-      );
+      _emitIfChanged(KeyboardFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
       amountFn.requestFocus();
       return;
     }
     // 1. onPressedEnter()
     if (digit.contains("R") && !amount.contains("/")) {
       if (parseInt(amount) < atLeaseBetAmt) {
-        _emitIfChanged(
-          KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")),
-        );
+        _emitIfChanged(KeyboardFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
         amountTxtCtrl.clear();
         amountFn.requestFocus();
         return;
@@ -182,12 +183,9 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
             amount: parseInt(amount),
           ),
         );
-        // TODO: create BetModelGroup and set it to the UI Cubit when implemented
-        // final group = BetModelGroup(
-        //   gName: digit,
-        //   gAmount: amount,
-        //   betList: toBetList,
-        // );
+        enterCallback(
+          BetModelGroup(name: digit, gAmount: amount, betList: toBetList),
+        );
       }
     }
     // 2.
@@ -195,7 +193,7 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
       String rAmount = amount.substring(amount.indexOf('/') + 1, amount.length);
       if (rAmount.length < 2 || parseInt(rAmount) < atLeaseBetAmt) {
         _emitIfChanged(
-          KeyboardStateFail(err: simpleError(-2, "R ၅၀ကျပ် အနည်းဆုံး")),
+          KeyboardFail(err: simpleError(-2, "R ၅၀ကျပ် အနည်းဆုံး")),
         );
         amountTxtCtrl.text = amount.replaceRange(
           amount.indexOf('/'),
@@ -218,15 +216,12 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
           BetModel(
             bet: digit[1] + digit[0],
             isSelected: true,
-            amount: parseInt(amount[1]),
+            amount: parseInt(amounts[1]),
           ),
         );
-        // TODO: create BetModelGroup and set it to the UI Cubit when implemented
-        // final group = BetModelGroup(
-        //   gName: digit,
-        //   gAmount: amount,
-        //   betList: toBetList,
-        // ); 
+        enterCallback(
+          BetModelGroup(name: digit, gAmount: amount, betList: toBetList),
+        );
       }
     }
 
@@ -243,24 +238,22 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
           ),
         );
       }
-      // TODO: create BetModelGroup and set it to the UI Cubit when implemented
-      // final group = BetModelGroup(
-      //   gName: digit,
-      //   gAmount: amount,
-      //   betList: toBetList,
-      // ); 
+      enterCallback(
+        BetModelGroup(name: digit, gAmount: amount, betList: toBetList),
+      );
     }
 
     // 4.
     if (!digit.contains("R") && !digit.contains("*") && !amount.contains("/")) {
-      // TODO: create BetModelGroup and set it to the UI Cubit when implemented
-      // final group = BetModelGroup(
-      //   gName: digit,
-      //   gAmount: amount,
-      //   betList: [
-      //     BetModel(bet: digit, isSelected: true, amount: parseInt(amount)),
-      //   ],
-      // ); 
+      enterCallback(
+        BetModelGroup(
+          name: digit,
+          gAmount: amount,
+          betList: [
+            BetModel(bet: digit, isSelected: true, amount: parseInt(amount)),
+          ],
+        ),
+      );
     }
 
     // 5. End

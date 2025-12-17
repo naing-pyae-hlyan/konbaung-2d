@@ -31,9 +31,9 @@ class Keypad extends StatelessWidget {
     final backgroundColor = bgColor ?? (isNumber ? Colors.white : primaryColor);
 
     return InkWell(
-      onTap: () {
+      onTap: () async {
         try {
-          HapticFeedback.vibrate();
+          await HapticFeedback.vibrate();
         } catch (_) {}
         onTap();
       },
@@ -56,7 +56,7 @@ class Keypad extends StatelessWidget {
                 textColor: isNumber ? primaryColor : Colors.white,
                 fontWeight: FontWeight.bold,
               )
-            : Icon(icon, color: Colors.white, size: smallIconSize ? 10 : 22),
+            : Icon(icon, color: Colors.white, size: smallIconSize ? 10 : 28),
       ),
     );
   }

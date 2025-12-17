@@ -38,7 +38,7 @@ Text normalText(
     style: TextStyle(
       fontSize: fontSize ?? 14,
       fontWeight: fontWeight,
-      color: textColor ?? Colors.black,
+      color: textColor ?? Colors.black87,
       shadows: shadows,
       fontFamily: fontFamily,
       decoration: decoration,
@@ -59,7 +59,7 @@ Widget versionText({Color? color}) {
         (snapshot.hasData && snapshot.data != null)
             ? "ဗားရှင်း ${snapshot.data}"
             : "ဗားရှင်း",
-        textColor: color ?? Colors.black,
+        textColor: color ?? Colors.black87,
       );
     },
   );

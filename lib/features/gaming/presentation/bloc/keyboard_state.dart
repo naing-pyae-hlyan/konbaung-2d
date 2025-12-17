@@ -7,8 +7,8 @@ abstract class KeyboardState {
 
 class KeyboardInitial extends KeyboardState {}
 
-class KeyboardStateResetError extends KeyboardState {}
+class KeyboardErrorRestart extends KeyboardState {}
 
-class KeyboardStateFail extends KeyboardState {
-  KeyboardStateFail({required super.err});
+class KeyboardFail extends KeyboardState {
+  KeyboardFail({required super.err});
 }

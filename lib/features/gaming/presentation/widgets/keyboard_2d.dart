@@ -1,4 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
@@ -10,11 +12,18 @@ void showKeyboard2D(BuildContext context) {
     isDismissible: true,
     isScrollControlled: true,
     enableDrag: false,
+    backgroundColor: Colors.white,
+
     builder: (ctx) {
-      // Create a fresh KeyboardCubit instance scoped to the modal sheet.
       // BlocProvider will close the cubit automatically when the sheet is dismissed.
-      return BlocProvider<KeyboardCubit2D>(
-        create: (_) => KeyboardCubit2D()..start(),
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => KeyboardCubit2D()..start()),
+          // Reuse the existing BetUICubit from the screen (do not create a new one),
+          // so operations inside the modal (e.g., insert) update the same cubit
+          // that the screen's BlocBuilder listens to.
+          BlocProvider.value(value: context.read<BetUICubit>()),
+        ],
         child: Wrap(children: [Keyboard2D()]),
       );
     },
@@ -31,11 +40,13 @@ class Keyboard2D extends StatefulWidget {
 class _Keyboard2DState extends State<Keyboard2D> {
   late double _width;
   late KeyboardCubit2D _kbCubit;
+  late BetUICubit _betUICubit;
 
   @override
   void initState() {
     super.initState();
     _kbCubit = context.read<KeyboardCubit2D>();
+    _betUICubit = context.read<BetUICubit>();
   }
 
   @override
@@ -179,7 +190,11 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   onPressedDel: () => _kbCubit.onPressedDel(),
                   onPressedR: () => _kbCubit.onPressedR(),
                   onPressedSlash: () => _kbCubit.onPressedSlash(),
-                  onPressedEnter: () => _kbCubit.onPressedEnter(),
+                  onPressedEnter: () => _kbCubit.onPressedEnter(
+                    enterCallback: (BetModelGroup group) {
+                      _betUICubit.insert(group);
+                    },
+                  ),
                 ),
               ],
             ),
@@ -187,7 +202,19 @@ class _Keyboard2DState extends State<Keyboard2D> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Keypad(onTap: () {}, text: "ထိုးမည်", width: _width * 0.7 + 8),
+                Keypad(
+                  text: "ထိုးမည်",
+                  width: _width * 0.7 + 8,
+                  onTap: () => _kbCubit.onPressedBet(
+                    enterCallback: (BetModelGroup group) {
+                      _betUICubit.insert(group);
+                    },
+                    doBet: () {
+                      // close current menuBottonSheet
+                      context.pop(rootNavigator: true);
+                    },
+                  ),
+                ),
                 Keypad(
                   icon: Bootstrap.keyboard,
 
