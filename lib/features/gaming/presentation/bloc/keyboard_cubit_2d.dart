@@ -8,6 +8,10 @@ const MAX_BET_CHAR_LENGTH_2D_L3 = 3;
 class KeyboardCubit2D extends Cubit<KeyboardState> {
   KeyboardCubit2D() : super(KeyboardInitial());
 
+  // Track last emitted state to avoid redundant emits which cause rebuilds.
+  Type? _lastStateType;
+  int? _lastFailCode;
+
   TextEditingController digitTxtCtrl = TextEditingController();
   TextEditingController amountTxtCtrl = TextEditingController();
   FocusNode digitFn = FocusNode();
@@ -21,6 +25,21 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     return amountFn.hasFocus || amountTxtCtrl.text.isNotEmpty;
   }
 
+  // Helper: emit only when state actually changes (reduces redundant rebuilds)
+  void _emitIfChanged(KeyboardState next) {
+    final nextType = next.runtimeType;
+    int? nextFailCode;
+    if (next is KeyboardStateFail) {
+      nextFailCode = next.err?.code;
+    }
+    if (_lastStateType == nextType && _lastFailCode == nextFailCode) {
+      return;
+    }
+    _lastStateType = nextType;
+    _lastFailCode = nextFailCode;
+    emit(next);
+  }
+
   // 0. Start Init
   void start() {
     digitTxtCtrl = TextEditingController();
@@ -28,12 +47,12 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     digitFn = FocusNode();
     amountFn = FocusNode();
     digitFn.requestFocus();
-    emit(KeyboardStateResetError());
+    _emitIfChanged(KeyboardStateResetError());
   }
 
   // 1. Pressed KeyPad Button
   void setDigit(String text) {
-    emit(KeyboardStateResetError());
+    _emitIfChanged(KeyboardStateResetError());
     final digit = digitTxtCtrl.text.trim();
     final digitLength = digit.replaceAll(" ", "").length;
     if (digit.length < MIN_BET_CHAR_LENGTH_2D_L2) {
@@ -77,7 +96,7 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
 
   // 3. Pressed R Button
   void onPressedR() {
-    emit(KeyboardStateResetError());
+    _emitIfChanged(KeyboardStateResetError());
     digitFn.requestFocus();
     final digit = digitTxtCtrl.text;
     if (digit.length == 2 && !digit.contains("*")) {
@@ -113,29 +132,37 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
 
   // 6. Pressed Enter Button
   void onPressedEnter() {
-    emit(KeyboardStateResetError());
+    _emitIfChanged(KeyboardStateResetError());
     final digit = digitTxtCtrl.text;
     final amount = amountTxtCtrl.text;
     if (digit.length < 2) {
-      emit(KeyboardStateFail(err: simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ")));
+      _emitIfChanged(
+        KeyboardStateFail(err: simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ")),
+      );
       digitFn.requestFocus();
       return;
     }
     if (amount.isEmpty) {
-      emit(KeyboardStateFail(err: simpleError(-2, "ထိုးမည့်ပမာဏထည့်ပါ")));
+      _emitIfChanged(
+        KeyboardStateFail(err: simpleError(-2, "ထိုးမည့်ပမာဏထည့်ပါ")),
+      );
       amountFn.requestFocus();
       return;
     }
     if (!amount.contains("/") &&
         (amount.length < 2 || parseInt(amount) < atLeaseBetAmt)) {
-      emit(KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
+      _emitIfChanged(
+        KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")),
+      );
       amountFn.requestFocus();
       return;
     }
     // 1. onPressedEnter()
     if (digit.contains("R") && !amount.contains("/")) {
       if (parseInt(amount) < atLeaseBetAmt) {
-        emit(KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
+        _emitIfChanged(
+          KeyboardStateFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")),
+        );
         amountTxtCtrl.clear();
         amountFn.requestFocus();
         return;
@@ -155,20 +182,21 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
             amount: parseInt(amount),
           ),
         );
-        final BetModelGroup group = BetModelGroup(
-          gName: digit,
-          gAmount: amount,
-          betList: toBetList,
-        );
-
-        // TODO: set group to UI Cubit
+        // TODO: create BetModelGroup and set it to the UI Cubit when implemented
+        // final group = BetModelGroup(
+        //   gName: digit,
+        //   gAmount: amount,
+        //   betList: toBetList,
+        // );
       }
     }
     // 2.
     if (digit.contains("R") && amount.contains("/")) {
       String rAmount = amount.substring(amount.indexOf('/') + 1, amount.length);
       if (rAmount.length < 2 || parseInt(rAmount) < atLeaseBetAmt) {
-        emit(KeyboardStateFail(err: simpleError(-2, "R ၅၀ကျပ် အနည်းဆုံး")));
+        _emitIfChanged(
+          KeyboardStateFail(err: simpleError(-2, "R ၅၀ကျပ် အနည်းဆုံး")),
+        );
         amountTxtCtrl.text = amount.replaceRange(
           amount.indexOf('/'),
           amount.length,
@@ -193,12 +221,12 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
             amount: parseInt(amount[1]),
           ),
         );
-        final BetModelGroup group = BetModelGroup(
-          gName: digit,
-          gAmount: amount,
-          betList: toBetList,
-        );
-        // TODO: set group to UI Cubit
+        // TODO: create BetModelGroup and set it to the UI Cubit when implemented
+        // final group = BetModelGroup(
+        //   gName: digit,
+        //   gAmount: amount,
+        //   betList: toBetList,
+        // ); 
       }
     }
 
@@ -215,24 +243,24 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
           ),
         );
       }
-      final BetModelGroup group = BetModelGroup(
-        gName: digit,
-        gAmount: amount,
-        betList: toBetList,
-      );
-      // TODO: set group to UI Cubit
+      // TODO: create BetModelGroup and set it to the UI Cubit when implemented
+      // final group = BetModelGroup(
+      //   gName: digit,
+      //   gAmount: amount,
+      //   betList: toBetList,
+      // ); 
     }
 
     // 4.
     if (!digit.contains("R") && !digit.contains("*") && !amount.contains("/")) {
-      final BetModelGroup group = BetModelGroup(
-        gName: digit,
-        gAmount: amount,
-        betList: [
-          BetModel(bet: digit, isSelected: true, amount: parseInt(amount)),
-        ],
-      );
-      // TODO: set group to UI Cubit
+      // TODO: create BetModelGroup and set it to the UI Cubit when implemented
+      // final group = BetModelGroup(
+      //   gName: digit,
+      //   gAmount: amount,
+      //   betList: [
+      //     BetModel(bet: digit, isSelected: true, amount: parseInt(amount)),
+      //   ],
+      // ); 
     }
 
     // 5. End
