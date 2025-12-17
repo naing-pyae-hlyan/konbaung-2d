@@ -7,6 +7,7 @@ class ActionButton extends StatelessWidget {
   final Color? backgroundColor;
   final double? fontSize;
   final double? width;
+  final double? height;
   const ActionButton({
     super.key,
     required this.onPressed,
@@ -15,15 +16,22 @@ class ActionButton extends StatelessWidget {
     this.backgroundColor = primaryColor,
     this.fontSize,
     this.width,
+    this.height,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: width ?? double.infinity,
+      height: height,
       child: ElevatedButton(
         onPressed: onPressed,
-        style: ElevatedButton.styleFrom(backgroundColor: backgroundColor),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: backgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(defaultRadius),
+          ),
+        ),
         child: normalText(
           label,
           fontSize: fontSize,

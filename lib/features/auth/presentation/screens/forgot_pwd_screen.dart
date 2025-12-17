@@ -111,9 +111,9 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
       return;
     }
     if (state is ForgotFail) {
-      if (state.error?.code == -1) {
+      if (state.err?.code == -1) {
         _phoneFN.requestFocus();
-      } else if (state.error?.code == -2) {
+      } else if (state.err?.code == -2) {
         _pwdFn.requestFocus();
       } else {
         context.hideKeyboard();
@@ -152,8 +152,8 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
                         textInputType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
                         description: (state is ForgotFail)
-                            ? state.error?.code == -1
-                                  ? state.error?.message
+                            ? state.err?.code == -1
+                                  ? state.err?.message
                                   : null
                             : null,
                         inputFormatters: [
@@ -163,7 +163,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
                         ],
                         prefixText: "+95 ",
                       ),
-                      verticalHeight12,
+                      verticalHeight16,
                       CommonPasswordInputWidget(
                         title: 'လျှို့ဝှက်နံပါတ်အသစ်',
                         hintText: '******',
@@ -172,9 +172,8 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
 
                         textInputAction: TextInputAction.done,
                         description: (state is ForgotFail)
-                            ? (state.error?.code != -1 &&
-                                      state.error?.code != 202)
-                                  ? state.error?.message
+                            ? (state.err?.code != -1 && state.err?.code != 202)
+                                  ? state.err?.message
                                   : null
                             : null,
                       ),

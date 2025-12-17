@@ -1,0 +1,60 @@
+import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
+
+class KeyboardInputField extends StatelessWidget {
+  final TextEditingController controller;
+  final FocusNode fn;
+  final double? width;
+  final String? hintText;
+  final int? errorCode;
+  const KeyboardInputField({
+    super.key,
+    required this.controller,
+    required this.fn,
+    this.width,
+    this.hintText,
+    this.errorCode,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: width,
+          child: CommonInputWidget(
+            editingController: controller,
+            focusNode: fn,
+            hintText: hintText ?? "",
+            underLineInputColor: primaryColor,
+            readOnly: true,
+            title: null,
+          ),
+        ),
+        verticalHeight8,
+        BlocBuilder<KeyboardCubit2D, KeyboardState>(
+          buildWhen: (previous, current) =>
+              (current is KeyboardStateFail ||
+              current is KeyboardStateResetError),
+          builder: (_, state) {
+            if (state is KeyboardStateFail) {
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
+                child: normalText(
+                  (state.err?.code == errorCode) ? state.err?.message : "",
+                  fontSize: 13,
+                  textColor: errorColor,
+                ),
+              );
+            }
+            return emptyUI;
+          },
+        ),
+      ],
+    );
+  }
+}

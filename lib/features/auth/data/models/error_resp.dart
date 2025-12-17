@@ -1,7 +1,6 @@
-import 'dart:convert';
-
-ErrorResp codeMessageResponseFromJson(String str) =>
-    ErrorResp.fromJson(jsonDecode(str));
+ErrorResp simpleError(dynamic code, String? message) {
+  return ErrorResp(code: code, message: message);
+}
 
 class ErrorResp {
   final dynamic code;

@@ -117,11 +117,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     if (state is RegisterFail) {
-      if (state.error?.code == -1) {
+      if (state.err?.code == -1) {
         _nameFN.requestFocus();
-      } else if (state.error?.code == -2) {
+      } else if (state.err?.code == -2) {
         _phoneFN.requestFocus();
-      } else if (state.error?.code == -3) {
+      } else if (state.err?.code == -3) {
         _pwdFn.requestFocus();
       } else {
         context.hideKeyboard();
@@ -159,8 +159,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textInputType: TextInputType.name,
                         textInputAction: TextInputAction.next,
                         description: (state is RegisterFail)
-                            ? state.error?.code == -1
-                                  ? state.error?.message
+                            ? state.err?.code == -1
+                                  ? state.err?.message
                                   : null
                             : null,
                         inputFormatters: [
@@ -169,7 +169,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ],
                       ),
-                      verticalHeight12,
+                      verticalHeight16,
                       CommonInputWidget(
                         title: 'ဖုန်းနံပါတ်',
                         editingController: _phoneCtrl,
@@ -178,8 +178,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textInputType: TextInputType.phone,
                         textInputAction: TextInputAction.next,
                         description: (state is RegisterFail)
-                            ? state.error?.code == -2
-                                  ? state.error?.message
+                            ? state.err?.code == -2
+                                  ? state.err?.message
                                   : null
                             : null,
                         inputFormatters: [
@@ -189,7 +189,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ],
                         prefixText: "+95 ",
                       ),
-                      verticalHeight12,
+                      verticalHeight16,
                       CommonPasswordInputWidget(
                         title: 'လျှို့ဝှက်နံပါတ်',
                         hintText: '******',
@@ -198,10 +198,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                         textInputAction: TextInputAction.done,
                         description: (state is RegisterFail)
-                            ? (state.error?.code != -1 &&
-                                      state.error?.code != -2 &&
-                                      state.error?.code != -4)
-                                  ? state.error?.message
+                            ? (state.err?.code != -1 &&
+                                      state.err?.code != -2 &&
+                                      state.err?.code != -4)
+                                  ? state.err?.message
                                   : null
                             : null,
                       ),

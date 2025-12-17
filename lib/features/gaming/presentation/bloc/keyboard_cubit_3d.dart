@@ -1,0 +1,2 @@
+const MIN_BET_CHAR_LENGTH_3D_L3 = 3;
+const MAX_BET_CHAR_LENGTH_3D_L4 = 4;

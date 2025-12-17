@@ -80,11 +80,11 @@ class CommonInputWidget extends StatelessWidget {
                 textInputAction: textInputAction,
                 style: TextStyle(color: textColor, fontSize: textSize),
                 decoration: InputDecoration(
-                  helperText: description ?? '',
-                  helperMaxLines: 3,
-                  helperStyle: TextStyle(
+                  errorText: description,
+                  errorMaxLines: 3,
+                  errorStyle: TextStyle(
                     color: descriptionTextColor ?? Colors.red,
-                    fontSize: 12,
+                    fontSize: 13,
                   ),
                   isDense: true,
                   border: OutlineInputBorder(

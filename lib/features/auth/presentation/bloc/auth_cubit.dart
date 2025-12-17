@@ -25,7 +25,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (ph.length < 8 || ph.length > 13) {
       emit(
         LoginFail(
-          error: ErrorResp(
+          err: ErrorResp(
             code: -1,
             message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
           ),
@@ -37,7 +37,7 @@ class AuthCubit extends Cubit<AuthState> {
     if (pwd.length < 6) {
       emit(
         LoginFail(
-          error: ErrorResp(
+          err: ErrorResp(
             code: -2,
             message:
                 "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
@@ -67,7 +67,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(LoginSuccess());
       },
       catcH: (ErrorResp e) {
-        emit(LoginFail(error: e));
+        emit(LoginFail(err: e));
       },
     );
   }
@@ -83,7 +83,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (o.isEmpty || o.length < 3) {
         emit(
           RegisterFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -4,
               message: 'OTP ကုဒ်သည် ဂဏန်းခြောက်လုံးဖြစ်ရပါမည်။',
             ),
@@ -98,7 +98,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (n.length < 3) {
         emit(
           RegisterFail(
-            error: ErrorResp(code: -1, message: "အမည် အပြည်အစုံထည့်ပေးပါ။"),
+            err: ErrorResp(code: -1, message: "အမည် အပြည်အစုံထည့်ပေးပါ။"),
           ),
         );
         return;
@@ -106,7 +106,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (ph.length < 8 || ph.length > 13) {
         emit(
           RegisterFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -2,
               message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
             ),
@@ -117,7 +117,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (pwd.length < 6) {
         emit(
           RegisterFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -3,
               message:
                   "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
@@ -134,7 +134,7 @@ class AuthCubit extends Cubit<AuthState> {
       trY: () async {
         final response = await authRepository.register(request: request);
         if (response.code != 201) {
-          emit(RegisterFail(error: response));
+          emit(RegisterFail(err: response));
           return;
         }
         if (isActivate) {
@@ -158,7 +158,7 @@ class AuthCubit extends Cubit<AuthState> {
         }
       },
       catcH: (ErrorResp e) {
-        emit(RegisterFail(error: e));
+        emit(RegisterFail(err: e));
       },
     );
   }
@@ -174,7 +174,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (o.isEmpty || o.length < 3) {
         emit(
           ForgotFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -3,
               message: 'OTP ကုဒ်သည် ဂဏန်းခြောက်လုံးဖြစ်ရပါမည်။',
             ),
@@ -189,7 +189,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (ph.length < 8 || ph.length > 13) {
         emit(
           ForgotFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -1,
               message: "ဖုန်းနံပါတ်ကို မှန်အောင်ဖြည့်သွင်းပါ။",
             ),
@@ -200,7 +200,7 @@ class AuthCubit extends Cubit<AuthState> {
       if (pwd.length < 6) {
         emit(
           ForgotFail(
-            error: ErrorResp(
+            err: ErrorResp(
               code: -2,
               message:
                   "လျှို့ဝှက်နံပါတ် လိုအပ်ပါသည်။ အနည်းဆုံး ၆ လုံးဖြစ်ရပါမည်။",
@@ -216,7 +216,7 @@ class AuthCubit extends Cubit<AuthState> {
       trY: () async {
         final response = await authRepository.forgotPassword(request: request);
         if (response.code != 201) {
-          emit(ForgotFail(error: response));
+          emit(ForgotFail(err: response));
           return;
         }
         if (isActivate) {
@@ -239,7 +239,7 @@ class AuthCubit extends Cubit<AuthState> {
         }
       },
       catcH: (e) {
-        emit(ForgotFail(error: e));
+        emit(ForgotFail(err: e));
       },
     );
   }
@@ -255,7 +255,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(ProfileDataSuccess());
       },
       catcH: (e) {
-        emit(ProfileDataFail(error: e));
+        emit(ProfileDataFail(err: e));
       },
     );
   }

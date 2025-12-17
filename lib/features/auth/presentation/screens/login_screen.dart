@@ -108,8 +108,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.next,
                             underLineInputColor: Colors.black,
                             description: (state is LoginFail)
-                                ? state.error?.code == -1
-                                      ? state.error?.message
+                                ? state.err?.code == -1
+                                      ? state.err?.message
                                       : null
                                 : null,
                             inputFormatters: [
@@ -119,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ],
                             prefixText: "+95 ",
                           ),
-                          verticalHeight12,
+                          verticalHeight16,
                           CommonPasswordInputWidget(
                             title: 'လျှို့ဝှက်နံပါတ်',
                             hintText: '******',
@@ -129,8 +129,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.done,
                             description:
                                 (state is LoginFail || state is ProfileDataFail)
-                                ? state.error?.code != -1
-                                      ? state.error?.message
+                                ? state.err?.code != -1
+                                      ? state.err?.message
                                       : null
                                 : null,
 

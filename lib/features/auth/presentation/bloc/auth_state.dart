@@ -3,15 +3,15 @@ import 'package:shwebo2d_v2/features/auth/data/models/register_request.dart';
 import 'package:shwebo2d_v2/features/auth/presentation/bloc/auth_cubit.dart';
 
 abstract class AuthState {
-  final ErrorResp? error;
-  AuthState({this.error});
+  final ErrorResp? err;
+  AuthState({this.err});
 }
 
 class AuthInitial extends AuthState {}
 
 // 1. Login
 abstract class LoginState extends AuthState {
-  LoginState({super.error});
+  LoginState({super.err});
 }
 
 class LoginLoading extends LoginState {}
@@ -19,12 +19,12 @@ class LoginLoading extends LoginState {}
 class LoginSuccess extends LoginState {}
 
 class LoginFail extends LoginState {
-  LoginFail({required super.error});
+  LoginFail({required super.err});
 }
 
 // 2. Register
 abstract class RegisterState extends AuthState {
-  RegisterState({super.error});
+  RegisterState({super.err});
 }
 
 class RegisterLoading extends RegisterState {}
@@ -52,12 +52,12 @@ class RegisterActivateSuccess extends RegisterState {
 }
 
 class RegisterFail extends RegisterState {
-  RegisterFail({required super.error});
+  RegisterFail({required super.err});
 }
 
 // 3. ForgotPassword
 abstract class ForgotState extends AuthState {
-  ForgotState({super.error});
+  ForgotState({super.err});
 }
 
 class ForgotLoading extends ForgotState {}
@@ -85,12 +85,12 @@ class ForgotActivateSuccess extends ForgotState {
 }
 
 class ForgotFail extends ForgotState {
-  ForgotFail({required super.error});
+  ForgotFail({required super.err});
 }
 
 // 4. Profile Data
 abstract class ProfileDataState extends AuthState {
-  ProfileDataState({super.error});
+  ProfileDataState({super.err});
 }
 
 class ProfileDataLoading extends ProfileDataState {}
@@ -98,5 +98,5 @@ class ProfileDataLoading extends ProfileDataState {}
 class ProfileDataSuccess extends ProfileDataState {}
 
 class ProfileDataFail extends ProfileDataState {
-  ProfileDataFail({super.error});
+  ProfileDataFail({required super.err});
 }
