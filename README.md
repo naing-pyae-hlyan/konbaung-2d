@@ -1,4 +1,4 @@
-# Shwebo2D-V2
+# Shwebo2D-V2 (4000k)
 | Tools   | Version  |
 | ------- | -------- |
 | Flutter | (3.38.5) |
