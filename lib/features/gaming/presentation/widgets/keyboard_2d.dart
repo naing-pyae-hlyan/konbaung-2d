@@ -17,10 +17,7 @@ void showKeyboard2D(BuildContext context) {
 
     builder: (ctx) {
       // BlocProvider will close the cubit automatically when the sheet is dismissed.
-      return BlocProvider(
-        create: (_) => KeyboardCubit2D()..start(),
-        child: Wrap(children: [const Keyboard2D()]),
-      );
+      return Wrap(children: [const Keyboard2D()]);
     },
   );
 }
@@ -42,6 +39,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
     super.initState();
     _kbCubit = context.read<KeyboardCubit2D>();
     _betUICubit = context.read<BetUICubit>();
+    _kbCubit.start();
   }
 
   @override

@@ -40,6 +40,10 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     emit(next);
   }
 
+  void customEmit(KeyboardState next) {
+    emit(next);
+  }
+
   // 0. Start Init
   void start() {
     digitTxtCtrl = TextEditingController();
@@ -154,14 +158,18 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     }
     if (!amount.contains("/") &&
         (amount.length < 2 || parseInt(amount) < atLeaseBetAmt)) {
-      _emitIfChanged(KeyboardFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
+      _emitIfChanged(
+        KeyboardFail(err: simpleError(-2, "$atLeaseBetAmtBurmese အနည်းဆုံး")),
+      );
       amountFn.requestFocus();
       return;
     }
     // 1. onPressedEnter()
     if (digit.contains("R") && !amount.contains("/")) {
       if (parseInt(amount) < atLeaseBetAmt) {
-        _emitIfChanged(KeyboardFail(err: simpleError(-2, "၅၀ကျပ် အနည်းဆုံး")));
+        _emitIfChanged(
+          KeyboardFail(err: simpleError(-2, "$atLeaseBetAmtBurmese အနည်းဆုံး")),
+        );
         amountTxtCtrl.clear();
         amountFn.requestFocus();
         return;
@@ -191,7 +199,9 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
       String rAmount = amount.substring(amount.indexOf('/') + 1, amount.length);
       if (rAmount.length < 2 || parseInt(rAmount) < atLeaseBetAmt) {
         _emitIfChanged(
-          KeyboardFail(err: simpleError(-2, "R ၅၀ကျပ် အနည်းဆုံး")),
+          KeyboardFail(
+            err: simpleError(-2, "R $atLeaseBetAmtBurmese အနည်းဆုံး"),
+          ),
         );
         amountTxtCtrl.text = amount.replaceRange(
           amount.indexOf('/'),

@@ -1,0 +1,50 @@
+import 'package:flutter/services.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
+
+import '../../../../core_exp.dart';
+
+class BetEditDialog {
+  static void show(
+    BuildContext context, {
+
+    required String? title,
+    required String? amount,
+    required Function(String newAmount) onUpdated,
+  }) {
+    final controller = TextEditingController();
+    final fn = FocusNode();
+    fn.requestFocus();
+    controller.text = amount ?? '';
+    BaseInputDialog.show(
+      context,
+      title: "($title) ငွေပမာဏ ပြင်ဆင်ရန်",
+      onTapActionButtonNeedPop: false,
+      actionButtonLabel: "ကောင်းပြီ",
+      onTapActionButton: () {
+        final newAmt = controller.text;
+        if (parseInt(newAmt) < atLeaseBetAmt) {
+          context.read<KeyboardCubit2D>().customEmit(
+            KeyboardFail(
+              err: simpleError(
+                -1,
+                "ငွေပမာဏ အနည်းဆုံး $atLeaseBetAmtBurmese ဖြစ်ရပါမည်။",
+              ),
+            ),
+          );
+          return;
+        }
+        onUpdated(controller.text);
+        context.pop();
+      },
+      child: KeyboardInputField(
+        controller: controller,
+        fn: fn,
+        errorCode: -1,
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9/]'))],
+        readOnly: false,
+      ),
+    );
+  }
+}

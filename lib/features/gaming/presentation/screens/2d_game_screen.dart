@@ -3,6 +3,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_edit_dialog.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';
@@ -86,15 +87,14 @@ class _GameScreen2DState extends State<GameScreen2D> {
                             },
 
                             editAmountAt: () {
-                              //  () {
-                              // EditAmountDialog.show(
-                              //   context,
-                              //   title: data.nameOfBet ?? '',
-                              //   amount: data.amountOfBet ?? '',
-                              //   onTapProceed: (amount) =>
-                              //       _betCtrl.updateJustUiBet(index, amount),
-                              // );
-                              // },
+                              BetEditDialog.show(
+                                context,
+                                title: groups[index].name,
+                                amount: groups[index].gAmount,
+                                onUpdated: (newAmount) {
+                                  _betUICubit.updateDataAt(index, newAmount);
+                                },
+                              );
                             },
                           );
                         },

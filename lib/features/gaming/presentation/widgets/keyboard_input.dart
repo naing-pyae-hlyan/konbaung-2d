@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
@@ -8,6 +9,10 @@ class KeyboardInputField extends StatelessWidget {
   final double? width;
   final String? hintText;
   final int? errorCode;
+  final bool readOnly;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextInputType? textInputType;
+  final TextInputAction? textInputAction;
   const KeyboardInputField({
     super.key,
     required this.controller,
@@ -15,6 +20,10 @@ class KeyboardInputField extends StatelessWidget {
     this.width,
     this.hintText,
     this.errorCode,
+    this.readOnly = true,
+    this.inputFormatters,
+    this.textInputType,
+    this.textInputAction,
   });
 
   @override
@@ -31,8 +40,11 @@ class KeyboardInputField extends StatelessWidget {
             focusNode: fn,
             hintText: hintText ?? "",
             underLineInputColor: primaryColor,
-            readOnly: true,
+            readOnly: readOnly,
             title: null,
+            inputFormatters: inputFormatters,
+            textInputType: textInputType ?? TextInputType.number,
+            textInputAction: textInputAction ?? TextInputAction.done,
           ),
         ),
         verticalHeight8,

@@ -63,7 +63,7 @@ class BetUICubit extends Cubit<BetUIState> {
     emit(BetUiItemRemoved());
   }
 
-  void updateData(int index, String amount) {
+  void updateDataAt(int index, String amount) {
     if (index < 0 || index >= _betList.length) return;
     final currentGroup = _betList[index];
     final betItems = currentGroup.betList;
