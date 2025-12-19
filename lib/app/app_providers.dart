@@ -1,5 +1,6 @@
 import "package:shwebo2d_v2/core_exp.dart";
 import 'package:provider/single_child_widget.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 
 List<SingleChildWidget> globalProviders = [
   // =========================================================
@@ -20,5 +21,6 @@ List<SingleChildWidget> globalProviders = [
         AuthCubit(authRepository: context.read<AuthRepository>()),
   ),
 
- 
+  // 3. BetUICubit
+  BlocProvider<BetUICubit>(create: (context) => BetUICubit()),
 ];

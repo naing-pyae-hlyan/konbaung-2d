@@ -137,8 +137,6 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     }
   }
 
-  void setError(ErrorResp err) {}
-
   // 6. Pressed Enter Button
   void onPressedEnter({required Function(BetModelGroup) enterCallback}) {
     _emitIfChanged(KeyboardErrorRestart());

@@ -2,10 +2,15 @@ import 'package:shwebo2d_v2/core_exp.dart';
 
 class BetHeader extends StatelessWidget {
   final double screenWidth;
-  const BetHeader({super.key, required this.screenWidth});
+  final bool addActionButtons;
+  const BetHeader({
+    super.key,
+    required this.screenWidth,
+    this.addActionButtons = true,
+  });
 
   @override
-  Widget build(BuildContext context) { 
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -18,13 +23,20 @@ class BetHeader extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildHeaderCell('စဥ်', width: screenWidth * 0.1),
-          _buildHeaderCell('ဂဏန်း', width: screenWidth * 0.25),
-          _buildHeaderCell('ငွေပမာဏ', width: screenWidth * 0.3),
+          _buildHeaderCell('ဂဏန်း', width: screenWidth * 0.3),
           _buildHeaderCell(
-            'ပြင် / ဖျက်',
-            width: screenWidth * 0.25,
-            alignment: Alignment.centerRight,
+            'ငွေပမာဏ',
+            width: screenWidth * 0.3,
+            alignment: addActionButtons
+                ? Alignment.centerLeft
+                : Alignment.centerRight,
           ),
+          if (addActionButtons)
+            _buildHeaderCell(
+              'ပြင် / ဖျက်',
+              width: screenWidth * 0.25,
+              alignment: Alignment.centerRight,
+            ),
         ],
       ),
     );
@@ -39,7 +51,12 @@ class BetHeader extends StatelessWidget {
       child: Container(
         width: width,
         alignment: alignment,
-        child: normalText(text, fontWeight: FontWeight.bold, fontSize: 14),
+        child: normalText(
+          text,
+          fontWeight: FontWeight.bold,
+          fontSize: 14,
+          textAlign: TextAlign.end,
+        ),
       ),
     );
   }

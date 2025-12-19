@@ -86,9 +86,8 @@ class BetUICubit extends Cubit<BetUIState> {
   }
 
   void reset({bool notify = true}) {
+    if (_betList.isEmpty) return;
     _betList.clear();
-    if (notify) {
-      emit(BetUiReset());
-    }
+    if (notify) emit(BetUiReset());
   }
 }

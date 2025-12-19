@@ -7,26 +7,14 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_2d.dart';
 
-class GameScreen2D extends StatelessWidget {
+class GameScreen2D extends StatefulWidget {
   const GameScreen2D({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider<BetUICubit>(
-      create: (_) => BetUICubit()..reset(notify: false),
-      child: _GameScreen2D(key: key),
-    );
-  }
+  State<GameScreen2D> createState() => _GameScreen2DState();
 }
 
-class _GameScreen2D extends StatefulWidget {
-  const _GameScreen2D({super.key});
-
-  @override
-  State<_GameScreen2D> createState() => _GameScreen2DState();
-}
-
-class _GameScreen2DState extends State<_GameScreen2D> {
+class _GameScreen2DState extends State<GameScreen2D> {
   late AuthCubit _authCubit;
   late BetUICubit _betUICubit;
   double screenWidth = 0;
@@ -36,6 +24,9 @@ class _GameScreen2DState extends State<_GameScreen2D> {
     super.initState();
     _authCubit = context.read<AuthCubit>();
     _betUICubit = context.read<BetUICubit>();
+    doAfterBuild(() {
+      _betUICubit.reset();
+    });
   }
 
   @override
@@ -67,7 +58,7 @@ class _GameScreen2DState extends State<_GameScreen2D> {
           ),
 
           // 2. စဥ် ဂဏန်း ငွေပမာဏ ပြင်/ဖျက်
-          BetHeader(screenWidth: screenWidth),
+          BetHeader(screenWidth: screenWidth, addActionButtons: true),
 
           // 3. Bet ListView
           BlocBuilder<BetUICubit, BetUIState>(
@@ -79,7 +70,7 @@ class _GameScreen2DState extends State<_GameScreen2D> {
                     Expanded(
                       child: ListView.separated(
                         itemCount: groups.length,
-                        separatorBuilder: (_, _) => emptyUI,
+                        separatorBuilder: (_, _) => const MyDivider(),
                         itemBuilder: (context, index) {
                           return BetItem(
                             index: index,

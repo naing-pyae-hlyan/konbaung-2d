@@ -2,6 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
@@ -16,15 +17,9 @@ void showKeyboard2D(BuildContext context) {
 
     builder: (ctx) {
       // BlocProvider will close the cubit automatically when the sheet is dismissed.
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => KeyboardCubit2D()..start()),
-          // Reuse the existing BetUICubit from the screen (do not create a new one),
-          // so operations inside the modal (e.g., insert) update the same cubit
-          // that the screen's BlocBuilder listens to.
-          BlocProvider.value(value: context.read<BetUICubit>()),
-        ],
-        child: Wrap(children: [Keyboard2D()]),
+      return BlocProvider(
+        create: (_) => KeyboardCubit2D()..start(),
+        child: Wrap(children: [const Keyboard2D()]),
       );
     },
   );
@@ -210,8 +205,13 @@ class _Keyboard2DState extends State<Keyboard2D> {
                       _betUICubit.insert(group);
                     },
                     doBet: () {
-                      // close current menuBottonSheet
-                      context.pop(rootNavigator: true);
+                      if (_betUICubit.betList.isEmpty) {
+                        return simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ");
+                      } else {
+                        // close current menuBottonSheet
+                        context.pop(rootNavigator: true);
+                        context.push(const BetScreen2D());
+                      }
                     },
                   ),
                 ),
