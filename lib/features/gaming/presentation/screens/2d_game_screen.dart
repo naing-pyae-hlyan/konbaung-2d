@@ -78,6 +78,24 @@ class _GameScreen2DState extends State<GameScreen2D> {
                             index: index,
                             group: groups[index],
                             screenWidth: screenWidth,
+                            removeByBetAt: (bet, groupName) {
+                              _betUICubit.removeByBetAt(bet, groupName);
+                            },
+                            removeByGroupAt: () {
+                              _betUICubit.removeByGroupAt(index);
+                            },
+
+                            editAmountAt: () {
+                              //  () {
+                              // EditAmountDialog.show(
+                              //   context,
+                              //   title: data.nameOfBet ?? '',
+                              //   amount: data.amountOfBet ?? '',
+                              //   onTapProceed: (amount) =>
+                              //       _betCtrl.updateJustUiBet(index, amount),
+                              // );
+                              // },
+                            },
                           );
                         },
                       ),

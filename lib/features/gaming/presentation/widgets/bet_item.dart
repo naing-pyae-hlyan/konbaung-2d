@@ -5,11 +5,18 @@ class BetItem extends StatelessWidget {
   final int index;
   final BetModelGroup group;
   final double screenWidth;
+  final Function(String? bet, String? groupName) removeByBetAt;
+  final Function() removeByGroupAt;
+  final Function() editAmountAt;
+
   const BetItem({
     super.key,
     required this.index,
     required this.group,
     required this.screenWidth,
+    required this.removeByBetAt,
+    required this.removeByGroupAt,
+    required this.editAmountAt,
   });
 
   @override
@@ -39,20 +46,18 @@ class BetItem extends StatelessWidget {
                 expandedAlignment: Alignment.centerLeft,
                 dense: true,
                 title: _rowContent(
-                  bet: group.name ?? '-',
-                  amount: group.gAmount ?? '0',
+                  bet: group.name,
+                  amount: group.gAmount,
                   isHeader: true,
                 ),
                 children: (group.betList ?? []).map((betModel) {
                   return _rowContent(
-                    bet: betModel.bet ?? '-',
-                    amount: betModel.amount?.toString() ?? '0',
+                    bet: betModel.bet,
+                    amount: betModel.amount.toString(),
                     isHeader: false,
-                    onDelete: isRoundBet ? null : () {},
-                    // () => _betCtrl.removeBetByEachItem(
-                    //     betModel.bet,
-                    //     data.nameOfBet,
-                    //   ),
+                    onDelete: isRoundBet
+                        ? null
+                        : () => removeByBetAt(betModel.bet, group.name),
                   );
                 }).toList(),
               ),
@@ -69,19 +74,10 @@ class BetItem extends StatelessWidget {
                 _actionIcon(
                   icon: Bootstrap.pencil_square,
                   color: primaryColor,
-                  onTap: () {
-                    // EditAmountDialog.show(
-                    //   context,
-                    //   title: data.nameOfBet ?? '',
-                    //   amount: data.amountOfBet ?? '',
-                    //   onTapProceed: (amount) =>
-                    //       _betCtrl.updateJustUiBet(index, amount),
-                    // );
-                  },
+                  onTap: editAmountAt,
                 ),
                 horizontalWidth12,
-                _btnDelete(() {}),
-                // _btnDelete(() => _betCtrl.removeJustUiBet(index)),
+                _btnDelete(removeByGroupAt),
               ],
             ),
           ),
@@ -92,8 +88,8 @@ class BetItem extends StatelessWidget {
 
   // Row Content Helper - Expansion ထဲက item ရော အပြင်က item ပါ သုံးလို့ရအောင်
   Widget _rowContent({
-    required String bet,
-    required String amount,
+    required String? bet,
+    required String? amount,
     bool isHeader = false,
     VoidCallback? onDelete,
   }) {
@@ -108,7 +104,10 @@ class BetItem extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: normalText(amount, textAlign: TextAlign.end),
+              child: normalText(
+                amount.toCurrencyFormat(),
+                textAlign: TextAlign.end,
+              ),
             ),
           ),
 
