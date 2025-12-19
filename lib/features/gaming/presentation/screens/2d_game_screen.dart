@@ -5,6 +5,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart'
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_item.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_2d.dart';
 
 class GameScreen2D extends StatefulWidget {
@@ -26,6 +27,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
     _betUICubit = context.read<BetUICubit>();
     doAfterBuild(() {
       _betUICubit.reset();
+      showKeyboard2D(context);
     });
   }
 
@@ -68,9 +70,9 @@ class _GameScreen2DState extends State<GameScreen2D> {
                 child: Column(
                   children: [
                     Expanded(
-                      child: ListView.separated(
+                      child: ListView.builder(
+                        shrinkWrap: true,
                         itemCount: groups.length,
-                        separatorBuilder: (_, _) => const MyDivider(),
                         itemBuilder: (context, index) {
                           return BetItem(
                             index: index,
@@ -80,50 +82,9 @@ class _GameScreen2DState extends State<GameScreen2D> {
                         },
                       ),
                     ),
-                    const MyDivider(),
-
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              normalText(
-                                'စုစုပေါင်း ဂဏန်း',
-                                textColor: Colors.grey[600],
-                              ),
-                              verticalHeight4,
-                              normalText(
-                                '${_betUICubit.totalBets()} ကွက်',
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ],
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              normalText(
-                                'စုစုပေါင်း ထိုးကြေး',
-                                textColor: Colors.grey[600],
-                              ),
-                              verticalHeight4,
-                              normalText(
-                                '${_betUICubit.totalAmount()}'
-                                    .toCurrencyFormat(),
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                                textColor: primaryColor,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                    BetTotalItem(
+                      totalBets: _betUICubit.totalBets(),
+                      totalAmount: _betUICubit.totalAmount(),
                     ),
                   ],
                 ),

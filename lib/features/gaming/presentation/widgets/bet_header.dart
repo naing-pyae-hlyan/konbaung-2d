@@ -14,10 +14,8 @@ class BetHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.grey[200], // Header background color
-        border: Border(
-          bottom: BorderSide(color: Colors.grey[400]!, width: 0.5),
-        ),
+        color: hintColor, // Header background color
+        border: Border(bottom: BorderSide(color: hintColor!, width: 0.5)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -4,12 +4,12 @@ Text headerText(
   String? text, {
   FontWeight? fontWeight,
   Color? textColor,
-  double fontSize = 18.0,
+  double fontSize = 16.0,
   int maxLine = 2,
   TextAlign? textAlign,
   List<Shadow>? shadows,
   TextDecoration? decoration,
-  String? fontFamily = "Pyidaungsu",
+  String? fontFamily = "Roboto",
 }) => normalText(
   text,
   fontWeight: fontWeight ?? FontWeight.bold,
@@ -31,12 +31,13 @@ Text normalText(
   TextAlign? textAlign,
   List<Shadow>? shadows,
   TextDecoration? decoration,
-  String? fontFamily = "Pyidaungsu",
+  String? fontFamily = "Roboto",
+  // String? fontFamily = "Pyidaungsu",
 }) {
   return Text(
     text ?? '',
     style: TextStyle(
-      fontSize: fontSize ?? 14,
+      fontSize: fontSize ?? 13,
       fontWeight: fontWeight,
       color: textColor ?? Colors.black87,
       shadows: shadows,

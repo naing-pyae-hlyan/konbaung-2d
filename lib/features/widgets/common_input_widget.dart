@@ -1,6 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
+OutlineInputBorder _outlineInputBorder(Color? color) => OutlineInputBorder(
+  borderSide: BorderSide(color: color ?? descriptionColor),
+  borderRadius: BorderRadius.circular(defaultRadius),
+);
+
 class CommonInputWidget extends StatelessWidget {
   const CommonInputWidget({
     super.key,
@@ -22,7 +27,7 @@ class CommonInputWidget extends StatelessWidget {
     this.textSize = 14.0,
     this.textColor,
     this.titleColor = Colors.black,
-    this.underLineInputColor = Colors.black,
+    this.underLineInputColor,
     this.prefixText,
     this.onChanged,
     this.onFieldSubmitted,
@@ -87,22 +92,16 @@ class CommonInputWidget extends StatelessWidget {
                     fontSize: 13,
                   ),
                   isDense: true,
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color: underLineInputColor ?? Colors.black,
-                    ),
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color: underLineInputColor ?? Colors.black,
-                    ),
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
+                  border: _outlineInputBorder(underLineInputColor),
+                  focusedBorder: _outlineInputBorder(underLineInputColor),
+                  errorBorder: _outlineInputBorder(Colors.red),
+                  enabledBorder: _outlineInputBorder(underLineInputColor),
+                  disabledBorder: _outlineInputBorder(underLineInputColor),
+                  focusedErrorBorder: _outlineInputBorder(underLineInputColor),
                   hintText: hintText,
                   hintStyle: TextStyle(
                     fontSize: textSize,
-                    color: Colors.grey[400],
+                    color: descriptionColor,
                   ),
                   prefixText: prefixText,
                   prefixStyle: const TextStyle(color: Colors.black),

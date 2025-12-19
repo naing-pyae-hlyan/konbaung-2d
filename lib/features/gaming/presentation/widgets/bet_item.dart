@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 
@@ -18,7 +17,7 @@ class BetItem extends StatelessWidget {
     final bool isRoundBet = group.name?.contains("R") ?? false;
     return Container(
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.grey[200]!, width: 1)),
+        border: Border(bottom: BorderSide(color: hintColor, width: 1)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,7 +25,7 @@ class BetItem extends StatelessWidget {
           // ၁။ စဥ်
           _buildColumn(
             width: context.width * 0.1,
-            child: normalText('${index + 1}', textAlign: TextAlign.center),
+            child: normalText('${index + 1}.', textAlign: TextAlign.center),
           ),
 
           // ၂။
@@ -38,6 +37,7 @@ class BetItem extends StatelessWidget {
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 expandedAlignment: Alignment.centerLeft,
+                dense: true,
                 title: _rowContent(
                   bet: group.name ?? '-',
                   amount: group.gAmount ?? '0',
@@ -79,7 +79,7 @@ class BetItem extends StatelessWidget {
                     // );
                   },
                 ),
-                const SizedBox(width: 12),
+                horizontalWidth12,
                 _btnDelete(() {}),
                 // _btnDelete(() => _betCtrl.removeJustUiBet(index)),
               ],
@@ -98,7 +98,7 @@ class BetItem extends StatelessWidget {
     VoidCallback? onDelete,
   }) {
     return Padding(
-      padding: EdgeInsets.only(right: 8, bottom: 4),
+      padding: EdgeInsets.only(right: 8, bottom: 0),
       child: Row(
         children: [
           SizedBox(
@@ -147,7 +147,7 @@ class BetItem extends StatelessWidget {
     onTap: onTap,
     borderRadius: BorderRadius.circular(20),
     child: Padding(
-      padding: const EdgeInsets.all(4.0),
+      padding: const EdgeInsets.all(6.0),
       child: Icon(icon, size: size, color: color),
     ),
   );

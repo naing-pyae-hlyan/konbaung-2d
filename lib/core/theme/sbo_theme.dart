@@ -13,3 +13,5 @@ const Color warningColor = Color(0xfff7af0b);
 const Color infoColor = Color(0xff484848);
 const Color yellowColor = Color(0xffffc11e);
 const Color greenColor = Color(0xff00dfc8);
+const Color hintColor = Color(0xFFE0E0E0);
+const Color descriptionColor = Color(0xFF757575);

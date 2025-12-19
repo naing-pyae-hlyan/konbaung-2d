@@ -36,7 +36,7 @@ class ActionButton extends StatelessWidget {
           label,
           fontSize: fontSize,
           fontWeight: FontWeight.w700,
-          textColor: Colors.white,
+          textColor: labelColor ?? Colors.white,
         ),
       ),
     );
