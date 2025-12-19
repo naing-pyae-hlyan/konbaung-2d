@@ -51,15 +51,40 @@ class BetUICubit extends Cubit<BetUIState> {
   }
 
   void removeByBetAt(String? bet, String? groupName) {
-    if (_betList.isEmpty) return;
-    _betList.removeWhere((group) {
-      if (group.name == groupName) {
-        group.betList?.removeWhere((b) => b.bet == bet);
-        // return if true will remove group.
-        return group.betList?.isEmpty == true;
+    // ၁။ ဖျက်ချင်တဲ့ Group ရဲ့ index ကို အရင်ရှာမယ်
+    final int index = _betList.indexWhere((group) => group.name == groupName);
+    if (index == -1) return; // ရှာမတွေ့ရင် ဘာမှမလုပ်ဘူး
+
+    final group = _betList[index];
+
+    // ၂။ သတ်မှတ်ထားတဲ့ bet ကို အရင်ဖျက်တယ်
+    group.betList?.removeWhere((b) => b.bet == bet);
+
+    // ၃။ '*' ပါခဲ့ရင် Group တစ်ခုလုံးကို ဖျက်ပြီး ကျန်တာကို အဲ့ဒီ index နေရာကနေ စထည့်မယ်
+    if (groupName?.contains("*") == true) {
+      // မူလ Group ကြီးကို အရင်ဖျက်ထုတ်လိုက်တယ်
+      _betList.removeAt(index);
+
+      // ကျန်တဲ့ item တွေကို ပြောင်းပြန်လှန် (reversed) ပြီး အဲ့ဒီ index မှာပဲ တန်းစီထည့်မယ်
+      // reversed လုပ်ရတာက insert(index, ...) လုပ်တဲ့အခါ order မပြောင်းသွားအောင်လို့ပါ
+      final remainingItems = group.betList ?? [];
+      for (var i = remainingItems.length - 1; i >= 0; i--) {
+        final remainingBet = remainingItems[i];
+        _betList.insert(
+          index,
+          BetModelGroup(
+            name: remainingBet.bet,
+            gAmount: remainingBet.amount?.toString(),
+            betList: [remainingBet],
+          ),
+        );
       }
-      return false;
-    });
+    } else {
+      // '*' မပါရင် list အားသွားမှ Group ကို ဖျက်မယ်
+      if (group.betList?.isEmpty == true) {
+        _betList.removeAt(index);
+      }
+    }
     emit(BetUiItemRemoved());
   }
 
