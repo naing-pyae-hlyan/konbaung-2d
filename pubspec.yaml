@@ -30,6 +30,7 @@ dependencies:
   marquee: ^2.3.0
   another_flushbar: ^1.12.32
   html: ^0.15.6
+  fluttertoast: ^9.0.0
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,5 @@
 import "package:shwebo2d_v2/core_exp.dart";
+import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
 import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
@@ -116,14 +117,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         appBar: MyAppBar(
           title: appName,
           actions: [
-            if (_selectedIndex != 2)
-              IconButton(
-                icon: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
-                onPressed: () async {
-                  // To Refresh the ProfileData
-                  _authCubit.profile();
-                },
-              ),
+            if (_selectedIndex != 2) const ProfileRefreshButton(),
             IconButton(
               icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
               onPressed: () {

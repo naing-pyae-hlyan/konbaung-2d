@@ -15,7 +15,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: false,
       leading: IconButton(
         onPressed: () => context.pop(),
-        icon: Icon(Bootstrap.arrow_left, color: Colors.white),
+        icon: Icon(Bootstrap.chevron_left, color: Colors.white),
       ),
       title: title != null
           ? headerText(title, fontSize: 16, textColor: Colors.white)
@@ -91,7 +91,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: automaticallyImplyLeading
           ? IconButton(
               onPressed: () => context.pop(),
-              icon: Icon(Bootstrap.arrow_left, color: Colors.white),
+              icon: Icon(Bootstrap.chevron_left, color: Colors.white),
             )
           : emptyUI,
       actions: [if (actions != null) ...actions ?? [], horizontalWidth8],

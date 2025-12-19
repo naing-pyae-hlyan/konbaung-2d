@@ -1,0 +1,63 @@
+import 'package:shwebo2d_v2/core_exp.dart';
+
+class ProfileRefreshButton extends StatefulWidget {
+  const ProfileRefreshButton({super.key});
+
+  @override
+  State<ProfileRefreshButton> createState() => _ProfileRefreshButtonState();
+}
+
+class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _rotationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _rotationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 700),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<AuthCubit, AuthState>(
+      listener: (context, state) {
+        if (state is ProfileDataLoading) {
+          _rotationController.forward();
+          return;
+        }
+        if (state is ProfileDataSuccess) {
+          _rotationController.stop();
+          _rotationController.reset();
+          ToastServices.show("Success");
+          return;
+        }
+        if (state is ProfileDataFail) {
+          _rotationController.stop();
+          _rotationController.reset();
+          ToastServices.show(state.err?.message ?? "Failed");
+          return;
+        }
+      },
+      builder: (context, state) {
+        return IconButton(
+          icon: RotationTransition(
+            turns: _rotationController,
+            child: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
+          ),
+          onPressed: () async {
+            await context.read<AuthCubit>().profile();
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _rotationController.dispose();
+    super.dispose();
+  }
+}
