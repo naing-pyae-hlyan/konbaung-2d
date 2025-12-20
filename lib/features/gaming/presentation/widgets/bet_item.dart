@@ -32,7 +32,11 @@ class BetItem extends StatelessWidget {
           // ၁။ စဥ်
           _buildColumn(
             width: context.width * 0.1,
-            child: normalText('${index + 1}.', textAlign: TextAlign.center),
+            child: normalText(
+              '${index + 1}.',
+              textAlign: TextAlign.center,
+              textColor: descriptionColor,
+            ),
           ),
 
           // ၂။
@@ -128,7 +132,7 @@ class BetItem extends StatelessWidget {
     required double width,
     required Widget child,
     Alignment alignment = Alignment.center,
-    EdgeInsets padding = const EdgeInsets.only(top: 16),
+    EdgeInsets padding = const EdgeInsets.only(top: 14),
   }) => Container(
     width: width,
     alignment: alignment,

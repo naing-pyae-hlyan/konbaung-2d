@@ -238,6 +238,7 @@ class _BetScreen2DState extends State<BetScreen2D> {
           "${index + 1}.",
           width: screenWidth * 0.1,
           alignment: Alignment.center,
+          textColor: descriptionColor,
         ),
         _buildItemCell(group.name ?? '-', width: screenWidth * 0.3),
         _buildItemCell(
@@ -253,12 +254,13 @@ class _BetScreen2DState extends State<BetScreen2D> {
     String text, {
     required double width,
     Alignment alignment = Alignment.centerLeft,
+    Color? textColor,
   }) {
     return Flexible(
       child: Container(
         width: width,
         alignment: alignment,
-        child: normalText(text),
+        child: normalText(text, textColor: textColor),
       ),
     );
   }
