@@ -43,4 +43,6 @@ class UiUxUtils {
       context.pushAndRemoveUntil(const SplashScreen());
     }
   }
+
+  static bool checkIfIsMorning() => MyDateUtils.checkIfIsMorning();
 }

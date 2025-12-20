@@ -8,6 +8,16 @@ class BetUICubit extends Cubit<BetUIState> {
   final List<BetModelGroup> _betList = [];
   List<BetModelGroup> get betList => _betList;
 
+  // For bet
+  List<BetModel> get allBets {
+    final List<BetModel> bets = [];
+    for (final group in _betList) {
+      final games = group.betList ?? [];
+      bets.addAll(games);
+    }
+    return bets;
+  }
+
   int totalBets() {
     int count = 0;
     for (final group in _betList) {

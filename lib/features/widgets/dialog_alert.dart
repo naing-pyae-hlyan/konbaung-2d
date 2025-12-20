@@ -9,11 +9,7 @@ Icon _getIcon(AlertType type) {
     case AlertType.fail:
       return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
     case AlertType.warning:
-      return Icon(
-        Bootstrap.exclamation_circle,
-        color: warningColor,
-        size: 80,
-      );
+      return Icon(Bootstrap.exclamation_circle, color: warningColor, size: 80);
     default:
       return Icon(Bootstrap.info_circle, color: infoColor, size: 80);
   }
@@ -33,6 +29,40 @@ Color _getColor(AlertType type) {
 }
 
 class MyAlertDialog {
+  static void showErrorDialog(
+    BuildContext context, {
+    required dynamic err,
+    bool needToLogoutOn401 = true,
+    Function()? onTapActionButton,
+  }) {
+    String msg = '';
+    int? statusCode;
+
+    if (err is String) {
+      msg = err;
+    } else if (err is ErrorResp) {
+      statusCode = err.code ?? 0;
+      msg = err.message ?? '';
+    }
+    doAfterBuild(
+      () => MyAlertDialog.show(
+        context,
+        type: AlertType.fail,
+        title: 'Oops, Sorry!  ',
+        description: msg,
+        descMaxLine: 200,
+        onTapActionButton: () async {
+          if (needToLogoutOn401 && statusCode == 401) {
+            await UiUxUtils.logOut(context);
+          } else if (onTapActionButton != null) {
+            onTapActionButton();
+          }
+        },
+        actionButtonLabel: 'OK',
+      ),
+    );
+  }
+
   static void show(
     BuildContext context, {
     Key? key,

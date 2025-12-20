@@ -1,8 +1,11 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart'; 
+import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 import '../widgets/bet_total_item.dart';
 
@@ -16,15 +19,74 @@ class BetScreen2D extends StatefulWidget {
 class _BetScreen2DState extends State<BetScreen2D> {
   late BetUICubit _betUICubit;
   late AuthCubit _authCubit;
+  late BetCubit _betCubit;
   double screenWidth = 0;
   final _noteTxtCtrl = TextEditingController();
   final ValueNotifier<bool> _showNoteField = ValueNotifier(false);
+
+  Future<void> _doBet(int totalAmount) async {
+    await _betCubit.place2DBet(
+      totalAmount: totalAmount,
+      list2D: _betUICubit.allBets,
+      note: _showNoteField.value ? _noteTxtCtrl.text : "",
+      isMorning: UiUxUtils.checkIfIsMorning(),
+    );
+  }
+
+  void _betCubitListener(BetState state) {
+    if (state is Bet2dLoading) {
+      context.showLoading();
+      return;
+    }
+
+    context.stopLoading();
+
+    if (state is Bet2dBetSuccess) {
+      _onBet2dIsSuccess(state);
+      return;
+    }
+
+    if (state is Bet2dFail) {
+      MyAlertDialog.showErrorDialog(context, err: state.err);
+      return;
+    }
+  }
+
+  void _onBet2dIsSuccess(Bet2dBetSuccess state) {
+    String formatted = state.resp.unavailableNumbers ?? "";
+    formatted
+        .replaceAll("{", "")
+        .replaceAll("}", "")
+        .replaceAll('\"', "")
+        .replaceAll(":", "=")
+        .replaceAll(",", ", ");
+
+    printDebugLog(log: formatted, tag: "Unavailable Numbers");
+
+    MyAlertDialog.show(
+      context,
+      type: AlertType.success,
+      title: "Success",
+      description: state.resp.message ?? "",
+      onTapActionButton: () {
+        context.pushAndRemoveUntil(
+          MainLayoutScreen(refreshProfile: true, isRegistred: true),
+        );
+      },
+    );
+  }
 
   @override
   void initState() {
     super.initState();
     _betUICubit = context.read<BetUICubit>();
     _authCubit = context.read<AuthCubit>();
+    _betCubit = context.read<BetCubit>();
+    doAfterBuild(() {
+      _betCubit.stream.listen((state) {
+        _betCubitListener(state);
+      });
+    });
   }
 
   @override
@@ -106,6 +168,10 @@ class _BetScreen2DState extends State<BetScreen2D> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Builder(
+                // child: BlocConsumer<BetCubit, BetState>(
+                // listener: _betCubitListener,
+                // listenWhen: (previous, current) => current is Bet2D,
+                // buildWhen: (previous, current) => current is Bet2D,
                 builder: (context) {
                   final balance = parseInt(_authCubit.profileData?.gem);
                   final totalAmt = _betUICubit.totalAmount();
@@ -126,8 +192,15 @@ class _BetScreen2DState extends State<BetScreen2D> {
                             label: "ပြန်ရွေးမည်",
                             width: screenWidth * 0.45,
                           ),
+
                           ActionButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              if (canProceed) {
+                                _doBet(totalAmt);
+                              } else {
+                                // Go to Wallet Top-up Page
+                              }
+                            },
                             label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
                             width: screenWidth * 0.45,
                           ),

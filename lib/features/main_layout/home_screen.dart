@@ -1,13 +1,28 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
+
 class MainHomeScreen extends StatefulWidget {
-  const MainHomeScreen({super.key});
+  final bool refreshProfile;
+  const MainHomeScreen({super.key, this.refreshProfile = false});
 
   @override
   State<MainHomeScreen> createState() => _MainHomeScreenState();
 }
 
 class _MainHomeScreenState extends State<MainHomeScreen> {
+  late AuthCubit _authCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _authCubit = context.read<AuthCubit>();
+    if (widget.refreshProfile) {
+      doAfterBuild(() {
+        _authCubit.profile();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -8,7 +8,13 @@ import "package:version/version.dart";
 
 class MainLayoutScreen extends StatefulWidget {
   final bool isRegistred;
-  const MainLayoutScreen({super.key, required this.isRegistred});
+  final bool refreshProfile;
+
+  const MainLayoutScreen({
+    super.key,
+    required this.isRegistred,
+    this.refreshProfile = false,
+  });
 
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
@@ -100,8 +106,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     });
   }
 
-  final List<Widget> _tabs = const [
-    MainHomeScreen(),
+  List<Widget> _tabs() => [
+    MainHomeScreen(refreshProfile: widget.refreshProfile),
     MainWalletScreen(),
     MainSummaryScreen(),
     MainSettingScreen(),
@@ -128,7 +134,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-          child: _tabs[_selectedIndex],
+          child: _tabs()[_selectedIndex],
         ),
         bottomNavigationBar: BottomNavigationBar(
           // backgroundColor: backgroundColor,
