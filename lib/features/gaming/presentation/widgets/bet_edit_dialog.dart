@@ -16,7 +16,7 @@ class BetEditDialog {
     final controller = TextEditingController();
     final fn = FocusNode();
     fn.requestFocus();
-    controller.text = amount ?? '';
+    if (amount != null) controller.text = amount;
     BaseInputDialog.show(
       context,
       title: "($title) ငွေပမာဏ ပြင်ဆင်ရန်",
@@ -28,7 +28,7 @@ class BetEditDialog {
           context.read<KeyboardCubit2D>().customEmit(
             KeyboardFail(
               err: simpleError(
-                -1,
+                -100,
                 "ငွေပမာဏ အနည်းဆုံး $atLeaseBetAmtBurmese ဖြစ်ရပါမည်။",
               ),
             ),
@@ -41,7 +41,8 @@ class BetEditDialog {
       child: KeyboardInputField(
         controller: controller,
         fn: fn,
-        errorCode: -1,
+        errorCode: -100,
+        hintText: "ငွေပမာဏ",
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9/]'))],
         readOnly: false,
       ),

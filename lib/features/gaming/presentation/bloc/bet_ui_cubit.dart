@@ -54,6 +54,13 @@ class BetUICubit extends Cubit<BetUIState> {
     }
   }
 
+  void insertMultiple(List<BetModelGroup> groups) {
+    for (final group in groups) {
+      insert(group, notify: false);
+    }
+    emit(BetUiItemAdded());
+  }
+
   void removeByGroupAt(int index) {
     if (index < 0 || index >= _betList.length) return;
     _betList.removeAt(index);

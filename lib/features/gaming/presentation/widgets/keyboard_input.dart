@@ -28,14 +28,14 @@ class KeyboardInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: width,
-          child: CommonInputWidget(
+    return SizedBox(
+      width: width,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CommonInputWidget(
             editingController: controller,
             focusNode: fn,
             hintText: hintText ?? "",
@@ -46,26 +46,25 @@ class KeyboardInputField extends StatelessWidget {
             textInputType: textInputType ?? TextInputType.number,
             textInputAction: textInputAction ?? TextInputAction.done,
           ),
-        ),
-        verticalHeight8,
-        BlocBuilder<KeyboardCubit2D, KeyboardState>(
-          buildWhen: (previous, current) =>
-              (current is KeyboardFail || current is KeyboardErrorRestart),
-          builder: (_, state) {
-            if (state is KeyboardFail) {
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
-                child: normalText(
-                  (state.err?.code == errorCode) ? state.err?.message : "",
-                  fontSize: 13,
-                  textColor: errorColor,
-                ),
-              );
-            }
-            return emptyUI;
-          },
-        ),
-      ],
+          BlocBuilder<KeyboardCubit2D, KeyboardState>(
+            buildWhen: (previous, current) =>
+                (current is KeyboardFail || current is KeyboardErrorRestart),
+            builder: (_, state) {
+              if (state is KeyboardFail) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
+                  child: normalText(
+                    (state.err?.code == errorCode) ? state.err?.message : "",
+                    fontSize: 13,
+                    textColor: errorColor,
+                  ),
+                );
+              }
+              return emptyUI;
+            },
+          ),
+        ],
+      ),
     );
   }
 }

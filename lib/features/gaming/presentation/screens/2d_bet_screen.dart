@@ -4,7 +4,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart'; 
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 import '../widgets/bet_total_item.dart';
@@ -57,7 +57,7 @@ class _BetScreen2DState extends State<BetScreen2D> {
     formatted
         .replaceAll("{", "")
         .replaceAll("}", "")
-        .replaceAll('\"', "")
+        // .replaceAll('\"', "")
         .replaceAll(":", "=")
         .replaceAll(",", ", ");
 

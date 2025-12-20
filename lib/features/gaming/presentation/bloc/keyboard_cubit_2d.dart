@@ -44,6 +44,10 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
     emit(next);
   }
 
+  void resetErrorMessage() {
+    emit(KeyboardErrorRestart());
+  }
+
   // 0. Start Init
   void start() {
     digitTxtCtrl = TextEditingController();

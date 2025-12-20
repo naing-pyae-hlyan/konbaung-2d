@@ -24,7 +24,7 @@ class BetModelGroup {
     List<BetModel>? betList,
   }) => BetModelGroup(
     name: name ?? this.name,
-    gAmount: amount ?? this.gAmount,
+    gAmount: amount ??  gAmount,
     betList: betList ?? this.betList,
     isSelected: isSelected ?? this.isSelected,
   );

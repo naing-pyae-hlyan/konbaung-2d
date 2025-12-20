@@ -3,6 +3,7 @@ import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
@@ -135,7 +136,13 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   text4: '1',
                   text5: '0',
                   onTap1: () {
-                    // TODO: navigate to LotayaScreen
+                    context.push(
+                      QuickSelectScreen(
+                        onSelectedLotaya: (List<BetModelGroup> lotayaGroups) {
+                          _betUICubit.insertMultiple(lotayaGroups);
+                        },
+                      ),
+                    );
                   },
                   onTap2: () => _kbCubit.setDigit("7"),
                   onTap3: () => _kbCubit.setDigit("4"),

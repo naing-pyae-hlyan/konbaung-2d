@@ -92,6 +92,5 @@ void handleNotificationData(
   );
 
   if (navigatorKey.currentContext == null) return;
-  // TODO call profile api from AuthCubit
-  // await navigatorKey.currentContext?.read<AuthCtrl>().getProfile();
+  await navigatorKey.currentContext?.read<AuthCubit>().profile();
 }
