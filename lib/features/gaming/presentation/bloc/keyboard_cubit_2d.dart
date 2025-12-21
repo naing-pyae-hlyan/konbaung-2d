@@ -132,17 +132,15 @@ class KeyboardCubit2D extends Cubit<KeyboardState> {
   // 5. Pressed Bet Button
   void onPressedBet({
     required Function(BetModelGroup) enterCallback,
-    required Function() doBet,
+    required Function() next,
   }) {
-    if (digitTxtCtrl.text.isNotEmpty && amountTxtCtrl.text.isNotEmpty) {
-      onPressedEnter(enterCallback: enterCallback);
+    final digit = digitTxtCtrl.text.trim();
+    final amount = amountTxtCtrl.text.trim();
+    if (digit.isEmpty && amount.isEmpty) {
+      next();
       return;
     }
-    ErrorResp? resp = doBet();
-
-    if (resp != null) {
-      _emitIfChanged(KeyboardFail(err: resp));
-    }
+    onPressedEnter(enterCallback: enterCallback);
   }
 
   // 6. Pressed Enter Button

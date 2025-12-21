@@ -98,7 +98,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                 ),
               ],
             ),
-            verticalHeight4,
+            verticalHeight12,
 
             // ခွေ & ပြည့်ဂဏန်း
             Row(
@@ -122,7 +122,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                 ),
               ],
             ),
-            verticalHeight8,
+            verticalHeight4,
 
             // KeyCaps
             Row(
@@ -205,24 +205,29 @@ class _Keyboard2DState extends State<Keyboard2D> {
                 Keypad(
                   text: "ထိုးမည်",
                   width: _width * 0.7 + 8,
-                  onTap: () => _kbCubit.onPressedBet(
-                    enterCallback: (BetModelGroup group) {
-                      _betUICubit.insert(group);
-                    },
-                    doBet: () {
-                      if (_betUICubit.betList.isEmpty) {
-                        return simpleError(-1, "ထိုးမည့်ဂဏန်းထည့်ပါ");
-                      } else {
-                        // close current menuBottonSheet
-                        context.pop(rootNavigator: true);
-                        context.push(const BetScreen2D());
-                      }
-                    },
-                  ),
+                  onTap: () {
+                    _kbCubit.onPressedBet(
+                      enterCallback: (group) {
+                        _betUICubit.insert(group);
+                      },
+                      next: () {
+                        if (_betUICubit.betList.isEmpty) {
+                          _kbCubit.onPressedEnter(
+                            enterCallback: (group) {
+                              _betUICubit.insert(group);
+                            },
+                          );
+                        } else {
+                          // close current menuBottonSheet
+                          context.pop(rootNavigator: true);
+                          context.push(const BetScreen2D());
+                        }
+                      },
+                    );
+                  },
                 ),
                 Keypad(
                   icon: Bootstrap.keyboard,
-
                   onTap: () {
                     context.pop(rootNavigator: true);
                   },
