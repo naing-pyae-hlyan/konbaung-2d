@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/limitted_numbers_model.dart';
 
 const String dia = '💎';
 const String appName = 'Shwebo2D';
@@ -102,19 +103,19 @@ const List<String> all0to9Numbers = [
   '9',
 ];
 
-// final FullNumbersData tempFullNumbersData = FullNumbersData(
-//   title: 'ပြည့်ကဏန်းစာရင်း',
-//   fullNumbers: List.generate(
-//     100,
-//     (index) => FullNumber(
-//       number: index <= 9 ? '0$index' : '$index',
-//       color: Colors.white,
-//       available: 100,
-//     ),
-//   ),
-//   colorDescriptions: [],
-//   updated: DateTime.now().toLocal(),
-// );
+final LimittedNumbersData tempLimittedNumbersData = LimittedNumbersData(
+  title: 'ပြည့်ကဏန်းစာရင်း',
+  limittedNumbers: List.generate(
+    100,
+    (index) => LimittedNumber(
+      number: index <= 9 ? '0$index' : '$index',
+      color: Colors.white,
+      available: 100,
+    ),
+  ),
+  colorDescriptions: [],
+  updated: DateTime.now().toLocal(),
+);
 
 List<String> paymentToExamplePhtos(Payment payment) {
   if (payment.type.toString().toLowerCase().contains('kbz')) {

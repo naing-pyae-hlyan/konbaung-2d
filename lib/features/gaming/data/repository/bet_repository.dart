@@ -42,9 +42,7 @@ class BetRepository {
         ApiConstants.bet2D,
         data: jsonEncode(map),
       );
-      final responseData = response.data;
-      final betResp = BetSuccessResp.fromJson(responseData);
-      return betResp;
+      return BetSuccessResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

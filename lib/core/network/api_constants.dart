@@ -16,6 +16,7 @@ class ApiConstants {
   static const String log3D = '/log-3';
 
   static const String live2D = '/live';
+  static const String limittedNumber = '/available-list';
 
   static const String monToFri = '/live-weekly';
 

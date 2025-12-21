@@ -118,7 +118,7 @@ class DioClient {
           }
 
           final status = err.response?.statusCode ?? 0;
-          if (status >= 500) return true; // server errors
+          if (status >= 500) return false; // server errors
           return false; // no retry for 4xx client errors (e.g., 401, 422)
         },
       ),

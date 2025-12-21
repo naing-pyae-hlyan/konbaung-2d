@@ -27,10 +27,7 @@ class AuthRepository {
       );
 
       // Success API
-      final responseData = response.data;
-      final loginResp = LoginResp.fromJson(responseData);
-
-      return loginResp;
+      return LoginResp.fromJson(response.data);
     } catch (e) {
       // DioClient ကနေ လာတဲ့ Custom Error တွေကို ပြန်ပစ်ထုတ်
       rethrow;
@@ -44,10 +41,7 @@ class AuthRepository {
         ApiConstants.register,
         data: jsonEncode(request.toJson()),
       );
-
-      final responseData = response.data;
-      final requestResp = ErrorResp.fromJson(responseData);
-      return requestResp;
+      return ErrorResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }
@@ -60,9 +54,7 @@ class AuthRepository {
         ApiConstants.forget,
         data: jsonEncode(request.toJson()),
       );
-      final responseData = response.data;
-      final requestResp = ErrorResp.fromJson(responseData);
-      return requestResp;
+      return ErrorResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }
@@ -75,9 +67,7 @@ class AuthRepository {
         ApiConstants.profile,
         data: jsonEncode({'status': 'view'}),
       );
-      final responseData = response.data;
-      final profileResp = ProfileResp.fromJson(responseData);
-      return profileResp;
+      return ProfileResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

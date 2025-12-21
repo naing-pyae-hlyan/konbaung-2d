@@ -6,6 +6,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.d
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_copy_paste_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kyway.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_limitted.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
@@ -129,7 +130,9 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   width: _width / 2 - 10,
                   bgColor: Colors.indigo,
                   textIsBurmese: true,
-                  onTap: () {},
+                  onTap: () {
+                    BetLimittedDialog.show(context);
+                  },
                 ),
               ],
             ),
