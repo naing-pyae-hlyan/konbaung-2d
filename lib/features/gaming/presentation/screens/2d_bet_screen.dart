@@ -60,14 +60,12 @@ class _BetScreen2DState extends State<BetScreen2D> {
         // .replaceAll('\"', "")
         .replaceAll(":", "=")
         .replaceAll(",", ", ");
-
-    printDebugLog(log: formatted, tag: "Unavailable Numbers");
-
     MyAlertDialog.show(
       context,
       type: AlertType.success,
       title: "Success",
       description: state.resp.message ?? "",
+      subDescription: formatted,
       onTapActionButton: () {
         context.pushAndRemoveUntil(
           MainLayoutScreen(refreshProfile: true, isRegistred: true),
