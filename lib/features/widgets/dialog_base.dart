@@ -203,6 +203,7 @@ class BaseInputDialog {
                 fontSize: 13,
                 textColor: descriptionColor,
                 textAlign: TextAlign.center,
+                maxLine: 10,
               ),
             ],
             if (descriptionNotifier != null &&

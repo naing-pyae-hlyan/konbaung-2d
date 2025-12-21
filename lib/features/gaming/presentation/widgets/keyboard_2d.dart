@@ -116,6 +116,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   onTap: () {
                     BetKywayDialog.show(
                       context,
+                      kbEnum: KeyboardCubitEnum.TWO,
                       onPressedKhway: (BetModelGroup group) {
                         _betUICubit.insert(group);
 

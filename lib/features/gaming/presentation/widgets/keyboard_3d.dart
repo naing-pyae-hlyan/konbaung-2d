@@ -155,6 +155,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
                     // TODO KhwayDialog
                     BetKywayDialog.show(
                       context,
+                      kbEnum: KeyboardCubitEnum.THREE,
                       onPressedKhway: (BetModelGroup group) {
                         _betUICubit.insert(group);
 
