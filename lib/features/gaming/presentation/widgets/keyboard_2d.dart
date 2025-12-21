@@ -3,6 +3,7 @@ import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_copy_paste_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kyway.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
@@ -116,7 +117,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                       context,
                       onPressedKhway: (BetModelGroup group) {
                         _betUICubit.insert(group);
-                        
+
                         context.pop(rootNavigator: true);
                       },
                     );
@@ -148,9 +149,10 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   onTap1: () {
                     context.push(
                       QuickSelectScreen(
-                        onSelectedLotaya: (List<BetModelGroup> lotayaGroups) {
-                          _betUICubit.insertMultiple(lotayaGroups);
-                        },
+                        onSelectedLotaya:
+                            (List<BetModelGroup> quickSelectGroups) {
+                              _betUICubit.insertMultiple(quickSelectGroups);
+                            },
                       ),
                     );
                   },
@@ -184,7 +186,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   text4: '3',
                   text5: '000',
                   onTap1: () {
-                    // TODO: navigate to CopyPasteScreen
+                    context.push(const CopyPasteScreen2D());
                   },
                   onTap2: () => _kbCubit.setDigit("9"),
                   onTap3: () => _kbCubit.setDigit("6"),

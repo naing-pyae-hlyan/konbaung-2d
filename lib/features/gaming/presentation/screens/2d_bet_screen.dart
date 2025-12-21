@@ -93,7 +93,7 @@ class _BetScreen2DState extends State<BetScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(),
+      appBar: const MyBalanceAppBar(),
       body: Column(
         children: [
           // 1. Header

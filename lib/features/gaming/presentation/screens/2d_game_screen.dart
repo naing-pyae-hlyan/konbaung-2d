@@ -36,7 +36,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(),
+      appBar: const MyBalanceAppBar(),
       body: Column(
         children: [
           // 1. MarqueeText limitted message for 2d

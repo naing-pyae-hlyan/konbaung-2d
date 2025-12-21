@@ -93,7 +93,7 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(),
+      appBar: const MyBalanceAppBar(),
       body: Column(
         children: [
           BlocBuilder<BetQuickSelectCubit, QuickSelectState>(

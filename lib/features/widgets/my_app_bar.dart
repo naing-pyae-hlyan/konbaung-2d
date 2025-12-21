@@ -1,10 +1,15 @@
 import "package:shwebo2d_v2/core_exp.dart";
 
 class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MyBalanceAppBar({super.key, this.title, this.agentBalance});
-
+  final List<Widget>? actions;
   final String? title;
   final String? agentBalance;
+  const MyBalanceAppBar({
+    super.key,
+    this.title,
+    this.agentBalance,
+    this.actions,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +57,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
             );
           },
         ),
+        if (actions != null) ...[horizontalWidth8, ...actions!],
         horizontalWidth8,
       ],
     );
