@@ -201,6 +201,7 @@ class BaseInputDialog {
               normalText(
                 description,
                 fontSize: 13,
+                textColor: descriptionColor,
                 textAlign: TextAlign.center,
               ),
             ],

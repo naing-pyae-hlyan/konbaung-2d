@@ -66,6 +66,15 @@ bool searchContainName(String? name, String? query) {
 }
 
 bool containSameValueAtString(String str) {
+  final seen = <String>{};
+  for (final char in str.characters) {
+    if (!seen.add(char)) {
+      // .add(char) က value ရှိပြီးသားဆိုရင် false ပြန်တယ်
+      return true;
+    }
+  }
+  return false;
+
   List temp = [];
   for (String char in str.characters) {
     if (temp.contains(char)) {

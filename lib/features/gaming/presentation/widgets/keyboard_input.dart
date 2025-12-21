@@ -7,6 +7,7 @@ class KeyboardInputField extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode fn;
   final double? width;
+  final String? title;
   final String? hintText;
   final int? errorCode;
   final bool readOnly;
@@ -18,6 +19,7 @@ class KeyboardInputField extends StatelessWidget {
     required this.controller,
     required this.fn,
     this.width,
+    this.title,
     this.hintText,
     this.errorCode,
     this.readOnly = true,
@@ -41,7 +43,7 @@ class KeyboardInputField extends StatelessWidget {
             hintText: hintText ?? "",
             underLineInputColor: primaryColor,
             readOnly: readOnly,
-            title: null,
+            title: title,
             inputFormatters: inputFormatters,
             textInputType: textInputType ?? TextInputType.number,
             textInputAction: textInputAction ?? TextInputAction.done,

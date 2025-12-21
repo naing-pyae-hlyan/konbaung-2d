@@ -16,10 +16,12 @@ class BetEditDialog {
     final controller = TextEditingController();
     final fn = FocusNode();
     fn.requestFocus();
+    context.read<KeyboardCubit2D>().resetErrorMessage();
     if (amount != null) controller.text = amount;
     BaseInputDialog.show(
       context,
-      title: "($title) ငွေပမာဏ ပြင်ဆင်ရန်",
+      title: "($title)",
+      description: "ငွေပမာဏ ပြင်ဆင်ရန်",
       onTapActionButtonNeedPop: false,
       actionButtonLabel: "ကောင်းပြီ",
       onTapActionButton: () {
@@ -44,6 +46,7 @@ class BetEditDialog {
         errorCode: -100,
         hintText: "ငွေပမာဏ",
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9/]'))],
+        textInputAction: TextInputAction.done,
         readOnly: false,
       ),
     );

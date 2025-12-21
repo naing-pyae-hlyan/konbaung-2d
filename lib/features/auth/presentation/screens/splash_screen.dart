@@ -14,6 +14,9 @@ class _SplashScreenState extends State<SplashScreen> {
   String? _password;
 
   Future<void> _checkCredentials() async {
+    // TODO: remove when server is alive
+    context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: false));
+    return;
     _phone = await SpServices.phone;
     _password = await SpServices.password;
     _authCubit.login(_phone, _password);

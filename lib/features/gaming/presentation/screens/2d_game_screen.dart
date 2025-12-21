@@ -3,7 +3,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_edit_dialog.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_edit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';

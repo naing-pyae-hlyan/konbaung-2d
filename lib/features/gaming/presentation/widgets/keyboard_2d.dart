@@ -4,6 +4,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart'
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kyway.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
@@ -110,7 +111,16 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   hugeFontSize: true,
                   width: _width / 2 - 10,
                   textIsBurmese: true,
-                  onTap: () {},
+                  onTap: () {
+                    BetKywayDialog.show(
+                      context,
+                      onPressedKhway: (BetModelGroup group) {
+                        _betUICubit.insert(group);
+                        
+                        context.pop(rootNavigator: true);
+                      },
+                    );
+                  },
                 ),
                 Keypad(
                   text: "ပြည့်ဂဏန်း",

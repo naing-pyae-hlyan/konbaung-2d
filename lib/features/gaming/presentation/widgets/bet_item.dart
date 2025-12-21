@@ -102,7 +102,7 @@ class BetItem extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: screenWidth * 0.2,
+            width: screenWidth * 0.28,
             child: normalText(bet, textAlign: TextAlign.center),
           ),
           Expanded(
