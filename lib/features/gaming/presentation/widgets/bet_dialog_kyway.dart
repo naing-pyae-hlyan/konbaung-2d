@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 
@@ -15,7 +15,7 @@ class BetKywayDialog {
     final amountTxtCtrl = TextEditingController();
     final khwayFn = FocusNode();
     final amountFn = FocusNode();
-    final keyboardCubit = context.read<KeyboardCubit2D>();
+    final keyboardCubit = context.read<KeyboardCubit>();
     khwayFn.requestFocus();
     keyboardCubit.resetErrorMessage();
     BaseInputDialog.show(

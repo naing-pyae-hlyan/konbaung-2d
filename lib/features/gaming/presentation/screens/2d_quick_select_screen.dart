@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_quick_select_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_quick_select_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
@@ -36,7 +36,7 @@ class _LotayaScreen2D extends StatefulWidget {
 
 class _LotayaScreen2DState extends State<_LotayaScreen2D> {
   late BetQuickSelectCubit _lotayaCubit;
-  late KeyboardCubit2D _errorCubit;
+  late KeyboardCubit _errorCubit;
   final controller = TextEditingController();
   final fn = FocusNode();
   double screenWidth = 0;
@@ -82,7 +82,7 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
   @override
   void initState() {
     super.initState();
-    _errorCubit = context.read<KeyboardCubit2D>();
+    _errorCubit = context.read<KeyboardCubit>();
     _lotayaCubit = context.read<BetQuickSelectCubit>();
     doAfterBuild(() {
       _errorCubit.resetErrorMessage();

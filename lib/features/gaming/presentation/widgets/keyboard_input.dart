@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
 
 class KeyboardInputField extends StatelessWidget {
@@ -48,7 +48,7 @@ class KeyboardInputField extends StatelessWidget {
             textInputType: textInputType ?? TextInputType.number,
             textInputAction: textInputAction ?? TextInputAction.done,
           ),
-          BlocBuilder<KeyboardCubit2D, KeyboardState>(
+          BlocBuilder<KeyboardCubit, KeyboardState>(
             buildWhen: (previous, current) =>
                 (current is KeyboardFail || current is KeyboardErrorRestart),
             builder: (_, state) {

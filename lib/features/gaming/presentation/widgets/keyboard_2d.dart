@@ -1,7 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit_2d.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_copy_paste_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
@@ -35,15 +35,15 @@ class Keyboard2D extends StatefulWidget {
 
 class _Keyboard2DState extends State<Keyboard2D> {
   late double _width;
-  late KeyboardCubit2D _kbCubit;
+  late KeyboardCubit _kbCubit;
   late BetUICubit _betUICubit;
 
   @override
   void initState() {
     super.initState();
-    _kbCubit = context.read<KeyboardCubit2D>();
+    _kbCubit = context.read<KeyboardCubit>();
     _betUICubit = context.read<BetUICubit>();
-    _kbCubit.start();
+    _kbCubit.start(KeyboardCubitEnum.TWO);
   }
 
   @override
@@ -165,7 +165,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   onTap5: () => _kbCubit.setDigit("0"),
                   isNumber1: false,
                   hugeFontSize1: true,
-                  color1: greenColor,
+                  color1: darkBlue,
                   textIsMM1: true,
                 ),
                 ActionKeypads(

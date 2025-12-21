@@ -57,7 +57,7 @@ class _BetScreen2DState extends State<BetScreen2D> {
     formatted
         .replaceAll("{", "")
         .replaceAll("}", "")
-        // .replaceAll('\"', "")
+        .replaceAll("\'", "")
         .replaceAll(":", "=")
         .replaceAll(",", ", ");
     MyAlertDialog.show(
