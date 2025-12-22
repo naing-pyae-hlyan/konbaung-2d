@@ -9,3 +9,4 @@ export 'dialog_base.dart';
 export 'dialog_otp.dart';
 export 'local_notificaton_widget.dart';
 export 'my_checkboxs.dart';
+export 'clickable.dart';

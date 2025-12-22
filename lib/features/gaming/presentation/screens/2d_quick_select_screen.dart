@@ -168,39 +168,37 @@ class _QuickSelectScreen2DState extends State<_QuickSelectScreen2D> {
             },
           ),
 
-          SafeArea(
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 24, 8, 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(defaultRadius),
-                  topRight: Radius.circular(defaultRadius),
+          Container(
+            padding: const EdgeInsets.fromLTRB(8, 24, 8, 16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(defaultRadius),
+                topRight: Radius.circular(defaultRadius),
+              ),
+              color: Colors.white,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                KeyboardInputField(
+                  controller: controller,
+                  fn: fn,
+                  errorCode: -200,
+                  width: screenWidth * 0.5 - 16,
+                  hintText: "ငွေပမာဏ",
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
+                  ],
+                  readOnly: false,
                 ),
-                color: Colors.white,
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  KeyboardInputField(
-                    controller: controller,
-                    fn: fn,
-                    errorCode: -200,
-                    width: screenWidth * 0.5 - 16,
-                    hintText: "ငွေပမာဏ",
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
-                    ],
-                    readOnly: false,
-                  ),
-
-                  Keypad(
-                    text: "ထိုးမည်",
-                    width: screenWidth * 0.5 - 16,
-                    onTap: _onPressedBet,
-                  ),
-                ],
-              ),
+          
+                Keypad(
+                  text: "ထိုးမည်",
+                  width: screenWidth * 0.5 - 16,
+                  onTap: _onPressedBet,
+                ),
+              ],
             ),
           ),
         ],

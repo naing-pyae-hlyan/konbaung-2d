@@ -171,61 +171,59 @@ class _BetGameScreenState extends State<BetGameScreen> {
           ),
           verticalHeight8,
           // 3. Action Buttons
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Builder(
-                // child: BlocConsumer<BetCubit, BetState>(
-                // listener: _betCubitListener,
-                // listenWhen: (previous, current) => current is Bet2D,
-                // buildWhen: (previous, current) => current is Bet2D,
-                builder: (context) {
-                  final balance = parseInt(_authCubit.profileData?.gem);
-                  final totalAmt = _betUICubit.totalAmount();
-                  final hasEnoughBalance = balance >= totalAmt;
-                  final canProceed = _authCubit.can0Bet || hasEnoughBalance;
-
-                  return Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          ActionButton(
-                            backgroundColor: hintColor,
-                            labelColor: primaryColor,
-                            onPressed: () {
-                              context.pop();
-                            },
-                            label: "ပြန်ရွေးမည်",
-                            width: screenWidth * 0.45,
-                          ),
-
-                          ActionButton(
-                            onPressed: () {
-                              if (canProceed) {
-                                _doBet(totalAmt);
-                              } else {
-                                // Go to Wallet Top-up Page
-                              }
-                            },
-                            label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
-                            width: screenWidth * 0.45,
-                          ),
-                        ],
-                      ),
-                      if (!canProceed) ...[
-                        verticalHeight8,
-                        normalText(
-                          "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။",
-                          textColor: errorColor,
-                          textAlign: TextAlign.center,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Builder(
+              // child: BlocConsumer<BetCubit, BetState>(
+              // listener: _betCubitListener,
+              // listenWhen: (previous, current) => current is Bet2D,
+              // buildWhen: (previous, current) => current is Bet2D,
+              builder: (context) {
+                final balance = parseInt(_authCubit.profileData?.gem);
+                final totalAmt = _betUICubit.totalAmount();
+                final hasEnoughBalance = balance >= totalAmt;
+                final canProceed = _authCubit.can0Bet || hasEnoughBalance;
+          
+                return Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ActionButton(
+                          backgroundColor: hintColor,
+                          labelColor: primaryColor,
+                          onPressed: () {
+                            context.pop();
+                          },
+                          label: "ပြန်ရွေးမည်",
+                          width: screenWidth * 0.45,
                         ),
-                        verticalHeight8,
+          
+                        ActionButton(
+                          onPressed: () {
+                            if (canProceed) {
+                              _doBet(totalAmt);
+                            } else {
+                              // Go to Wallet Top-up Page
+                            }
+                          },
+                          label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
+                          width: screenWidth * 0.45,
+                        ),
                       ],
+                    ),
+                    if (!canProceed) ...[
+                      verticalHeight8,
+                      normalText(
+                        "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။",
+                        textColor: errorColor,
+                        textAlign: TextAlign.center,
+                      ),
+                      verticalHeight8,
                     ],
-                  );
-                },
-              ),
+                  ],
+                );
+              },
             ),
           ),
         ],

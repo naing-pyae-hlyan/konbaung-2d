@@ -17,7 +17,7 @@ void showKeyboard3D(BuildContext context) {
     enableDrag: false,
     backgroundColor: Colors.white,
 
-    builder: (ctx) { 
+    builder: (ctx) {
       return Wrap(children: [const Keyboard3D()]);
     },
   );
@@ -53,175 +53,173 @@ class _Keyboard3DState extends State<Keyboard3D> {
   @override
   Widget build(BuildContext context) {
     _width = context.width;
-    return SafeArea(
-      child: Container(
-        width: _width,
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(defaultRadius),
-            topRight: Radius.circular(defaultRadius),
-          ),
+    return Container(
+      width: _width,
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(defaultRadius),
+          topRight: Radius.circular(defaultRadius),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              height: 4,
-              width: 96,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(defaultRadius),
-                color: primaryColor,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 4,
+            width: 96,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(defaultRadius),
+              color: primaryColor,
+            ),
+          ),
+          verticalHeight16,
+          // Input Number & Amount
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              KeyboardInputField(
+                controller: _kbCubit.digitTxtCtrl,
+                fn: _kbCubit.digitFn,
+                width: _width * 0.45 + 8,
+                hintText: "ဂဏန်း",
+                errorCode: -11,
               ),
-            ),
-            verticalHeight16,
-            // Input Number & Amount
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                KeyboardInputField(
-                  controller: _kbCubit.digitTxtCtrl,
-                  fn: _kbCubit.digitFn,
-                  width: _width * 0.45 + 8,
-                  hintText: "ဂဏန်း",
-                  errorCode: -11,
-                ),
-                horizontalWidth8,
-                KeyboardInputField(
-                  controller: _kbCubit.amountTxtCtrl,
-                  fn: _kbCubit.amountFn,
-                  width: _width * 0.45 + 8,
-                  hintText: "ပမာဏ",
-                  errorCode: -22,
-                ),
-              ],
-            ),
-            verticalHeight12,
+              horizontalWidth8,
+              KeyboardInputField(
+                controller: _kbCubit.amountTxtCtrl,
+                fn: _kbCubit.amountFn,
+                width: _width * 0.45 + 8,
+                hintText: "ပမာဏ",
+                errorCode: -22,
+              ),
+            ],
+          ),
+          verticalHeight12,
 
-            // KeyCaps
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ActionKeypads(
-                  text1: 'အမြန်',
-                  text2: '7',
-                  text3: '4',
-                  text4: '1',
-                  text5: '0',
-                  onTap1: () {
-                    context.push(
-                      QuickSelectScreen3D(
-                        onQuickSelected: (List<BetModel> quickSelectGroups) {
-                          _betUICubit.insertMultiple3D(quickSelectGroups);
-                        },
-                      ),
-                    );
-                  },
-                  onTap2: () => _kbCubit.setDigit("7"),
-                  onTap3: () => _kbCubit.setDigit("4"),
-                  onTap4: () => _kbCubit.setDigit("1"),
-                  onTap5: () => _kbCubit.setDigit("0"),
-                  isNumber1: false,
-                  hugeFontSize1: true,
-                  textIsMM1: true,
-                  color1: darkBlue,
-                ),
-                ActionKeypads(
-                  icon1: Bootstrap.asterisk,
-                  text2: '8',
-                  text3: '5',
-                  text4: '2',
-                  text5: '00',
-                  onTap1: () => _kbCubit.setDigit("*"),
-                  onTap2: () => _kbCubit.setDigit("8"),
-                  onTap3: () => _kbCubit.setDigit("5"),
-                  onTap4: () => _kbCubit.setDigit("2"),
-                  onTap5: () => _kbCubit.setDigit("00"),
-                  isNumber1: false,
-                  smallIconSize1: true,
-                ),
-                ActionKeypads(
-                  text1: "ခွေ",
-                  text2: '9',
-                  text3: '6',
-                  text4: '3',
-                  text5: '000',
-                  onTap1: () {
-                    BetKywayDialog.show(
-                      context,
-                      is2D: false,
-                      onPressedKhway: (BetModelGroup group) {
-                        _betUICubit.insert(group);
-
-                        context.pop(rootNavigator: true);
+          // KeyCaps
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ActionKeypads(
+                text1: 'အမြန်',
+                text2: '7',
+                text3: '4',
+                text4: '1',
+                text5: '0',
+                onTap1: () {
+                  context.push(
+                    QuickSelectScreen3D(
+                      onQuickSelected: (List<BetModel> quickSelectGroups) {
+                        _betUICubit.insertMultiple3D(quickSelectGroups);
                       },
-                    );
+                    ),
+                  );
+                },
+                onTap2: () => _kbCubit.setDigit("7"),
+                onTap3: () => _kbCubit.setDigit("4"),
+                onTap4: () => _kbCubit.setDigit("1"),
+                onTap5: () => _kbCubit.setDigit("0"),
+                isNumber1: false,
+                hugeFontSize1: true,
+                textIsMM1: true,
+                color1: darkBlue,
+              ),
+              ActionKeypads(
+                icon1: Bootstrap.asterisk,
+                text2: '8',
+                text3: '5',
+                text4: '2',
+                text5: '00',
+                onTap1: () => _kbCubit.setDigit("*"),
+                onTap2: () => _kbCubit.setDigit("8"),
+                onTap3: () => _kbCubit.setDigit("5"),
+                onTap4: () => _kbCubit.setDigit("2"),
+                onTap5: () => _kbCubit.setDigit("00"),
+                isNumber1: false,
+                smallIconSize1: true,
+              ),
+              ActionKeypads(
+                text1: "ခွေ",
+                text2: '9',
+                text3: '6',
+                text4: '3',
+                text5: '000',
+                onTap1: () {
+                  BetKywayDialog.show(
+                    context,
+                    is2D: false,
+                    onPressedKhway: (BetModelGroup group) {
+                      _betUICubit.insert(group);
+
+                      context.pop(rootNavigator: true);
+                    },
+                  );
+                },
+                onTap2: () => _kbCubit.setDigit("9"),
+                onTap3: () => _kbCubit.setDigit("6"),
+                onTap4: () => _kbCubit.setDigit("3"),
+                onTap5: () => _kbCubit.setDigit("000"),
+                isNumber1: false,
+                textIsMM1: true,
+                color1: darkBlue,
+              ),
+              ControlKeypads(
+                iconDel: Bootstrap.backspace,
+                textR: "R",
+                textSlash: "/",
+                textEnter: "ENTER",
+                onPressedDel: () => _kbCubit.onPressedDel(),
+                onPressedR: () => _kbCubit.onPressedR(),
+                onPressedSlash: () => _kbCubit.onPressedSlash(),
+                onPressedEnter: () => _kbCubit.onPressedEnter(
+                  enterCallback: (BetModelGroup group) {
+                    _betUICubit.insert(group);
                   },
-                  onTap2: () => _kbCubit.setDigit("9"),
-                  onTap3: () => _kbCubit.setDigit("6"),
-                  onTap4: () => _kbCubit.setDigit("3"),
-                  onTap5: () => _kbCubit.setDigit("000"),
-                  isNumber1: false,
-                  textIsMM1: true,
-                  color1: darkBlue,
                 ),
-                ControlKeypads(
-                  iconDel: Bootstrap.backspace,
-                  textR: "R",
-                  textSlash: "/",
-                  textEnter: "ENTER",
-                  onPressedDel: () => _kbCubit.onPressedDel(),
-                  onPressedR: () => _kbCubit.onPressedR(),
-                  onPressedSlash: () => _kbCubit.onPressedSlash(),
-                  onPressedEnter: () => _kbCubit.onPressedEnter(
-                    enterCallback: (BetModelGroup group) {
+              ),
+            ],
+          ),
+          verticalHeight16,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Keypad(
+                text: "ထိုးမည်",
+                width: _width * 0.7 + 8,
+                onTap: () {
+                  _kbCubit.onPressedBet(
+                    enterCallback: (group) {
                       _betUICubit.insert(group);
                     },
-                  ),
-                ),
-              ],
-            ),
-            verticalHeight16,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Keypad(
-                  text: "ထိုးမည်",
-                  width: _width * 0.7 + 8,
-                  onTap: () {
-                    _kbCubit.onPressedBet(
-                      enterCallback: (group) {
-                        _betUICubit.insert(group);
-                      },
-                      next: () {
-                        if (_betUICubit.betList.isEmpty) {
-                          _kbCubit.onPressedEnter(
-                            enterCallback: (group) {
-                              _betUICubit.insert(group);
-                            },
-                          );
-                        } else {
-                          // close current menuBottonSheet
-                          context.pop(rootNavigator: true);
-                          context.push(const BetGameScreen(is2D: false));
-                        }
-                      },
-                    );
-                  },
-                ),
-                Keypad(
-                  icon: Bootstrap.keyboard,
-                  onTap: () {
-                    context.pop(rootNavigator: true);
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
+                    next: () {
+                      if (_betUICubit.betList.isEmpty) {
+                        _kbCubit.onPressedEnter(
+                          enterCallback: (group) {
+                            _betUICubit.insert(group);
+                          },
+                        );
+                      } else {
+                        // close current menuBottonSheet
+                        context.pop(rootNavigator: true);
+                        context.push(const BetGameScreen(is2D: false));
+                      }
+                    },
+                  );
+                },
+              ),
+              Keypad(
+                icon: Bootstrap.keyboard,
+                onTap: () {
+                  context.pop(rootNavigator: true);
+                },
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

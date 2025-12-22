@@ -13,7 +13,7 @@ class LabeledCheckbox extends StatelessWidget {
   final Function onChanged;
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return Clickable(
       onTap: () {
         onChanged(!value);
       },

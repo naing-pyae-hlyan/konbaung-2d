@@ -27,6 +27,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
       body: SingleChildScrollView(
         child: Column(
           children: [

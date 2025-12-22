@@ -101,6 +101,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   void _onItemTap(int index) {
+    if (index == _selectedIndex) return;
     setState(() {
       _selectedIndex = index;
     });
@@ -120,8 +121,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         iconTheme: const IconThemeData(color: Colors.white, size: 24),
       ),
       child: Scaffold(
+        backgroundColor: scaffoldBackgroundColor,
         appBar: MyAppBar(
           title: appName,
+          elevation: 0,
           actions: [
             if (_selectedIndex != 2) const ProfileRefreshButton(),
             IconButton(
@@ -132,39 +135,87 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             ),
           ],
         ),
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-          child: _tabs()[_selectedIndex],
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          // backgroundColor: backgroundColor,
-          type: BottomNavigationBarType.fixed,
-          currentIndex: _selectedIndex,
-          onTap: _onItemTap,
-          selectedItemColor: primaryColor,
-          items: [
-            BottomNavigationBarItem(
-              icon: const Icon(Bootstrap.house, size: 20),
-              activeIcon: Icon(Bootstrap.house_fill, color: primaryColor),
-              label: 'ပင်မ',
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Bootstrap.wallet, size: 20),
-              activeIcon: Icon(Bootstrap.wallet, color: primaryColor),
-              label: 'ပိုက်ဆံအိပ်',
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Bootstrap.file_earmark_text, size: 20),
-              activeIcon: Icon(
-                Bootstrap.file_earmark_text_fill,
-                color: primaryColor,
+        body: _tabs()[_selectedIndex],
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(62),
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 1),
+            ],
+          ),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.only(top: 8, bottom: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildNavItem(
+                index: 0,
+                icon: Bootstrap.house,
+                activeIcon: Bootstrap.house_fill,
+                label: "ပင်မ",
               ),
-              label: 'စာရင်းချုပ်',
+              _buildNavItem(
+                index: 1,
+                icon: IonIcons.wallet,
+                activeIcon: IonIcons.wallet,
+                label: "ပိုက်ဆံအိပ်",
+              ),
+              _buildNavItem(
+                index: 2,
+                icon: Bootstrap.file_earmark_text,
+                activeIcon: Bootstrap.file_earmark_text_fill,
+                label: "စာရင်းချုပ်",
+              ),
+              _buildNavItem(
+                index: 3,
+                icon: Bootstrap.gear,
+                activeIcon: Bootstrap.gear_fill,
+                label: "ကျွန်ုပ်",
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Navigation Item တစ်ခုချင်းစီကို တည်ဆောက်တဲ့ Function
+  Widget _buildNavItem({
+    required int index,
+    required IconData icon,
+    required IconData activeIcon,
+    required String label,
+  }) {
+    bool isSelected = _selectedIndex == index;
+    return InkWell(
+      onTap: () => _onItemTap(index),
+      borderRadius: BorderRadius.circular(defaultRadius),
+      child: Container(
+        width: 80,
+        color: Colors.transparent, // နှိပ်ရလွယ်အောင်
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              decoration: isSelected
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(32),
+                      color: primaryColor.withValues(alpha: 0.15),
+                    )
+                  : null,
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 24),
+              child: Icon(
+                isSelected ? activeIcon : icon,
+                color: isSelected ? primaryColor : Colors.grey,
+              ),
             ),
-            BottomNavigationBarItem(
-              icon: const Icon(Bootstrap.gear, size: 20),
-              activeIcon: Icon(Bootstrap.gear_fill, color: primaryColor),
-              label: 'ကျွန်ုပ်',
+            verticalHeight4,
+            normalText(
+              label,
+              textColor: isSelected ? primaryColor : Colors.grey,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w300,
             ),
           ],
         ),

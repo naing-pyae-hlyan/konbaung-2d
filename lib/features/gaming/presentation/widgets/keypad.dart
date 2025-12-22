@@ -51,10 +51,10 @@ class Keypad extends StatelessWidget {
             ? headerText(
                 text,
                 fontSize: hugeFontSize
-                    ? (textIsBurmese ? 18 : 22)
+                    ? (textIsBurmese ? 16 : 22)
                     : (isNumber ? 22 : 18),
                 textColor: isNumber ? primaryColor : Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w500,
               )
             : Icon(icon, color: Colors.white, size: smallIconSize ? 10 : 28),
       ),

@@ -43,6 +43,7 @@ Text normalText(
       shadows: shadows,
       fontFamily: fontFamily,
       decoration: decoration,
+      height: 1.5,
     ),
     textAlign: textAlign ?? TextAlign.left,
     maxLines: maxLine,
