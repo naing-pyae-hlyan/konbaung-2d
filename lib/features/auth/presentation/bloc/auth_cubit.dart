@@ -244,14 +244,15 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  Future<void> profile() async {
-    emit(ProfileDataLoading());
+  Future<void> profile({bool showToast = false}) async {
+    emit(ProfileDataLoading(showToast: showToast));
     await tryCatchApiCall(
       trY: () async {
         final response = await authRepository.profile();
         if (response.code != 200) {
           emit(
             ProfileDataFail(
+              showToast: showToast,
               err: ErrorResp(code: response.code, message: response.message),
             ),
           );
@@ -260,10 +261,10 @@ class AuthCubit extends Cubit<AuthState> {
 
         // Store profileData on memory
         profileData = response.data;
-        emit(ProfileDataSuccess());
+        emit(ProfileDataSuccess(showToast: showToast));
       },
       catcH: (e) {
-        emit(ProfileDataFail(err: e));
+        emit(ProfileDataFail(err: e, showToast: showToast));
       },
     );
   }

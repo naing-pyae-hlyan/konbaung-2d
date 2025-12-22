@@ -54,9 +54,18 @@ class BetUICubit extends Cubit<BetUIState> {
     }
   }
 
-  void insertMultiple(List<BetModelGroup> groups) {
+  void insertMultiple2D(List<BetModelGroup> groups) {
     for (final group in groups) {
       insert(group, notify: false);
+    }
+    emit(BetUiItemAdded());
+  }
+
+  void insertMultiple3D(List<BetModel> bets) {
+    for (final bet in bets) {
+      insert(
+        BetModelGroup(name: bet.bet, gAmount: "${bet.amount}", betList: [bet]),
+      );
     }
     emit(BetUiItemAdded());
   }

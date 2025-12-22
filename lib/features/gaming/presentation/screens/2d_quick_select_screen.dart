@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_quick_select_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_quick_select_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/2d_quick_select_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/2d_3d_quick_select_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
@@ -9,33 +9,33 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
 import '../../../../core_exp.dart';
 
-class QuickSelectScreen extends StatelessWidget {
-  final Function(List<BetModelGroup>) onSelectedLotaya;
-  const QuickSelectScreen({super.key, required this.onSelectedLotaya});
+class QuickSelectScreen2D extends StatelessWidget {
+  final Function(List<BetModelGroup>) onQuickSelected;
+  const QuickSelectScreen2D({super.key, required this.onQuickSelected});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<BetQuickSelectCubit>(
-          create: (context) => BetQuickSelectCubit()..startInit(),
+        BlocProvider<QuickSelectCubit2D>(
+          create: (context) => QuickSelectCubit2D()..startInit(),
         ),
       ],
-      child: _LotayaScreen2D(onSelectedLotaya: onSelectedLotaya, key: key),
+      child: _QuickSelectScreen2D(onQuickSelected: onQuickSelected, key: key),
     );
   }
 }
 
-class _LotayaScreen2D extends StatefulWidget {
-  final Function(List<BetModelGroup>) onSelectedLotaya;
-  const _LotayaScreen2D({super.key, required this.onSelectedLotaya});
+class _QuickSelectScreen2D extends StatefulWidget {
+  final Function(List<BetModelGroup>) onQuickSelected;
+  const _QuickSelectScreen2D({super.key, required this.onQuickSelected});
 
   @override
-  State<_LotayaScreen2D> createState() => _LotayaScreen2DState();
+  State<_QuickSelectScreen2D> createState() => _QuickSelectScreen2DState();
 }
 
-class _LotayaScreen2DState extends State<_LotayaScreen2D> {
-  late BetQuickSelectCubit _lotayaCubit;
+class _QuickSelectScreen2DState extends State<_QuickSelectScreen2D> {
+  late QuickSelectCubit2D _quickSelectCubit;
   late KeyboardCubit _errorCubit;
   final controller = TextEditingController();
   final fn = FocusNode();
@@ -44,7 +44,7 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
   Future<void> _onPressedBet() async {
     // reset all error message
     _errorCubit.resetErrorMessage();
-    if (!_lotayaCubit.selectedLotayaBetsHasData) {
+    if (!_quickSelectCubit.selectedLotayaBetsHasData) {
       _setInputError(error: "ထိုးမည့်ဂဏန်းရွေးပါ");
       return;
     }
@@ -57,10 +57,10 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
       return;
     }
 
-    _lotayaCubit.quickBets(
+    _quickSelectCubit.quickBets(
       amount,
       onCompleted: (List<BetModelGroup> groups) {
-        widget.onSelectedLotaya(groups);
+        widget.onQuickSelected(groups);
         context.pop(rootNavigator: true);
       },
     );
@@ -83,7 +83,7 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
   void initState() {
     super.initState();
     _errorCubit = context.read<KeyboardCubit>();
-    _lotayaCubit = context.read<BetQuickSelectCubit>();
+    _quickSelectCubit = context.read<QuickSelectCubit2D>();
     doAfterBuild(() {
       _errorCubit.resetErrorMessage();
     });
@@ -96,7 +96,7 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
       appBar: const MyBalanceAppBar(),
       body: Column(
         children: [
-          BlocBuilder<BetQuickSelectCubit, QuickSelectState>(
+          BlocBuilder<QuickSelectCubit2D, QuickSelectState>(
             builder: (context, state) {
               return Expanded(
                 child: SingleChildScrollView(
@@ -105,11 +105,11 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
                     children: [
                       headerText("အထူး"),
                       _builderLotayaGroup(
-                        lotayaBets: _lotayaCubit.specialQuickBets,
+                        lotayaBets: _quickSelectCubit.specialQuickBets,
                         onTap: (index) {
-                          _lotayaCubit.setSelectedBet(
+                          _quickSelectCubit.setSelectedBet(
                             index,
-                            BetLotayaEnum.SPECIAL,
+                            QuickSelectEnum2D.SPECIAL,
                           );
                         },
                       ),
@@ -117,11 +117,11 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
                       verticalHeight4,
                       headerText("ပါတ်သီး"),
                       _builderLotayaGroup(
-                        lotayaBets: _lotayaCubit.roundQuickBets,
+                        lotayaBets: _quickSelectCubit.roundQuickBets,
                         onTap: (index) {
-                          _lotayaCubit.setSelectedBet(
+                          _quickSelectCubit.setSelectedBet(
                             index,
-                            BetLotayaEnum.ROUND,
+                            QuickSelectEnum2D.ROUND,
                           );
                         },
                       ),
@@ -129,11 +129,11 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
                       verticalHeight4,
                       headerText("ထိပ်"),
                       _builderLotayaGroup(
-                        lotayaBets: _lotayaCubit.htateQuickBets,
+                        lotayaBets: _quickSelectCubit.htateQuickBets,
                         onTap: (index) {
-                          _lotayaCubit.setSelectedBet(
+                          _quickSelectCubit.setSelectedBet(
                             index,
-                            BetLotayaEnum.HTATE,
+                            QuickSelectEnum2D.HTATE,
                           );
                         },
                       ),
@@ -141,11 +141,11 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
                       verticalHeight4,
                       headerText("နောက်"),
                       _builderLotayaGroup(
-                        lotayaBets: _lotayaCubit.noughtQuickBets,
+                        lotayaBets: _quickSelectCubit.noughtQuickBets,
                         onTap: (index) {
-                          _lotayaCubit.setSelectedBet(
+                          _quickSelectCubit.setSelectedBet(
                             index,
-                            BetLotayaEnum.NOUGHT,
+                            QuickSelectEnum2D.NOUGHT,
                           );
                         },
                       ),
@@ -153,11 +153,11 @@ class _LotayaScreen2DState extends State<_LotayaScreen2D> {
                       verticalHeight4,
                       headerText("ဘရိတ်"),
                       _builderLotayaGroup(
-                        lotayaBets: _lotayaCubit.breakQuickBets,
+                        lotayaBets: _quickSelectCubit.breakQuickBets,
                         onTap: (index) {
-                          _lotayaCubit.setSelectedBet(
+                          _quickSelectCubit.setSelectedBet(
                             index,
-                            BetLotayaEnum.BREAK,
+                            QuickSelectEnum2D.BREAK,
                           );
                         },
                       ),

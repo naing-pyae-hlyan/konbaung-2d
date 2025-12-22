@@ -90,13 +90,18 @@ class ForgotFail extends ForgotState {
 
 // 4. Profile Data
 abstract class ProfileDataState extends AuthState {
-  ProfileDataState({super.err});
+  final bool showToast;
+  ProfileDataState({super.err, this.showToast = false});
 }
 
-class ProfileDataLoading extends ProfileDataState {}
+class ProfileDataLoading extends ProfileDataState {
+  ProfileDataLoading({super.showToast});
+}
 
-class ProfileDataSuccess extends ProfileDataState {}
+class ProfileDataSuccess extends ProfileDataState {
+  ProfileDataSuccess({super.showToast});
+}
 
 class ProfileDataFail extends ProfileDataState {
-  ProfileDataFail({required super.err});
+  ProfileDataFail({required super.err, super.showToast});
 }

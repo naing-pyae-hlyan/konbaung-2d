@@ -2,14 +2,14 @@ import 'package:shwebo2d_v2/core/constants/game_break_digits_const.dart';
 import 'package:shwebo2d_v2/core/constants/game_round_digits_const.dart';
 import 'package:shwebo2d_v2/core/constants/game_special_digits_const.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_quick_select_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/2d_3d_quick_select_state.dart';
 
 import '../../../../core_exp.dart';
 
-enum BetLotayaEnum { SPECIAL, ROUND, HTATE, NOUGHT, BREAK }
+enum QuickSelectEnum2D { SPECIAL, ROUND, HTATE, NOUGHT, BREAK }
 
-class BetQuickSelectCubit extends Cubit<QuickSelectState> {
-  BetQuickSelectCubit() : super(QuickSelectInitial());
+class QuickSelectCubit2D extends Cubit<QuickSelectState> {
+  QuickSelectCubit2D() : super(QuickSelectInitial());
 
   // နောက်ဆုံးရွေးပြီးချိန် ထိုးရန်
   final List<BetModelGroup> _selectedQuickBets = [];
@@ -32,49 +32,6 @@ class BetQuickSelectCubit extends Cubit<QuickSelectState> {
       GameRoundDigits.allRoundNumbers;
   final List<Map<String, List<String>>> _breakList =
       GameBreakDigits.allBreakNumbers;
-
-  void quickBets(
-    String amount, {
-    required Function(List<BetModelGroup>) onCompleted,
-  }) {
-    _selectedQuickBets.clear();
-    if (_lotayaIsEmpty()) return;
-
-    final allLists = [
-      specialQuickBets,
-      roundQuickBets,
-      htateQuickBets,
-      noughtQuickBets,
-      breakQuickBets,
-    ];
-
-    for (var quick in allLists) {
-      for (var bet in quick) {
-        _addBetModel(bet, amount);
-      }
-    }
-
-    onCompleted(_selectedQuickBets);
-  }
-
-  void _addBetModel(BetModelGroup group, String amount) {
-    if (group.isSelected == true) {
-      group.gAmount = amount;
-      _selectedQuickBets.add(BetModelGroup.clone(group));
-      for (BetModel bet in group.betList ?? []) {
-        bet.isSelected = true;
-        bet.amount = parseInt(amount);
-      }
-    }
-  }
-
-  bool _lotayaIsEmpty() {
-    return specialQuickBets.isEmpty &&
-        roundQuickBets.isEmpty &&
-        htateQuickBets.isEmpty &&
-        noughtQuickBets.isEmpty &&
-        breakQuickBets.isEmpty;
-  }
 
   void startInit() {
     _selectedQuickBets.clear();
@@ -193,10 +150,10 @@ class BetQuickSelectCubit extends Cubit<QuickSelectState> {
 
   // UI - Level
 
-  void setSelectedBet(int index, BetLotayaEnum lotaya) {
+  void setSelectedBet(int index, QuickSelectEnum2D lotaya) {
     bool notify = true;
     switch (lotaya) {
-      case BetLotayaEnum.SPECIAL:
+      case QuickSelectEnum2D.SPECIAL:
         if (index >= specialQuickBets.length) {
           notify = false;
           return;
@@ -204,28 +161,28 @@ class BetQuickSelectCubit extends Cubit<QuickSelectState> {
         specialQuickBets[index].isSelected =
             !specialQuickBets[index].isSelected!;
         break;
-      case BetLotayaEnum.ROUND:
+      case QuickSelectEnum2D.ROUND:
         if (index >= roundQuickBets.length) {
           notify = false;
           return;
         }
         roundQuickBets[index].isSelected = !roundQuickBets[index].isSelected!;
         break;
-      case BetLotayaEnum.HTATE:
+      case QuickSelectEnum2D.HTATE:
         if (index >= htateQuickBets.length) {
           notify = false;
           return;
         }
         htateQuickBets[index].isSelected = !htateQuickBets[index].isSelected!;
         break;
-      case BetLotayaEnum.NOUGHT:
+      case QuickSelectEnum2D.NOUGHT:
         if (index >= noughtQuickBets.length) {
           notify = false;
           return;
         }
         noughtQuickBets[index].isSelected = !noughtQuickBets[index].isSelected!;
         break;
-      case BetLotayaEnum.BREAK:
+      case QuickSelectEnum2D.BREAK:
         if (index >= breakQuickBets.length) {
           notify = false;
           return;
@@ -248,5 +205,48 @@ class BetQuickSelectCubit extends Cubit<QuickSelectState> {
     return allLists.any(
       (list) => list.any((group) => group.isSelected == true),
     );
+  }
+
+  void quickBets(
+    String amount, {
+    required Function(List<BetModelGroup>) onCompleted,
+  }) {
+    _selectedQuickBets.clear();
+    if (_lotayaIsEmpty()) return;
+
+    final allLists = [
+      specialQuickBets,
+      roundQuickBets,
+      htateQuickBets,
+      noughtQuickBets,
+      breakQuickBets,
+    ];
+
+    for (var quick in allLists) {
+      for (var bet in quick) {
+        _addBetModel(bet, amount);
+      }
+    }
+
+    onCompleted(_selectedQuickBets);
+  }
+
+  void _addBetModel(BetModelGroup group, String amount) {
+    if (group.isSelected == true) {
+      group.gAmount = amount;
+      _selectedQuickBets.add(BetModelGroup.clone(group));
+      for (BetModel bet in group.betList ?? []) {
+        bet.isSelected = true;
+        bet.amount = parseInt(amount);
+      }
+    }
+  }
+
+  bool _lotayaIsEmpty() {
+    return specialQuickBets.isEmpty &&
+        roundQuickBets.isEmpty &&
+        htateQuickBets.isEmpty &&
+        noughtQuickBets.isEmpty &&
+        breakQuickBets.isEmpty;
   }
 }

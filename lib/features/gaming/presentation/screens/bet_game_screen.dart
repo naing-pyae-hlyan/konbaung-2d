@@ -1,7 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
@@ -9,14 +9,15 @@ import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 import '../widgets/bet_total_item.dart';
 
-class BetScreen2D extends StatefulWidget {
-  const BetScreen2D({super.key});
+class BetGameScreen extends StatefulWidget {
+  final bool is2D;
+  const BetGameScreen({super.key, required this.is2D});
 
   @override
-  State<BetScreen2D> createState() => _BetScreen2DState();
+  State<BetGameScreen> createState() => _BetGameScreenState();
 }
 
-class _BetScreen2DState extends State<BetScreen2D> {
+class _BetGameScreenState extends State<BetGameScreen> {
   late BetUICubit _betUICubit;
   late AuthCubit _authCubit;
   late BetCubit _betCubit;
@@ -25,34 +26,42 @@ class _BetScreen2DState extends State<BetScreen2D> {
   final ValueNotifier<bool> _showNoteField = ValueNotifier(false);
 
   Future<void> _doBet(int totalAmount) async {
-    await _betCubit.place2DBet(
-      totalAmount: totalAmount,
-      list2D: _betUICubit.allBets,
-      note: _showNoteField.value ? _noteTxtCtrl.text : "",
-      isMorning: UiUxUtils.checkIfIsMorning(),
-    );
+    if (widget.is2D) {
+      await _betCubit.place2DBet(
+        totalAmount: totalAmount,
+        list2D: _betUICubit.allBets,
+        note: _showNoteField.value ? _noteTxtCtrl.text : "",
+        isMorning: UiUxUtils.checkIfIsMorning(),
+      );
+    } else {
+      await _betCubit.place3DBet(
+        totalAmount: totalAmount,
+        list3D: _betUICubit.allBets,
+        note: _showNoteField.value ? _noteTxtCtrl.text : "",
+      );
+    }
   }
 
   void _betCubitListener(BetState state) {
-    if (state is Bet2dLoading) {
+    if (state is BetGameLoading) {
       context.showLoading();
       return;
     }
 
     context.stopLoading();
 
-    if (state is Bet2dBetSuccess) {
-      _onBet2dIsSuccess(state);
+    if (state is BetGameBetSuccess) {
+      _onBetGameIsSuccess(state);
       return;
     }
 
-    if (state is Bet2dFail) {
+    if (state is BetGameFail) {
       MyAlertDialog.showErrorDialog(context, err: state.err);
       return;
     }
   }
 
-  void _onBet2dIsSuccess(Bet2dBetSuccess state) {
+  void _onBetGameIsSuccess(BetGameBetSuccess state) {
     String formatted = state.resp.unavailableNumbers ?? "";
     formatted
         .replaceAll("{", "")

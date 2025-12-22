@@ -47,4 +47,39 @@ class BetRepository {
       rethrow;
     }
   }
+
+  // 1. Place 2D Bet API
+  Future<BetSuccessResp> place3DBet({
+    required int totalAmount,
+    required List<BetModel> list3D,
+    required String note,
+  }) async {
+    final Map<String, int> betMap = {};
+    var multiMap = Multimap<String, int>();
+    for (var element in list3D) {
+      multiMap.add(element.bet!, element.amount!);
+    }
+    multiMap.asMap().forEach((key, value) {
+      int sum = 0;
+      for (var element in value) {
+        sum += element;
+      }
+      betMap[key] = sum;
+    });
+
+    final Map<String, dynamic> map = {
+      'bet': betMap,
+      'total_amount': totalAmount,
+      'note': note,
+    };
+    try {
+      final response = await dioClient.post(
+        ApiConstants.bet3D,
+        data: jsonEncode(map),
+      );
+      return BetSuccessResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

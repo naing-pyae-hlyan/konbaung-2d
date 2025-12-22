@@ -2,7 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/bet_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_copy_paste_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kyway.dart';
@@ -152,10 +152,10 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   text5: '0',
                   onTap1: () {
                     context.push(
-                      QuickSelectScreen(
-                        onSelectedLotaya:
+                      QuickSelectScreen2D(
+                        onQuickSelected:
                             (List<BetModelGroup> quickSelectGroups) {
-                              _betUICubit.insertMultiple(quickSelectGroups);
+                              _betUICubit.insertMultiple2D(quickSelectGroups);
                             },
                       ),
                     );
@@ -236,7 +236,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                         } else {
                           // close current menuBottonSheet
                           context.pop(rootNavigator: true);
-                          context.push(const BetScreen2D());
+                          context.push(const BetGameScreen(is2D: true));
                         }
                       },
                     );

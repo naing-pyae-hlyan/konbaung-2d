@@ -23,22 +23,29 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
+      listenWhen: (previous, current) => current is ProfileDataState,
+      buildWhen: (previous, current) => current is ProfileDataState,
       listener: (context, state) {
-        if (state is ProfileDataLoading) {
-          _rotationController.forward();
-          return;
-        }
-        if (state is ProfileDataSuccess) {
-          _rotationController.stop();
-          _rotationController.reset();
-          ToastServices.show("Success");
-          return;
-        }
-        if (state is ProfileDataFail) {
-          _rotationController.stop();
-          _rotationController.reset();
-          ToastServices.show(state.err?.message ?? "Failed");
-          return;
+        if (state is ProfileDataState) {
+          final showToast = state.showToast;
+          if (state is ProfileDataLoading) {
+            _rotationController.forward();
+            return;
+          }
+          if (state is ProfileDataSuccess) {
+            _rotationController.stop();
+            _rotationController.reset();
+            if (showToast) ToastServices.show("Success");
+            return;
+          }
+          if (state is ProfileDataFail) {
+            _rotationController.stop();
+            _rotationController.reset();
+            if (showToast) {
+              ToastServices.show(state.err?.message ?? "Failed");
+            }
+            return;
+          }
         }
       },
       builder: (context, state) {
@@ -47,8 +54,8 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
             turns: _rotationController,
             child: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
           ),
-          onPressed: () async {
-            await context.read<AuthCubit>().profile();
+          onPressed: () {
+            context.read<AuthCubit>().profile(showToast: true);
           },
         );
       },

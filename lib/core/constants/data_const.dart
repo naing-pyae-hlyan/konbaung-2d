@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/limitted_numbers_model.dart';
 
 const String dia = '💎';
@@ -6,7 +7,7 @@ const String appName = 'Shwebo2D';
 const int atLeaseBetAmt = 50;
 const String atLeaseBetAmtBurmese = "၅၀ကျပ်";
 const List<int> threeDNumbersList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const List<String> threeDddNumberList = [
+const List<String> aPuuNumberList3D = [
   '111',
   '222',
   '333',
@@ -16,18 +17,18 @@ const List<String> threeDddNumberList = [
   '777',
   '888',
   '999',
-  '000\n',
+  '000',
 ];
-const List<String> threeDHundredList = [
-  '100\n',
-  '200\n',
-  '300\n',
-  '400\n',
-  '500\n',
-  '600\n',
-  '700\n',
-  '800\n',
-  '900\n',
+const List<String> hundredList3D = [
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
 ];
 
 // final List<KeyVal<String, int>> topupAmountList = [
@@ -45,11 +46,11 @@ const List<String> threeDHundredList = [
 //   KeyVal(key: '200000\n', value: 250000),
 // ];
 
-// ProfileData tempProfile = ProfileData(
-//   name: 'အကောင့်ဝင်မည်',
-//   phone: '***********',
-//   gem: '0',
-// );
+ProfileData tempProfile = ProfileData(
+  name: 'အကောင့်ဝင်မည်',
+  phone: '***********',
+  gem: '0',
+);
 
 // TwoDLiveData tempLiveResp = TwoDLiveData(
 //   last3D: '---',
@@ -76,32 +77,7 @@ const List<String> threeDHundredList = [
 //   thu: default2DWeeklyMorningEvening,
 //   fri: default2DWeeklyMorningEvening,
 // );
-
-const List<String> allMmNumbers = [
-  '၀',
-  '၁',
-  '၂',
-  '၃',
-  '၄',
-  '၅',
-  '၆',
-  '၇',
-  '၈',
-  '၉',
-];
-
-const List<String> all0to9Numbers = [
-  '0',
-  '1',
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9',
-];
+ 
 
 final LimittedNumbersData tempLimittedNumbersData = LimittedNumbersData(
   title: 'ပြည့်ကဏန်းစာရင်း',

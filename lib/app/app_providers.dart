@@ -2,7 +2,7 @@ import "package:shwebo2d_v2/core_exp.dart";
 import 'package:provider/single_child_widget.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/bet_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';

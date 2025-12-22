@@ -27,7 +27,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
     AiModel2D aiResult = Ai2D.calculate(txtController.text);
     switch (aiResult.aiEnum) {
       case AiEnum.success:
-        _betUICubit.insertMultiple(aiResult.betList);
+        _betUICubit.insertMultiple2D(aiResult.betList);
         // closed current screen
         context.pop();
         break;

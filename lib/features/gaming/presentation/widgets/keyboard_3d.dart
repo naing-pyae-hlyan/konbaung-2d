@@ -2,8 +2,8 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_bet_screen.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_quick_select_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_quick_select_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/bet_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kyway.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
@@ -17,8 +17,7 @@ void showKeyboard3D(BuildContext context) {
     enableDrag: false,
     backgroundColor: Colors.white,
 
-    builder: (ctx) {
-      // BlocProvider will close the cubit automatically when the sheet is dismissed.
+    builder: (ctx) { 
       return Wrap(children: [const Keyboard3D()]);
     },
   );
@@ -41,7 +40,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
     super.initState();
     _kbCubit = context.read<KeyboardCubit>();
     _betUICubit = context.read<BetUICubit>();
-    _kbCubit.start(is2D: true);
+    _kbCubit.start(is2D: false);
   }
 
   @override
@@ -114,11 +113,10 @@ class _Keyboard3DState extends State<Keyboard3D> {
                   text5: '0',
                   onTap1: () {
                     context.push(
-                      QuickSelectScreen(
-                        onSelectedLotaya:
-                            (List<BetModelGroup> quickSelectGroups) {
-                              _betUICubit.insertMultiple(quickSelectGroups);
-                            },
+                      QuickSelectScreen3D(
+                        onQuickSelected: (List<BetModel> quickSelectGroups) {
+                          _betUICubit.insertMultiple3D(quickSelectGroups);
+                        },
                       ),
                     );
                   },
@@ -208,7 +206,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
                         } else {
                           // close current menuBottonSheet
                           context.pop(rootNavigator: true);
-                          context.push(const BetScreen2D());
+                          context.push(const BetGameScreen(is2D: false));
                         }
                       },
                     );
