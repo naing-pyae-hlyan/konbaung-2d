@@ -43,7 +43,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
     super.initState();
     _kbCubit = context.read<KeyboardCubit>();
     _betUICubit = context.read<BetUICubit>();
-    _kbCubit.start(KeyboardCubitEnum.TWO);
+    _kbCubit.start(is2D: true);
   }
 
   @override
@@ -116,7 +116,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
                   onTap: () {
                     BetKywayDialog.show(
                       context,
-                      kbEnum: KeyboardCubitEnum.TWO,
+                      is2D: true,
                       onPressedKhway: (BetModelGroup group) {
                         _betUICubit.insert(group);
 

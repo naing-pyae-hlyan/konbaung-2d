@@ -4,4 +4,5 @@ analyzer:
     constant_identifier_names: ignore
     file_names: ignore
     non_constant_identifier_names: ignore
+    unnecessary_string_escapes: ignore
     unused_element: ignore

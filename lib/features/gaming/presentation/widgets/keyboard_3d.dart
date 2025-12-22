@@ -41,7 +41,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
     super.initState();
     _kbCubit = context.read<KeyboardCubit>();
     _betUICubit = context.read<BetUICubit>();
-    _kbCubit.start(KeyboardCubitEnum.THREE);
+    _kbCubit.start(is2D: true);
   }
 
   @override
@@ -152,10 +152,9 @@ class _Keyboard3DState extends State<Keyboard3D> {
                   text4: '3',
                   text5: '000',
                   onTap1: () {
-                    // TODO KhwayDialog
                     BetKywayDialog.show(
                       context,
-                      kbEnum: KeyboardCubitEnum.THREE,
+                      is2D: false,
                       onPressedKhway: (BetModelGroup group) {
                         _betUICubit.insert(group);
 

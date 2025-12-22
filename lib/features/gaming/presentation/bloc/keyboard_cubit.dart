@@ -7,8 +7,6 @@ const MAX_BET_CHAR_LENGTH_2D_L3 = 3;
 const MIN_BET_CHAR_LENGTH_3D_L3 = 3;
 const MAX_BET_CHAR_LENGTH_3D_L4 = 4;
 
-enum KeyboardCubitEnum { TWO, THREE }
-
 /// Keyboard input handler Cubit.
 ///
 /// Responsibilities:
@@ -27,7 +25,7 @@ class KeyboardCubit extends Cubit<KeyboardState> {
   // Track last emitted state to avoid redundant emits which cause rebuilds.
   Type? _lastStateType;
   int? _lastFailCode;
-  KeyboardCubitEnum _kbEnum = KeyboardCubitEnum.TWO;
+  bool _is2D = true;
 
   TextEditingController digitTxtCtrl = TextEditingController();
   TextEditingController amountTxtCtrl = TextEditingController();
@@ -75,8 +73,8 @@ class KeyboardCubit extends Cubit<KeyboardState> {
   }
 
   // 0. Start Init
-  void start(KeyboardCubitEnum cubitEnum) {
-    _kbEnum = cubitEnum;
+  void start({required bool is2D}) {
+    _is2D = is2D;
     digitTxtCtrl = TextEditingController();
     amountTxtCtrl = TextEditingController();
     digitFn = FocusNode();
@@ -84,19 +82,16 @@ class KeyboardCubit extends Cubit<KeyboardState> {
     digitTxtCtrl.clear();
     amountTxtCtrl.clear();
     digitFn.requestFocus();
-    switch (_kbEnum) {
-      case KeyboardCubitEnum.TWO:
-        _minBetCharLength = MIN_BET_CHAR_LENGTH_2D_L2;
-        _maxBetCharLength = MAX_BET_CHAR_LENGTH_2D_L3;
-        _errCodeForDigits = -1;
-        _errCodeForAmount = -2;
-        break;
-      case KeyboardCubitEnum.THREE:
-        _minBetCharLength = MIN_BET_CHAR_LENGTH_3D_L3;
-        _maxBetCharLength = MAX_BET_CHAR_LENGTH_3D_L4;
-        _errCodeForDigits = -11;
-        _errCodeForAmount = -22;
-        break;
+    if (_is2D) {
+      _minBetCharLength = MIN_BET_CHAR_LENGTH_2D_L2;
+      _maxBetCharLength = MAX_BET_CHAR_LENGTH_2D_L3;
+      _errCodeForDigits = -1;
+      _errCodeForAmount = -2;
+    } else {
+      _minBetCharLength = MIN_BET_CHAR_LENGTH_3D_L3;
+      _maxBetCharLength = MAX_BET_CHAR_LENGTH_3D_L4;
+      _errCodeForDigits = -11;
+      _errCodeForAmount = -22;
     }
     _emitIfChanged(KeyboardErrorRestart());
   }
@@ -179,9 +174,8 @@ class KeyboardCubit extends Cubit<KeyboardState> {
     _emitIfChanged(KeyboardErrorRestart());
     digitFn.requestFocus();
     final digit = digitTxtCtrl.text;
-    final is2D = _kbEnum == KeyboardCubitEnum.TWO;
 
-    if (is2D) {
+    if (_is2D) {
       if (digit.length == 2 && !digit.contains('*')) {
         if (digit[0] != digit[1]) digitTxtCtrl.text = '$digit R';
         amountFn.requestFocus();
@@ -272,21 +266,18 @@ class KeyboardCubit extends Cubit<KeyboardState> {
       return;
     }
 
-    switch (_kbEnum) {
-      case KeyboardCubitEnum.TWO:
-        _onPressedEnter2D(
-          enterCallback: enterCallback,
-          digit: digit,
-          amount: amount,
-        );
-        break;
-      case KeyboardCubitEnum.THREE:
-        _onPressedEnter3D(
-          enterCallback: enterCallback,
-          digit: digit,
-          amount: amount,
-        );
-        break;
+    if (_is2D) {
+      _onPressedEnter2D(
+        enterCallback: enterCallback,
+        digit: digit,
+        amount: amount,
+      );
+    } else {
+      _onPressedEnter3D(
+        enterCallback: enterCallback,
+        digit: digit,
+        amount: amount,
+      );
     }
   }
 

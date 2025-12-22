@@ -9,7 +9,7 @@ import '../../../../core_exp.dart';
 class BetKywayDialog {
   static void show(
     BuildContext context, {
-    required KeyboardCubitEnum kbEnum,
+    required bool is2D,
     required Function(BetModelGroup) onPressedKhway,
   }) {
     final khwayTxtCtrl = TextEditingController();
@@ -22,7 +22,7 @@ class BetKywayDialog {
     String desc;
     String err;
     int limit = 2;
-    if (kbEnum == KeyboardCubitEnum.TWO) {
+    if (is2D) {
       desc =
           "အနည်းဆုံး ဂဏန်း ၃လုံးဖြစ်ရပါမည်။\nနံပါတ်တူဂဏန်းတွေလက်မခံပါ။\nဥပမာ (121...., 112....)";
       err = "ခွေမည့်ဂဏန်းထည့်ပါ အနည်းဆုံး ဂဏန်း ၃လုံး";
@@ -68,7 +68,7 @@ class BetKywayDialog {
         // 12,13,14,15,21,23,24,25,31,32,34,35,41,42,43,45,51,52,53,54
         List<BetModel> toBetList = [];
 
-        if (kbEnum == KeyboardCubitEnum.TWO) {
+        if (is2D) {
           // Iterable.characters ကို သုံးရင် String ဖြစ်ဖြစ် List ဖြစ်ဖြစ် ပိုအဆင်ပြေတယ်
           for (final char1 in khway.characters) {
             for (final char2 in khway.characters) {
