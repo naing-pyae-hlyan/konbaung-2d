@@ -1,10 +1,11 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
+import 'dart:async';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 import '../widgets/bet_total_item.dart';
@@ -20,10 +21,11 @@ class BetGameScreen extends StatefulWidget {
 class _BetGameScreenState extends State<BetGameScreen> {
   late BetUICubit _betUICubit;
   late AuthCubit _authCubit;
-  late BetCubit _betCubit;
+  late GameCubit _betCubit;
   double screenWidth = 0;
   final _noteTxtCtrl = TextEditingController();
   final ValueNotifier<bool> _showNoteField = ValueNotifier(false);
+  StreamSubscription<GameState>? _betStreamSub;
 
   Future<void> _doBet(int totalAmount) async {
     if (widget.is2D) {
@@ -42,31 +44,34 @@ class _BetGameScreenState extends State<BetGameScreen> {
     }
   }
 
-  void _betCubitListener(BetState state) {
+  void _betCubitListener(GameState state) {
     if (state is BetGameLoading) {
-      context.showLoading();
+      Loading.show();
       return;
     }
 
-    context.stopLoading();
-
     if (state is BetGameBetSuccess) {
+      Loading.hide();
       _onBetGameIsSuccess(state);
       return;
     }
 
     if (state is BetGameFail) {
-      MyAlertDialog.showErrorDialog(context, err: state.err);
+      Loading.hide();
+      if (mounted) {
+        MyAlertDialog.showErrorDialog(context, err: state.err);
+      }
       return;
     }
   }
 
   void _onBetGameIsSuccess(BetGameBetSuccess state) {
+    if (!mounted) return;
     String formatted = state.resp.unavailableNumbers ?? "";
-    formatted
+    formatted = formatted
         .replaceAll("{", "")
         .replaceAll("}", "")
-        .replaceAll("\'", "")
+        .replaceAll("'", "")
         .replaceAll(":", "=")
         .replaceAll(",", ", ");
     MyAlertDialog.show(
@@ -76,9 +81,8 @@ class _BetGameScreenState extends State<BetGameScreen> {
       description: state.resp.message ?? "",
       subDescription: formatted,
       onTapActionButton: () {
-        context.pushAndRemoveUntil(
-          MainLayoutScreen(refreshProfile: true, isRegistred: true),
-        );
+        if (!mounted) return;
+        context.pushAndRemoveUntil(MainLayoutScreen(refreshProfile: true));
       },
     );
   }
@@ -88,12 +92,18 @@ class _BetGameScreenState extends State<BetGameScreen> {
     super.initState();
     _betUICubit = context.read<BetUICubit>();
     _authCubit = context.read<AuthCubit>();
-    _betCubit = context.read<BetCubit>();
+    _betCubit = context.read<GameCubit>();
     doAfterBuild(() {
-      _betCubit.stream.listen((state) {
-        _betCubitListener(state);
-      });
+      _betStreamSub = _betCubit.stream.listen(_betCubitListener);
     });
+  }
+
+  @override
+  void dispose() {
+    _betStreamSub?.cancel();
+    _noteTxtCtrl.dispose();
+    _showNoteField.dispose();
+    super.dispose();
   }
 
   @override
@@ -183,7 +193,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                 final totalAmt = _betUICubit.totalAmount();
                 final hasEnoughBalance = balance >= totalAmt;
                 final canProceed = _authCubit.can0Bet || hasEnoughBalance;
-          
+
                 return Column(
                   children: [
                     Row(
@@ -198,7 +208,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                           label: "ပြန်ရွေးမည်",
                           width: screenWidth * 0.45,
                         ),
-          
+
                         ActionButton(
                           onPressed: () {
                             if (canProceed) {
@@ -245,7 +255,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
           alignment: Alignment.center,
           textColor: descriptionColor,
         ),
-        _buildItemCell(group.name ?? '-', width: screenWidth * 0.3),
+        _buildItemCell(group.name ?? '-', width: screenWidth * 0.3, flex: 2),
         _buildItemCell(
           group.gAmount.toCurrencyFormat(),
           width: screenWidth * 0.3,
@@ -260,8 +270,10 @@ class _BetGameScreenState extends State<BetGameScreen> {
     required double width,
     Alignment alignment = Alignment.centerLeft,
     Color? textColor,
+    int flex = 1,
   }) {
     return Flexible(
+      flex: flex,
       child: Container(
         width: width,
         alignment: alignment,
