@@ -1,12 +1,12 @@
 import 'package:shwebo2d_v2/features/_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart';
 
-abstract class BetState {}
+abstract class GameState {}
 
-class BetInitial extends BetState {}
+class GameInitial extends GameState {}
 
-// 1. 2D
-abstract class BetGame extends BetState {}
+// 1. 2D, 3D
+abstract class BetGame extends GameState {}
 
 class BetGameLoading extends BetGame {}
 
@@ -21,4 +21,3 @@ class BetGameFail extends BetGame {
   final ErrorResp? err;
   BetGameFail({this.err});
 }
- 

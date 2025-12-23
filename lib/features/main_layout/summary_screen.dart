@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_log_screen.dart';
 
 class MainSummaryScreen extends StatefulWidget {
   const MainSummaryScreen({super.key});
@@ -10,12 +11,6 @@ class MainSummaryScreen extends StatefulWidget {
 class _MainSummaryScreenState extends State<MainSummaryScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-
-  final List<Widget> _tabBarViews = [
-    normalText("2D"),
-    normalText("2D(Weekly)"),
-    normalText("3D"),
-  ];
 
   @override
   void initState() {
@@ -38,7 +33,7 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
                 child: TabBar(
                   controller: _tabController,
                   isScrollable: false,
-                  padding: EdgeInsets.symmetric(vertical: 12),
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   indicatorSize: TabBarIndicatorSize.tab,
                   labelPadding: EdgeInsets.zero,
                   dividerColor: Colors.transparent,
@@ -63,10 +58,13 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
               ),
             ),
             Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                physics: const NeverScrollableScrollPhysics(),
-                children: _tabBarViews,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: TabBarView(
+                  controller: _tabController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: _tabBarViews,
+                ),
               ),
             ),
           ],
@@ -74,4 +72,10 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
       ),
     );
   }
+
+  final List<Widget> _tabBarViews = [
+    const GameLogScreen2D(),
+    const GameLogScreen2D(isWeekly: true),
+    normalText("3D"),
+  ];
 }

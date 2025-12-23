@@ -32,7 +32,7 @@ class MyAlertDialog {
   static void showErrorDialog(
     BuildContext context, {
     required dynamic err,
-    bool needToLogoutOn401 = true,
+    bool needToLogoutOn401 = false, // TODO: set true hen release mode
     Function()? onTapActionButton,
   }) {
     String msg = '';

@@ -1,0 +1,161 @@
+{
+    "code": 200,
+    "message": "အောင်မြင်ပါတယ်ခင်ဗျာ ",
+    "data": {
+        "2025-12-23": {
+            "evening_bet_amount": 300,
+            "evening_commession": 0,
+            "evening_charge": 300,
+            "evening_win": 0,
+            "evening": [
+                {
+                    "bet": [
+                        {
+                            "number": "88",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-23 12:47:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "89",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-23 12:41:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "52",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-23 12:37:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "89",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "98",
+                            "amount": 100,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 150,
+                    "commession": 0,
+                    "total_amount": 150,
+                    "date": "2025-12-23 12:35:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                }
+            ],
+            "morning_bet_amount": 50,
+            "morning_commession": 0,
+            "morning_charge": 50,
+            "morning_win": 0,
+            "morning": [
+                {
+                    "bet": [
+                        {
+                            "number": "50",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-23 11:27:00",
+                    "status": "morning",
+                    "p": 0,
+                    "note": ""
+                }
+            ]
+        },
+        "2025-12-22": {
+            "evening_bet_amount": 600,
+            "evening_commession": 0,
+            "evening_charge": 600,
+            "evening_win": 50,
+            "evening": [
+                {
+                    "bet": [
+                        {
+                            "number": "55",
+                            "amount": 500,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 500,
+                    "commession": 0,
+                    "total_amount": 500,
+                    "date": "2025-12-22 14:38:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "85",
+                            "amount": 50,
+                            "p": 1
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-22 12:48:00",
+                    "status": "evening",
+                    "p": 1,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "78",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 50,
+                    "commession": 0,
+                    "total_amount": 50,
+                    "date": "2025-12-22 12:46:00",
+                    "status": "evening",
+                    "p": 0,
+                    "note": ""
+                }
+            ]
+        }
+    }
+}

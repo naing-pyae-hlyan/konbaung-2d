@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'package:quiver/collection.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 
 import '../../../../core_exp.dart';
 
-class BetRepository {
+class GameRepository {
   final DioClient dioClient;
-  BetRepository({required this.dioClient});
+  GameRepository({required this.dioClient});
 
   // 1. Place 2D Bet API
   Future<BetSuccessResp> place2DBet({
@@ -78,6 +79,25 @@ class BetRepository {
         data: jsonEncode(map),
       );
       return BetSuccessResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<dynamic> placeGameLog({
+    required bool is2D,
+    required bool isWeekly,
+  }) async {
+    final map = <String, dynamic>{};
+    if (isWeekly) {
+      map["status"] = "weekly";
+    }
+    try {
+      final response = await dioClient.get(
+        is2D ? ApiConstants.log2D : ApiConstants.log3D,
+        queryParameters: map,
+      );
+      return GameLogResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

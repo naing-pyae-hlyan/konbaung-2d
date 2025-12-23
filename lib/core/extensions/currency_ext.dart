@@ -18,8 +18,8 @@ extension CurrencyExt on dynamic {
     String prefix = '';
     String postfix = '';
     if (balance.contains('-')) {
-      prefix = '(';
-      postfix = ')';
+      // prefix = '(';
+      // postfix = ')';
     }
     if (needPlusSign && !balance.contains('-')) {
       prefix = '';
@@ -31,7 +31,7 @@ extension CurrencyExt on dynamic {
 
     return prefix +
         (countryIso ?? '') +
-        format.format(double.parse(balance.replaceAll('-', ''))) +
+        format.format(double.parse(balance)) +
         postfix;
   }
 }

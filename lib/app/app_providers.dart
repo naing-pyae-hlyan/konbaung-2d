@@ -1,8 +1,8 @@
 import "package:shwebo2d_v2/core_exp.dart";
 import 'package:provider/single_child_widget.dart';
-import 'package:shwebo2d_v2/features/gaming/data/repository/bet_repository.dart';
+import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
@@ -21,8 +21,8 @@ List<SingleChildWidget> globalProviders = [
     create: (_) => AuthRepository(dioClient: DioClient()),
   ),
   // 2. BetRepository
-  RepositoryProvider<BetRepository>(
-    create: (_) => BetRepository(dioClient: DioClient()),
+  RepositoryProvider<GameRepository>(
+    create: (_) => GameRepository(dioClient: DioClient()),
   ),
   // 3. BetRepository
   RepositoryProvider<LiveRepository>(
@@ -40,8 +40,9 @@ List<SingleChildWidget> globalProviders = [
   // 3. BetUICubit
   BlocProvider<BetUICubit>(create: (_) => BetUICubit()),
   // 4. BetCubit
-  BlocProvider<BetCubit>(
-    create: (context) => BetCubit(betRepository: context.read<BetRepository>()),
+  BlocProvider<GameCubit>(
+    create: (context) =>
+        GameCubit(betRepository: context.read<GameRepository>()),
   ),
   // 5. LiveCubit
   BlocProvider<LiveCubit>(

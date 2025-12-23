@@ -1,5 +1,4 @@
-import 'dart:math';
-import 'package:loader_overlay/loader_overlay.dart';
+import 'dart:math'; 
 import 'package:shwebo2d_v2/core_exp.dart';
 
 extension ContextExtensions on BuildContext {
@@ -46,10 +45,6 @@ extension ContextExtensions on BuildContext {
       FocusManager.instance.primaryFocus?.unfocus();
     }
   }
-
-  void showLoading() => loaderOverlay.show();
-
-  void stopLoading() => loaderOverlay.hide();
 }
 
 class CustomPageRoute<T> extends PageRoute<T> {

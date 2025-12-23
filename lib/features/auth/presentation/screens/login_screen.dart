@@ -36,7 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     if (state is ProfileDataSuccess) {
-      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: true));
+      context.pushAndRemoveUntil(const MainLayoutScreen());
       return;
     }
   }

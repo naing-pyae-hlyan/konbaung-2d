@@ -7,9 +7,13 @@ class MyLinearProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      child: LinearProgressIndicator(color: Colors.black),
+    return Column(
+      children: [
+        SizedBox(
+          width: width,
+          child: LinearProgressIndicator(color: Colors.black),
+        ),
+      ],
     );
   }
 }

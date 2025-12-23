@@ -11,51 +11,30 @@ class BetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: hintColor, // Header background color
-        border: Border(bottom: BorderSide(color: hintColor, width: 0.5)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildHeaderCell('စဥ်', width: screenWidth * 0.1),
-          _buildHeaderCell('ဂဏန်း', width: screenWidth * 0.3),
-          _buildHeaderCell(
-            'ငွေပမာဏ',
-            width: screenWidth * 0.3,
-            alignment: addActionButtons
-                ? Alignment.centerLeft
-                : Alignment.centerRight,
-          ),
-          if (addActionButtons)
-            _buildHeaderCell(
-              'ပြင် / ဖျက်',
-              width: screenWidth * 0.25,
-              alignment: Alignment.centerRight,
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeaderCell(
-    String text, {
-    required double width,
-    Alignment alignment = Alignment.centerLeft,
-  }) {
-    return Flexible(
-      child: Container(
-        width: width,
-        alignment: alignment,
-        child: normalText(
-          text,
-          fontWeight: FontWeight.bold,
-          fontSize: 14,
-          textAlign: TextAlign.end,
+    return CommonHeader(
+      cells: [
+        CommonHeaderCell(text: "စဥ်", width: screenWidth * 0.1),
+        CommonHeaderCell(
+          text: "ဂဏန်း",
+          flex: 2,
+          width: screenWidth * 0.3,
+          alignment: Alignment.centerLeft,
+          textAlign: TextAlign.start,
         ),
-      ),
+        CommonHeaderCell(
+          text: "ငွေပမာဏ",
+          width: screenWidth * 0.3,
+          alignment: addActionButtons
+              ? Alignment.centerLeft
+              : Alignment.centerRight,
+        ),
+        if (addActionButtons)
+          CommonHeaderCell(
+            text: "ပြင် / ဖျက်",
+            width: screenWidth * 0.25,
+            alignment: Alignment.centerRight,
+          ),
+      ],
     );
   }
 }

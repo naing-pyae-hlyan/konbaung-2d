@@ -6,6 +6,9 @@ const String dia = '💎';
 const String appName = 'Shwebo2D';
 const int atLeaseBetAmt = 50;
 const String atLeaseBetAmtBurmese = "၅၀ကျပ်";
+const int defaultZa2D = 85;
+const int defaultZa3D = 600;
+
 const List<int> threeDNumbersList = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const List<String> aPuuNumberList3D = [
   '111',
@@ -77,7 +80,6 @@ ProfileData tempProfile = ProfileData(
 //   thu: default2DWeeklyMorningEvening,
 //   fri: default2DWeeklyMorningEvening,
 // );
- 
 
 final LimittedNumbersData tempLimittedNumbersData = LimittedNumbersData(
   title: 'ပြည့်ကဏန်းစာရင်း',

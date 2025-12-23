@@ -1,13 +1,13 @@
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart';
-import 'package:shwebo2d_v2/features/gaming/data/repository/bet_repository.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_game_state.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart'; 
+import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
 
 import '../../../../core_exp.dart';
 
-class BetCubit extends Cubit<BetState> {
-  final BetRepository betRepository;
-  BetCubit({required this.betRepository}) : super(BetInitial());
+class GameCubit extends Cubit<GameState> {
+  final GameRepository betRepository;
+  GameCubit({required this.betRepository}) : super(GameInitial());
 
   Future<void> place2DBet({
     required int totalAmount,
@@ -70,5 +70,24 @@ class BetCubit extends Cubit<BetState> {
         emit(BetGameFail(err: e));
       },
     );
+  }
+
+  Future<dynamic> plaseGameLog({
+    required bool is2D,
+    required bool isWeekly,
+  }) async {
+    dynamic result;
+    await tryCatchApiCall(
+      trY: () async {
+        result = await betRepository.placeGameLog(
+          is2D: is2D,
+          isWeekly: isWeekly,
+        );
+      },
+      catcH: (ErrorResp e) {
+        result = e;
+      },
+    );
+    return result;
   }
 }

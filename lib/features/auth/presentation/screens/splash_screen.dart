@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
       return;
     }
     if (state is ProfileDataSuccess) {
-      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: true));
+      context.pushAndRemoveUntil(const MainLayoutScreen());
     }
     if (state is LoginFail) {
       // Maybe server-error, saved password was changed issue
@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
         );
         return;
       }
-      context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: false));
+      context.pushAndRemoveUntil(const MainLayoutScreen());
       return;
     }
 

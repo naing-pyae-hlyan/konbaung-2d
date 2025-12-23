@@ -91,6 +91,10 @@ int parseInt(dynamic str) {
   return int.tryParse(str.toString()) == null ? 0 : int.parse(str.toString());
 }
 
+int sumInt(dynamic val1, dynamic val2) {
+  return parseInt(val1) + parseInt(val2);
+}
+
 Color parseHexToColor(dynamic hex) {
   if (hex == null) return Colors.white;
 

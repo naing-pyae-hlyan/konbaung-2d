@@ -13,6 +13,12 @@ class AuthCubit extends Cubit<AuthState> {
 
   ProfileData? profileData;
 
+  int get cor2D => loginData?.betLimits?.commession2D ?? 0;
+  int get cor3D => loginData?.betLimits?.commession3D ?? 0;
+  int get za2D => loginData?.betLimits?.compensation2D ?? defaultZa2D;
+  int get za3D => loginData?.betLimits?.compensation3D ?? defaultZa3D;
+
+  bool get alreadyLogin => loginData != null;
   bool get can0Bet => loginData?.zeroBet == 1;
   bool get canBet2D => profileData?.status2D ?? true;
   bool get canBet3D => profileData?.status3D ?? true;

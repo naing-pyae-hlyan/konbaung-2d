@@ -7,14 +7,9 @@ import "package:shwebo2d_v2/features/main_layout/wallet_screen.dart";
 import "package:version/version.dart";
 
 class MainLayoutScreen extends StatefulWidget {
-  final bool isRegistred;
   final bool refreshProfile;
 
-  const MainLayoutScreen({
-    super.key,
-    required this.isRegistred,
-    this.refreshProfile = false,
-  });
+  const MainLayoutScreen({super.key, this.refreshProfile = false});
 
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();

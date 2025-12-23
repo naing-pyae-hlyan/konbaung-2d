@@ -44,6 +44,7 @@ Text normalText(
       fontFamily: fontFamily,
       decoration: decoration,
       height: 1.5,
+      wordSpacing: 1.5,
     ),
     textAlign: textAlign ?? TextAlign.left,
     maxLines: maxLine,
