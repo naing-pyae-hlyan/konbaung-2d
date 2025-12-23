@@ -2,16 +2,21 @@ import 'package:dio/dio.dart';
 
 class ApiException implements Exception {
   late String message;
-
+  late dynamic code;
+  
   ApiException.fromDioError(DioException dioError) {
+    code = dioError.response?.statusCode;
     switch (dioError.type) {
       case DioExceptionType.cancel:
+        code = 499;
         message = "ကွန်ရက်ချိတ်ဆက်မှု ရပ်တန့်သွားပါသည်။";
         break;
       case DioExceptionType.connectionTimeout:
+        code = 408;
         message = "ဆာဗာနှင့် ချိတ်ဆက်ချိန် ကြာမြင့်နေပါသည်။";
         break;
       case DioExceptionType.receiveTimeout:
+        code = 408;
         message = "ဒေတာလက်ခံရရှိမှု ကြာမြင့်နေပါသည်။";
         break;
       case DioExceptionType.badResponse:
@@ -21,6 +26,7 @@ class ApiException implements Exception {
         );
         break;
       case DioExceptionType.connectionError:
+        code = 503;
         message = "အင်တာနက် ကွန်ရက် ချိတ်ဆက်ထားခြင်း မရှိပါ။";
         break;
       default:

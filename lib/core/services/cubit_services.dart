@@ -8,7 +8,7 @@ Future<void> tryCatchApiCall({
     await trY();
   } catch (e) {
     if (e is ApiException) {
-      catcH(ErrorResp(message: e.message));
+      catcH(ErrorResp(code: e.code, message: e.message));
       return;
     }
     if (e is ErrorResp) {
