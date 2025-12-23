@@ -13,4 +13,7 @@ extension DateExt on DateTime? {
 
   String get ddMMMyyyyEE =>
       this == null ? '' : DateFormat('dd MMM yyyy (E)').format(this!.toLocal());
+
+  String get ddMMM =>
+      this == null ? "" : DateFormat("dd MMM(E)").format(this!.toLocal());
 }

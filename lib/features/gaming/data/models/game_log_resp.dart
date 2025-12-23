@@ -70,6 +70,43 @@ class GameData {
         mWin: json['morning_win'] ?? 0,
         mWinR: json['morning_win_r'] ?? 0,
       );
+
+  /// တစ်ရက်ချင်းစီအလိုက် Morning/Evening ခွဲထုတ်ပေးသော Logic
+  Map<String, Map<String, List<GameLogDataModel>>> groupBetsByDate() {
+    Map<String, Map<String, List<GameLogDataModel>>> grouped = {};
+
+    // ၁။ မနက်ပိုင်းစာရင်းများကို Group ဖွဲ့ခြင်း
+    for (var log in morningList) {
+      if (log.date == null) continue;
+      // DateTime ကို String ရက်စွဲသီးသန့် (yyyy-MM-dd) ပြောင်းယူခြင်း
+      String dateKey = log.date!.toIso8601String().split('T')[0];
+
+      if (!grouped.containsKey(dateKey)) {
+        grouped[dateKey] = {'morning': [], 'evening': []};
+      }
+      grouped[dateKey]!['morning']!.add(log);
+    }
+
+    // ၂။ ညနေပိုင်းစာရင်းများကို Group ဖွဲ့ခြင်း
+    for (var log in eveningList) {
+      if (log.date == null) continue;
+      String dateKey = log.date!.toIso8601String().split('T')[0];
+
+      if (!grouped.containsKey(dateKey)) {
+        grouped[dateKey] = {'morning': [], 'evening': []};
+      }
+      grouped[dateKey]!['evening']!.add(log);
+    }
+
+    // ၃။ ရက်စွဲများကို အသစ်ဆုံးမှ အဟောင်းအတိုင်း Sort လုပ်ခြင်း
+    var sortedKeys = grouped.keys.toList()..sort((a, b) => b.compareTo(a));
+    Map<String, Map<String, List<GameLogDataModel>>> sortedResult = {};
+    for (var key in sortedKeys) {
+      sortedResult[key] = grouped[key]!;
+    }
+
+    return sortedResult;
+  }
 }
 
 class GameLogDataModel {
@@ -84,7 +121,7 @@ class GameLogDataModel {
   String? note;
 
   GameLogDataModel({
-   required this.logs,
+    required this.logs,
     this.totalAmount,
     this.totalBetAmount,
     this.date,

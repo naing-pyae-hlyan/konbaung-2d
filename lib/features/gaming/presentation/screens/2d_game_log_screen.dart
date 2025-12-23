@@ -2,6 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_item.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_weekly_log_item.dart';
 
 class GameLogScreen2D extends StatefulWidget {
   final bool isWeekly;
@@ -13,14 +14,12 @@ class GameLogScreen2D extends StatefulWidget {
 
 class _GameLogScreen2DState extends State<GameLogScreen2D> {
   late AuthCubit authCubit;
-  int cor2D = 0;
   int za2D = 85;
 
   @override
   void initState() {
     super.initState();
     authCubit = context.read<AuthCubit>();
-    cor2D = authCubit.cor2D;
     za2D = authCubit.za2D;
   }
 
@@ -43,17 +42,23 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
             if (snapshot.data is GameLogResp) {
               final List<GameData> data =
                   (snapshot.data as GameLogResp).data ?? [];
+              if (widget.isWeekly) {
+                return ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: data.length,
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  separatorBuilder: (_, i) => verticalHeight16,
+                  itemBuilder: (_, index) =>
+                      GameWeeklyLogItem2D(gameData: data[index], za2D: za2D),
+                );
+              }
               return ListView.separated(
                 shrinkWrap: true,
                 itemCount: data.length,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (_, i) => verticalHeight16,
-                itemBuilder: (_, index) => GameLogItem2D(
-                  gameData: data[index],
-                  isWeekly: widget.isWeekly,
-                  cor2D: cor2D,
-                  za2D: za2D,
-                ),
+                itemBuilder: (_, index) =>
+                    GameLogItem2D(gameData: data[index], za2D: za2D),
               );
             }
             if (snapshot.data is ErrorResp) {
