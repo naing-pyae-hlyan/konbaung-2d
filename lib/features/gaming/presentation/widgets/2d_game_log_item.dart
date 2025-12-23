@@ -269,7 +269,7 @@ class BuildBetLogItem extends StatelessWidget {
                   children: [
                     Expanded(
                       child: normalText(
-                        model.number,
+                        "${model.number}${isWin ? " P" : ""}",
                         fontWeight: isWin ? FontWeight.bold : FontWeight.w500,
                         textColor: isWin ? currencyGreen : null,
                       ),
