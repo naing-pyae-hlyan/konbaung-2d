@@ -48,6 +48,7 @@ class CommonHeaderCell extends StatelessWidget {
       child: Container(
         width: width,
         alignment: alignment,
+        margin: const EdgeInsets.only(left: 1),
         child: normalText(
           text,
           fontWeight: fontWeight,

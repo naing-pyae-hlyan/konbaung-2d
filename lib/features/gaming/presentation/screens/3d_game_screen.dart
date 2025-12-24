@@ -26,9 +26,13 @@ class _GameScreen3DState extends State<GameScreen3D> {
     super.initState();
     _authCubit = context.read<AuthCubit>();
     _betUICubit = context.read<BetUICubit>();
-    doAfterBuild(() {
+    doAfterBuild(() async {
       _betUICubit.reset();
-      showKeyboard3D(context);
+      await Future.delayed(const Duration(milliseconds: 200), () {
+        if (mounted) {
+          showKeyboard3D(context);
+        }
+      });
     });
   }
 

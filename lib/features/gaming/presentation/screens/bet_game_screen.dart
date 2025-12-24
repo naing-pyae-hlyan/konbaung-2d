@@ -236,6 +236,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
               },
             ),
           ),
+          verticalHeight8,
         ],
       ),
     );

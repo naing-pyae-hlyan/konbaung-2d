@@ -26,9 +26,13 @@ class _GameScreen2DState extends State<GameScreen2D> {
     super.initState();
     _authCubit = context.read<AuthCubit>();
     _betUICubit = context.read<BetUICubit>();
-    doAfterBuild(() {
+    doAfterBuild(() async {
       _betUICubit.reset();
-      showKeyboard2D(context);
+      await Future.delayed(const Duration(milliseconds: 200), () {
+        if (mounted) {
+          showKeyboard2D(context);
+        }
+      });
     });
   }
 
