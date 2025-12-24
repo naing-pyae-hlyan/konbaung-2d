@@ -56,6 +56,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
             za: widget.za3D,
             width: _width,
             key: widget.key,
+            is3D: true,
           ),
         ],
       ),

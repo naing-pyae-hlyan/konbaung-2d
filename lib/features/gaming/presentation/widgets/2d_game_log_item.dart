@@ -96,17 +96,23 @@ class BuildTotalLogItem extends StatelessWidget {
   final GameData gameData;
   final int za;
   final double width;
+  final bool is3D;
   const BuildTotalLogItem({
     super.key,
     required this.gameData,
     required this.za,
     required this.width,
+    this.is3D = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final totalAmount = sumInt(gameData.eBetAmount, gameData.mBetAmount);
-    final yawkyay = sumInt(gameData.eWin, gameData.mWin) * za;
+    int yawkyay = sumInt(gameData.mWin, gameData.eWin) * za;
+    if (is3D) {
+      final yawkyayR = parseInt(gameData.mWinR) * 10; // 10ဆ (တွတ်)
+      yawkyay = yawkyay + yawkyayR;
+    }
     final charge = sumInt(gameData.eCharge, gameData.mCharge);
     final balance = yawkyay - charge;
     return Container(
@@ -280,21 +286,29 @@ class BuildBetLogItem extends StatelessWidget {
             child: Column(
               children: data.logs.map((GameBetModel model) {
                 final isWin = data.p == 1;
+                final isWinR = data.r == 1;
+                final winwin = isWin || isWinR;
+                String number = model.number ?? "";
+                if (isWin) {
+                  number = "$number P";
+                } else if (isWinR) {
+                  number = "$number R";
+                }
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
                       child: normalText(
-                        "${model.number}${isWin ? " P" : ""}",
-                        fontWeight: isWin ? FontWeight.bold : FontWeight.w500,
-                        textColor: isWin ? currencyGreen : null,
+                        number,
+                        fontWeight: winwin ? FontWeight.bold : FontWeight.w500,
+                        textColor: winwin ? currencyGreen : null,
                       ),
                     ),
                     horizontalWidth8,
                     normalText(
                       model.amount.toCurrencyFormat(),
-                      fontWeight: isWin ? FontWeight.bold : FontWeight.w500,
-                      textColor: isWin ? currencyGreen : null,
+                      fontWeight: winwin ? FontWeight.bold : FontWeight.w500,
+                      textColor: winwin ? currencyGreen : null,
                     ),
                   ],
                 );
