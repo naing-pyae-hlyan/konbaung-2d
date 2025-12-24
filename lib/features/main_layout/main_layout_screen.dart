@@ -1,5 +1,6 @@
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
+import "package:shwebo2d_v2/features/information/presentation/screens/noti_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
@@ -125,7 +126,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             IconButton(
               icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
               onPressed: () {
-                // route to noti-page
+                context.push(const NotiScreen());
               },
             ),
           ],

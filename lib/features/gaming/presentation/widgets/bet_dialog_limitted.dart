@@ -36,6 +36,7 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LiveCubit, LiveState>(
+      buildWhen: (previous, current) => current is LiveLimittedState,
       builder: (context, state) {
         final data = state.limitted;
 

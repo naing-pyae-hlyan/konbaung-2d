@@ -14,15 +14,20 @@ class LiveLoadaing extends LiveState {
   LiveLoadaing(super.limitted);
 }
 
-class LiveLimittedLoadaing extends LiveState {
+// 1. Live Limitted Numbers
+abstract class LiveLimittedState extends LiveState {
+  LiveLimittedState(super.limitted);
+
+}
+class LiveLimittedLoadaing extends LiveLimittedState {
   LiveLimittedLoadaing(super.limitted);
 }
 
-class LiveLimittedLoaded extends LiveState {
+class LiveLimittedLoaded extends LiveLimittedState {
   LiveLimittedLoaded(super.limitted);
 }
 
-class LiveLimittedFail extends LiveState {
+class LiveLimittedFail extends LiveLimittedState {
   final ErrorResp? err;
   LiveLimittedFail(super.limitted, {this.err});
 }
