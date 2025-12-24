@@ -41,7 +41,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           BuildLogDateHeader(date: date, key: widget.key),
           const MyDivider(),
           ...widget.gameData.groupBetsByDate().entries.map((val) {
-            String date = val.key.parseToDate.ddMMM; // ရက်စွဲ
+            String date = val.key.parseToDate.ddMMME; // ရက်စွဲ
             List<GameLogDataModel> morningBets =
                 val.value['morning'] ?? []; // မနက်ပိုင်းစာရင်း
             List<GameLogDataModel> eveningBets =
@@ -72,7 +72,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           }),
           BuildTotalLogItem(
             gameData: widget.gameData,
-            za2D: widget.za2D,
+            za: widget.za2D,
             width: _width,
             key: widget.key,
           ),

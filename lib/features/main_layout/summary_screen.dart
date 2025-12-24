@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_log_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_log_screen.dart';
 
 class MainSummaryScreen extends StatefulWidget {
   const MainSummaryScreen({super.key});
@@ -73,9 +74,9 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
     );
   }
 
-  final List<Widget> _tabBarViews = [
-    const GameLogScreen2D(),
-    const GameLogScreen2D(isWeekly: true),
-    normalText("3D"),
+  final List<Widget> _tabBarViews = const [
+    GameLogScreen2D(),
+    GameLogScreen2D(isWeekly: true),
+    GameLogScreen3D(),
   ];
 }

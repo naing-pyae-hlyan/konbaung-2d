@@ -84,12 +84,9 @@ class GameRepository {
     }
   }
 
-  Future<dynamic> placeGameLog({
-    required bool is2D,
-    required bool isWeekly,
-  }) async {
+  Future<dynamic> placeGameLog({required bool is2D, bool? isWeekly}) async {
     final map = <String, dynamic>{};
-    if (isWeekly) {
+    if (isWeekly == true) {
       map["status"] = "weekly";
     }
     try {

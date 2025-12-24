@@ -14,7 +14,7 @@ class GameLogScreen2D extends StatefulWidget {
 
 class _GameLogScreen2DState extends State<GameLogScreen2D> {
   late AuthCubit authCubit;
-  int za2D = 85;
+  int za2D = defaultZa2D;
 
   @override
   void initState() {

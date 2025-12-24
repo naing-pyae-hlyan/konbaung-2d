@@ -1,5 +1,5 @@
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart'; 
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
 
@@ -72,10 +72,7 @@ class GameCubit extends Cubit<GameState> {
     );
   }
 
-  Future<dynamic> plaseGameLog({
-    required bool is2D,
-    required bool isWeekly,
-  }) async {
+  Future<dynamic> plaseGameLog({required bool is2D, bool? isWeekly}) async {
     dynamic result;
     await tryCatchApiCall(
       trY: () async {

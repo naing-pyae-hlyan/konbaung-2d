@@ -54,7 +54,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
           verticalHeight16,
           BuildTotalLogItem(
             gameData: widget.gameData,
-            za2D: widget.za2D,
+            za: widget.za2D,
             width: _width,
             key: widget.key,
           ),
@@ -94,19 +94,19 @@ class BuildLogDateHeader extends StatelessWidget {
 
 class BuildTotalLogItem extends StatelessWidget {
   final GameData gameData;
-  final int za2D;
+  final int za;
   final double width;
   const BuildTotalLogItem({
     super.key,
     required this.gameData,
-    required this.za2D,
+    required this.za,
     required this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     final totalAmount = sumInt(gameData.eBetAmount, gameData.mBetAmount);
-    final yawkyay = sumInt(gameData.eWin, gameData.mWin) * za2D;
+    final yawkyay = sumInt(gameData.eWin, gameData.mWin) * za;
     final charge = sumInt(gameData.eCharge, gameData.mCharge);
     final balance = yawkyay - charge;
     return Container(
@@ -193,56 +193,73 @@ class BuildTotalLogItem extends StatelessWidget {
 }
 
 class BuildBetLogContainer extends StatelessWidget {
-  final String title;
-  final bool isLeft;
   final List<GameLogDataModel> logs;
   final double width;
+  final String title;
+  final bool isLeft;
+  final bool is3D;
   const BuildBetLogContainer({
     super.key,
-    required this.title,
-    required this.isLeft,
     required this.logs,
     required this.width,
+    required this.title,
+    this.isLeft = false,
+    this.is3D = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        width: width * 0.5,
-        margin: EdgeInsets.only(left: isLeft ? 0 : 4, right: isLeft ? 4 : 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            headerText(title, fontSize: 14),
-            verticalHeight4,
-            Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(color: hintColor),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  normalText("အချိန်"),
+    final widget = Container(
+      width: is3D ? width : width * 0.5,
+      margin: is3D
+          ? null
+          : EdgeInsets.only(left: isLeft ? 0 : 4, right: isLeft ? 4 : 0),
+      child: Column(
+        crossAxisAlignment: is3D
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.center,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: is3D ? 8 : 0),
+            child: headerText(title, fontSize: 14),
+          ),
+          verticalHeight4,
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(color: hintColor),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                normalText("အချိန်"),
+                if (is3D) ...[
+                  horizontalWidth32,
+                  Expanded(child: normalText("ဂဏန်း")),
+                ] else
                   normalText("ဂဏန်း"),
-                  normalText("ပမာဏ"),
-                ],
-              ),
+                normalText("ပမာဏ"),
+              ],
             ),
-            if (logs.isEmpty) ...[
-              verticalHeight8,
-              normalText(
-                "No Data",
-                fontSize: 13,
-                textAlign: TextAlign.center,
-                textColor: descriptionColor,
-              ),
-            ] else
-              verticalHeight8,
-            ...logs.map((data) => BuildBetLogItem(data: data)),
-          ],
-        ),
+          ),
+          if (logs.isEmpty) ...[
+            verticalHeight8,
+            normalText(
+              "No Data",
+              fontSize: 13,
+              textAlign: TextAlign.center,
+              textColor: descriptionColor,
+            ),
+          ] else
+            verticalHeight8,
+          ...logs.map((data) => BuildBetLogItem(data: data)),
+        ],
       ),
     );
+
+    if (is3D) {
+      return widget;
+    } else {
+      return Expanded(child: widget);
+    }
   }
 }
 
@@ -253,7 +270,7 @@ class BuildBetLogItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.only(left: 2, right: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
