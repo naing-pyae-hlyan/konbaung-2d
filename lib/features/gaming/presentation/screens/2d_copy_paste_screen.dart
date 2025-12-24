@@ -54,7 +54,10 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(
+      appBar: MyAppBar(
+        title: "Copy & Paste",
+        centerTitle: false,
+        automaticallyImplyLeading: true,
         actions: [
           IconButton(
             onPressed: () {
@@ -90,7 +93,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
               mainAxisSize: MainAxisSize.max,
               children: [
                 ActionButton(
-                  label: "Clear All",
+                  label: "Clear",
                   width: screenWidth * 0.25,
                   backgroundColor: Colors.white,
                   labelColor: darkBlue,

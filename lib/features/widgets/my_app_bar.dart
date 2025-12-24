@@ -28,8 +28,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
               buildWhen: (previous, current) => (current is ProfileDataState),
               builder: (_, state) {
                 return headerText(
-                  authCubit.profileData?.name,
-                  fontSize: 16,
+                  authCubit.profileData?.name, 
                   textColor: Colors.white,
                 );
               },
@@ -44,14 +43,12 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 normalText(
                   agentBalance != null ? "Agent Balance: " : "Balance: ",
-                  textColor: Colors.white,
-                  fontSize: 16,
+                  textColor: Colors.white, 
                 ),
                 horizontalWidth4,
                 normalText(
                   authCubit.profileData?.gem.toCurrencyFormat(),
-                  textColor: Colors.white,
-                  fontSize: 16,
+                  textColor: Colors.white, 
                 ).withDia(),
               ],
             );

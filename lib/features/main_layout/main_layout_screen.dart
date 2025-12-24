@@ -139,7 +139,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
               BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 1),
             ],
           ),
-          margin: const EdgeInsets.symmetric(horizontal: 16),
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 4),
           padding: const EdgeInsets.only(top: 8, bottom: 4),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

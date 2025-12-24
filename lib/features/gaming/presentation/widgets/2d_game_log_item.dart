@@ -75,13 +75,16 @@ class BuildLogDateHeader extends StatelessWidget {
         horizontalWidth8,
         Icon(Bootstrap.calendar2, size: 20, color: primaryColor),
         horizontalWidth8,
-        Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: normalText(
-            date,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            textColor: primaryColor,
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: normalText(
+              date,
+              fontSize: 15,
+              wordSpacing: 0.5,
+              fontWeight: FontWeight.bold,
+              textColor: primaryColor,
+            ),
           ),
         ),
       ],
@@ -124,25 +127,21 @@ class BuildTotalLogItem extends StatelessWidget {
                 text: "ထိုးကြေး",
                 width: width * 0.25,
                 alignment: Alignment.centerLeft,
-                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: "လျော်ကြေး",
                 width: width * 0.25,
                 alignment: Alignment.centerLeft,
-                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: "သင့်ငွေ",
                 width: width * 0.25,
                 alignment: Alignment.centerRight,
-                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: "အမြတ်",
                 width: width * 0.25,
                 alignment: Alignment.centerRight,
-                fontSize: 15,
               ),
             ],
           ),
@@ -156,7 +155,7 @@ class BuildTotalLogItem extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 fontWeight: FontWeight.bold,
                 textAlign: TextAlign.start,
-                fontSize: 16,
+                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: yawkyay > 0 ? "+${yawkyay.toCurrencyFormat()}" : "0",
@@ -165,7 +164,7 @@ class BuildTotalLogItem extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 textAlign: TextAlign.start,
                 textColor: currencyGreen,
-                fontSize: 16,
+                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: "-${charge.toCurrencyFormat()}",
@@ -174,7 +173,7 @@ class BuildTotalLogItem extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 textAlign: TextAlign.end,
                 textColor: currencyRed,
-                fontSize: 16,
+                fontSize: 15,
               ),
               CommonHeaderCell(
                 text: balance > 0 ? balance.toCurrencyFormat() : "0",
@@ -182,7 +181,7 @@ class BuildTotalLogItem extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 fontWeight: FontWeight.bold,
                 textAlign: TextAlign.end,
-                fontSize: 16,
+                fontSize: 15,
                 textColor: currencyGreen,
               ),
             ],

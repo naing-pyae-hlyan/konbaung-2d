@@ -27,7 +27,7 @@ class BetTotalItem extends StatelessWidget {
               normalText(
                 '$totalBets ကွက်',
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontSize: 15,
               ),
             ],
           ),
@@ -36,10 +36,8 @@ class BetTotalItem extends StatelessWidget {
             children: [
               normalText('စုစုပေါင်း ထိုးကြေး', textColor: descriptionColor),
               verticalHeight4,
-              normalText(
+              headerText(
                 totalAmount.toCurrencyFormat(),
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
                 textColor: primaryColor,
               ),
             ],

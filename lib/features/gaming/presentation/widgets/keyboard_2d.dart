@@ -86,7 +86,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
               KeyboardInputField(
                 controller: _kbCubit.digitTxtCtrl,
                 fn: _kbCubit.digitFn,
-                width: _width * 0.45 + 8,
+                width: _width * 0.45 + 4,
                 hintText: "ဂဏန်း",
                 errorCode: -1,
               ),
@@ -94,7 +94,7 @@ class _Keyboard2DState extends State<Keyboard2D> {
               KeyboardInputField(
                 controller: _kbCubit.amountTxtCtrl,
                 fn: _kbCubit.amountFn,
-                width: _width * 0.45 + 8,
+                width: _width * 0.45 + 4,
                 hintText: "ပမာဏ",
                 errorCode: -2,
               ),

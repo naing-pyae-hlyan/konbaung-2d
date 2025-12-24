@@ -32,6 +32,7 @@ Text normalText(
   List<Shadow>? shadows,
   TextDecoration? decoration,
   String? fontFamily = "Roboto",
+  double wordSpacing = 1.5,
   // String? fontFamily = "Pyidaungsu",
 }) {
   return Text(
@@ -44,7 +45,7 @@ Text normalText(
       fontFamily: fontFamily,
       decoration: decoration,
       height: 1.5,
-      wordSpacing: 1.5,
+      wordSpacing: wordSpacing,
     ),
     textAlign: textAlign ?? TextAlign.left,
     maxLines: maxLine,

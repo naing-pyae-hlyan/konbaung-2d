@@ -83,7 +83,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
               KeyboardInputField(
                 controller: _kbCubit.digitTxtCtrl,
                 fn: _kbCubit.digitFn,
-                width: _width * 0.45 + 8,
+                width: _width * 0.45 + 4,
                 hintText: "ဂဏန်း",
                 errorCode: -11,
               ),
@@ -91,7 +91,7 @@ class _Keyboard3DState extends State<Keyboard3D> {
               KeyboardInputField(
                 controller: _kbCubit.amountTxtCtrl,
                 fn: _kbCubit.amountFn,
-                width: _width * 0.45 + 8,
+                width: _width * 0.45 + 4,
                 hintText: "ပမာဏ",
                 errorCode: -22,
               ),
