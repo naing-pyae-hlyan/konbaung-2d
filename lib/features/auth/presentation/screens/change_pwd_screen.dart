@@ -25,9 +25,6 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
   void initState() {
     super.initState();
     authCubit = context.read<AuthCubit>();
-    doAfterBuild(() {
-      _oldFN.requestFocus();
-    });
   }
 
   @override
@@ -226,6 +223,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                     ],
                   ),
                 ),
+                verticalHeight24,
               ],
             );
           },

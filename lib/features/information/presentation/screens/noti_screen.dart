@@ -46,13 +46,12 @@ class _NotiScreenState extends State<NotiScreen> {
             thumbVisibility: true,
             thumbColor: primaryColor,
             radius: Radius.circular(16),
-            child: ListView.separated(
+            child: ListView.builder(
               shrinkWrap: true,
-              itemCount: notiList.length + 1,
-              separatorBuilder: (_, _) => const MyDivider(),
+              itemCount: notiList.length,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               itemBuilder: (_, index) {
-                if (notiList.length == index) return emptyUI;
-                return _buildNotiItem(notiList[index]);
+                return _buildNotiItem(notiList[index], index);
               },
             ),
           );
@@ -61,14 +60,31 @@ class _NotiScreenState extends State<NotiScreen> {
     );
   }
 
-  Widget _buildNotiItem(NotiData data) => Container(
-    padding: const EdgeInsets.all(8.0),
+  Widget _buildNotiItem(NotiData data, int index) => Container(
+    padding: const EdgeInsets.all(16),
+    margin: const EdgeInsets.symmetric(vertical: 4),
+    decoration: BoxDecoration(
+      border: Border.all(color: blueBackgroundColor),
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(defaultRadius),
+    ),
+    // color: index.isOdd ? blueBackgroundColor : scaffoldBackgroundColor,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        headerText(data.title, maxLine: 4),
+        headerText(
+          data.title,
+          maxLine: 4,
+          fontSize: 14,
+          fontFamily: "Pyidaungsu",
+        ),
         verticalHeight4,
-        normalText(data.body, maxLine: 100),
+        normalText(
+          data.body,
+          maxLine: 100,
+          fontSize: 13,
+          fontFamily: "Pyidaungsu",
+        ),
 
         if (data.createdAt != null) ...[
           verticalHeight4,

@@ -39,7 +39,7 @@ class _ContactScreenState extends State<ContactScreen> {
               textAlign: TextAlign.center,
             ),
             verticalHeight16,
-            Card( 
+            Card(
               elevation: 4,
               color: Colors.white,
               surfaceTintColor: Colors.white,
@@ -120,6 +120,7 @@ class _ContactScreenState extends State<ContactScreen> {
               textColor: descriptionColor,
               maxLine: 4,
             ),
+            verticalHeight24,
           ],
         ),
       ),
