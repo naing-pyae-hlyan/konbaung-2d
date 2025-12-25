@@ -55,15 +55,17 @@ Text normalText(
   );
 }
 
-Widget versionText({Color? color}) {
+Widget versionText({Color? color, FontWeight? fontWeight}) {
   return FutureBuilder(
     future: PackageInfoUtils.appVersion,
     builder: (_, snapshot) {
       return normalText(
         (snapshot.hasData && snapshot.data != null)
-            ? "ဗားရှင်း ${snapshot.data}"
-            : "ဗားရှင်း",
+            ? "Version ${snapshot.data}"
+            : "Version",
+        fontSize: 13,
         textColor: color ?? Colors.black87,
+        fontWeight: fontWeight,
       );
     },
   );

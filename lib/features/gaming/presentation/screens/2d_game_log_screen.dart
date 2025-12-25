@@ -26,6 +26,7 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (previous, current) => current is ProfileDataState,
       builder: (_, auth) {
         // Non-Login User
         if (authCubit.alreadyLogin == false) return emptyUI;

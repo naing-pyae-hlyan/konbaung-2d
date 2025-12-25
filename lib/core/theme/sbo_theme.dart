@@ -16,3 +16,9 @@ const Color greenColor = Color(0xff00dfc8);
 const Color hintColor = Color(0xFFE0E0E0);
 const Color descriptionColor = Color(0xFF757575);
 const Color transparentColor = Color(0xFF222932);
+const Color viberColor = Color(0xff59267c);
+const Color messengerColor = Color(0xff0078FF);
+
+const Color successBackgroundColor = Color(0xffecfdf2);
+const Color purpleBackgroundColor = Color(0xfffaf3ff);
+const Color blueBackgroundColor = Color(0xffecf5ff);

@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/information/presentation/screens/contact_screen.dart';
 
 class MainSettingScreen extends StatefulWidget {
   const MainSettingScreen({super.key});
@@ -10,17 +11,126 @@ class MainSettingScreen extends StatefulWidget {
 class _MainSettingScreenState extends State<MainSettingScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          ActionButton(
-            onPressed: () {
-              UiUxUtils.logOut(context);
-            },
-            label: "Logout",
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (previous, current) => current is ProfileDataState,
+      builder: (_, auth) {
+        final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
+        return Scaffold(
+          backgroundColor: scaffoldBackgroundColor,
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
+              children: [
+                verticalHeight8,
+                Card(
+                  margin: EdgeInsets.all(8),
+                  elevation: 4,
+                  color: Colors.white,
+                  surfaceTintColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(defaultRadius),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      verticalHeight20,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 16),
+                        child: headerText("အကောင့်နှင့်လုံခြုံရေး"),
+                      ),
+                      verticalHeight4,
+                      const MyDivider(color: hintColor),
+                      _buildListTile(
+                        label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
+                        icon: Bootstrap.lock,
+                        leadingColor: successBackgroundColor,
+                        onTap: () {
+                          if (!alreadyLogin) {
+                            MyAlertDialog.showRquireLoginDialog(context);
+                          }
+                        },
+                      ),
+                      const MyDivider(color: hintColor),
+                      _buildListTile(
+                        label: "အကူအညီနှင့်ပံ့ပိုးမှု",
+                        icon: Bootstrap.question_circle,
+                        leadingColor: purpleBackgroundColor,
+                        onTap: () {
+                          if (!alreadyLogin) {
+                            MyAlertDialog.showRquireLoginDialog(context);
+                            return;
+                          }
+                          context.push(const ContactScreen());
+                        },
+                      ),
+                      const MyDivider(color: hintColor),
+                      _buildListTile(
+                        label: "App ဗားရှင်း",
+                        icon: Bootstrap.android2,
+                        trailing: versionText(fontWeight: FontWeight.w300),
+                        leadingColor: blueBackgroundColor,
+                        onTap: () {
+                          UiUxUtils.updatePlayStore(context);
+                        },
+                      ),
+                      verticalHeight8,
+                    ],
+                  ),
+                ),
+                verticalHeight24,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () {
+                      if (!alreadyLogin) {
+                        MyAlertDialog.showRquireLoginDialog(context);
+                        return;
+                      }
+                      MyAlertDialog.show(
+                        context,
+                        type: AlertType.warning,
+                        addCloseButton: true,
+                        title: 'Warning',
+                        description: 'ထွက်ခွာရန် သေချာပါသလား? ',
+                        actionButtonLabel2: "Cancel",
+                        actionButtonLabel: "Logout",
+                        onTapActionButton2: () {
+                          context.pop();
+                        },
+                        onTapActionButton: () => UiUxUtils.logOut(context),
+                      );
+                    },
+                    label: normalText("Logout", textColor: primaryColor),
+                    iconAlignment: IconAlignment.end,
+                    icon: Icon(Bootstrap.escape, color: primaryColor),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
+
+  Widget _buildListTile({
+    required String label,
+    required IconData icon,
+    required Color leadingColor,
+    Widget? trailing,
+    required Function()? onTap,
+  }) => ListTile(
+    contentPadding: EdgeInsets.symmetric(horizontal: 16),
+    onTap: onTap,
+    leading: CircleAvatar(
+      backgroundColor: leadingColor,
+      child: Icon(icon, size: 18, color: darkBlue),
+    ),
+    title: normalText(label),
+    dense: true,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(defaultRadius),
+    ),
+    trailing: trailing ?? Icon(Bootstrap.caret_right, size: 16),
+  );
 }

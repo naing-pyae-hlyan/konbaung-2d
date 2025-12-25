@@ -10,6 +10,6 @@ class MainWalletScreen extends StatefulWidget {
 class _MainWalletScreenState extends State<MainWalletScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(backgroundColor: scaffoldBackgroundColor);
   }
 }

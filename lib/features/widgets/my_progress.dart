@@ -22,10 +22,11 @@ CircularProgressIndicator MyCircularProgress() =>
     CircularProgressIndicator(color: primaryColor);
 
 class MyDivider extends StatelessWidget {
-  const MyDivider({super.key});
+  final Color? color;
+  const MyDivider({super.key, this.color});
 
   @override
   Widget build(BuildContext context) {
-    return Divider(thickness: 0.5, color: hintColor);
+    return Divider(thickness: 0.5, color: color ?? hintColor);
   }
 }

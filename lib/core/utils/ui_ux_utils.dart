@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class UiUxUtils {
   static Future<void> logOut(
@@ -45,4 +46,67 @@ class UiUxUtils {
   }
 
   static bool checkIfIsMorning() => MyDateUtils.checkIfIsMorning();
+
+  static Future<void> openPhone(
+    BuildContext context, {
+    required String? phone,
+  }) async {
+    if (phone?.isEmpty == true) return;
+    if (await canLaunchUrlString("tel:$phone")) {
+      await launchUrlString("tel:$phone");
+    } else {
+      if (context.mounted) {
+        MyAlertDialog.showErrorDialog(context, err: "ခေါ်ဆို၍ မရနိုင်ပါ။");
+      }
+    }
+  }
+
+  static Future<void> openViber(
+    BuildContext context, {
+    required String? viber,
+  }) async {
+    if (viber?.isEmpty == true) return;
+
+    if (await canLaunchUrlString('viber://chat?number=$viber')) {
+      await launchUrlString(
+        'viber://chat?number=$viber',
+        mode: LaunchMode.externalApplication,
+      );
+    } else {
+      if (context.mounted) {
+        MyAlertDialog.showErrorDialog(context, err: "Viber ဖွင့်၍မရပါ။");
+      }
+    }
+  }
+
+  static Future<void> openMessenger(
+    BuildContext context, {
+    required String? messenger,
+  }) async {
+    if (messenger?.isEmpty == true) return;
+
+    if (await canLaunchUrlString("$messenger")) {
+      await launchUrlString(
+        '$messenger',
+        mode: LaunchMode.externalNonBrowserApplication,
+      );
+    } else {
+      if (context.mounted) {
+        MyAlertDialog.showErrorDialog(context, err: "Messenger ဖွင့်၍မရပါ။");
+      }
+    }
+  }
+
+  static Future<void> updatePlayStore(BuildContext context) async {
+    final url =
+        "https://play.google.com/store/apps/details?id=site.ibetmm.shwebo2d";
+
+    if (await canLaunchUrlString(url)) {
+      await launchUrlString(url, mode: LaunchMode.externalApplication);
+    } else {
+      if (context.mounted) {
+        MyAlertDialog.showErrorDialog(context, err: "Can not update");
+      }
+    }
+  }
 }

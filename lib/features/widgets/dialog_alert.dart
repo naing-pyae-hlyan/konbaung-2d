@@ -63,6 +63,20 @@ class MyAlertDialog {
     );
   }
 
+  static void showRquireLoginDialog(BuildContext context) {
+    show(
+      context,
+      type: AlertType.info,
+      title: "အကောင့်ဖွင့်ရန် လိုအပ်ပါသည်။",
+      description: "အကောင့်ရှိပြီးဖြစ်ပါက Login ဝင်ရောက်နိုင်ပါသည်။",
+      addCloseButton: true,
+      actionButtonLabel: "Login သို့သွားရန်",
+      onTapActionButton: () {
+        context.pushAndRemoveUntil(const LoginScreen(), rootNavigator: true);
+      },
+    );
+  }
+
   static void show(
     BuildContext context, {
     Key? key,
