@@ -40,7 +40,7 @@ Text normalText(
     style: TextStyle(
       fontSize: fontSize ?? 13,
       fontWeight: fontWeight,
-      color: textColor ?? Colors.black,
+      color: textColor ?? Colors.black87,
       shadows: shadows,
       fontFamily: fontFamily,
       decoration: decoration,

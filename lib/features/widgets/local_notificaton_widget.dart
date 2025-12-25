@@ -25,7 +25,7 @@ class MyLocalNotificaton {
           child: AppLogo(),
         ),
         titleColor: primaryColor,
-        messageColor: Colors.black,
+        messageColor: Colors.black87,
         backgroundColor: Colors.white,
         duration: Duration(seconds: notiDurationSecond),
       ).show(context);

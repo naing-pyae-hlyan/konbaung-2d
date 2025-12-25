@@ -206,6 +206,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                         color: const Color(0xffc03910),
                         isHeader: true,
                       ),
+                      verticalHeight4,
                       _buildWarningTextRow(
                         icon: Bootstrap.dot,
                         label: "စကားဝှက်ကို ခန့်မှန်းရခက်သော ဂဏန်းများ သုံးပါ။",
@@ -240,7 +241,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
     bool isHeader = false,
   }) => Row(
     children: [
-      Icon(icon, color: color),
+      Icon(icon, color: color, size: 18),
       horizontalWidth8,
       Flexible(
         child: normalText(

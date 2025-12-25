@@ -11,7 +11,7 @@ class MyLinearProgressBar extends StatelessWidget {
       children: [
         SizedBox(
           width: width,
-          child: LinearProgressIndicator(color: Colors.black),
+          child: LinearProgressIndicator(color: Colors.black87),
         ),
       ],
     );

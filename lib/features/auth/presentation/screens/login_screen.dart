@@ -105,8 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             focusNode: _phoneFN,
                             hintText: '09123456789',
                             textInputType: TextInputType.phone,
-                            textInputAction: TextInputAction.next,
-                            underLineInputColor: Colors.black,
+                            textInputAction: TextInputAction.next, 
                             description: (state is LoginFail)
                                 ? state.err?.code == -1
                                       ? state.err?.message
@@ -124,8 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             title: 'လျှို့ဝှက်နံပါတ်',
                             hintText: '******',
                             controller: _pwdCtrl,
-                            focusNode: _pwdFN,
-                            underlineInputColor: Colors.black,
+                            focusNode: _pwdFN, 
                             textInputAction: TextInputAction.done,
                             description:
                                 (state is LoginFail || state is ProfileDataFail)

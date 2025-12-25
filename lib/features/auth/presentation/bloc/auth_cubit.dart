@@ -283,6 +283,14 @@ class AuthCubit extends Cubit<AuthState> {
     final currentPwd = request.currentPassaword ?? "";
     final newPwd = request.newPassword ?? "";
     final current = await SpServices.password;
+    if (currentPwd.isEmpty) {
+      emit(
+        ChangePwdFail(
+          err: ErrorResp(code: -1, message: "လက်ရှိ လျှို့ဝှက်နံပါတ်ထည့်ပါ"),
+        ),
+      );
+      return;
+    }
     if (current != null && currentPwd != current) {
       emit(
         ChangePwdFail(

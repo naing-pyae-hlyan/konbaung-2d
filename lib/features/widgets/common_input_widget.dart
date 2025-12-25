@@ -92,13 +92,13 @@ class CommonInputWidget extends StatelessWidget {
                   errorText: description,
                   errorMaxLines: 3,
                   errorStyle: TextStyle(
-                    color: descriptionTextColor ?? Colors.red,
+                    color: descriptionTextColor ?? errorColor,
                     fontSize: 13,
                   ),
                   isDense: true,
                   border: _outlineInputBorder(underLineInputColor),
                   focusedBorder: _outlineInputBorder(underLineInputColor),
-                  errorBorder: _outlineInputBorder(Colors.red),
+                  errorBorder: _outlineInputBorder(errorColor),
                   enabledBorder: _outlineInputBorder(underLineInputColor),
                   disabledBorder: _outlineInputBorder(underLineInputColor),
                   focusedErrorBorder: _outlineInputBorder(underLineInputColor),
@@ -108,7 +108,7 @@ class CommonInputWidget extends StatelessWidget {
                     color: descriptionColor,
                   ),
                   prefixText: prefixText,
-                  prefixStyle: const TextStyle(color: Colors.black),
+                  prefixStyle: const TextStyle(color: Colors.black87),
                   suffixIcon:
                       suffixIconWidget ??
                       (suffixIcon != null
@@ -141,8 +141,8 @@ class CommonPasswordInputWidget extends StatefulWidget {
     required this.controller,
     this.description,
     this.descriptionTextColor,
-    this.titleColor = Colors.black,
-    this.underlineInputColor = Colors.black,
+    this.titleColor = Colors.black87,
+    this.underlineInputColor = Colors.black54,
     this.textColor,
     this.hintText,
     this.focusNode,
@@ -195,7 +195,7 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
       suffixIconWidget: IconButton(
         icon: Icon(
           _obscureText ? Icons.visibility_off : Icons.visibility,
-          color: widget.suffixIconColor ?? Colors.black,
+          color: widget.suffixIconColor ?? Colors.black87,
         ),
         onPressed: () {
           setState(() {
@@ -205,7 +205,7 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
       ),
       // suffixIcon:
       //     'assets/icons/' + (_obscureText ? 'eye_close.png' : 'eye_open.png'),
-      suffixIconColor: widget.suffixIconColor ?? Colors.black,
+      suffixIconColor: widget.suffixIconColor ?? Colors.black87,
       suffixCallback: () {
         setState(() {
           _obscureText = !_obscureText;
