@@ -27,8 +27,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
     Version current = Version.parse(v);
     Version latest = Version.parse(_authCubit.loginData?.version ?? ("0.0.0"));
-    if (latest > current) {
-      // TODO: show version update dialog
+    if (mounted && latest > current) {
+      VersionUpdateDialog.show(context, version: _authCubit.loginData?.version);
     }
   }
 

@@ -15,6 +15,7 @@ const Color yellowColor = Color(0xffffc11e);
 const Color greenColor = Color(0xff00dfc8);
 const Color hintColor = Color(0xFFE0E0E0);
 const Color descriptionColor = Color(0xFF757575);
+const Color disableColor = Color(0xfff8f9fa);
 const Color transparentColor = Color(0xFF222932);
 const Color viberColor = Color(0xff59267c);
 const Color messengerColor = Color(0xff0078FF);

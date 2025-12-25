@@ -8,15 +8,17 @@ class ActionButton extends StatelessWidget {
   final double? fontSize;
   final double? width;
   final double? height;
+  final double? radius;
   const ActionButton({
     super.key,
-    required this.onPressed,
     required this.label,
+    required this.onPressed,
     this.labelColor,
     this.backgroundColor = primaryColor,
-    this.fontSize,
+    this.fontSize = 13,
     this.width,
-    this.height,
+    this.height = 34,
+    this.radius,
   });
 
   @override
@@ -29,13 +31,15 @@ class ActionButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(defaultRadius),
+            borderRadius: BorderRadiusGeometry.circular(
+              radius ?? defaultRadius,
+            ),
           ),
         ),
         child: normalText(
           label,
           fontSize: fontSize,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.bold,
           textColor: labelColor ?? Colors.white,
         ),
       ),

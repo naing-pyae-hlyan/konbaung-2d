@@ -52,10 +52,17 @@ class BaseDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showOkCancelBtns =
+        onTapActionButton2 != null &&
+        actionButtonLabel2 != null &&
+        onTapActionButton != null &&
+        onTapActionButton != null;
+    final showOkBtnOnly =
+        onTapActionButton != null && onTapActionButton != null;
+    final width = context.width;
     return Dialog(
       backgroundColor: Colors.transparent,
-      surfaceTintColor: Colors.white,
-
+      surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.symmetric(
         horizontal: context.fivePercentOfWidth,
       ),
@@ -73,7 +80,46 @@ class BaseDialog extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: [child, _buttons(context)],
+                  children: [
+                    child,
+                    verticalHeight16,
+                    if (showOkCancelBtns) ...[
+                      ActionButton(
+                        label: actionButtonLabel,
+                        width: width * 0.5,
+                        radius: 64,
+                        backgroundColor: darkBlue,
+                        onPressed: () {
+                          if (onTapActionButtonNeedPop) context.pop();
+                          onTapActionButton!();
+                        },
+                      ),
+                      verticalHeight12,
+                      ActionButton(
+                        label: actionButtonLabel2!,
+                        width: width * 0.5,
+                        radius: 64,
+                        backgroundColor: disableColor,
+                        labelColor: descriptionColor,
+                        onPressed: () {
+                          if (onTapActionButtonNeedPop) context.pop();
+                          onTapActionButton!();
+                        },
+                      ),
+                      verticalHeight16,
+                    ] else if (showOkBtnOnly) ...[
+                      ActionButton(
+                        label: actionButtonLabel,
+                        width: width * 0.5,
+                        radius: 64,
+                        onPressed: () {
+                          if (onTapActionButtonNeedPop) context.pop();
+                          onTapActionButton!();
+                        },
+                      ),
+                      verticalHeight16,
+                    ],
+                  ],
                 ),
               ),
             ),
