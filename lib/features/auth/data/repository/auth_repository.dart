@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_request.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/register_request.dart';
 
@@ -68,6 +69,19 @@ class AuthRepository {
         data: jsonEncode({'status': 'view'}),
       );
       return ProfileResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  // 5. Change Pwd API Call (api/profile)
+  Future<ErrorResp> updateProfile({required ProfileRequest request}) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.profile,
+        data: jsonEncode(request.toJson()),
+      );
+      return ErrorResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

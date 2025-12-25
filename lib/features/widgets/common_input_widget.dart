@@ -19,14 +19,14 @@ class CommonInputWidget extends StatelessWidget {
     this.suffixCallback,
     this.suffixIcon,
     this.suffixIconWidget,
-    this.suffixIconColor = Colors.black,
+    this.suffixIconColor = Colors.black87,
     this.description,
     this.inputFormatters,
     this.descriptionTextColor,
     this.focusNode,
     this.textSize = 14.0,
     this.textColor,
-    this.titleColor = Colors.black,
+    this.titleColor = Colors.black87,
     this.underLineInputColor,
     this.prefixText,
     this.onChanged,
@@ -64,7 +64,11 @@ class CommonInputWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         if (title?.isNotEmpty == true) ...[
-          headerText(title, fontSize: textSize!, textColor: titleColor),
+          headerText(
+            title,
+            fontSize: textSize!,
+            textColor: titleColor ?? descriptionColor,
+          ),
           verticalHeight8,
         ],
         Row(

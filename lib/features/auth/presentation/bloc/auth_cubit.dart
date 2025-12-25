@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_request.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/register_request.dart';
 
@@ -271,6 +272,65 @@ class AuthCubit extends Cubit<AuthState> {
       },
       catcH: (e) {
         emit(ProfileDataFail(err: e, showToast: showToast));
+      },
+    );
+  }
+
+  Future<void> updateProfile({
+    required ProfileRequest request,
+    required String confirmPwd,
+  }) async {
+    final currentPwd = request.currentPassaword ?? "";
+    final newPwd = request.newPassword ?? "";
+    final current = await SpServices.password;
+    if (current != null && currentPwd != current) {
+      emit(
+        ChangePwdFail(
+          err: ErrorResp(
+            code: -1,
+            message: "လျှို့ဝှက်နံပါတ်မှားယွင်းနေပါသည်။",
+          ),
+        ),
+      );
+      return;
+    }
+    if (newPwd.length < 6) {
+      emit(
+        ChangePwdFail(
+          err: ErrorResp(
+            code: -2,
+            message: "လျှို့ဝှက်နံပါတ်အသစ်ထည့်သွင်းပါ။(အနည်းဆုံးဂဏန်း၆လုံး)",
+          ),
+        ),
+      );
+      return;
+    }
+    if (newPwd != confirmPwd) {
+      emit(
+        ChangePwdFail(
+          err: ErrorResp(
+            code: -3,
+            message: "လျှို့ဝှက်နံပါတ် ၂ခုသည် အတူတူဖြစ်ရပါမည်။",
+          ),
+        ),
+      );
+      return;
+    }
+    emit(ChangePwdLoading());
+    await tryCatchApiCall(
+      trY: () async {
+        final response = await authRepository.updateProfile(request: request);
+        if (response.code != 201) {
+          emit(
+            ChangePwdFail(err: ErrorResp(code: -3, message: response.message)),
+          );
+          return;
+        }
+        final phone = await SpServices.phone;
+        emit(ChangePwdSuccess(success: response, phone: phone));
+      },
+      catcH: (err) {
+        emit(ChangePwdFail(err: ErrorResp(code: -3, message: err.message)));
       },
     );
   }

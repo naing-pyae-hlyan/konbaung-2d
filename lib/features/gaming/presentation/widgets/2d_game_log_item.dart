@@ -21,6 +21,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
     return Card(
       margin: EdgeInsets.zero,
       elevation: 4,
+      shadowColor: purpleBackgroundColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(defaultRadius),
       ),
@@ -118,7 +119,7 @@ class BuildTotalLogItem extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
-        color: hintColor,
+        color: successBackgroundColor,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(defaultRadius),
           bottomRight: Radius.circular(defaultRadius),
@@ -217,22 +218,23 @@ class BuildBetLogContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final widget = Container(
       width: is3D ? width : width * 0.5,
-      margin: is3D
-          ? null
-          : EdgeInsets.only(left: isLeft ? 0 : 4, right: isLeft ? 4 : 0),
+      margin:
+          //  is3D
+          //     ? null
+          EdgeInsets.only(left: isLeft ? 2 : 1, right: isLeft ? 1 : 2),
       child: Column(
         crossAxisAlignment: is3D
             ? CrossAxisAlignment.start
             : CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: is3D ? 8 : 0),
+            padding: EdgeInsets.only(left: is3D ? 4 : 0),
             child: headerText(title, fontSize: 14),
           ),
           verticalHeight4,
           Container(
             padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(color: hintColor),
+            decoration: BoxDecoration(color: blueBackgroundColor),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

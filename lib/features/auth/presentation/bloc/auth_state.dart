@@ -105,3 +105,20 @@ class ProfileDataSuccess extends ProfileDataState {
 class ProfileDataFail extends ProfileDataState {
   ProfileDataFail({required super.err, super.showToast});
 }
+
+// 5. ChangePwd
+abstract class ChangePwdState extends AuthState {
+  ChangePwdState({super.err});
+}
+
+class ChangePwdLoading extends ChangePwdState {}
+
+class ChangePwdSuccess extends ChangePwdState {
+  final String? phone;
+  final ErrorResp success;
+  ChangePwdSuccess({required this.success,required this.phone});
+}
+
+class ChangePwdFail extends ChangePwdState {
+  ChangePwdFail({super.err});
+}

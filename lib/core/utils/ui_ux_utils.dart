@@ -22,7 +22,10 @@ class UiUxUtils {
     }
     printDebugLog(tag: 'Logout', log: 'Cleared Data!');
     if (context.mounted) {
-      context.pushAndRemoveUntil(LoginScreen(phone: phone, password: password));
+      context.pushAndRemoveUntil(
+        LoginScreen(phone: phone, password: password),
+        rootNavigator: true,
+      );
     }
   }
 

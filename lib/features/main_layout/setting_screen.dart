@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/presentation/screens/change_pwd_screen.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/contact_screen.dart';
 
 class MainSettingScreen extends StatefulWidget {
@@ -42,12 +43,14 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                       const MyDivider(color: hintColor),
                       _buildListTile(
                         label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
-                        icon: Bootstrap.lock,
+                        icon: Bootstrap.shield_lock,
                         leadingColor: successBackgroundColor,
                         onTap: () {
                           if (!alreadyLogin) {
                             MyAlertDialog.showRquireLoginDialog(context);
+                            return;
                           }
+                          context.push(const ChangePwdScreen());
                         },
                       ),
                       const MyDivider(color: hintColor),

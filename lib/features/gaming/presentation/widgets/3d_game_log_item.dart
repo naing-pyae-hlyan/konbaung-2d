@@ -21,6 +21,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
     return Card(
       margin: EdgeInsets.zero,
       elevation: 4,
+      shadowColor: purpleBackgroundColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(defaultRadius),
       ),
