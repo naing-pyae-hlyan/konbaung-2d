@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 const Color primaryColor = Color(0xffFF3253);
+const Color lighterPrimaryColor = Color(0xffFF5A79);
+const Color darkerPrimaryColor = Color(0xffD41438);
 const Color scaffoldBackgroundColor = Color(0xfff0f0f0);
 const Color currencyRed = Color(0xffdb3030);
 const Color currencyGreen = Color(0xff27be38);

@@ -31,6 +31,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(defaultRadius),
                   ),
+                  shadowColor: purpleBackgroundColor,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

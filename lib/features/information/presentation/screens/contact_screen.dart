@@ -46,6 +46,7 @@ class _ContactScreenState extends State<ContactScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(defaultRadius),
               ),
+              shadowColor: purpleBackgroundColor,
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(

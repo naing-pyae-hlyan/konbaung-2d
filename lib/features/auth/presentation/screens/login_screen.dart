@@ -90,6 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(defaultRadius * 2),
                   ),
                   surfaceTintColor: Colors.white,
+                  shadowColor: purpleBackgroundColor,
                   color: Colors.white,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -105,7 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             focusNode: _phoneFN,
                             hintText: '09123456789',
                             textInputType: TextInputType.phone,
-                            textInputAction: TextInputAction.next, 
+                            textInputAction: TextInputAction.next,
                             description: (state is LoginFail)
                                 ? state.err?.code == -1
                                       ? state.err?.message
@@ -123,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             title: 'လျှို့ဝှက်နံပါတ်',
                             hintText: '******',
                             controller: _pwdCtrl,
-                            focusNode: _pwdFN, 
+                            focusNode: _pwdFN,
                             textInputAction: TextInputAction.done,
                             description:
                                 (state is LoginFail || state is ProfileDataFail)

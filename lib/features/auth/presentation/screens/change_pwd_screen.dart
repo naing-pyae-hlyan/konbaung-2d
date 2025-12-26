@@ -111,6 +111,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(defaultRadius),
                   ),
+                  shadowColor: purpleBackgroundColor,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Form(
@@ -238,6 +239,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
     required Color color,
     bool isHeader = false,
   }) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Icon(icon, color: color, size: 18),
       horizontalWidth8,

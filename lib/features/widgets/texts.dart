@@ -33,6 +33,7 @@ Text normalText(
   TextDecoration? decoration,
   String? fontFamily = "Roboto",
   double wordSpacing = 1.5,
+  double letterSpacing =1,
   // String? fontFamily = "Pyidaungsu",
 }) {
   return Text(
@@ -45,6 +46,7 @@ Text normalText(
       fontFamily: fontFamily,
       decoration: decoration,
       height: 1.5,
+      letterSpacing: letterSpacing,
       wordSpacing: wordSpacing,
     ),
     textAlign: textAlign ?? TextAlign.left,

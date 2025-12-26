@@ -47,6 +47,59 @@ class ActionButton extends StatelessWidget {
   }
 }
 
+class ActionIconButton extends StatelessWidget {
+  final Function() onPressed;
+  final String label;
+  final Widget icon;
+  final Color? labelColor;
+  final Color? backgroundColor;
+  final double? fontSize;
+  final double? width;
+  final double? height;
+  final double? radius;
+  final IconAlignment? iconAlignment;
+  const ActionIconButton({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+    this.labelColor,
+    this.backgroundColor = primaryColor,
+    this.fontSize = 13,
+    this.width,
+    this.height = 34,
+    this.radius,
+    this.iconAlignment,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width ?? double.infinity,
+      height: height,
+      child: ElevatedButton.icon(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: backgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(
+              radius ?? defaultRadius,
+            ),
+          ),
+        ),
+        icon: icon,
+        iconAlignment: iconAlignment ?? IconAlignment.end,
+        label: normalText(
+          label,
+          fontSize: fontSize,
+          fontWeight: FontWeight.bold,
+          textColor: labelColor ?? Colors.white,
+        ),
+      ),
+    );
+  }
+}
+
 class CircularIconButton extends StatelessWidget {
   final Function() onPressed;
   final Color? backgroundColor;

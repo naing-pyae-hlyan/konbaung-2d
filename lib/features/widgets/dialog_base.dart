@@ -77,6 +77,7 @@ class BaseDialog extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(defaultRadius),
               ),
+              shadowColor: purpleBackgroundColor,
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -103,7 +104,7 @@ class BaseDialog extends StatelessWidget {
                         labelColor: descriptionColor,
                         onPressed: () {
                           if (onTapActionButtonNeedPop) context.pop();
-                          onTapActionButton!();
+                          onTapActionButton2!();
                         },
                       ),
                       verticalHeight16,
