@@ -10,6 +10,10 @@ extension DateExt on DateTime? {
   String get ddMMMyyyyHHmm => this == null
       ? ""
       : DateFormat("dd/MM/yyyy hh:mm aaa").format(this!.toLocal());
+  String get ddMMMyyyy =>
+      this == null ? '' : DateFormat('dd MMM yyyy').format(this!.toLocal());
+  String get ddMMMHHmm =>
+      this == null ? "" : DateFormat("dd/MM hh:mm aaa").format(this!.toLocal());
 
   String get ddMMMyyyyEE =>
       this == null ? '' : DateFormat('dd MMM yyyy (E)').format(this!.toLocal());

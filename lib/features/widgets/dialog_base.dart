@@ -9,6 +9,7 @@ class BaseDialog extends StatelessWidget {
   final String? actionButtonLabel2;
   final bool? addCloseButton;
   final bool onTapActionButtonNeedPop;
+  final Color? closeButtonColor;
   const BaseDialog({
     super.key,
     required this.child,
@@ -19,6 +20,7 @@ class BaseDialog extends StatelessWidget {
     this.actionButtonLabel2,
     this.addCloseButton,
     this.onTapActionButtonNeedPop = true,
+    this.closeButtonColor = Colors.black87,
   });
 
   static void show(
@@ -31,6 +33,7 @@ class BaseDialog extends StatelessWidget {
     String? actionButtonLabel2,
     bool? addCloseButton = true,
     bool onTapActionButtonNeedPop = true,
+    Color? closeButtonColor,
   }) {
     showDialog(
       context: context,
@@ -44,6 +47,7 @@ class BaseDialog extends StatelessWidget {
           actionButtonLabel2: actionButtonLabel2,
           addCloseButton: addCloseButton,
           onTapActionButtonNeedPop: onTapActionButtonNeedPop,
+          closeButtonColor: closeButtonColor ?? Colors.black87,
           child: child,
         ),
       ),
@@ -125,7 +129,9 @@ class BaseDialog extends StatelessWidget {
               ),
             ),
           ),
-          addCloseButton == true ? _closeButton(context) : SizedBox.shrink(),
+          addCloseButton == true
+              ? _closeButton(context, closeButtonColor: closeButtonColor)
+              : SizedBox.shrink(),
         ],
       ),
     );
@@ -193,7 +199,10 @@ class BaseDialog extends StatelessWidget {
     child: ActionButton(onPressed: callback, label: label),
   );
 
-  Widget _closeButton(BuildContext context) {
+  Widget _closeButton(
+    BuildContext context, {
+    required Color? closeButtonColor,
+  }) {
     return Positioned(
       right: 0,
       top: 0,
@@ -205,7 +214,7 @@ class BaseDialog extends StatelessWidget {
             onTapCloseButton!();
           }
         },
-        icon: const Icon(Bootstrap.x_circle, color: Colors.black),
+        icon: Icon(Bootstrap.x_circle, color: closeButtonColor),
       ),
     );
   }

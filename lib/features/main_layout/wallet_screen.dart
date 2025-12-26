@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/transaction_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
 
 class MainWalletScreen extends StatefulWidget {
@@ -11,6 +12,29 @@ class MainWalletScreen extends StatefulWidget {
 class _MainWalletScreenState extends State<MainWalletScreen> {
   double width = 0;
 
+  void _validateOnPressed({
+    required bool alreadyLogin,
+    required bool can0Bet,
+
+    required Function() onComplete,
+  }) {
+    if (!alreadyLogin) {
+      MyAlertDialog.showRquireLoginDialog(context);
+      return;
+    }
+    if (can0Bet) {
+      MyAlertDialog.show(
+        context,
+        type: AlertType.info,
+        onTapActionButton: () {},
+        title: 'Info',
+        description: 'အသုံးပြု၍မရပါ။',
+      );
+      return;
+    }
+    onComplete();
+  }
+
   @override
   Widget build(BuildContext context) {
     width = context.width;
@@ -18,6 +42,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
       buildWhen: (previous, current) => current is ProfileDataState,
       builder: (_, auth) {
         final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
+        final bool can0Bet = context.read<AuthCubit>().can0Bet;
         return Scaffold(
           backgroundColor: scaffoldBackgroundColor,
           body: SingleChildScrollView(
@@ -39,10 +64,11 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                       width: width * 0.45,
                       radius: 64,
                       onPressed: () {
-                        if (!alreadyLogin) {
-                          MyAlertDialog.showRquireLoginDialog(context);
-                          return;
-                        }
+                        _validateOnPressed(
+                          alreadyLogin: alreadyLogin,
+                          can0Bet: can0Bet,
+                          onComplete: () {},
+                        );
                       },
                     ),
                     ActionIconButton(
@@ -56,10 +82,11 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                       width: width * 0.45,
                       radius: 64,
                       onPressed: () {
-                        if (!alreadyLogin) {
-                          MyAlertDialog.showRquireLoginDialog(context);
-                          return;
-                        }
+                        _validateOnPressed(
+                          alreadyLogin: alreadyLogin,
+                          can0Bet: can0Bet,
+                          onComplete: () {},
+                        );
                       },
                     ),
                   ],
@@ -75,10 +102,13 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                   backgroundColor: darkBlue,
                   // labelColor: primaryColor,
                   onPressed: () {
-                    if (!alreadyLogin) {
-                      MyAlertDialog.showRquireLoginDialog(context);
-                      return;
-                    }
+                    _validateOnPressed(
+                      alreadyLogin: alreadyLogin,
+                      can0Bet: can0Bet,
+                      onComplete: () {
+                        context.push(const TransactionScreen());
+                      },
+                    );
                   },
                 ),
                 verticalHeight24,

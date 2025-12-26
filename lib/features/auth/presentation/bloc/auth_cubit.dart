@@ -24,6 +24,17 @@ class AuthCubit extends Cubit<AuthState> {
   bool get canBet2D => profileData?.status2D ?? true;
   bool get canBet3D => profileData?.status3D ?? true;
 
+  String parsedLogoUrlFromPaymentType(String? type) {
+    if (type == null || type.isEmpty) return "";
+    final normalizedPayment = type.toLowerCase();
+    final payments = loginData?.payments ?? [];
+    final match = payments.firstWhere(
+      (p) => p.type?.toLowerCase() == normalizedPayment,
+      orElse: () => Payment(),
+    );
+    return match.logoUrl ?? "";
+  }
+
   // 1. Login
   Future<void> login(String? phone, String? password) async {
     String ph = phone ?? "";
