@@ -32,13 +32,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
         child: Column(
           children: [
             ActionButton(
-              onPressed: () { 
+              onPressed: () {
+                VersionUpdateDialog.show(context, version: "2.0.0");
                 // context.push(const GameScreen2D());
               },
               label: "2D",
             ),
             ActionButton(
-              onPressed: () { 
+              onPressed: () {
                 // context.push(const GameScreen3D());
               },
               label: "3D",

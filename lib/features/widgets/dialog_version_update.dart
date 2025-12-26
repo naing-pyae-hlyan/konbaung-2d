@@ -9,7 +9,9 @@ class VersionUpdateDialog {
       actionButtonLabel2: "နောက်မှလုပ်မည်",
       actionButtonLabel: "Update လုပ်မည်",
       onTapActionButton2: () {},
-      onTapActionButton: () {},
+      onTapActionButton: () {
+        UiUxUtils.updatePlayStore(context);
+      },
       child: Container(
         width: double.maxFinite,
         margin: const EdgeInsets.only(left: 4, top: 4, right: 4),
@@ -37,10 +39,17 @@ class VersionUpdateDialog {
             ),
             verticalHeight16,
             headerText("ဗားရှင်းအသစ် ရနိုင်ပါပြီ။", textColor: Colors.white),
+            verticalHeight8,
+            normalText(
+              "ပိုမိုကောင်းမွန်စွာ အသုံးပြုရန် ခုပဲ ဗားရှင်းမြှင့်လိုက်ပါ။",
+              textColor: Colors.white,
+              fontSize: 13,
+              textAlign: TextAlign.center,
+            ),
             normalText(
               "Version $version (Latest)",
               textColor: Colors.white,
-              fontSize: 12,
+              fontSize: 10,
             ),
           ],
         ),
