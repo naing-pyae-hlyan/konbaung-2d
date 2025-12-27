@@ -42,4 +42,18 @@ class WalletCubit extends Cubit<WalletState> {
       },
     );
   }
+
+  Future<void> fetchWithdrawPayments() async {
+    emit(WalletWithdrawLoading());
+
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await walletRepository.fetchWithdrawPayments();
+        emit(WalletWithdrawPaymentsSuccess(resp: resp));
+      },
+      catcH: (err) {
+        emit(WalletWithdrawFail(err: err));
+      },
+    );
+  }
 }

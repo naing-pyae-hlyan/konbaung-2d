@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/features/_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 
 abstract class WalletState {
   final List<TransactionData>? transactions;
@@ -23,6 +24,21 @@ class WalletTopupSuccess extends WalletTopupState {
 class WalletTopupFail extends WalletTopupState {
   final ErrorResp err;
   WalletTopupFail({required this.err});
+}
+
+// 2. Withdraw
+abstract class WalletWithdrawState extends WalletState {}
+
+class WalletWithdrawLoading extends WalletWithdrawState {}
+
+class WalletWithdrawFail extends WalletWithdrawState {
+  final ErrorResp err;
+  WalletWithdrawFail({required this.err});
+}
+
+class WalletWithdrawPaymentsSuccess extends WalletWithdrawState {
+  final WithdrawPaymentListResp resp;
+  WalletWithdrawPaymentsSuccess({required this.resp});
 }
 
 // 3. TransactionHistory

@@ -1,40 +1,45 @@
 class ApiConstants {
   // Base URL (Server လိပ်စာ)
-  static const String baseUrl = "https://shwebo2d.com/api";
+  static const baseUrl = "https://shwebo2d.com/api";
 
   // Auth Endpoints
-  static const String login = "/login";
-  static const String register = "/register";
-  static const String profile = "/profile";
-  static const String forget = "/verify";
+  static const login = "/login";
+  static const register = "/register";
+  static const profile = "/profile";
+  static const forget = "/verify";
 
-  static const String agentList = "/agent-list";
-  static const String bet2D = "/2";
-  static const String bet3D = "/3";
+  static const agentList = "/agent-list";
+  static const bet2D = "/2";
+  static const bet3D = "/3";
 
-  static const String log2D = '/log-2';
-  static const String log3D = '/log-3';
+  static const log2D = '/log-2';
+  static const log3D = '/log-3';
 
-  static const String live2D = '/live';
-  static const String limittedNumber = '/available-list';
+  static const live2D = '/live';
+  static const limittedNumber = '/available-list';
 
-  static const String monToFri = '/live-weekly';
+  static const monToFri = '/live-weekly';
 
-  static const String result = '/result';
+  static const result = '/result';
 
-  static const String winner = '/wi';
+  static const winner = '/wi';
 
-  static const String notification = '/noti';
+  static const notification = '/noti';
 
-  static const String lotteryInfo = '/info-lot';
+  static const lotteryInfo = '/info-lot';
 
-  static const String lotteryCheck = '/check-lot';
+  static const lotteryCheck = '/check-lot';
 
-  static const String lotteryBet = '/lot';
+  static const lotteryBet = '/lot';
 
-  static const String lotteryLog = '/log-lot';
+  static const lotteryLog = '/log-lot';
 
-  static const String wallet = '/request';
+  static const wallet = '/request';
+
+  static const paymentMethodList = '/payment-method-list';
+  static const paymentMethodAdd = '/payment-method-add';
+  static const paymentMethodUpdate = '/payment-method-update';
+  static const paymentMethodDelete = '/payment-method-delete';
 
   // Timeouts
   static const int receiveTimeout = 15000; // 15 seconds

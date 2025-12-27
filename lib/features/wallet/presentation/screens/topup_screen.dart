@@ -3,7 +3,7 @@ import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_confirm_screen.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/important_card.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/payment_selector.dart';
 
@@ -39,7 +39,7 @@ class _TopupScreenState extends State<TopupScreen> {
       );
       return;
     }
-    context.push(TopupConfirmScreen(amount: amount, payment: payment!));
+    context.push(TopupRequestScreen(amount: amount, payment: payment!));
   }
 
   @override

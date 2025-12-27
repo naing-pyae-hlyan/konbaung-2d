@@ -6,20 +6,20 @@ import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart'
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/topup_example_payment_slider.dart';
 
-class TopupConfirmScreen extends StatefulWidget {
+class TopupRequestScreen extends StatefulWidget {
   final String amount;
   final Payment payment;
-  const TopupConfirmScreen({
+  const TopupRequestScreen({
     super.key,
     required this.amount,
     required this.payment,
   });
 
   @override
-  State<TopupConfirmScreen> createState() => _TopupConfirmScreenState();
+  State<TopupRequestScreen> createState() => _TopupRequestScreenState();
 }
 
-class _TopupConfirmScreenState extends State<TopupConfirmScreen> {
+class _TopupRequestScreenState extends State<TopupRequestScreen> {
   late AuthCubit authCubit;
   late WalletCubit walletCubit;
   final _lastTxtCtrl = TextEditingController();

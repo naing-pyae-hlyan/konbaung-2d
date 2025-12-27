@@ -1,6 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/transaction_screen.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/withdraw_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/important_card.dart';
 
@@ -69,7 +70,10 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                           alreadyLogin: alreadyLogin,
                           can0Bet: can0Bet,
                           onComplete: () {
-                            context.push(const TopupScreen());
+                            context.push(
+                              const TopupScreen(),
+                              rootNavigator: true,
+                            );
                           },
                         );
                       },
@@ -88,7 +92,12 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                         _validateOnPressed(
                           alreadyLogin: alreadyLogin,
                           can0Bet: can0Bet,
-                          onComplete: () {},
+                          onComplete: () {
+                            context.push(
+                              const WithdrawScreen(),
+                              rootNavigator: true,
+                            );
+                          },
                         );
                       },
                     ),

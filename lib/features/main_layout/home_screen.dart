@@ -1,4 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -31,14 +33,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
           children: [
             ActionButton(
               onPressed: () {
-                VersionUpdateDialog.show(context, version: "2.0.0");
-                // context.push(const GameScreen2D());
+                // VersionUpdateDialog.show(context, version: "2.0.0");
+                context.push(const GameScreen2D());
               },
               label: "2D",
             ),
             ActionButton(
               onPressed: () {
-                // context.push(const GameScreen3D());
+                context.push(const GameScreen3D());
               },
               label: "3D",
             ),

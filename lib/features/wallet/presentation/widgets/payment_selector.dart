@@ -46,7 +46,7 @@ class _PaymentSelectorState extends State<PaymentSelector> {
   Widget _buildPayment(Payment payment, {required Function() onTap}) =>
       Clickable(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(defaultRadius),
+        borderRadius: BorderRadius.circular(defaultRadius + 4),
         child: Stack(
           children: [
             Container(

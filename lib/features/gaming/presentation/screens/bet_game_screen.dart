@@ -7,6 +7,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart'
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'dart:async';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
 
 import '../widgets/bet_total_item.dart';
 
@@ -214,7 +215,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                             if (canProceed) {
                               _doBet(totalAmt);
                             } else {
-                              // Go to Wallet Top-up Page
+                              context.push(const TopupScreen());
                             }
                           },
                           label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
