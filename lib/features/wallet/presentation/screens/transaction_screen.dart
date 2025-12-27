@@ -67,100 +67,103 @@ class _TransactionScreenState extends State<TransactionScreen> {
     );
   }
 
-  Widget _buildTransaction(TransactionData data) => Clickable(
-    onTap: () {
-      TransDetailDialog.show(context, data: data);
-    },
-    borderRadius: BorderRadius.circular(defaultRadius),
-    child: Card(
-      elevation: 4,
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius),
-      ),
-      shadowColor: purpleBackgroundColor,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(defaultRadius),
-              child: networkImage(
-                context,
-                imageUrl: authCubit.parsedLogoUrlFromPaymentType(
-                  data.paymentType,
-                ),
-                size: const Size(36, 36),
-                errWidget: Icon(
-                  Bootstrap.cash_stack,
-                  color: data.status == "+" ? currencyGreen : currencyRed,
-                  size: 36,
-                ),
-              ),
-            ),
-            horizontalWidth16,
-            Expanded(
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      headerText(
-                        data.status == "+" ? "ငွေဖြည့်" : "ငွေထုတ် ",
-                        fontSize: 14,
-                        fontFamily: "Pyidaungsu",
-                      ),
-                      normalText(
-                        "${data.status}${data.amount.toCurrencyFormat()}",
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        textColor: data.status == "+"
-                            ? currencyGreen
-                            : currencyRed,
-                      ).withDia(),
-                    ],
-                  ),
-                  verticalHeight4,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      normalText(
-                        data.date.ddMMMHHmm,
-                        fontSize: 12,
-                        textColor: descriptionColor,
-                        wordSpacing: 1,
-                        letterSpacing: 1,
-                      ),
-                      _buildStatus(data),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-
-  Widget _buildStatus(TransactionData data) {
+  Widget _buildTransaction(TransactionData data) {
     final isSuccess = data.done == 1 || data.done == 2;
     final isTopup = data.status == "+";
+    final Color color = isSuccess
+        ? isTopup
+              ? currencyGreen
+              : currencyRed
+        : pendingColor;
+    return Clickable(
+      onTap: () {
+        TransDetailDialog.show(context, data: data);
+      },
+      borderRadius: BorderRadius.circular(defaultRadius),
+      child: Card(
+        elevation: 4,
+        color: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(defaultRadius),
+        ),
+        shadowColor: purpleBackgroundColor,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(defaultRadius),
+                child: networkImage(
+                  context,
+                  imageUrl: authCubit.parsedLogoUrlFromPaymentType(
+                    data.paymentType,
+                  ),
+                  size: const Size(36, 36),
+                  errWidget: Icon(
+                    Bootstrap.cash_stack,
+                    color: data.status == "+" ? currencyGreen : currencyRed,
+                    size: 36,
+                  ),
+                ),
+              ),
+              horizontalWidth16,
+              Expanded(
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        headerText(
+                          data.status == "+" ? "ငွေဖြည့်" : "ငွေထုတ် ",
+                          fontSize: 14,
+                          fontFamily: "Pyidaungsu",
+                        ),
+                        normalText(
+                          "${data.status}${data.amount.toCurrencyFormat()}",
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          textColor: color,
+                        ).withDia(color: color),
+                      ],
+                    ),
+                    verticalHeight4,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        normalText(
+                          data.date.ddMMMHHmm,
+                          fontSize: 12,
+                          textColor: descriptionColor,
+                          wordSpacing: 1,
+                          letterSpacing: 1,
+                        ),
+                        _buildStatus(data, isSuccess, isTopup),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatus(TransactionData data, bool isSuccess, bool isTopup) {
     return Flexible(
       child: normalText(
         isTopup
             ? (isSuccess
                   ? (data.done == 2)
                         ? "လျော်ကြေး"
-                        : "ငွေဖြည့်ခြင်းအောင်မြင်ပါသည်"
-                  : "ငွေဖြည့်ခြင်းလုပ်ဆောင်နေပါသည်")
-            : (isSuccess
-                  ? "ငွေထုတ်ခြင်းအောင်မြင်ပါသည်"
-                  : "ငွေထုတ်ခြင်းလုပ်ဆောင်နေပါသည်"),
+                        : "အောင်မြင်ပါသည်"
+                  : "လုပ်ဆောင်နေပါသည်")
+            : (isSuccess ? "အောင်မြင်ပါသည်" : "လုပ်ဆောင်နေပါသည်"),
         fontSize: 12,
-        textColor: isSuccess ? successColor : descriptionColor,
+        textColor: isSuccess ? currencyGreen : pendingColor,
         textAlign: TextAlign.end,
         fontFamily: "Pyidaungsu",
       ),

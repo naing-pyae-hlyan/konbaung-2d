@@ -4,6 +4,7 @@ const Color primaryColor = Color(0xffFF3253);
 const Color lighterPrimaryColor = Color(0xffFF5A79);
 const Color darkerPrimaryColor = Color(0xffD41438);
 const Color scaffoldBackgroundColor = Color(0xfff0f0f0);
+const Color pendingColor = Color(0xfff59e0b);
 const Color currencyRed = Color(0xffdf2023);
 const Color currencyGreen = Color(0xff009841);
 const Color darkBlue = Color(0xff2356A5);

@@ -19,20 +19,20 @@ class TransDetailDialog {
         child: Column(
           children: [
             isSuccess
-                ? Icon(Bootstrap.patch_check, size: 64, color: successColor)
-                : Icon(Bootstrap.clock_history, size: 64, color: warningColor),
+                ? Icon(Bootstrap.check2_circle, size: 64, color: successColor)
+                : Icon(Bootstrap.clock_history, size: 64, color: pendingColor),
+            verticalHeight8,
+            normalText(
+              isSuccess ? "အောင်မြင်ပါသည်" : "လုပ်ဆောင်နေပါသည်",
+              textColor: isSuccess ? successColor : pendingColor,
+              fontSize: 12,
+            ),
             verticalHeight4,
             headerText(
               "${data.status}${data.amount.toCurrencyFormat()}",
               fontSize: 24,
-              textColor: data.status == "+" ? currencyGreen : currencyRed,
-            ).withDia(color: data.status == "+" ? currencyGreen : currencyRed),
-            verticalHeight4,
-            normalText(
-              isSuccess ? "အောင်မြင်ပါသည်" : "လုပ်ဆောင်နေပါသည်",
-              textColor: isSuccess ? successColor : warningColor,
-              fontSize: 12,
-            ),
+              textColor: Colors.black87,
+            ).withDia(color: Colors.black87),
             verticalHeight8,
             const MyDivider(),
             verticalHeight16,
@@ -50,7 +50,12 @@ class TransDetailDialog {
             verticalHeight4,
             _buildDescText(
               key: "လုပ်ဆောင်မှုအမျိုးအစား",
-              value: data.status == "+" ? "ငွေဖြည့်" : "ငွေထုတ်",
+              value: data.done == 2
+                  ? "လျော်ကြေး"
+                  : data.status == "+"
+                  ? "ငွေဖြည့်"
+                  : "ငွေထုတ်",
+              fontFamily: "Pyidaungsu",
             ),
             verticalHeight4,
             _buildDescText(key: "ဘဏ်", value: data.paymentType),
@@ -61,16 +66,15 @@ class TransDetailDialog {
     );
   }
 
-  static Widget _buildDescText({required String key, required String? value}) =>
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          normalText(
-            key,
-            fontFamily: "Pyidaungsu",
-            textColor: descriptionColor,
-          ),
-          normalText(value),
-        ],
-      );
+  static Widget _buildDescText({
+    required String key,
+    required String? value,
+    String? fontFamily,
+  }) => Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      normalText(key, fontFamily: "Pyidaungsu", textColor: descriptionColor),
+      normalText(value, fontFamily: fontFamily ?? "Roboto"),
+    ],
+  );
 }

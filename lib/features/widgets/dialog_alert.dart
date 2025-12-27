@@ -5,7 +5,7 @@ enum AlertType { success, fail, warning, info }
 Icon _getIcon(AlertType type) {
   switch (type) {
     case AlertType.success:
-      return Icon(Bootstrap.patch_check, color: successColor, size: 80);
+      return Icon(Bootstrap.check2_circle, color: successColor, size: 80);
     case AlertType.fail:
       return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
     case AlertType.warning:
