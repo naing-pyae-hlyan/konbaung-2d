@@ -10,6 +10,8 @@ Text headerText(
   List<Shadow>? shadows,
   TextDecoration? decoration,
   String? fontFamily = "Roboto",
+  double wordSpacing = 1.5,
+  double letterSpacking = 1,
 }) => normalText(
   text,
   fontWeight: fontWeight ?? FontWeight.bold,
@@ -20,6 +22,8 @@ Text headerText(
   fontFamily: fontFamily,
   shadows: shadows,
   decoration: decoration,
+  wordSpacing: wordSpacing,
+  letterSpacing: letterSpacking,
 );
 
 Text normalText(
@@ -33,7 +37,7 @@ Text normalText(
   TextDecoration? decoration,
   String? fontFamily = "Roboto",
   double wordSpacing = 1.5,
-  double letterSpacing =1,
+  double letterSpacing = 1,
   // String? fontFamily = "Pyidaungsu",
 }) {
   return Text(

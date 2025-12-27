@@ -8,6 +8,24 @@ abstract class WalletState {
 
 class WalletInitial extends WalletState {}
 
+class WalletSateReset extends WalletState {}
+
+// 1. Topup
+abstract class WalletTopupState extends WalletState {}
+
+class WalletTopupLoading extends WalletTopupState {}
+
+class WalletTopupSuccess extends WalletTopupState {
+  final ErrorResp success;
+  WalletTopupSuccess(this.success);
+}
+
+class WalletTopupFail extends WalletTopupState {
+  final ErrorResp err;
+  WalletTopupFail({required this.err});
+}
+
+// 3. TransactionHistory
 abstract class WalletHistoryState extends WalletState {
   WalletHistoryState({required super.transactions});
 }

@@ -51,6 +51,7 @@ flutter:
           weight: 700
   assets:
     - assets/icons/icon.png
+    - assets/images/
 
  
 

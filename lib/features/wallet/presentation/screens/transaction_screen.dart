@@ -69,7 +69,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
 
   Widget _buildTransaction(TransactionData data) => Clickable(
     onTap: () {
-      TransDetailDialog.show(context,data:data);
+      TransDetailDialog.show(context, data: data);
     },
     borderRadius: BorderRadius.circular(defaultRadius),
     child: Card(
@@ -95,7 +95,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                 size: const Size(36, 36),
                 errWidget: Icon(
                   Bootstrap.cash_stack,
-                  color: currencyGreen,
+                  color: data.status == "+" ? currencyGreen : currencyRed,
                   size: 36,
                 ),
               ),

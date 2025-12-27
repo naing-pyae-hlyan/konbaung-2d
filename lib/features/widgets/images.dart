@@ -5,7 +5,7 @@ Widget networkImage(
   required String? imageUrl,
   Size size = const Size(48.0, 48.0),
   bool needLoading = true,
-  double radius = 4,
+  double radius = defaultRadius,
   Widget? errWidget,
 }) => imageUrl == null || imageUrl.isEmpty
     ? errWidget ?? Icon(Bootstrap.person)

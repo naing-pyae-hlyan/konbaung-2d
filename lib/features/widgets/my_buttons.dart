@@ -58,6 +58,7 @@ class ActionIconButton extends StatelessWidget {
   final double? height;
   final double? radius;
   final IconAlignment? iconAlignment;
+  final EdgeInsetsGeometry? padding;
   const ActionIconButton({
     super.key,
     required this.label,
@@ -70,6 +71,7 @@ class ActionIconButton extends StatelessWidget {
     this.height = 34,
     this.radius,
     this.iconAlignment,
+    this.padding,
   });
 
   @override
@@ -86,6 +88,7 @@ class ActionIconButton extends StatelessWidget {
               radius ?? defaultRadius,
             ),
           ),
+          padding: padding,
         ),
         icon: icon,
         iconAlignment: iconAlignment ?? IconAlignment.end,

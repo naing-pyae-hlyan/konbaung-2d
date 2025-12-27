@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
 import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 
@@ -16,6 +17,28 @@ class WalletCubit extends Cubit<WalletState> {
       },
       catcH: (err) {
         emit(WalletHistoryFailed(err: err));
+      },
+    );
+  }
+
+  void customEmit(WalletState state) {
+    emit(state);
+  }
+
+  Future<void> topup(TopupRequest request) async {
+    emit(WalletTopupLoading());
+
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await walletRepository.topup(request);
+        if (resp.code != 201) {
+          emit(WalletTopupFail(err: resp));
+          return;
+        }
+        emit(WalletTopupSuccess(resp));
+      },
+      catcH: (err) {
+        emit(WalletTopupFail(err: err));
       },
     );
   }

@@ -18,6 +18,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 1,
       backgroundColor: primaryColor,
       centerTitle: false,
+      titleSpacing: 0,
       leading: IconButton(
         onPressed: () => context.pop(),
         icon: Icon(Bootstrap.chevron_left, color: Colors.white),
@@ -28,7 +29,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
               buildWhen: (previous, current) => (current is ProfileDataState),
               builder: (_, state) {
                 return headerText(
-                  authCubit.profileData?.name, 
+                  authCubit.profileData?.name,
                   textColor: Colors.white,
                 );
               },
@@ -43,12 +44,12 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 normalText(
                   agentBalance != null ? "Agent Balance: " : "Balance: ",
-                  textColor: Colors.white, 
+                  textColor: Colors.white,
                 ),
                 horizontalWidth4,
                 normalText(
                   authCubit.profileData?.gem.toCurrencyFormat(),
-                  textColor: Colors.white, 
+                  textColor: Colors.white,
                 ).withDia(),
               ],
             );
@@ -89,7 +90,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       elevation: elevation,
       backgroundColor: primaryColor,
-      title: headerText(title, fontSize: 16, textColor: Colors.white),
+      title: headerText(
+        title,
+        fontSize: 16,
+        textColor: Colors.white,
+        fontFamily: "Pyidaungsu",
+      ),
+      titleSpacing: 0,
       centerTitle: centerTitle,
       leading: automaticallyImplyLeading
           ? IconButton(
