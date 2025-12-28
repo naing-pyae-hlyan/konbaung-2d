@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
 OutlineInputBorder _outlineInputBorder(Color? color) => OutlineInputBorder(
-  borderSide: BorderSide(color: color ?? primaryColor),
+  borderSide: BorderSide(color: color ?? darkBlue),
   borderRadius: BorderRadius.circular(defaultRadius),
 );
 
@@ -142,7 +142,7 @@ class CommonPasswordInputWidget extends StatefulWidget {
     this.description,
     this.descriptionTextColor,
     this.titleColor = Colors.black87,
-    this.underlineInputColor = Colors.black54,
+    this.underlineInputColor,
     this.textColor,
     this.hintText,
     this.focusNode,

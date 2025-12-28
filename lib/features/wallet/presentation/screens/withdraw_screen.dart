@@ -1,8 +1,9 @@
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart'; 
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialog_withdraw.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_add_new_payment.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_withdraw.dart';
 
 class WithdrawScreen extends StatefulWidget {
   const WithdrawScreen({super.key});
@@ -81,7 +82,12 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
           children: [
             headerText("ငွေလက်ခံမည့် အကောင့်များမရှိသေးပါ။"),
             verticalHeight16,
-            AddDotBorder(label: "အကောင့်သစ်ထည့်မည်", onTap: () {}),
+            AddDotBorder(
+              label: "အကောင့်သစ်ထည့်မည်",
+              onTap: () {
+                AddNewPaymentDialog.show(context, payments: remainingPayments);
+              },
+            ),
           ],
         ),
       );
@@ -128,7 +134,15 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             verticalHeight32,
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: AddDotBorder(label: "အကောင့်သစ်ထည့်မည်", onTap: () {}),
+              child: AddDotBorder(
+                label: "အကောင့်သစ်ထည့်မည်",
+                onTap: () {
+                  AddNewPaymentDialog.show(
+                    context,
+                    payments: remainingPayments,
+                  );
+                },
+              ),
             ),
           ],
           verticalHeight32,

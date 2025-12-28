@@ -65,7 +65,7 @@ class WithdrawDialog {
             textInputType: TextInputType.number,
             inputFormatters: [
               LengthLimitingTextInputFormatter(10),
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
+              FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
             ],
             textInputAction: TextInputAction.done,
           ),

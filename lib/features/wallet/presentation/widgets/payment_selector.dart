@@ -1,8 +1,13 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
 class PaymentSelector extends StatefulWidget {
+  final List<Payment>? initial;
   final Function(Payment) onSelectedPayment;
-  const PaymentSelector({super.key, required this.onSelectedPayment});
+  const PaymentSelector({
+    super.key,
+    this.initial,
+    required this.onSelectedPayment,
+  });
 
   @override
   State<PaymentSelector> createState() => _PaymentSelectorState();
@@ -10,13 +15,17 @@ class PaymentSelector extends StatefulWidget {
 
 class _PaymentSelectorState extends State<PaymentSelector> {
   List<Payment> payments = [];
+  List<Payment> parserPayment(List<Payment> payments) {
+    return payments.map((p) => p.copyWith(isSelected: false)).toList();
+  }
 
   @override
   void initState() {
     super.initState();
-    payments = (context.read<AuthCubit>().loginData?.payments ?? [])
-        .map((p) => p.copyWith(isSelected: false))
-        .toList();
+
+    payments = (widget.initial != null && widget.initial?.isNotEmpty == true)
+        ? parserPayment(widget.initial ?? [])
+        : parserPayment(context.read<AuthCubit>().loginData?.payments ?? []);
   }
 
   @override

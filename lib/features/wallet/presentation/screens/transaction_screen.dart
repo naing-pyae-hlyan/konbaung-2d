@@ -2,7 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialog_trans_detail.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_trans_detail.dart';
 
 class TransactionScreen extends StatefulWidget {
   const TransactionScreen({super.key});
