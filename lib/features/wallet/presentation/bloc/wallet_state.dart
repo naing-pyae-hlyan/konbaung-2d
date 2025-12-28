@@ -36,12 +36,27 @@ class WalletWithdrawFail extends WalletWithdrawState {
   WalletWithdrawFail({required this.err});
 }
 
-class WalletWithdrawPaymentsSuccess extends WalletWithdrawState {
-  final WithdrawPaymentListResp resp;
-  WalletWithdrawPaymentsSuccess({required this.resp});
+class WalletWithdrawSuccess extends WalletWithdrawState {
+  final ErrorResp success;
+  WalletWithdrawSuccess(this.success);
 }
 
-// 3. TransactionHistory
+// 3. PaymentList
+abstract class WalletPaymentsState extends WalletState {}
+
+class WalletPaymentsLoading extends WalletPaymentsState {}
+
+class WalletPaymentsFail extends WalletPaymentsState {
+  final ErrorResp err;
+  WalletPaymentsFail(this.err);
+}
+
+class WalletPaymentsSuccess extends WalletPaymentsState {
+  final WithdrawPaymentListResp resp;
+  WalletPaymentsSuccess(this.resp);
+}
+
+// 4. TransactionHistory
 abstract class WalletHistoryState extends WalletState {
   WalletHistoryState({required super.transactions});
 }

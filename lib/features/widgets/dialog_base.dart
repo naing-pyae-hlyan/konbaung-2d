@@ -4,7 +4,7 @@ class BaseDialog extends StatelessWidget {
   final Widget child;
   final Function()? onTapCloseButton;
   final Function()? onTapActionButton;
-  final String actionButtonLabel;
+  final String? actionButtonLabel;
   final Function()? onTapActionButton2;
   final String? actionButtonLabel2;
   final bool? addCloseButton;
@@ -26,10 +26,10 @@ class BaseDialog extends StatelessWidget {
   static void show(
     BuildContext context, {
     required Widget child,
-    VoidCallback? onTapCloseButton,
-    VoidCallback? onTapActionButton,
-    String actionButtonLabel = 'OK',
-    VoidCallback? onTapActionButton2,
+    Function()? onTapCloseButton,
+    Function()? onTapActionButton,
+    String? actionButtonLabel = 'OK',
+    Function()? onTapActionButton2,
     String? actionButtonLabel2,
     bool? addCloseButton = true,
     bool onTapActionButtonNeedPop = true,
@@ -60,7 +60,7 @@ class BaseDialog extends StatelessWidget {
         onTapActionButton2 != null &&
         actionButtonLabel2 != null &&
         onTapActionButton != null &&
-        onTapActionButton != null;
+        actionButtonLabel != null;
     final showOkBtnOnly =
         onTapActionButton != null && onTapActionButton != null;
     final width = context.width;
@@ -87,8 +87,8 @@ class BaseDialog extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     child,
-                    verticalHeight16,
                     if (showOkCancelBtns) ...[
+                      verticalHeight16,
                       ActionButton(
                         label: actionButtonLabel,
                         width: width * 0.5,
@@ -113,6 +113,7 @@ class BaseDialog extends StatelessWidget {
                       ),
                       verticalHeight16,
                     ] else if (showOkBtnOnly) ...[
+                      verticalHeight16,
                       ActionButton(
                         label: actionButtonLabel,
                         width: width * 0.5,
@@ -141,16 +142,16 @@ class BaseDialog extends StatelessWidget {
     if (onTapActionButton2 != null &&
         actionButtonLabel2 != null &&
         onTapActionButton != null &&
-        onTapActionButton != null) {
+        actionButtonLabel != null) {
       return _okCancelButton(
         context,
-        label1: actionButtonLabel,
+        label1: actionButtonLabel ?? '',
         label2: actionButtonLabel2 ?? '',
         callback1: onTapActionButton!,
         callback2: onTapActionButton2!,
       );
     } else if (onTapActionButton != null && onTapActionButton != null) {
-      return _actionButton(context, actionButtonLabel, () {
+      return _actionButton(context, actionButtonLabel ?? "", () {
         if (onTapActionButtonNeedPop) context.pop();
 
         onTapActionButton!();
@@ -224,13 +225,13 @@ class BaseInputDialog {
   static void show(
     BuildContext context, {
     Key? key,
-    VoidCallback? onTapCloseButton,
+    Function()? onTapCloseButton,
     required String title,
     String? description,
     ValueNotifier<String?>? descriptionNotifier,
     bool onTapActionButtonNeedPop = true,
-    required String actionButtonLabel,
-    required VoidCallback onTapActionButton,
+    required String? actionButtonLabel,
+    required Function()? onTapActionButton,
     bool addCloseButton = true,
     Widget? headerLogo,
     required Widget child,

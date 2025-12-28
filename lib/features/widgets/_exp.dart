@@ -13,3 +13,4 @@ export 'my_checkboxs.dart';
 export 'clickable.dart';
 export 'common_header.dart';
 export 'images.dart'; 
+export 'add_widget.dart';

@@ -2,7 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 
 class ActionButton extends StatelessWidget {
   final Function() onPressed;
-  final String label;
+  final String? label;
   final Color? labelColor;
   final Color? backgroundColor;
   final double? fontSize;

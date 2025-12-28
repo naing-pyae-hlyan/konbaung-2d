@@ -5,6 +5,7 @@ import 'package:shwebo2d_v2/features/auth/data/models/error_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 
 class WalletRepository {
   final DioClient dioClient;
@@ -24,6 +25,18 @@ class WalletRepository {
   }
 
   Future<ErrorResp> topup(TopupRequest request) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.wallet,
+        data: jsonEncode(request.toJson()),
+      );
+      return ErrorResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ErrorResp> withdraw(WithdrawRequest request) async {
     try {
       final response = await dioClient.post(
         ApiConstants.wallet,

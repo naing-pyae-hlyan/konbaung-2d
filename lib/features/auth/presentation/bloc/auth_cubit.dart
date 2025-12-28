@@ -14,6 +14,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   ProfileData? profileData;
 
+  String get gem => profileData?.gem ?? "0";
   int get cor2D => loginData?.betLimits?.commession2D ?? 0;
   int get cor3D => loginData?.betLimits?.commession3D ?? 0;
   int get za2D => loginData?.betLimits?.compensation2D ?? defaultZa2D;

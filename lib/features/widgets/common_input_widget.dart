@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
 OutlineInputBorder _outlineInputBorder(Color? color) => OutlineInputBorder(
-  borderSide: BorderSide(color: color ?? descriptionColor),
+  borderSide: BorderSide(color: color ?? primaryColor),
   borderRadius: BorderRadius.circular(defaultRadius),
 );
 

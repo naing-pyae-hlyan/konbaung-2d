@@ -17,7 +17,7 @@ class ImportantCard extends StatelessWidget {
           _buildWarningTextRow(
             icon: Bootstrap.info_circle,
             label: "အရေးကြီးသောအချက်များ",
-            color: const Color(0xffdf2023),
+            color: importantColor,
             isHeader: true,
           ),
           verticalHeight4,

@@ -23,6 +23,7 @@ const Color transparentColor = Color(0xFF222932);
 const Color viberColor = Color(0xff59267c);
 const Color messengerColor = Color(0xff0078FF);
 
+const Color importantColor = Color(0xffdf2023);
 const Color successBackgroundColor = Color(0xffecfdf2);
 const Color purpleBackgroundColor = Color(0xfffaf3ff);
 const Color blueBackgroundColor = Color(0xffecf5ff);
