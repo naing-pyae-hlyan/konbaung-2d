@@ -73,3 +73,18 @@ class WalletHistoryFailed extends WalletHistoryState {
   final ErrorResp err;
   WalletHistoryFailed({required this.err, super.transactions});
 }
+
+// 5. PaymentActions
+abstract class WalletPaymentActoinsState extends WalletState {}
+
+class WalletPaymentActoinsLoading extends WalletPaymentActoinsState {}
+
+class WalletPaymentActionsFail extends WalletPaymentActoinsState {
+  final ErrorResp err;
+  WalletPaymentActionsFail({required this.err});
+}
+
+class WalletPaymentActionsSuccess extends WalletPaymentActoinsState {
+  final ErrorResp success;
+  WalletPaymentActionsSuccess({required this.success});
+}

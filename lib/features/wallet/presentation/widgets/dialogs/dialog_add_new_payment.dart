@@ -1,17 +1,24 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/payment_selector.dart';
 
 class AddNewPaymentDialog {
   static void show(BuildContext context, {required List<Payment> payments}) {
+    final nameErrListener = ValueNotifier("");
+    final phoneErrListener = ValueNotifier("");
+    final pwdErrListener = ValueNotifier("");
+    final bankSelectorErrListener = ValueNotifier(false);
     final nameTxtCtrl = TextEditingController();
     final phoneTxtCtrl = TextEditingController();
     final pwdTxtCtrl = TextEditingController();
     final nameFn = FocusNode();
     final phoneFn = FocusNode();
     final pwdFn = FocusNode();
+    Payment? payment;
     BaseInputDialog.show(
       context,
       title: "အကောင့်သစ်ထည့်မည်",
@@ -30,6 +37,7 @@ class AddNewPaymentDialog {
 
             textInputAction: TextInputAction.next,
           ),
+          _buildErrListenerBuilder(nameErrListener),
           verticalHeight16,
           CommonInputWidget(
             editingController: phoneTxtCtrl,
@@ -42,6 +50,7 @@ class AddNewPaymentDialog {
             ],
             textInputAction: TextInputAction.next,
           ),
+          _buildErrListenerBuilder(phoneErrListener),
           verticalHeight16,
           CommonPasswordInputWidget(
             title: 'လျှို့ဝှက်နံပါတ်',
@@ -50,12 +59,29 @@ class AddNewPaymentDialog {
             focusNode: pwdFn,
             textInputAction: TextInputAction.done,
           ),
+          _buildErrListenerBuilder(pwdErrListener),
           verticalHeight16,
+          ValueListenableBuilder<bool>(
+            valueListenable: bankSelectorErrListener,
+            builder: (_, value, _) {
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: headerText(
+                  "ငွေလက်ခံမည့် စနစ်ရွေးချယ်ပါ။",
+                  fontSize: 14,
+                  textColor: value ? Colors.black87 : errorColor,
+                ),
+              );
+            },
+          ),
           Align(
             alignment: Alignment.centerLeft,
             child: PaymentSelector(
               initial: payments,
-              onSelectedPayment: (Payment p) {},
+              onSelectedPayment: (Payment p) {
+                payment = p;
+                bankSelectorErrListener.value = true;
+              },
             ),
           ),
           verticalHeight24,
@@ -66,11 +92,11 @@ class AddNewPaymentDialog {
             ),
             child: BlocConsumer<WalletCubit, WalletState>(
               listener: (_, state) {
-                if (state is WalletWithdrawFail) {
-                  // amtErrListener.value = state.err.message ?? "";
+                if (state is WalletPaymentActionsFail) {
+                  pwdErrListener.value = state.err.message ?? "";
                   return;
                 }
-                if (state is WalletWithdrawSuccess && context.mounted) {
+                if (state is WalletPaymentActionsSuccess && context.mounted) {
                   // close current dialog
                   context.pop(rootNavigator: true);
                   final ctx = navigatorKey.currentContext;
@@ -78,50 +104,67 @@ class AddNewPaymentDialog {
                     MyAlertDialog.show(
                       ctx,
                       type: AlertType.success,
-                      title: "အောင်မြင်ပါတယ်",
-                      description:
-                          "Admin များမှ စစ်ဆေး၍ အမြန်ဆုံး ငွေထုတ်ပေးသွားပါမည်",
+                      title: "Success",
+                      description: state.success.message,
                       onTapActionButton: () {
-                        if (!ctx.mounted) return;
-                        // ctx.pushAndRemoveUntil(
-                        //   MainLayoutScreen(refreshProfile: true),
-                        // );
+                        context.read<WalletCubit>().fetchWithdrawPayments();
                       },
                     );
                   }
                 }
               },
-              buildWhen: (previous, current) => current is WalletWithdrawState,
-              listenWhen: (previous, current) => current is WalletWithdrawState,
+              buildWhen: (previous, current) =>
+                  current is WalletPaymentActoinsState,
+              listenWhen: (previous, current) =>
+                  current is WalletPaymentActoinsState,
               builder: (context, state) {
-                if (state is WalletWithdrawLoading) {
+                if (state is WalletPaymentActoinsLoading) {
                   return MyCircularProgress();
                 }
                 return ActionButton(
                   label: "အတည်ပြုမည်",
                   onPressed: () async {
-                    // // amtErrListener.value = "";
-                    // final amount = amtTxtCtrl.text;
-                    // final parsedAmt = parseInt(amount);
-                    // if (parsedAmt < 1000) {
-                    //   amtErrListener.value = "၁၀၀၀ကျပ် အနည်းဆုံး";
-                    //   fn.requestFocus();
-                    //   return;
-                    // }
-                    // if (parsedAmt > parseInt(totalGems)) {
-                    //   amtErrListener.value = "ကျော်လွန်နေပါသည်။";
-                    //   fn.requestFocus();
-                    //   return;
-                    // }
-                    // final pwd = await SpServices.password;
-                    // if (!context.mounted) return;
-                    // context.read<WalletCubit>().withdraw(
-                    //   WithdrawRequest(
-                    //     id: payment.id,
-                    //     amount: amount,
-                    //     password: pwd,
-                    //   ),
-                    // );
+                    nameErrListener.value = "";
+                    phoneErrListener.value = "";
+                    pwdErrListener.value = "";
+                    bankSelectorErrListener.value = true;
+                    final name = nameTxtCtrl.text.trim();
+                    if (name.isEmpty) {
+                      nameErrListener.value =
+                          "ငွေလက်ခံမည့်အကောင့် အမည်ကိုထည့်ပါ။";
+                      nameFn.requestFocus();
+                      return;
+                    }
+                    final phone = phoneTxtCtrl.text;
+
+                    if (phone.length < 8 || phone.length > 13) {
+                      phoneErrListener.value =
+                          "အကောင့် နံပါတ်ကို မှန်အောင်ရိုက်ထည့်ပါ။";
+                      phoneFn.requestFocus();
+                      return;
+                    }
+                    final pwd = pwdTxtCtrl.text;
+                    final cachedPwd = await SpServices.password;
+                    if (pwd.length < 6 || pwd != cachedPwd) {
+                      pwdErrListener.value =
+                          "လျှို့ဝှက်နံပါတ်ကို မှန်အောင်ရိုက်ထည့်ပါ။";
+                      pwdFn.requestFocus();
+                      return;
+                    }
+                    if (payment == null) {
+                      bankSelectorErrListener.value = false;
+                      return;
+                    }
+                    if (!context.mounted) return;
+                    context.read<WalletCubit>().paymentActions(
+                      method: PaymentMethod(
+                        type: payment?.type,
+                        username: name,
+                        phone: phone,
+                        password: pwd,
+                      ),
+                      actions: PamyentAction.add,
+                    );
                   },
                 );
               },
@@ -129,6 +172,25 @@ class AddNewPaymentDialog {
           ),
         ],
       ),
+    );
+  }
+
+  static Widget _buildErrListenerBuilder(ValueListenable<String> listener) {
+    return ValueListenableBuilder<String>(
+      valueListenable: listener,
+      builder: (_, value, _) {
+        if (value.isEmpty) return emptyUI;
+        return Container(
+          alignment: Alignment.centerLeft,
+          padding: const EdgeInsets.only(top: 8),
+          child: normalText(
+            value,
+            textColor: errorColor,
+            fontSize: 12,
+            maxLine: 4,
+          ),
+        );
+      },
     );
   }
 }

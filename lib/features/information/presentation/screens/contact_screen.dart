@@ -117,8 +117,9 @@ class _ContactScreenState extends State<ContactScreen> {
             verticalHeight32,
             normalText(
               "ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုကို အသုံးပြုသည့်အတွက် ကျေးဇူးတင်ပါသည်",
-              fontSize: 11,
-              textColor: descriptionColor,
+              fontSize: 10,
+              // textColor: descriptionColor,
+              textAlign: TextAlign.center,
               maxLine: 4,
             ),
             verticalHeight24,

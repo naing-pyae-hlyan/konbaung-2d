@@ -93,7 +93,7 @@ class CommonInputWidget extends StatelessWidget {
                   errorMaxLines: 3,
                   errorStyle: TextStyle(
                     color: descriptionTextColor ?? errorColor,
-                    fontSize: 13,
+                    fontSize: 12,
                   ),
                   isDense: true,
                   border: _outlineInputBorder(underLineInputColor),

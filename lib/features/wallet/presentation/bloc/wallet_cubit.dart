@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
@@ -72,6 +73,30 @@ class WalletCubit extends Cubit<WalletState> {
       },
       catcH: (err) {
         emit(WalletPaymentsFail(err));
+      },
+    );
+  }
+
+  Future<void> paymentActions({
+    required PaymentMethod method,
+    required PamyentAction actions,
+  }) async {
+    emit(WalletPaymentActoinsLoading());
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await walletRepository.paymentActions(
+          method: method,
+          actions: actions,
+        );
+
+        if (resp.code != 201) {
+          emit(WalletPaymentActionsFail(err: resp));
+          return;
+        }
+        emit(WalletPaymentActionsSuccess(success: resp));
+      },
+      catcH: (err) {
+        emit(WalletPaymentActionsFail(err: err));
       },
     );
   }

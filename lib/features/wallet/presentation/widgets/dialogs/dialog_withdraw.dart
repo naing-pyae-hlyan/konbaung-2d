@@ -69,7 +69,7 @@ class WithdrawDialog {
             ],
             textInputAction: TextInputAction.done,
           ),
-          ValueListenableBuilder(
+          ValueListenableBuilder<String>(
             valueListenable: amtErrListener,
             builder: (_, value, _) {
               if (value.isEmpty) return emptyUI;
@@ -79,7 +79,7 @@ class WithdrawDialog {
                 child: normalText(
                   value,
                   textColor: errorColor,
-                  fontSize: 13,
+                  fontSize: 12,
                   maxLine: 4,
                 ),
               );

@@ -7,6 +7,15 @@ import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 
+enum PamyentAction {
+  add("add"),
+  update("update"),
+  delete("delete");
+
+  final String endPoint;
+  const PamyentAction(this.endPoint);
+}
+
 class WalletRepository {
   final DioClient dioClient;
   WalletRepository({required this.dioClient});
@@ -52,6 +61,41 @@ class WalletRepository {
     try {
       final response = await dioClient.post(ApiConstants.paymentMethodList);
       return WithdrawPaymentListResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ErrorResp> paymentActions({
+    required PaymentMethod method,
+    required PamyentAction actions,
+  }) async {
+    final Map<String, dynamic> body = {};
+    String fullUrl = '';
+    switch (actions) {
+      case PamyentAction.add:
+        body['type'] = method.type;
+        body['phone'] = method.phone;
+        body['username'] = method.username;
+        fullUrl = ApiConstants.paymentMethodAdd;
+        break;
+      case PamyentAction.update:
+        body['id'] = method.id;
+        body['type'] = method.type;
+        body['phone'] = method.phone;
+        body['username'] = method.username;
+        fullUrl = ApiConstants.paymentMethodUpdate;
+        break;
+      case PamyentAction.delete:
+        body['id'] = method.id;
+        fullUrl = ApiConstants.paymentMethodDelete;
+        break;
+    }
+    body['password'] = method.password;
+
+    try {
+      final response = await dioClient.post(fullUrl, data: jsonEncode(body));
+      return ErrorResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

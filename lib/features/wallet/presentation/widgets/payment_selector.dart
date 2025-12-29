@@ -16,6 +16,9 @@ class PaymentSelector extends StatefulWidget {
 class _PaymentSelectorState extends State<PaymentSelector> {
   List<Payment> payments = [];
   List<Payment> parserPayment(List<Payment> payments) {
+    if (payments.length == 1) {
+      return [payments[0].copyWith(isSelected: true)];
+    }
     return payments.map((p) => p.copyWith(isSelected: false)).toList();
   }
 
