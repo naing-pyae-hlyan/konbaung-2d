@@ -7,6 +7,7 @@ export 'my_progress.dart';
 export 'dialogs/dialog_alert.dart';
 export 'dialogs/dialog_base.dart';
 export 'dialogs/dialog_otp.dart';
+export 'dialogs/dialog_password.dart';
 export 'dialogs/dialog_version_update.dart';
 export 'local_notificaton_widget.dart';
 export 'my_checkboxs.dart';

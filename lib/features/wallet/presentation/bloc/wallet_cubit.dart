@@ -80,8 +80,11 @@ class WalletCubit extends Cubit<WalletState> {
   Future<void> paymentActions({
     required PaymentMethod method,
     required PamyentAction actions,
+    Function(ErrorResp)? onFailure,
+    Function(ErrorResp)? onSuccess,
   }) async {
-    emit(WalletPaymentActoinsLoading());
+    final canEmit = onFailure == null && onSuccess == null;
+    if (canEmit) emit(WalletPaymentActoinsLoading());
     tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.paymentActions(
@@ -90,13 +93,25 @@ class WalletCubit extends Cubit<WalletState> {
         );
 
         if (resp.code != 201) {
-          emit(WalletPaymentActionsFail(err: resp));
+          if (canEmit) {
+            emit(WalletPaymentActionsFail(err: resp));
+          } else {
+            onFailure!(resp);
+          }
           return;
         }
-        emit(WalletPaymentActionsSuccess(success: resp));
+        if (canEmit) {
+          emit(WalletPaymentActionsSuccess(success: resp));
+        } else {
+          onSuccess!(resp);
+        }
       },
       catcH: (err) {
-        emit(WalletPaymentActionsFail(err: err));
+        if (canEmit) {
+          emit(WalletPaymentActionsFail(err: err));
+        } else {
+          onFailure!(err);
+        }
       },
     );
   }

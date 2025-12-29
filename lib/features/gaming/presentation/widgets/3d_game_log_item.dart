@@ -13,6 +13,22 @@ class GameLogItem3D extends StatefulWidget {
 
 class _GameLogItem3DState extends State<GameLogItem3D> {
   double _width = 0;
+  late Map<String, Map<String, List<GameLogDataModel>>> _grouped;
+
+  @override
+  void initState() {
+    super.initState();
+    _grouped = widget.gameData.groupBetsByDate();
+  }
+
+  @override
+  void didUpdateWidget(covariant GameLogItem3D oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.gameData, widget.gameData)) {
+      _grouped = widget.gameData.groupBetsByDate();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     _width = context.width;
@@ -35,7 +51,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
           BuildLogDateHeader(date: date, key: widget.key),
           verticalHeight8,
 
-          ...widget.gameData.groupBetsByDate().entries.map((val) {
+          ..._grouped.entries.map((val) {
             String date = val.key.parseToDate.ddMMMEE;
             List<GameLogDataModel> bets = val.value['morning'] ?? [];
             return Column(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shwebo2d_v2/core/_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/error_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
@@ -16,6 +17,13 @@ enum PamyentAction {
   const PamyentAction(this.endPoint);
 }
 
+// Parsing helpers to offload JSON decoding to a background isolate
+TransactionResp _parseTransactionResp(dynamic json) =>
+    TransactionResp.fromJson(json);
+WithdrawPaymentListResp _parseWithdrawPaymentListResp(dynamic json) =>
+    WithdrawPaymentListResp.fromJson(json);
+ErrorResp _parseErrorResp(dynamic json) => ErrorResp.fromJson(json);
+
 class WalletRepository {
   final DioClient dioClient;
   WalletRepository({required this.dioClient});
@@ -27,7 +35,7 @@ class WalletRepository {
         data: jsonEncode({"status": "view"}),
       );
 
-      return TransactionResp.fromJson(response.data);
+      return await compute(_parseTransactionResp, response.data);
     } catch (e) {
       rethrow;
     }
@@ -60,7 +68,7 @@ class WalletRepository {
   Future<WithdrawPaymentListResp> fetchWithdrawPayments() async {
     try {
       final response = await dioClient.post(ApiConstants.paymentMethodList);
-      return WithdrawPaymentListResp.fromJson(response.data);
+      return await compute(_parseWithdrawPaymentListResp, response.data);
     } catch (e) {
       rethrow;
     }

@@ -17,6 +17,21 @@ class GameWeeklyLogItem2D extends StatefulWidget {
 
 class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
   double _width = 0;
+  late Map<String, Map<String, List<GameLogDataModel>>> _grouped;
+
+  @override
+  void initState() {
+    super.initState();
+    _grouped = widget.gameData.groupBetsByDate();
+  }
+
+  @override
+  void didUpdateWidget(covariant GameWeeklyLogItem2D oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.gameData, widget.gameData)) {
+      _grouped = widget.gameData.groupBetsByDate();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +56,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           verticalHeight8,
           BuildLogDateHeader(date: date, key: widget.key),
           const MyDivider(),
-          ...widget.gameData.groupBetsByDate().entries.map((val) {
+          ..._grouped.entries.map((val) {
             String date = val.key.parseToDate.ddMMME; // ရက်စွဲ
             List<GameLogDataModel> morningBets =
                 val.value['morning'] ?? []; // မနက်ပိုင်းစာရင်း

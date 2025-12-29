@@ -1,5 +1,7 @@
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_add_new_payment.dart';
@@ -15,6 +17,38 @@ class WithdrawScreen extends StatefulWidget {
 class _WithdrawScreenState extends State<WithdrawScreen> {
   late AuthCubit authCubit;
   late WalletCubit walletCubit;
+
+  void onDeletePayment(int? id) {
+    PasswordDialog.show(
+      context,
+      title: "ငွေလက်ခံမည့်အကောင့်ကိုဖြုတ်ရန်",
+      onEnteredPassword: (String password) async {
+        Loading.show();
+        await walletCubit.paymentActions(
+          method: PaymentMethod(id: id, password: password),
+          actions: PamyentAction.delete,
+          onFailure: (ErrorResp err) {
+            Loading.hide();
+            MyAlertDialog.showErrorDialog(context, err: err);
+          },
+          onSuccess: (ErrorResp success) {
+            Loading.hide();
+            MyAlertDialog.show(
+              context,
+              type: AlertType.success,
+              title: "Success",
+              description: success.message,
+              onTapActionButton: () {
+                walletCubit.fetchWithdrawPayments();
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> onUpdatePayment(PaymentMethod method) async {}
 
   @override
   void initState() {
@@ -168,20 +202,20 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   }
 
   Widget _buildPaymentTile(
-    PaymentMethod payment, {
+    PaymentMethod method, {
     required bool canEdit,
     required bool canDelete,
   }) {
-    final paymentUrl = authCubit.parsedLogoUrlFromPaymentType(payment.type);
+    final paymentUrl = authCubit.parsedLogoUrlFromPaymentType(method.type);
     return Card(
       shadowColor: purpleBackgroundColor,
       elevation: 4,
       child: ListTile(
         onTap: () {
-          if (payment.approved == true) {
+          if (method.approved == true) {
             WithdrawDialog.show(
               context,
-              payment: payment,
+              payment: method,
               paymentUrl: paymentUrl,
             );
 
@@ -216,9 +250,9 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            headerText(payment.username, fontSize: 14),
+            headerText(method.username, fontSize: 14),
             horizontalWidth8,
-            if (payment.approved == true)
+            if (method.approved == true)
               Icon(Bootstrap.patch_check_fill, color: currencyGreen, size: 12)
             else
               normalText(
@@ -228,14 +262,16 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
               ),
           ],
         ),
-        subtitle: normalText(payment.phone, fontSize: 13),
-        trailing: payment.approved == true
+        subtitle: normalText(method.phone, fontSize: 13),
+        trailing: method.approved == true
             ? Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (canEdit) ...[
+                  if (!canEdit) ...[
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        onUpdatePayment(method);
+                      },
                       icon: Icon(
                         Bootstrap.pencil_square,
                         size: 20,
@@ -244,9 +280,11 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                     ),
                   ],
 
-                  if (canDelete) ...[
+                  if (!canDelete) ...[
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        onDeletePayment(method.id);
+                      },
                       icon: Icon(
                         Bootstrap.trash_fill,
                         size: 20,
