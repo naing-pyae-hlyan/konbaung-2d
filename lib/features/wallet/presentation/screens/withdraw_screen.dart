@@ -1,10 +1,9 @@
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_add_new_payment.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_payment.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_withdraw.dart';
 
 class WithdrawScreen extends StatefulWidget {
@@ -47,8 +46,6 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
       },
     );
   }
-
-  Future<void> onUpdatePayment(PaymentMethod method) async {}
 
   @override
   void initState() {
@@ -119,7 +116,10 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             AddDotBorder(
               label: "အကောင့်သစ်ထည့်မည်",
               onTap: () {
-                AddNewPaymentDialog.show(context, payments: remainingPayments);
+                PaymentDialog.addNewPayment(
+                  context,
+                  payments: remainingPayments,
+                );
               },
             ),
           ],
@@ -171,7 +171,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
               child: AddDotBorder(
                 label: "အကောင့်သစ်ထည့်မည်",
                 onTap: () {
-                  AddNewPaymentDialog.show(
+                  PaymentDialog.addNewPayment(
                     context,
                     payments: remainingPayments,
                   );
@@ -267,10 +267,14 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             ? Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (!canEdit) ...[
+                  if (canEdit) ...[
                     IconButton(
                       onPressed: () {
-                        onUpdatePayment(method);
+                        PaymentDialog.updatePayment(
+                          context,
+                          method: method,
+                          paymentUrl: paymentUrl,
+                        );
                       },
                       icon: Icon(
                         Bootstrap.pencil_square,
@@ -280,7 +284,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
                     ),
                   ],
 
-                  if (!canDelete) ...[
+                  if (canDelete) ...[
                     IconButton(
                       onPressed: () {
                         onDeletePayment(method.id);

@@ -6,8 +6,27 @@ import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart'
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/payment_selector.dart';
 
-class AddNewPaymentDialog {
-  static void show(BuildContext context, {required List<Payment> payments}) {
+class PaymentDialog {
+  static void addNewPayment(
+    BuildContext context, {
+    required List<Payment> payments,
+  }) => _show(context, payments: payments, method: null);
+
+  static void updatePayment(
+    BuildContext context, {
+    required PaymentMethod method,
+    required String paymentUrl,
+  }) => _show(
+    context,
+    payments: [Payment(type: method.type, logoUrl: paymentUrl)],
+    method: method,
+  );
+
+  static void _show(
+    BuildContext context, {
+    required List<Payment> payments,
+    required PaymentMethod? method,
+  }) {
     final nameErrListener = ValueNotifier("");
     final phoneErrListener = ValueNotifier("");
     final pwdErrListener = ValueNotifier("");
@@ -19,6 +38,14 @@ class AddNewPaymentDialog {
     final phoneFn = FocusNode();
     final pwdFn = FocusNode();
     Payment? payment;
+
+    // This is for update
+    if (method != null) {
+      nameTxtCtrl.text = method.username ?? "";
+      phoneTxtCtrl.text = method.phone ?? "";
+      bankSelectorErrListener.value = true;
+      payment = payments.first;
+    }
     BaseInputDialog.show(
       context,
       title: "အကောင့်သစ်ထည့်မည်",
@@ -158,12 +185,15 @@ class AddNewPaymentDialog {
                     if (!context.mounted) return;
                     context.read<WalletCubit>().paymentActions(
                       method: PaymentMethod(
+                        id: method?.id,
                         type: payment?.type,
                         username: name,
                         phone: phone,
                         password: pwd,
                       ),
-                      actions: PamyentAction.add,
+                      actions: method == null
+                          ? PamyentAction.add
+                          : PamyentAction.update,
                     );
                   },
                 );
