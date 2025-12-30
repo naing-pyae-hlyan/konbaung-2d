@@ -190,7 +190,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
               // listenWhen: (previous, current) => current is Bet2D,
               // buildWhen: (previous, current) => current is Bet2D,
               builder: (context) {
-                final balance = parseInt(_authCubit.profileData?.gem);
+                final balance = parseInt(_authCubit.gem);
                 final totalAmt = _betUICubit.totalAmount();
                 final hasEnoughBalance = balance >= totalAmt;
                 final canProceed = _authCubit.can0Bet || hasEnoughBalance;

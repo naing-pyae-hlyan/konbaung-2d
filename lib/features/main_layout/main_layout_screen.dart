@@ -139,7 +139,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         current is ProfileDataState,
                     builder: (_, sate) {
                       return headerText(
-                        _authCubit.profileData?.gem.toCurrencyFormat(),
+                        _authCubit.gem.toCurrencyFormat(),
                         fontSize: 13,
                         textColor: blueBackgroundColor,
                       ).withDia(color: blueBackgroundColor, size: 13);

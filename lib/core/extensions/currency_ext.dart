@@ -7,9 +7,9 @@ extension CurrencyExt on dynamic {
     bool needPlusSign = false,
     bool useDecimal = false,
   }) {
-    if (this == null) return '';
+    if (this == null) return '0';
     final balance = toString().replaceAll(',', '');
-    if (balance.isEmpty) return '';
+    if (balance.isEmpty) return '0';
 
     final format = useDecimal
         ? NumberFormat('#,##0.00', 'en_US')
@@ -17,16 +17,16 @@ extension CurrencyExt on dynamic {
 
     String prefix = '';
     String postfix = '';
-    if (balance.contains('-')) {
-      // prefix = '(';
-      // postfix = ')';
-    }
+    // if (balance.contains('-')) {
+    // prefix = '(';
+    // postfix = ')';
+    // }
     if (needPlusSign && !balance.contains('-')) {
       prefix = '';
     }
 
     if (double.tryParse(balance.toString()) == null) {
-      return (this is String) ? this : '';
+      return (this is String) ? this : '0';
     }
 
     return prefix +

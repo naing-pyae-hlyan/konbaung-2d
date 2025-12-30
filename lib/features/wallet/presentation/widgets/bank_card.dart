@@ -58,7 +58,7 @@ class BankCard extends StatelessWidget {
                             ),
                             _buildAuthText(
                               child: headerText(
-                                authCubit.profileData?.gem.toCurrencyFormat(),
+                                authCubit.gem.toCurrencyFormat(),
                                 textColor: Colors.white,
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,

@@ -36,7 +36,7 @@ class ProfileData {
   factory ProfileData.fromJson(Map<String, dynamic> json) => ProfileData(
     name: json["name"] ?? '',
     phone: json["phone"],
-    gem: json["gem"] ?? '***',
+    gem: json["gem"] ?? '0',
     profileUrl: json['profile_url'],
     limittedText2D: json['notify2'],
     limittedText3D: json['notify3'],

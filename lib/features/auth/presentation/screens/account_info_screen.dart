@@ -85,7 +85,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                             children: [
                               normalText("Balance:"),
                               headerText(
-                                authCubit.profileData?.gem.toCurrencyFormat(),
+                                authCubit.gem.toCurrencyFormat(),
                                 textColor: currencyGreen,
                                 fontSize: 20,
                               ).withDia(size: 18),
