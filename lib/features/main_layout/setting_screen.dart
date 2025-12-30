@@ -45,7 +45,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                     children: [
                       verticalHeight8,
                       _buildListTile(
-                        label: "အကောင့် အချက်အလက်",
+                        label: "အကောင့်အချက်အလက်",
                         icon: Bootstrap.shield_lock,
                         leadingColor: blueBackgroundColor,
                         onTap: () {
@@ -119,8 +119,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         description: 'ထွက်ခွာရန် သေချာပါသလား? ',
                         actionButtonLabel2: "Cancel",
                         actionButtonLabel: "Logout",
-                        onTapActionButton2: () {
-                          context.pop();
+                        onTapActionButton2: () { 
                         },
                         onTapActionButton: () => UiUxUtils.logOut(context),
                       );
