@@ -52,7 +52,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
             child: Column(
               children: [
                 verticalHeight16,
-                BankCard(),
+                const BankCard(),
                 verticalHeight16,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

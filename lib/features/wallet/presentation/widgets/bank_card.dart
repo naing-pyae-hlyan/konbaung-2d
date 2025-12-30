@@ -29,14 +29,6 @@ class BankCard extends StatelessWidget {
               colors: [primaryColor, lighterPrimaryColor, darkerPrimaryColor],
               stops: [0.0, 0.4, 1.0],
             ),
-            // boxShadow: [
-            //   BoxShadow(
-            //     color: purpleBackgroundColor,
-            //     // color: primaryColor.withValues(alpha: 0.3),
-            //     blurRadius: 40,
-            //     offset: const Offset(0, 20),
-            //   ),
-            // ],
           ),
           child: Stack(
             children: [
@@ -66,7 +58,7 @@ class BankCard extends StatelessWidget {
                             ),
                             _buildAuthText(
                               child: headerText(
-                                authCubit.loginData?.gem.toCurrencyFormat(),
+                                authCubit.profileData?.gem.toCurrencyFormat(),
                                 textColor: Colors.white,
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
@@ -76,7 +68,7 @@ class BankCard extends StatelessWidget {
                                     offset: Offset(0, 1),
                                   ),
                                 ],
-                              ).withDia(),
+                              ).withDia(color: Colors.white),
                             ),
                           ],
                         ),

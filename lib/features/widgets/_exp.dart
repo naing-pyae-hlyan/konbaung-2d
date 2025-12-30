@@ -1,3 +1,4 @@
+export 'account_info.dart';
 export 'my_app_bar.dart';
 export 'texts.dart';
 export 'widgets.dart';
@@ -15,3 +16,4 @@ export 'clickable.dart';
 export 'common_header.dart';
 export 'images.dart'; 
 export 'add_widget.dart';
+export 'circular_profile.dart';

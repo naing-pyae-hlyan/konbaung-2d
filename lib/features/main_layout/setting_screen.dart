@@ -19,12 +19,20 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
         return Scaffold(
           backgroundColor: scaffoldBackgroundColor,
           body: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: 16),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: headerText(
+                    "အကောင့်နှင့်လုံခြုံရေး",
+                    fontFamily: "Pyidaungsu",
+                  ),
+                ),
                 verticalHeight8,
                 Card(
-                  margin: EdgeInsets.all(8),
+                  margin: EdgeInsets.symmetric(horizontal: 16),
                   elevation: 4,
                   color: Colors.white,
                   surfaceTintColor: Colors.white,
@@ -35,13 +43,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      verticalHeight20,
-                      Padding(
-                        padding: const EdgeInsets.only(left: 16),
-                        child: headerText("အကောင့်နှင့်လုံခြုံရေး"),
-                      ),
-                      verticalHeight4,
-                      const MyDivider(color: hintColor),
+                      verticalHeight8,
                       _buildListTile(
                         label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
                         icon: Bootstrap.shield_lock,
@@ -74,7 +76,13 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         trailing: versionText(fontWeight: FontWeight.w300),
                         leadingColor: blueBackgroundColor,
                         onTap: () {
-                          UiUxUtils.updatePlayStore(context);
+                          UiUxUtils.checkAndVersionUpdate(
+                            context,
+                            latestVersion: context
+                                .read<AuthCubit>()
+                                .loginData
+                                ?.version,
+                          );
                         },
                       ),
                       verticalHeight8,
@@ -104,7 +112,11 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         onTapActionButton: () => UiUxUtils.logOut(context),
                       );
                     },
-                    label: normalText("Logout", textColor: primaryColor),
+                    label: normalText(
+                      "Logout",
+                      textColor: primaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
                     iconAlignment: IconAlignment.end,
                     icon: Icon(Bootstrap.escape, color: primaryColor),
                   ),
@@ -135,6 +147,8 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(defaultRadius),
     ),
-    trailing: trailing ?? Icon(Bootstrap.caret_right, size: 16),
+    trailing:
+        trailing ??
+        Icon(Bootstrap.caret_right_fill, size: 16, color: primaryColor),
   );
 }

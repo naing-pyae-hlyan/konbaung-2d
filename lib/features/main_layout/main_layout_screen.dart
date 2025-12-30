@@ -21,15 +21,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   late AuthCubit _authCubit;
 
   Future<void> _checkVersionUpdate() async {
-    if (!CommonUtils.isNativeAndroid) return;
-    String v = await PackageInfoUtils.appVersion;
-    if (v.isEmpty) v = "10.0.0";
-
-    Version current = Version.parse(v);
-    Version latest = Version.parse(_authCubit.loginData?.version ?? ("0.0.0"));
-    if (mounted && latest > current) {
-      VersionUpdateDialog.show(context, version: _authCubit.loginData?.version);
-    }
+    UiUxUtils.checkAndVersionUpdate(
+      context,
+      latestVersion: _authCubit.loginData?.version,
+      showToast: false,
+    );
   }
 
   Future<void> _requestNotificationPermission({
@@ -118,9 +114,45 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       ),
       child: Scaffold(
         backgroundColor: scaffoldBackgroundColor,
-        appBar: MyAppBar(
-          title: appName,
+        appBar: AppBar(
           elevation: 0,
+          backgroundColor: primaryColor,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              headerText(
+                appName,
+                textColor: Colors.white,
+                fontFamily: "Roboto",
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  headerText(
+                    "လက်ကျန်ငွေ ",
+                    fontSize: 10,
+                    textColor: blueBackgroundColor,
+                  ),
+                  BlocBuilder<AuthCubit, AuthState>(
+                    buildWhen: (previous, current) =>
+                        current is ProfileDataState,
+                    builder: (_, sate) {
+                      return headerText(
+                        _authCubit.profileData?.gem.toCurrencyFormat(),
+                        fontSize: 13,
+                        textColor: blueBackgroundColor,
+                      ).withDia(color: blueBackgroundColor, size: 13);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+          automaticallyImplyLeading: false,
+          leading: Center(child: const CircularProfile(size: 32)),
+          centerTitle: false,
+          titleSpacing: 0,
           actions: [
             if (_selectedIndex != 2) const ProfileRefreshButton(),
             IconButton(
@@ -129,8 +161,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 context.push(const NotiScreen());
               },
             ),
+            horizontalWidth8,
           ],
         ),
+
         body: _tabs()[_selectedIndex],
         bottomNavigationBar: Container(
           decoration: BoxDecoration(

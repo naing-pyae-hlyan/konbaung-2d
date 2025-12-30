@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:version/version.dart';
 
 class UiUxUtils {
   static Future<void> logOut(
@@ -110,6 +111,28 @@ class UiUxUtils {
       if (context.mounted) {
         MyAlertDialog.showErrorDialog(context, err: "Can not update");
       }
+    }
+  }
+
+  static Future<void> checkAndVersionUpdate(
+    BuildContext context, {
+    required String? latestVersion,
+    bool showToast = true,
+  }) async {
+    if (!CommonUtils.isNativeAndroid) return;
+
+    String v = await PackageInfoUtils.appVersion;
+    if (v.isEmpty) v = "10.0.0";
+    Version current = Version.parse(v);
+    Version latest = Version.parse(latestVersion ?? ("0.0.0"));
+    if (context.mounted && latest > current) {
+      VersionUpdateDialog.show(context, version: latestVersion);
+    } else if (showToast) {
+      ToastServices.show(
+        "No need to update, you are using latest version $current",
+        backgroundColor: blueBackgroundColor,
+        textColor: Colors.black87,
+      );
     }
   }
 }
