@@ -39,7 +39,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
     final oldPwd = _oldPwdTxtCtrl.text;
     final newPwd = _newPwdTxtCtrl.text;
     final confirmPwd = _confirmPwdTxtCtrl.text;
-    await authCubit.updateProfile(
+    await authCubit.changePassword(
       confirmPwd: confirmPwd,
       request: ProfileRequest(currentPassaword: oldPwd, newPassword: newPwd),
     );
@@ -79,6 +79,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
       appBar: MyAppBar(title: appName, automaticallyImplyLeading: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -9,7 +9,7 @@ OutlineInputBorder _outlineInputBorder(Color? color) => OutlineInputBorder(
 class CommonInputWidget extends StatelessWidget {
   const CommonInputWidget({
     super.key,
-    required this.editingController,
+    required this.controller,
     this.obscureText = false,
     this.textInputType,
     this.textInputAction,
@@ -34,7 +34,7 @@ class CommonInputWidget extends StatelessWidget {
     this.autoFocus = false,
     this.readOnly = false,
   });
-  final TextEditingController editingController;
+  final TextEditingController controller;
   final bool obscureText;
   final TextInputType? textInputType;
   final TextInputAction? textInputAction;
@@ -81,7 +81,7 @@ class CommonInputWidget extends StatelessWidget {
                 onChanged: onChanged,
                 onFieldSubmitted: onFieldSubmitted,
                 maxLines: maxLines,
-                controller: editingController,
+                controller: controller,
                 focusNode: focusNode,
                 obscureText: obscureText,
                 keyboardType: textInputType,
@@ -185,7 +185,7 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
       titleColor: widget.titleColor,
       autoFocus: widget.autoFocus,
       textColor: widget.textColor,
-      editingController: widget.controller,
+      controller: widget.controller,
       obscureText: _obscureText,
       description: widget.description,
       focusNode: widget.focusNode,

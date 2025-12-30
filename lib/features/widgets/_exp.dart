@@ -1,4 +1,3 @@
-export 'account_info.dart';
 export 'my_app_bar.dart';
 export 'texts.dart';
 export 'widgets.dart';
@@ -14,6 +13,7 @@ export 'local_notificaton_widget.dart';
 export 'my_checkboxs.dart';
 export 'clickable.dart';
 export 'common_header.dart';
-export 'images.dart'; 
+export 'images.dart';
 export 'add_widget.dart';
 export 'circular_profile.dart';
+export 'ads_slider.dart';

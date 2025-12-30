@@ -153,7 +153,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       CommonInputWidget(
                         title: 'အမည်',
-                        editingController: _nameCtrl,
+                        controller: _nameCtrl,
                         focusNode: _nameFN,
                         hintText: 'သင့်အမည်ကိုထည့်ပါ',
                         textInputType: TextInputType.name,
@@ -172,7 +172,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       verticalHeight16,
                       CommonInputWidget(
                         title: 'ဖုန်းနံပါတ်',
-                        editingController: _phoneCtrl,
+                        controller: _phoneCtrl,
                         focusNode: _phoneFN,
                         hintText: '09123456789',
                         textInputType: TextInputType.phone,

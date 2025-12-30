@@ -151,7 +151,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                                   horizontal: 16,
                                 ),
                                 child: CommonInputWidget(
-                                  editingController: _noteTxtCtrl,
+                                  controller: _noteTxtCtrl,
                                   hintText: "မှတ်ချက်",
                                   title: null,
                                   underLineInputColor: descriptionColor,

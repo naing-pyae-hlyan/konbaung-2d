@@ -116,9 +116,25 @@ class ChangePwdLoading extends ChangePwdState {}
 class ChangePwdSuccess extends ChangePwdState {
   final String? phone;
   final ErrorResp success;
-  ChangePwdSuccess({required this.success,required this.phone});
+  ChangePwdSuccess({required this.success, required this.phone});
 }
 
 class ChangePwdFail extends ChangePwdState {
   ChangePwdFail({super.err});
+}
+
+// 6. ChangeName
+abstract class ChangeNameState extends AuthState {
+  ChangeNameState({super.err});
+}
+
+class ChangeNameLoading extends ChangeNameState {}
+
+class ChangeNameSuccess extends ChangeNameState {
+  final ErrorResp success;
+  ChangeNameSuccess({super.err, required this.success});
+}
+
+class ChangeNameFail extends ChangeNameState {
+  ChangeNameFail({super.err});
 }

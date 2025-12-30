@@ -114,7 +114,7 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: CommonInputWidget(
                     title: 'လုပ်ငန်းစဥ်နံပါတ် (နောက်ဆုံး ၄လုံး)',
-                    editingController: _lastTxtCtrl,
+                    controller: _lastTxtCtrl,
                     focusNode: _lastFn,
                     hintText: 'နောက်ဆုံး ၄လုံး',
                     textInputType: TextInputType.number,

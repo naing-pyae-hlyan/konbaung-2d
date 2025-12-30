@@ -288,7 +288,7 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  Future<void> updateProfile({
+  Future<void> changePassword({
     required ProfileRequest request,
     required String confirmPwd,
   }) async {
@@ -351,6 +351,23 @@ class AuthCubit extends Cubit<AuthState> {
       },
       catcH: (err) {
         emit(ChangePwdFail(err: ErrorResp(code: -3, message: err.message)));
+      },
+    );
+  }
+
+  Future<void> changeUserName({required ProfileRequest request}) async {
+    emit(ChangeNameLoading());
+    await tryCatchApiCall(
+      trY: () async {
+        final response = await authRepository.updateProfile(request: request);
+        if (response.code != 201) {
+          emit(ChangeNameFail(err: simpleError(-2, response.message)));
+          return;
+        }
+        emit(ChangeNameSuccess(success: response));
+      },
+      catcH: (err) {
+        emit(ChangeNameFail(err: simpleError(-2, err.message)));
       },
     );
   }

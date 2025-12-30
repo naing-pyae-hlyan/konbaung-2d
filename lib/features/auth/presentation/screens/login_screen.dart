@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           CommonInputWidget(
                             title: 'ဖုန်းနံပါတ်',
-                            editingController: _phoneCtrl,
+                            controller: _phoneCtrl,
                             focusNode: _phoneFN,
                             hintText: '09123456789',
                             textInputType: TextInputType.phone,

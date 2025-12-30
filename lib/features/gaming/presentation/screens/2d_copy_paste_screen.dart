@@ -81,7 +81,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
         child: Column(
           children: [
             CommonInputWidget(
-              editingController: txtController,
+              controller: txtController,
               focusNode: fn,
               hintText: "Copy ကူးလာသော ဂဏန်းများထည့်ပါ",
               maxLines: 20,

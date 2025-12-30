@@ -107,7 +107,7 @@ class _TopupScreenState extends State<TopupScreen> {
                       children: [
                         CommonInputWidget(
                           title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
-                          editingController: _amtTxtCtrl,
+                          controller: _amtTxtCtrl,
                           focusNode: _amtFn,
                           hintText: '1000',
                           textInputType: TextInputType.number,

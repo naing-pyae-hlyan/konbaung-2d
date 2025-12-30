@@ -50,7 +50,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
                 normalText(
                   authCubit.profileData?.gem.toCurrencyFormat(),
                   textColor: Colors.white,
-                ).withDia(),
+                ).withDia(color: Colors.white),
               ],
             );
           },

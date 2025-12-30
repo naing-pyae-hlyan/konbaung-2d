@@ -42,7 +42,7 @@ class OtpDialog {
             builder: (context, state) {
               return CommonInputWidget(
                 title: '',
-                editingController: otpCtrl,
+                controller: otpCtrl,
                 textInputType: TextInputType.number,
                 hintText: 'OTP ထည့်ပါ',
                 underLineInputColor: primaryColor,

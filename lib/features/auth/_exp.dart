@@ -7,3 +7,4 @@ export 'presentation/screens/forgot_pwd_screen.dart';
 export 'presentation/screens/login_screen.dart';
 export 'presentation/screens/register_screen.dart';
 export 'presentation/screens/splash_screen.dart';
+export 'presentation/screens/account_info_screen.dart';

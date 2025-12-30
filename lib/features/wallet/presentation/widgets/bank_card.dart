@@ -68,7 +68,7 @@ class BankCard extends StatelessWidget {
                                     offset: Offset(0, 1),
                                   ),
                                 ],
-                              ).withDia(color: Colors.white),
+                              ).withDia(color: Colors.white, size: 24),
                             ),
                           ],
                         ),
@@ -94,7 +94,7 @@ class BankCard extends StatelessWidget {
                               verticalHeight4,
                               _buildAuthText(
                                 child: normalText(
-                                  authCubit.loginData?.name,
+                                  authCubit.profileData?.name,
                                   textColor: Colors.white,
                                   letterSpacing: 1.2,
                                   fontWeight: FontWeight.bold,

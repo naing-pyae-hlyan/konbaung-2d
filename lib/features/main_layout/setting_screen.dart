@@ -45,9 +45,22 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                     children: [
                       verticalHeight8,
                       _buildListTile(
-                        label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
+                        label: "အကောင့် အချက်အလက်",
                         icon: Bootstrap.shield_lock,
-                        leadingColor: successBackgroundColor,
+                        leadingColor: blueBackgroundColor,
+                        onTap: () {
+                          if (!alreadyLogin) {
+                            MyAlertDialog.showRquireLoginDialog(context);
+                            return;
+                          }
+                          context.push(const AccountInfoScreen());
+                        },
+                      ),
+                      const MyDivider(color: hintColor),
+                      _buildListTile(
+                        label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
+                        icon: Bootstrap.key,
+                        leadingColor: purpleBackgroundColor,
                         onTap: () {
                           if (!alreadyLogin) {
                             MyAlertDialog.showRquireLoginDialog(context);
@@ -60,7 +73,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                       _buildListTile(
                         label: "အကူအညီနှင့်ပံ့ပိုးမှု",
                         icon: Bootstrap.question_circle,
-                        leadingColor: purpleBackgroundColor,
+                        leadingColor: successBackgroundColor,
                         onTap: () {
                           if (!alreadyLogin) {
                             MyAlertDialog.showRquireLoginDialog(context);
@@ -74,7 +87,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         label: "App ဗားရှင်း",
                         icon: Bootstrap.android2,
                         trailing: versionText(fontWeight: FontWeight.w300),
-                        leadingColor: blueBackgroundColor,
+                        leadingColor: disableColor,
                         onTap: () {
                           UiUxUtils.checkAndVersionUpdate(
                             context,

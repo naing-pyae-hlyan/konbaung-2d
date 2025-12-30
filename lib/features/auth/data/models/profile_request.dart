@@ -16,10 +16,10 @@ class ProfileRequest {
   Map<String, dynamic> toJson() => {
     if (currentPassaword?.isNotEmpty == true)
       "current_password": currentPassaword,
-    if (newPassword?.isNotEmpty == true) "new_password": currentPassaword,
-    if (name?.isNotEmpty == true) "name": currentPassaword,
-    if (photo?.isNotEmpty == true) "photo": currentPassaword,
-    if (language?.isNotEmpty == true) "language": currentPassaword,
+    if (newPassword?.isNotEmpty == true) "new_password": newPassword,
+    if (name?.isNotEmpty == true) "name": name,
+    if (photo?.isNotEmpty == true) "photo": photo,
+    if (language?.isNotEmpty == true) "language": language,
     "status": "update",
   };
 

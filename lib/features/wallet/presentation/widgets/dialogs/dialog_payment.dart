@@ -56,7 +56,7 @@ class PaymentDialog {
         mainAxisSize: MainAxisSize.min,
         children: [
           CommonInputWidget(
-            editingController: nameTxtCtrl,
+            controller: nameTxtCtrl,
             focusNode: nameFn,
             title: 'ငွေလက်ခံမည့်အကောင့် အမည်',
             hintText: "Name",
@@ -67,7 +67,7 @@ class PaymentDialog {
           _buildErrListenerBuilder(nameErrListener),
           verticalHeight16,
           CommonInputWidget(
-            editingController: phoneTxtCtrl,
+            controller: phoneTxtCtrl,
             focusNode: phoneFn,
             title: 'ငွေလက်ခံမည့်အကောင့် နံပါတ်',
             hintText: "09123456789",

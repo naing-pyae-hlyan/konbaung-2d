@@ -38,7 +38,7 @@ class KeyboardInputField extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CommonInputWidget(
-            editingController: controller,
+            controller: controller,
             focusNode: fn,
             hintText: hintText ?? "",
             underLineInputColor: primaryColor,

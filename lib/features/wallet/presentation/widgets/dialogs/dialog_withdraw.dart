@@ -58,7 +58,7 @@ class WithdrawDialog {
 
           verticalHeight16,
           CommonInputWidget(
-            editingController: amtTxtCtrl,
+            controller: amtTxtCtrl,
             focusNode: fn,
             title: 'ထုတ်ယူမည့် ပမာဏ',
             hintText: "ငွေပမာဏ",

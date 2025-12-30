@@ -1,3 +1,4 @@
+import 'package:avatar_plus/avatar_plus.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
 class CircularProfile extends StatelessWidget {
@@ -18,19 +19,26 @@ class CircularProfile extends StatelessWidget {
             borderRadius: BorderRadius.circular(size),
             color: blueBackgroundColor,
           ),
-          child: networkImage(
-            context,
-            imageUrl: profile?.profileUrl,
-            size: Size(innerSize, innerSize),
-            needLoading: false,
-            radius: innerSize,
-
-            errWidget: Icon(
-              Bootstrap.person_circle,
-              size: innerSize,
-              color: hintColor,
-            ),
+          child: AvatarPlus(
+            profile?.name ?? "",
+            trBackground: true,
+            height: innerSize,
+            width: innerSize,
           ),
+
+          //  networkImage(
+          //   context,
+          //   imageUrl: profile?.profileUrl,
+          //   size: Size(innerSize, innerSize),
+          //   needLoading: false,
+          //   radius: innerSize,
+
+          //   errWidget: Icon(
+          //     Bootstrap.person_circle,
+          //     size: innerSize,
+          //     color: hintColor,
+          //   ),
+          // ),
         );
       },
     );
