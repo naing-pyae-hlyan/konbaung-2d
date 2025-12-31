@@ -11,8 +11,7 @@ class LiveCubit extends Cubit<LiveState> {
   Timer? _timer;
   CancelToken? _cancelToken;
 
-  LiveCubit({required this.liveRepository})
-    : super(LiveInitial(tempLimittedNumbersData));
+  LiveCubit({required this.liveRepository}) : super(LiveInitial());
 
   void fetchFullNumbers() {
     _fetchFullNumbers();
@@ -24,7 +23,7 @@ class LiveCubit extends Cubit<LiveState> {
 
   Future<void> _fetchFullNumbers({bool notify = true}) async {
     if (notify) {
-      emit(LiveLimittedLoadaing(tempLimittedNumbersData));
+      emit(LiveLimittedLoadaing());
     }
 
     // Cancel any ongoing request before starting a new one
@@ -46,7 +45,7 @@ class LiveCubit extends Cubit<LiveState> {
         if (_cancelToken?.isCancelled ?? false) {
           return;
         }
-        emit(LiveLimittedFail(state.limitted, err: e));
+        emit(LiveLimittedFail(err: e));
       },
     );
   }
@@ -59,9 +58,22 @@ class LiveCubit extends Cubit<LiveState> {
     }
   }
 
+  Future<void> live() async {
+    emit(LiveScoreLoading());
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await liveRepository.live();
+        emit(LiveScoreLoaded(resp));
+      },
+      catcH: (err) {
+        emit(LiveScoreFail(err));
+      },
+    );
+  }
+
   @override
   Future<void> close() {
-    _timer?.cancel(); 
+    _timer?.cancel();
     if (_cancelToken != null && !_cancelToken!.isCancelled) {
       _cancelToken!.cancel("disposed");
     }

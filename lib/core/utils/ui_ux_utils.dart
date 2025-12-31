@@ -50,6 +50,7 @@ class UiUxUtils {
   }
 
   static bool checkIfIsMorning() => MyDateUtils.checkIfIsMorning();
+  static bool checkIfIsEvening() => MyDateUtils.checkIfIsEvening();
 
   static Future<void> openPhone(
     BuildContext context, {

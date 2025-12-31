@@ -11,6 +11,7 @@ class CircularProfile extends StatelessWidget {
     return BlocBuilder<AuthCubit, AuthState>(
       buildWhen: (previous, current) => current is ProfileDataState,
       builder: (_, state) {
+        final alreadyLogin = context.read<AuthCubit>().alreadyLogin;
         final profile = context.read<AuthCubit>().profileData;
         return Container(
           padding: const EdgeInsets.all(padding),
@@ -19,12 +20,18 @@ class CircularProfile extends StatelessWidget {
             borderRadius: BorderRadius.circular(size),
             color: blueBackgroundColor,
           ),
-          child: AvatarPlus(
-            profile?.name ?? "",
-            trBackground: true,
-            height: innerSize,
-            width: innerSize,
-          ),
+          child: alreadyLogin
+              ? AvatarPlus(
+                  profile?.name ?? "",
+                  trBackground: true,
+                  height: innerSize,
+                  width: innerSize,
+                )
+              : Icon(
+                  Bootstrap.person_circle,
+                  size: innerSize,
+                  color: primaryColor,
+                ),
 
           //  networkImage(
           //   context,

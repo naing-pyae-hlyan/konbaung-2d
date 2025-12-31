@@ -15,7 +15,7 @@ class ApiConstants {
   static const log2D = '/log-2';
   static const log3D = '/log-3';
 
-  static const live2D = '/live';
+  static const live = '/live';
   static const limittedNumber = '/available-list';
 
   static const monToFri = '/live-weekly';

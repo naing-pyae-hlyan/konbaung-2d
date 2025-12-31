@@ -1,6 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/limitted_numbers_model.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/live_score_resp.dart';
 
 const String dia = '💎';
 const String appName = 'ShweBo2D';
@@ -55,23 +56,26 @@ ProfileData tempProfile = ProfileData(
   gem: '0',
 );
 
-// TwoDLiveData tempLiveResp = TwoDLiveData(
-//   last3D: '---',
-//   last3Ddate: DateTime.now().toLocal(),
-//   next3Ddate: DateTime.now().toLocal(),
-//   m2D: '--',
-//   mInternet: '--',
-//   mModern: '--',
-//   e2D: '--',
-//   eInternet: '--',
-//   eModern: '--',
-//   live: '--',
-//   liveSet: '------',
-//   liveValue: '------',
-//   status: '--',
-//   part: '--',
-//   lastUpdate: DateTime.now().toLocal(),
-// );
+LiveScoreData tempLiveScoreResp() {
+  final now = DateTime.now().toLocal();
+  return LiveScoreData(
+    last3D: '---',
+    last3Ddate: now,
+    next3Ddate: now,
+    m2D: '--',
+    mInternet: '--',
+    mModern: '--',
+    e2D: '--',
+    eInternet: '--',
+    eModern: '--',
+    live: '--',
+    liveSet: '------',
+    liveValue: '------',
+    status: '--',
+    part: '--',
+    lastUpdate: now,
+  );
+}
 
 // TwoDWeeklyData tempWeeklyData = TwoDWeeklyData(
 //   mon: default2DWeeklyMorningEvening,

@@ -5,7 +5,6 @@ import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/wallet_screen.dart";
-import "package:version/version.dart";
 
 class MainLayoutScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -150,7 +149,17 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             ],
           ),
           automaticallyImplyLeading: false,
-          leading: Center(child: const CircularProfile(size: 32)),
+          leading: Center(
+            child: Clickable(
+              borderRadius: BorderRadius.circular(32),
+              child: const CircularProfile(size: 32),
+              onTap: () {
+                if (_authCubit.alreadyLogin) {
+                  context.push(const AccountInfoScreen());
+                }
+              },
+            ),
+          ),
           centerTitle: false,
           titleSpacing: 0,
           actions: [

@@ -18,6 +18,7 @@ class Clickable extends StatelessWidget {
       borderRadius: borderRadius ?? BorderRadius.circular(defaultRadius),
       child: Material(
         color: Colors.transparent,
+        shadowColor: purpleBackgroundColor,
         child: InkWell(onTap: onTap, child: child),
       ),
     );

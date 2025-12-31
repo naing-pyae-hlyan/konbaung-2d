@@ -38,7 +38,10 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
     return BlocBuilder<LiveCubit, LiveState>(
       buildWhen: (previous, current) => current is LiveLimittedState,
       builder: (context, state) {
-        final data = state.limitted;
+        LimittedNumbersData data = tempLimittedNumbersData;
+        if (state is LiveLimittedLoaded) {
+          data = state.limitted;
+        }
 
         return SingleChildScrollView(
           padding: const EdgeInsets.only(top: 24, bottom: 16),

@@ -49,13 +49,16 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
         }
       },
       builder: (context, state) {
+        final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
         return IconButton(
           icon: RotationTransition(
             turns: _rotationController,
             child: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
           ),
           onPressed: () {
-            context.read<AuthCubit>().profile(showToast: true);
+            if (alreadyLogin) {
+              context.read<AuthCubit>().profile(showToast: true);
+            }
           },
         );
       },

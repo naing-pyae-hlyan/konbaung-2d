@@ -1,6 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -29,26 +30,149 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.zero,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ActionButton(
-              onPressed: () {
-                // VersionUpdateDialog.show(context, version: "2.0.0");
-                context.push(const GameScreen2D());
-              },
-              label: "2D",
+            AdsSlider(),
+            verticalHeight8,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Result23d(
+                onTap: () {
+                  if (_authCubit.alreadyLogin) {
+                    // Navigate to winner screen
+                  }
+                },
+              ),
             ),
-            ActionButton(
-              onPressed: () {
-                context.push(const GameScreen3D());
-              },
-              label: "3D",
+            verticalHeight16,
+            _buildTitle("ဝန်ဆောင်မှုများ", icon: Bootstrap.grid),
+            verticalHeight12,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildButton(
+                    "2D ထိုးမည်",
+                    icon: Bootstrap.dice_2,
+                    color: blueBackgroundColor,
+                    onTap: () {
+                      if (!_authCubit.alreadyLogin) {
+                        MyAlertDialog.showRquireLoginDialog(context);
+                        return;
+                      }
+                      context.push(const GameScreen2D());
+                    },
+                  ),
+                  _buildButton(
+                    "3D ထိုးမည်",
+                    icon: Bootstrap.dice_3,
+                    color: purpleBackgroundColor,
+                    onTap: () {
+                      if (!_authCubit.alreadyLogin) {
+                        MyAlertDialog.showRquireLoginDialog(context);
+                        return;
+                      }
+                      context.push(const GameScreen3D());
+                    },
+                  ),
+                ],
+              ),
             ),
-            verticalHeight32,
+            verticalHeight8,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildButton(
+                    "2D LIVE",
+                    icon: Bootstrap.clock_history,
+                    color: successBackgroundColor,
+                    onTap: () {
+                      if (!_authCubit.alreadyLogin) {
+                        MyAlertDialog.showRquireLoginDialog(context);
+                        return;
+                      }
+                    },
+                  ),
+                  _buildButton(
+                    "မဲ ကစားမည်",
+                    icon: Bootstrap.clock_history,
+                    color: disableColor,
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ),
+            verticalHeight24,
           ],
         ),
       ),
     );
   }
+
+  Widget _buildTitle(
+    String label, {
+    required IconData icon,
+    Widget? trailing,
+  }) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        horizontalWidth4,
+        Icon(icon, color: primaryColor, size: 20),
+        horizontalWidth8,
+        normalText(label, fontWeight: FontWeight.bold),
+        horizontalWidth4,
+        if (trailing != null) ...[Spacer(), trailing],
+      ],
+    ),
+  );
+
+  Widget _buildButton(
+    String label, {
+
+    required IconData icon,
+    required Function() onTap,
+    required Color color,
+  }) => SizedBox(
+    width: context.width / 2 - 20,
+    child: Card(
+      margin: EdgeInsets.zero,
+      elevation: 4,
+      color: Colors.white,
+      surfaceTintColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(defaultRadius),
+      ),
+      shadowColor: purpleBackgroundColor,
+      child: Clickable(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(128),
+
+                  color: color,
+                ),
+                padding: const EdgeInsets.all(16),
+                child: Icon(icon, color: primaryColor, size: defaultIconSize),
+              ),
+              verticalHeight8,
+              headerText(label, textColor: primaryColor),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
