@@ -21,4 +21,17 @@ class InfoCubit extends Cubit<InfoState> {
       },
     );
   }
+
+  Future<void> fetchWinners() async {
+    emit(InfoWinnersLoading());
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await infoRepository.fetchWinners();
+        emit(InfoWinnersLoaded(resp: resp));
+      },
+      catcH: (err) {
+        emit(InfoWinnersFail(err: err));
+      },
+    );
+  }
 }

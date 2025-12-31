@@ -37,24 +37,34 @@ class _NotiScreenState extends State<NotiScreen> {
           if (state is InfoNotiLoading) {
             return MyLinearProgressBar();
           }
-          final List<NotiData> notiList = state.notiList ?? [];
-          if (notiList.isEmpty) {
-            return Center(child: normalText("အချက်အလက်များမရှိသေးပါ။"));
+          final List<NotiData> notiList = [];
+
+          if (state is InfoNotiLoaded) {
+            notiList.addAll(state.notiList ?? []);
+
+            if (notiList.isEmpty) {
+              return Center(child: normalText("အချက်အလက်များမရှိသေးပါ။"));
+            }
+            return RawScrollbar(
+              thickness: 4,
+              thumbVisibility: true,
+              thumbColor: primaryColor,
+              radius: Radius.circular(16),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: notiList.length,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemBuilder: (_, index) {
+                  return Container(
+                    margin: index == 0 ? const EdgeInsets.only(top: 8) : null,
+                    child: _buildNotiItem(notiList[index], index),
+                  );
+                },
+              ),
+            );
           }
-          return RawScrollbar(
-            thickness: 4,
-            thumbVisibility: true,
-            thumbColor: primaryColor,
-            radius: Radius.circular(16),
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: notiList.length,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemBuilder: (_, index) {
-                return _buildNotiItem(notiList[index], index);
-              },
-            ),
-          );
+
+          return emptyUI;
         },
       ),
     );
