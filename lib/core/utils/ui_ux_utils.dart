@@ -52,6 +52,16 @@ class UiUxUtils {
   static bool checkIfIsMorning() => MyDateUtils.checkIfIsMorning();
   static bool checkIfIsEvening() => MyDateUtils.checkIfIsEvening();
 
+  static bool liveIsAlive() =>
+      MyDateUtils.checkTime(
+        start: (9 * 3600) + (1 * 60) + 0,
+        end: (12 * 3600) + (1 * 60) + 1,
+      ) ||
+      MyDateUtils.checkTime(
+        start: (14 * 3600) + (1 * 60) + 0,
+        end: (16 * 3600) + (30 * 60) + 1,
+      );
+
   static Future<void> openPhone(
     BuildContext context, {
     required String? phone,

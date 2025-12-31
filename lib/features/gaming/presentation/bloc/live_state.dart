@@ -23,7 +23,14 @@ class LiveScoreLoaded extends LiveScoreState {
   LiveScoreLoaded(this.success);
 }
 
-// 2. Live Limitted Numbers
+// 2. Live Aimated widget
+abstract class LiveAnimateState extends LiveState {}
+
+class LiveAnimateStart extends LiveAnimateState {}
+
+class LiveAnimateStop extends LiveAnimateState {}
+
+// 3. Live Limitted Numbers
 abstract class LiveLimittedState extends LiveState {}
 
 class LiveLimittedLoadaing extends LiveLimittedState {}

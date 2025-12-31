@@ -58,11 +58,27 @@ class LiveCubit extends Cubit<LiveState> {
     }
   }
 
-  Future<void> live() async {
+  void fetchLive() {
+    live(animate: true);
+
+    _timer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
+      live(animate: true);
+    });
+    if (!UiUxUtils.liveIsAlive()) {
+      emit(LiveAnimateStop());
+      _timer?.cancel();
+    }
+  }
+
+  Future<void> live({bool animate = false}) async {
+    if (animate) {
+      emit(LiveAnimateStart());
+    }
     emit(LiveScoreLoading());
     tryCatchApiCall(
       trY: () async {
-        final resp = await liveRepository.live();
+        final resp = await liveRepository.live(cancelToken: _cancelToken);
+
         emit(LiveScoreLoaded(resp));
       },
       catcH: (err) {

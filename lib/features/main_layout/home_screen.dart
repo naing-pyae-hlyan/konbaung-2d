@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
@@ -97,6 +98,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                         MyAlertDialog.showRquireLoginDialog(context);
                         return;
                       }
+                      context.push(const LiveScreen2D());
                     },
                   ),
                   _buildButton(

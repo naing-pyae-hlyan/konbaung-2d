@@ -44,7 +44,9 @@ class DioClient {
         onRequest: (options, handler) async {
           // Use cached token when available to avoid SharedPreferences I/O on
           // every request. If not cached yet, fetch and cache it.
-          if (!options.path.endsWith("login") &&
+          if (options.path.endsWith("live")) {
+            options.headers['Token'] = "121212";
+          } else if (!options.path.endsWith("login") &&
               !options.path.endsWith("register") &&
               !options.path.endsWith("verify")) {
             final String? token = _cachedToken ?? await SpServices.token;
