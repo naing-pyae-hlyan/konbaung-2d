@@ -117,8 +117,8 @@ class _Result23dState extends State<Result23d> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         headerText(result, fontSize: 48, textColor: primaryColor),
-        normalText(date, textColor: descriptionColor, fontSize: 12),
-        normalText(time, textColor: descriptionColor, fontSize: 12),
+        normalText(date, textColor: descriptionColor, fontSize: 12, height: 1),
+        normalText(time, textColor: descriptionColor, fontSize: 12, height: 1),
       ],
     ),
   );

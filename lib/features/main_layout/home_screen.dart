@@ -2,6 +2,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
+import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -41,7 +42,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
               child: Result23d(
                 onTap: () {
                   if (_authCubit.alreadyLogin) {
-                    // Navigate to winner screen
+                    context.push(const HomeLuckyScreen());
                   }
                 },
               ),

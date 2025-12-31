@@ -268,6 +268,7 @@ class AuthCubit extends Cubit<AuthState> {
     await tryCatchApiCall(
       trY: () async {
         final response = await authRepository.profile();
+
         if (response.code != 200) {
           emit(
             ProfileDataFail(

@@ -17,3 +17,4 @@ export 'images.dart';
 export 'add_widget.dart';
 export 'circular_profile.dart';
 export 'ads_slider.dart';
+export 'custom_switch.dart';

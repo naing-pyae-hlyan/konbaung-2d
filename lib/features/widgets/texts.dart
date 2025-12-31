@@ -38,6 +38,7 @@ Text normalText(
   String? fontFamily = "Roboto",
   double wordSpacing = 1.5,
   double letterSpacing = 1,
+  double height = 1.5,
   // String? fontFamily = "Pyidaungsu",
 }) {
   return Text(
@@ -49,7 +50,7 @@ Text normalText(
       shadows: shadows,
       fontFamily: fontFamily,
       decoration: decoration,
-      height: 1.5,
+      height: height,
       letterSpacing: letterSpacing,
       wordSpacing: wordSpacing,
     ),

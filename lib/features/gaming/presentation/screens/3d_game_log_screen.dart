@@ -1,6 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart'; 
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/3d_game_log_item.dart';
 
 class GameLogScreen3D extends StatefulWidget {
@@ -28,7 +28,7 @@ class _GameLogScreen3DState extends State<GameLogScreen3D> {
         if (authCubit.alreadyLogin == false) return emptyUI;
 
         return FutureBuilder(
-          future: context.read<GameCubit>().plaseGameLog(is2D: false),
+          future: context.read<GameCubit>().placeGameLog(is2D: false),
           builder: (_, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
               return MyLinearProgressBar();

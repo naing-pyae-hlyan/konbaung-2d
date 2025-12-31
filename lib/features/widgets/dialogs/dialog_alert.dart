@@ -32,11 +32,12 @@ class MyAlertDialog {
   static void showErrorDialog(
     BuildContext context, {
     required dynamic err,
+    int? code,
     bool needToLogoutOn401 = false, // TODO: set true hen release mode
     Function()? onTapActionButton,
   }) {
     String msg = '';
-    int? statusCode;
+    int? statusCode = code;
 
     if (err is String) {
       msg = err;
@@ -53,7 +54,7 @@ class MyAlertDialog {
         descMaxLine: 200,
         onTapActionButton: () async {
           if (needToLogoutOn401 && statusCode == 401) {
-            await UiUxUtils.logOut(context);
+            await UiUxUtils.logOut(context, savePhone: true);
           } else if (onTapActionButton != null) {
             onTapActionButton();
           }

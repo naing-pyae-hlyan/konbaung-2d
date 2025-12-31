@@ -72,7 +72,7 @@ class GameCubit extends Cubit<GameState> {
     );
   }
 
-  Future<dynamic> plaseGameLog({required bool is2D, bool? isWeekly}) async {
+  Future<dynamic> placeGameLog({required bool is2D, bool? isWeekly}) async {
     dynamic result;
     await tryCatchApiCall(
       trY: () async {

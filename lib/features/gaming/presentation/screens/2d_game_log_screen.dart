@@ -32,7 +32,7 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
         if (authCubit.alreadyLogin == false) return emptyUI;
 
         return FutureBuilder(
-          future: context.read<GameCubit>().plaseGameLog(
+          future: context.read<GameCubit>().placeGameLog(
             is2D: true,
             isWeekly: widget.isWeekly,
           ),

@@ -41,9 +41,19 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
           if (state is ProfileDataFail) {
             _rotationController.stop();
             _rotationController.reset();
+
+            if (state.err?.code == 401) {
+              MyAlertDialog.showErrorDialog(
+                context,
+                code: 401,
+                err: "Password has been changed, Please login again.",
+              );
+              return;
+            }
             if (showToast) {
               ToastServices.show(state.err?.message ?? "Failed");
             }
+
             return;
           }
         }
