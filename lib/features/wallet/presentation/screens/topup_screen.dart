@@ -88,18 +88,11 @@ class _TopupScreenState extends State<TopupScreen> {
             verticalHeight8,
             BlocBuilder<WalletCubit, WalletState>(
               builder: (_, state) {
-                return Card(
-                  elevation: 4,
-                  color: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
+                return MyCard(
                   margin: const EdgeInsets.symmetric(
                     vertical: 0,
                     horizontal: 16,
                   ),
-                  shadowColor: purpleBackgroundColor,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Column(

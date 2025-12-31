@@ -113,15 +113,8 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
       count += "rd";
       badgeColor = bronzeColor;
     }
-    return Card(
+    return MyCard(
       margin: EdgeInsets.zero,
-      elevation: 4,
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius),
-      ),
-      shadowColor: purpleBackgroundColor,
       child: ListTile(
         dense: true,
         leading: Container(

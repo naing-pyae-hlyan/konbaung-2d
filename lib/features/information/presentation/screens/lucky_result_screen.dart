@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/information/data/models/results_resp.dart';
+import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
+import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
+import 'package:shwebo2d_v2/features/information/presentation/widgets/switch2d3d.dart';
 
 class LuckyResultScreen extends StatefulWidget {
   const LuckyResultScreen({super.key});
@@ -8,8 +12,122 @@ class LuckyResultScreen extends StatefulWidget {
 }
 
 class _LuckyResultScreenState extends State<LuckyResultScreen> {
+  late InfoCubit infoCubit;
+  final switchIs2DListener = ValueNotifier<bool>(true);
+
+  @override
+  void initState() {
+    super.initState();
+    infoCubit = context.read<InfoCubit>();
+    doAfterBuild(() {
+      infoCubit.fetchResults();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Switch2d3d(
+              onSelectedTab: (bool is2D) {
+                switchIs2DListener.value = is2D;
+              },
+            ),
+          ),
+          verticalHeight16,
+          BlocBuilder<InfoCubit, InfoState>(
+            buildWhen: (previous, current) => current is InfoResultsState,
+            builder: (context, state) {
+              if (state is InfoResultsLoading) {
+                return MyLinearProgressBar();
+              }
+              if (state is InfoResultsFail) {
+                if (state.err.code == 401) {
+                  MyAlertDialog.showErrorDialog(context, err: state.err);
+                  return emptyUI;
+                }
+                return Center(child: normalText(state.err.message));
+              }
+
+              if (state is InfoResultsLoaded) {
+                final ResultsData? data = state.resp.data;
+                return ValueListenableBuilder(
+                  valueListenable: switchIs2DListener,
+                  builder: (_, bool is2D, _) {
+                    if (is2D) {
+                      return _buildResults2D(data?.results2D ?? []);
+                    }
+                    return _buildResults3D(data?.results3D ?? []);
+                  },
+                );
+              }
+              return emptyUI;
+            },
+          ),
+        ],
+      ),
+    );
   }
+
+  Widget _buildResults2D(List<Result2D> results2D) {
+    if (results2D.isEmpty) {
+      return _build404Text();
+    }
+    return Expanded(
+      child: RawScrollbar(
+        thickness: 4,
+        thumbVisibility: true,
+        thumbColor: primaryColor,
+        radius: Radius.circular(16),
+        child: ListView.separated(
+          shrinkWrap: true,
+          itemCount: results2D.length,
+          padding: EdgeInsets.zero,
+          separatorBuilder: (_, _) => verticalHeight12,
+          itemBuilder: (_, index) => _build2DTile(results2D[index]),
+        ),
+      ),
+    );
+  }
+
+  Widget _build2DTile(Result2D result) {
+    return Card();
+  }
+
+  Widget _buildResults3D(List<Result3D> results3D) {
+    if (results3D.isEmpty) {
+      return _build404Text();
+    }
+    return Expanded(
+      child: RawScrollbar(
+        thickness: 4,
+        thumbVisibility: true,
+        thumbColor: primaryColor,
+        radius: Radius.circular(16),
+        child: ListView.separated(
+          shrinkWrap: true,
+          itemCount: results3D.length,
+          padding: EdgeInsets.zero,
+          separatorBuilder: (_, _) => verticalHeight12,
+          itemBuilder: (_, index) => _build3DTile(results3D[index]),
+        ),
+      ),
+    );
+  }
+
+  Widget _build3DTile(Result3D result) {
+    return emptyUI;
+  }
+
+  Widget _build404Text() => Container(
+    width: context.width - 16,
+    alignment: Alignment.center,
+    child: Center(
+      child: normalText('အချက်လက်များရှာမတွေ့ပါ။', textColor: primaryColor),
+    ),
+  );
 }

@@ -11,15 +11,8 @@ class BankCard extends StatelessWidget {
     final authCubit = context.read<AuthCubit>();
     return AspectRatio(
       aspectRatio: 1.786,
-      child: Card(
-        elevation: 4,
-        color: Colors.white,
+      child: MyCard(
         margin: EdgeInsets.zero,
-        surfaceTintColor: Colors.white,
-        shadowColor: purpleBackgroundColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultRadius),
-        ),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(defaultRadius),

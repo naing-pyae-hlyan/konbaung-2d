@@ -57,20 +57,13 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
             return Stack(
               alignment: Alignment.topCenter,
               children: [
-                Card(
-                  elevation: 4,
-                  color: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
+                MyCard(
                   margin: const EdgeInsets.only(
                     left: 4,
                     top: 78 / 2 + 8,
                     right: 4,
                     bottom: 4,
                   ),
-                  shadowColor: purpleBackgroundColor,
                   child: Container(
                     width: double.maxFinite,
                     padding: const EdgeInsets.all(16),

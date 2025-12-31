@@ -31,15 +31,8 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                   ),
                 ),
                 verticalHeight8,
-                Card(
+                MyCard(
                   margin: EdgeInsets.symmetric(horizontal: 16),
-                  elevation: 4,
-                  color: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
-                  shadowColor: purpleBackgroundColor,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -119,8 +112,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         description: 'ထွက်ခွာရန် သေချာပါသလား? ',
                         actionButtonLabel2: "Cancel",
                         actionButtonLabel: "Logout",
-                        onTapActionButton2: () { 
-                        },
+                        onTapActionButton2: () {},
                         onTapActionButton: () => UiUxUtils.logOut(context),
                       );
                     },

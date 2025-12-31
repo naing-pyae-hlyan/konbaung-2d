@@ -74,14 +74,7 @@ class BaseDialog extends StatelessWidget {
         children: [
           SizedBox(
             width: context.width - (context.fivePercentOfWidth * 2),
-            child: Card(
-              elevation: 4,
-              color: Colors.white,
-              surfaceTintColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(defaultRadius),
-              ),
-              shadowColor: purpleBackgroundColor,
+            child: MyCard(
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,

@@ -102,14 +102,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                   fontSize: 13,
                 ),
                 verticalHeight8,
-                Card(
-                  elevation: 4,
-                  color: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
-                  shadowColor: purpleBackgroundColor,
+                MyCard(
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Form(

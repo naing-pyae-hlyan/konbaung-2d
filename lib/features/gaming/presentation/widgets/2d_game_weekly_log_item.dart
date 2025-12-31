@@ -40,15 +40,8 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
     final date =
         "${dates?[0].parseToDate.ddMMMyyyyEE} to ${dates?[1].parseToDate.ddMMMyyyyEE}";
 
-    return Card(
+    return MyCard(
       margin: EdgeInsets.zero,
-      elevation: 4,
-      shadowColor: purpleBackgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius),
-      ),
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

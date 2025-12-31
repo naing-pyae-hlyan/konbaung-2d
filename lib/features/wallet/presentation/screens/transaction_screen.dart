@@ -80,14 +80,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
         TransDetailDialog.show(context, data: data);
       },
       borderRadius: BorderRadius.circular(defaultRadius),
-      child: Card(
-        elevation: 4,
-        color: Colors.white,
-        surfaceTintColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultRadius),
-        ),
-        shadowColor: purpleBackgroundColor,
+      child: MyCard(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(

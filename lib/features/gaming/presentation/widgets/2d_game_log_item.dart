@@ -18,15 +18,8 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
     _width = context.width;
     String date = widget.gameData.date.parseToDate.ddMMMyyyyEE;
 
-    return Card(
+    return MyCard(
       margin: EdgeInsets.zero,
-      elevation: 4,
-      shadowColor: purpleBackgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius),
-      ),
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -51,15 +51,8 @@ class _Result23dState extends State<Result23d> {
     );
   }
 
-  Widget _buildCard({required Widget child}) => Card(
+  Widget _buildCard({required Widget child}) => MyCard(
     margin: EdgeInsets.zero,
-    elevation: 4,
-    color: Colors.white,
-    surfaceTintColor: Colors.white,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(defaultRadius),
-    ),
-    shadowColor: purpleBackgroundColor,
     child: Column(
       children: [
         Clickable(

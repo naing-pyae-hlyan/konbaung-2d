@@ -34,4 +34,17 @@ class InfoCubit extends Cubit<InfoState> {
       },
     );
   }
+
+  Future<void> fetchResults() async {
+    emit(InfoResultsLoading());
+    tryCatchApiCall(
+      trY: () async {
+        final resp = await infoRepository.fetchResults();
+        emit(InfoResultsLoaded(resp: resp));
+      },
+      catcH: (err) {
+        emit(InfoResultsFail(err: err));
+      },
+    );
+  }
 }

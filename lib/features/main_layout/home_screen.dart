@@ -143,15 +143,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     required Color color,
   }) => SizedBox(
     width: context.width / 2 - 20,
-    child: Card(
+    child: MyCard(
       margin: EdgeInsets.zero,
-      elevation: 4,
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius),
-      ),
-      shadowColor: purpleBackgroundColor,
       child: Clickable(
         onTap: onTap,
         child: Padding(

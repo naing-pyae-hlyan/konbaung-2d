@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core/_exp.dart';
 import 'package:shwebo2d_v2/features/information/data/models/noti_resp.dart';
+import 'package:shwebo2d_v2/features/information/data/models/results_resp.dart';
 import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
 
 class InfoRepository {
@@ -19,6 +20,15 @@ class InfoRepository {
     try {
       final response = await dioClient.get(ApiConstants.winner);
       return WinnersResp.fromJson(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<ResultsResp> fetchResults() async {
+    try {
+      final response = await dioClient.get(ApiConstants.result);
+      return ResultsResp.fromJson(response.data);
     } catch (e) {
       rethrow;
     }

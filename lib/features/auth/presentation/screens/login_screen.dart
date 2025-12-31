@@ -83,15 +83,8 @@ class _LoginScreenState extends State<LoginScreen> {
               listenWhen: (previous, current) =>
                   (current is LoginState || current is ProfileDataState),
               builder: (context, state) {
-                return Card(
+                return MyCard(
                   margin: EdgeInsets.zero,
-                  elevation: 4,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius * 2),
-                  ),
-                  surfaceTintColor: Colors.white,
-                  shadowColor: purpleBackgroundColor,
-                  color: Colors.white,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: 32,
