@@ -59,29 +59,53 @@ class LiveCubit extends Cubit<LiveState> {
   }
 
   void fetchLive() {
+    // Prevent duplicate timers
+    _timer?.cancel();
+
+    // Trigger immediate fetch
     live(animate: true);
+
+    // If live feature is disabled, stop animating and do not start periodic polling
+    if (!UiUxUtils.liveIsAlive()) {
+      emit(LiveAnimateStop());
+      return;
+    }
 
     _timer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
       live(animate: true);
+      // Stop polling if live becomes inactive
+      if (!UiUxUtils.liveIsAlive()) {
+        emit(LiveAnimateStop());
+        _timer?.cancel();
+      }
     });
-    if (!UiUxUtils.liveIsAlive()) {
-      emit(LiveAnimateStop());
-      _timer?.cancel();
-    }
   }
 
   Future<void> live({bool animate = false}) async {
+    // Emit animate start for the UI when requested, otherwise show loading
     if (animate) {
       emit(LiveAnimateStart());
+    } else {
+      emit(LiveScoreLoading());
     }
-    emit(LiveScoreLoading());
+
+    // Cancel previous request and use a fresh CancelToken for this call
+    if (_cancelToken != null && !_cancelToken!.isCancelled) {
+      _cancelToken!.cancel("cancelled_by_new_request");
+    }
+    _cancelToken = CancelToken();
+    final currentCancel = _cancelToken;
+
     tryCatchApiCall(
       trY: () async {
-        final resp = await liveRepository.live(cancelToken: _cancelToken);
-
+        final resp = await liveRepository.live(cancelToken: currentCancel);
+        // If the request was cancelled, do not emit success
+        if (currentCancel?.isCancelled ?? false) return;
         emit(LiveScoreLoaded(resp));
       },
       catcH: (err) {
+        // Ignore cancellation errors
+        if (currentCancel?.isCancelled ?? false) return;
         emit(LiveScoreFail(err));
       },
     );
@@ -92,6 +116,7 @@ class LiveCubit extends Cubit<LiveState> {
     _timer?.cancel();
     if (_cancelToken != null && !_cancelToken!.isCancelled) {
       _cancelToken!.cancel("disposed");
+      _cancelToken = null;
     }
     return super.close();
   }

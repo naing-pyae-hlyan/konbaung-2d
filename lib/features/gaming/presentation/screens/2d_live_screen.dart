@@ -49,11 +49,11 @@ class _LiveScreen2DState extends State<LiveScreen2D> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                _buildLiveNumber(data), verticalHeight16,
+                _buildLiveNumber(data),
+                verticalHeight16,
 
                 /// no need to change UI with animation
                 _dayModeCommonContainer(
-                  context,
                   time: '12:01 PM',
                   dayMode: 'မနက်ထွက်ချိန်',
                   number: '${data.m2D}',
@@ -63,7 +63,6 @@ class _LiveScreen2DState extends State<LiveScreen2D> {
 
                 /// no need to change UI with animation
                 _dayModeCommonContainer(
-                  context,
                   time: '4:30 PM',
                   dayMode: 'ညနေထွက်ချိန်',
                   number: '${data.e2D}',
@@ -117,8 +116,7 @@ class _LiveScreen2DState extends State<LiveScreen2D> {
     );
   }
 
-  Widget _dayModeCommonContainer(
-    BuildContext context, {
+  Widget _dayModeCommonContainer({
     required String time,
     required String dayMode,
     required String number,
@@ -231,7 +229,7 @@ class _LiveScreen2DState extends State<LiveScreen2D> {
                 align: align,
                 textColor: color ?? primaryColor,
               ),
-              child2: Container(),
+              child2: emptyUI,
             )
           : _setValText(
               modernOrInternet,
