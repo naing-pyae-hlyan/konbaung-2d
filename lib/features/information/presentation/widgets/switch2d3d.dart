@@ -31,7 +31,7 @@ class _Switch2d3dState extends State<Switch2d3d> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(defaultRadius),
+        borderRadius: BorderRadius.circular(defaultRadius + 2),
         color: Colors.white,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),

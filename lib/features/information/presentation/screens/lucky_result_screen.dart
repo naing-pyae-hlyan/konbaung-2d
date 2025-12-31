@@ -31,7 +31,7 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
       child: Column(
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: Alignment.centerRight,
             child: Switch2d3d(
               onSelectedTab: (bool is2D) {
                 switchIs2DListener.value = is2D;
@@ -95,7 +95,36 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
   }
 
   Widget _build2DTile(Result2D result) {
-    return Card();
+    return MyCard(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(Bootstrap.calendar4, color: primaryColor, size: 16),
+                horizontalWidth8,
+                normalText(result.date.ddMMMyyyyE, fontWeight: FontWeight.bold),
+              ],
+            ),
+            const MyDivider(),
+            _IconWithLabel(
+              label: "မနက် (Morning)",
+              value: result.morning,
+              isMorning: true,
+            ),
+            _IconWithLabel(
+              label: "ညနေ (Evening)",
+              value: result.evening,
+              isMorning: false,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildResults3D(List<Result3D> results3D) {
@@ -120,7 +149,61 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
   }
 
   Widget _build3DTile(Result3D result) {
-    return emptyUI;
+    return MyCard(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(Bootstrap.calendar4, color: primaryColor, size: 16),
+                horizontalWidth8,
+                normalText(result.date.ddMMMyyyyE, fontWeight: FontWeight.bold),
+              ],
+            ),
+            const MyDivider(),
+            headerText(
+              result.number,
+              fontSize: 28,
+              textColor: darkBlue,
+              fontWeight: FontWeight.bold,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ignore: unused_element
+  Widget _IconWithLabel({
+    required String label,
+    required String? value,
+    required bool isMorning,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Icon(
+          isMorning ? Bootstrap.brightness_high : Bootstrap.moon,
+          color: isMorning ? Colors.orange : primaryColor,
+          size: 16,
+        ),
+        horizontalWidth8,
+        normalText(label),
+        Expanded(
+          child: headerText(
+            value,
+            textAlign: TextAlign.end,
+            fontSize: 28,
+            textColor: isMorning ? darkBlue : Colors.red,
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _build404Text() => Container(

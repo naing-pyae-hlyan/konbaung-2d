@@ -32,7 +32,7 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
       child: Column(
         children: [
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: Alignment.centerRight,
             child: Switch2d3d(
               onSelectedTab: (bool is2D) {
                 switchIs2DListener.value = is2D;
