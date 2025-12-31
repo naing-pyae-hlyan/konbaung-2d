@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/information/presentation/widgets/switch2d3d.dart';
 
 class LuckyWinnerScreen extends StatefulWidget {
   const LuckyWinnerScreen({super.key});
@@ -13,17 +14,11 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
     return Column(
       children: [
         Align(
-          alignment: Alignment.centerRight,
-          child: CustomSwitch(
-            activeColor: Colors.white,
-            deActiveColor: Colors.white,
-            activeText: '2D',
-            deActiveText: '3D',
-            radius: 32,
-            activeTextColor: darkBlue,
-            deActiveTextColor: disableColor,
-            value: false,
-            onChanged: (v) {},
+          alignment: Alignment.centerLeft,
+          child: Switch2d3d(
+            onSelectedTab: (bool is2D) {
+              printDebugLog(log: is2D, tag: "Switch2d3d");
+            },
           ),
         ),
       ],

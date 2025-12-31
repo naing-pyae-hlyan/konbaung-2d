@@ -37,18 +37,17 @@ class _PaymentSelectorState extends State<PaymentSelector> {
       alignment: WrapAlignment.center,
       children: List.generate(
         payments.length,
-        (index) => _buildPayment(
-          payments[index],
+        (i) => _buildPayment(
+          payments[i],
           onTap: () {
+            if (payments[i].isSelected) return;
             setState(() {
               for (final p in payments) {
                 p.isSelected = false;
               }
-              payments[index].isSelected = !payments[index].isSelected;
+              payments[i].isSelected = true;
             });
-            if (payments[index].isSelected) {
-              widget.onSelectedPayment(payments[index]);
-            }
+            widget.onSelectedPayment(payments[i]);
           },
         ),
       ),
