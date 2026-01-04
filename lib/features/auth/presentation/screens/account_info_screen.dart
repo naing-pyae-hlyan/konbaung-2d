@@ -137,7 +137,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                     ),
                   ),
                 ),
-                const CircularProfile(size: 78),
+                CircularProfile(size: 78, url: ""),
               ],
             );
           },

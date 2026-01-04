@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/presentation/screens/change_pwd_screen.dart';
+import 'package:shwebo2d_v2/features/auth/presentation/widgets/account_info.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/contact_screen.dart';
 
 class MainSettingScreen extends StatefulWidget {
@@ -19,10 +20,12 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
         return Scaffold(
           backgroundColor: scaffoldBackgroundColor,
           body: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AccountInfo(),
+                verticalHeight16,
                 Padding(
                   padding: const EdgeInsets.only(left: 16),
                   child: headerText(
@@ -32,24 +35,11 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                 ),
                 verticalHeight8,
                 MyCard(
-                  margin: EdgeInsets.symmetric(horizontal: 16),
+                  margin: EdgeInsets.zero,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       verticalHeight8,
-                      _buildListTile(
-                        label: "အကောင့်အချက်အလက်",
-                        icon: Bootstrap.shield_lock,
-                        leadingColor: blueBackgroundColor,
-                        onTap: () {
-                          if (!alreadyLogin) {
-                            MyAlertDialog.showRquireLoginDialog(context);
-                            return;
-                          }
-                          context.push(const AccountInfoScreen());
-                        },
-                      ),
-                      const MyDivider(color: hintColor),
                       _buildListTile(
                         label: "လျှို့ဝှက်နံပါတ်ပြောင်းလဲခြင်း",
                         icon: Bootstrap.key,
@@ -152,7 +142,6 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
       borderRadius: BorderRadius.circular(defaultRadius),
     ),
     trailing:
-        trailing ??
-        Icon(Bootstrap.caret_right_fill, size: 16, color: primaryColor),
+        trailing ?? Icon(Bootstrap.caret_right, size: 16, color: darkBlue),
   );
 }

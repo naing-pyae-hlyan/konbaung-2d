@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/presentation/widgets/account_info.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
@@ -32,84 +33,84 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       body: SingleChildScrollView(
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const AccountInfo(),
+            verticalHeight8,
             AdsSlider(),
             verticalHeight8,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Result23d(
-                onTap: () {
-                  if (_authCubit.alreadyLogin) {
-                    context.push(const HomeLuckyScreen());
-                  }
-                },
-              ),
+            Result23d(
+              onTap: () {
+                if (_authCubit.alreadyLogin) {
+                  context.push(const HomeLuckyScreen());
+                }
+              },
             ),
+
             verticalHeight16,
-            _buildTitle("ဝန်ဆောင်မှုများ", icon: Bootstrap.grid),
-            verticalHeight12,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildButton(
-                    "2D ထိုးမည်",
-                    icon: Bootstrap.dice_2,
-                    color: blueBackgroundColor,
-                    onTap: () {
-                      if (!_authCubit.alreadyLogin) {
-                        MyAlertDialog.showRquireLoginDialog(context);
-                        return;
-                      }
-                      context.push(const GameScreen2D());
-                    },
-                  ),
-                  _buildButton(
-                    "3D ထိုးမည်",
-                    icon: Bootstrap.dice_3,
-                    color: purpleBackgroundColor,
-                    onTap: () {
-                      if (!_authCubit.alreadyLogin) {
-                        MyAlertDialog.showRquireLoginDialog(context);
-                        return;
-                      }
-                      context.push(const GameScreen3D());
-                    },
-                  ),
-                ],
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _buildButton(
+                  label: '2D',
+                  text: 'ထိုးမည်',
+                  icon: 'assets/icons/game_2d.png',
+                  onTap: () {
+                    if (!_authCubit.alreadyLogin) {
+                      MyAlertDialog.showRquireLoginDialog(context);
+                      return;
+                    }
+                    context.push(const GameScreen2D());
+                  },
+                ),
+                _buildButton(
+                  label: '3D',
+                  text: 'ထိုးမည်',
+                  icon: 'assets/icons/game_3d.png',
+                  onTap: () {
+                    if (!_authCubit.alreadyLogin) {
+                      MyAlertDialog.showRquireLoginDialog(context);
+                      return;
+                    }
+                    context.push(const GameScreen3D());
+                  },
+                ),
+              ],
             ),
+
             verticalHeight8,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildButton(
-                    "2D LIVE",
-                    icon: Bootstrap.clock_history,
-                    color: successBackgroundColor,
-                    onTap: () {
-                      if (!_authCubit.alreadyLogin) {
-                        MyAlertDialog.showRquireLoginDialog(context);
-                        return;
-                      }
-                      context.push(const LiveScreen2D());
-                    },
-                  ),
-                  _buildButton(
-                    "မဲ ကစားမည်",
-                    icon: Bootstrap.clock_history,
-                    color: disableColor,
-                    onTap: () {},
-                  ),
-                ],
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                _buildButton(
+                  label: '2D',
+                  text: 'LIVE',
+                  icon: 'assets/icons/live_2d.png',
+                  onTap: () {
+                    if (!_authCubit.alreadyLogin) {
+                      MyAlertDialog.showRquireLoginDialog(context);
+                      return;
+                    }
+                    context.push(const LiveScreen2D());
+                  },
+                ),
+                _buildButton(
+                  label: 'မဲ',
+                  text: 'ကစားမည်',
+                  icon: 'assets/icons/game_spin.png',
+                  onTap: () {
+                    if (!_authCubit.alreadyLogin) {
+                      MyAlertDialog.showRquireLoginDialog(context);
+                      return;
+                    }
+                  // TODO : Navigate to LotteryScreen
+                  },
+                ),
+              ],
             ),
+
             verticalHeight24,
           ],
         ),
@@ -117,54 +118,47 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     );
   }
 
-  Widget _buildTitle(
-    String label, {
-    required IconData icon,
-    Widget? trailing,
-  }) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        horizontalWidth4,
-        Icon(icon, color: primaryColor, size: 20),
-        horizontalWidth8,
-        normalText(label, fontWeight: FontWeight.bold),
-        horizontalWidth4,
-        if (trailing != null) ...[Spacer(), trailing],
-      ],
-    ),
+  Widget _buildPadding({required Widget child}) => Padding(
+    padding: const EdgeInsetsGeometry.symmetric(horizontal: 16),
+    child: child,
   );
 
-  Widget _buildButton(
-    String label, {
-
-    required IconData icon,
+  Widget _buildButton({
+    required String label,
+    required String text,
+    required String icon,
     required Function() onTap,
-    required Color color,
   }) => SizedBox(
     width: context.width / 2 - 20,
     child: MyCard(
       margin: EdgeInsets.zero,
+      color: primaryColor,
+      radius: defaultRadius * 1.5,
       child: Clickable(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(128),
-
-                  color: color,
-                ),
-                padding: const EdgeInsets.all(16),
-                child: Icon(icon, color: primaryColor, size: defaultIconSize),
+              leadingAssetImage(icon),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  normalText(
+                    label,
+                    fontSize: 32,
+                    textColor: Colors.white,
+                    fontWeight: FontWeight.w900,
+                  ),
+                  normalText(
+                    text,
+                    textColor: Colors.white,
+                    // fontWeight: FontWeight.w900,
+                    // fontFamily: "Pyidaungsu",
+                  ),
+                ],
               ),
-              verticalHeight8,
-              headerText(label, textColor: primaryColor),
             ],
           ),
         ),

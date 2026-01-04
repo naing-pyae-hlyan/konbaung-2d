@@ -18,4 +18,4 @@ export 'add_widget.dart';
 export 'circular_profile.dart';
 export 'ads_slider.dart';
 export 'custom_switch.dart';
-export 'my_card.dart';
+export 'my_card.dart'; 

@@ -1,3 +1,4 @@
+import "package:convex_bottom_bar/convex_bottom_bar.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
 import "package:shwebo2d_v2/features/information/presentation/screens/noti_screen.dart";
@@ -82,12 +83,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     super.initState();
     _authCubit = context.read<AuthCubit>();
     doAfterBuild(() {
-      // _requestNotificationPermission(
-      //   onCompleted: () {
-      //     _checkNotificationPermission();
-      //   },
-      // );
-      // _checkVersionUpdate();
+      _requestNotificationPermission(
+        onCompleted: () {
+          _checkNotificationPermission();
+        },
+      );
+      _checkVersionUpdate();
     });
   }
 
@@ -113,55 +114,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       ),
       child: Scaffold(
         backgroundColor: scaffoldBackgroundColor,
-        appBar: AppBar(
-          elevation: 0,
-          backgroundColor: primaryColor,
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              headerText(
-                appName,
-                textColor: Colors.white,
-                fontFamily: "Roboto",
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  headerText(
-                    "လက်ကျန်ငွေ ",
-                    fontSize: 10,
-                    textColor: blueBackgroundColor,
-                  ),
-                  BlocBuilder<AuthCubit, AuthState>(
-                    buildWhen: (previous, current) =>
-                        current is ProfileDataState,
-                    builder: (_, sate) {
-                      return headerText(
-                        _authCubit.gem.toCurrencyFormat(),
-                        fontSize: 13,
-                        textColor: blueBackgroundColor,
-                      ).withDia(color: blueBackgroundColor, size: 13);
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
+        appBar: MyAppBar(
+          title: appName,
+          centerTitle: true,
           automaticallyImplyLeading: false,
-          leading: Center(
-            child: Clickable(
-              borderRadius: BorderRadius.circular(32),
-              child: const CircularProfile(size: 32),
-              onTap: () {
-                if (_authCubit.alreadyLogin) {
-                  context.push(const AccountInfoScreen());
-                }
-              },
-            ),
-          ),
-          centerTitle: false,
-          titleSpacing: 0,
           actions: [
             if (_selectedIndex != 2) const ProfileRefreshButton(),
             IconButton(
@@ -170,93 +126,103 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 context.push(const NotiScreen());
               },
             ),
-            horizontalWidth8,
           ],
         ),
 
+        //  AppBar(
+        //   elevation: 0,
+        //   backgroundColor: primaryColor,
+        //   surfaceTintColor: primaryColor,
+        //   title: Column(
+        //     crossAxisAlignment: CrossAxisAlignment.start,
+        //     mainAxisSize: MainAxisSize.min,
+        //     children: [
+        //       headerText(
+        //         appName,
+        //         textColor: Colors.white,
+        //         fontFamily: "Roboto",
+        //       ),
+        //       Row(
+        //         crossAxisAlignment: CrossAxisAlignment.start,
+        //         children: [
+        //           headerText(
+        //             "လက်ကျန်ငွေ ",
+        //             fontSize: 10,
+        //             textColor: blueBackgroundColor,
+        //           ),
+        //           BlocBuilder<AuthCubit, AuthState>(
+        //             buildWhen: (previous, current) =>
+        //                 current is ProfileDataState,
+        //             builder: (_, sate) {
+        //               return headerText(
+        //                 _authCubit.gem.toCurrencyFormat(),
+        //                 fontSize: 13,
+        //                 textColor: blueBackgroundColor,
+        //               ).withDia(color: blueBackgroundColor, size: 13);
+        //             },
+        //           ),
+        //         ],
+        //       ),
+        //     ],
+        //   ),
+        //   automaticallyImplyLeading: false,
+        //   leading: Center(
+        //     child: Clickable(
+        //       borderRadius: BorderRadius.circular(32),
+        //       child: const CircularProfile(size: 32),
+        //       onTap: () {
+        //         if (_authCubit.alreadyLogin) {
+        //           context.push(const AccountInfoScreen());
+        //         }
+        //       },
+        //     ),
+        //   ),
+        //   centerTitle: false,
+        //   titleSpacing: 0,
+        //   actions: [
+        //     if (_selectedIndex != 2) const ProfileRefreshButton(),
+        //     IconButton(
+        //       icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
+        //       onPressed: () {
+        //         context.push(const NotiScreen());
+        //       },
+        //     ),
+        //     horizontalWidth8,
+        //   ],
+        // ),
         body: _tabs()[_selectedIndex],
-        bottomNavigationBar: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(62),
-            color: Colors.white,
-            boxShadow: [
-              BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 1),
-            ],
-          ),
-          margin: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-          padding: const EdgeInsets.only(top: 8, bottom: 4),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildNavItem(
-                index: 0,
-                icon: Bootstrap.house,
-                activeIcon: Bootstrap.house_fill,
-                label: "ပင်မ",
+        bottomNavigationBar: StyleProvider(
+          style: BottomNavBarStyle(),
+          child: ConvexAppBar(
+            style: TabStyle.react,
+            top: -18,
+            height: 50,
+            curveSize: 100,
+            backgroundColor: primaryColor,
+            items: [
+              TabItem(
+                icon: const Icon(Bootstrap.house, size: 18),
+                activeIcon: const Icon(Bootstrap.house_fill),
+                title: "ပင်မ",
               ),
-              _buildNavItem(
-                index: 1,
-                icon: IonIcons.wallet,
-                activeIcon: IonIcons.wallet,
-                label: "ပိုက်ဆံအိပ်",
+              TabItem(
+                icon: const Icon(IonIcons.wallet, size: 18),
+                activeIcon: const Icon(IonIcons.wallet),
+                title: "ပိုက်ဆံအိပ်",
               ),
-              _buildNavItem(
-                index: 2,
-                icon: Bootstrap.file_earmark_text,
-                activeIcon: Bootstrap.file_earmark_text_fill,
-                label: "စာရင်းချုပ်",
+              TabItem(
+                icon: const Icon(Bootstrap.file_earmark_text, size: 18),
+                activeIcon: const Icon(Bootstrap.file_earmark_text_fill),
+                title: "စာရင်ချုပ်",
               ),
-              _buildNavItem(
-                index: 3,
-                icon: Bootstrap.gear,
-                activeIcon: Bootstrap.gear_fill,
-                label: "ကျွန်ုပ်",
+              TabItem(
+                icon: const Icon(Bootstrap.gear, size: 18),
+                activeIcon: const Icon(Bootstrap.gear_fill),
+                title: "ကျွန်ုပ်",
               ),
             ],
+            onTap: _onItemTap,
           ),
-        ),
-      ),
-    );
-  }
-
-  // Navigation Item တစ်ခုချင်းစီကို တည်ဆောက်တဲ့ Function
-  Widget _buildNavItem({
-    required int index,
-    required IconData icon,
-    required IconData activeIcon,
-    required String label,
-  }) {
-    bool isSelected = _selectedIndex == index;
-    return InkWell(
-      onTap: () => _onItemTap(index),
-      borderRadius: BorderRadius.circular(defaultRadius),
-      child: Container(
-        width: 80,
-        color: Colors.transparent, // နှိပ်ရလွယ်အောင်
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              decoration: isSelected
-                  ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(32),
-                      color: primaryColor.withValues(alpha: 0.15),
-                    )
-                  : null,
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 24),
-              child: Icon(
-                isSelected ? activeIcon : icon,
-                color: isSelected ? primaryColor : Colors.grey,
-              ),
-            ),
-            verticalHeight4,
-            normalText(
-              label,
-              textColor: isSelected ? primaryColor : Colors.grey,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w300,
-            ),
-          ],
         ),
       ),
     );

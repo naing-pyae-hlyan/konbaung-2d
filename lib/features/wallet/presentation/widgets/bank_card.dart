@@ -46,7 +46,7 @@ class BankCard extends StatelessWidget {
                               "လက်ကျန်ငွေ",
                               letterSpacing: 2,
                               fontWeight: FontWeight.bold,
-                              textColor: Colors.white.withValues(alpha: 0.7),
+                              textColor: Colors.white,
                               fontFamily: "Pyidaungsu",
                             ),
                             _buildAuthText(
@@ -82,7 +82,8 @@ class BankCard extends StatelessWidget {
                                 letterSpacing: 1.5,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                textColor: Colors.white.withValues(alpha: 0.7),
+                                textColor: Colors.white,
+                                fontFamily: "Pyidaungsu",
                               ),
                               verticalHeight4,
                               _buildAuthText(
