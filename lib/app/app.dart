@@ -49,7 +49,7 @@ class _MainAppState extends State<MainApp> {
                 left: false,
                 right: false,
                 child: MaterialApp(
-                  title: 'ShweBo2D',
+                  title: appName,
                   navigatorKey: navigatorKey,
                   debugShowCheckedModeBanner: false,
                   color: scaffoldBackgroundColor,

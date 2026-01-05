@@ -118,6 +118,7 @@ class MyAlertDialog {
             verticalHeight8,
             headerText(
               title,
+              fontSize: 14,
               textAlign: TextAlign.center,
               textColor: _getColor(type),
             ),

@@ -15,31 +15,23 @@ class TopupExamplePaymentSlider extends StatelessWidget {
       examples.addAll(wavePayExample);
     }
     if (examples.isEmpty) return emptyUI;
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(defaultRadius),
-        color: Colors.white,
-        border: Border.all(color: purpleBackgroundColor),
-      ),
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          headerText("$paymentType ငွေလွှဲနည်း လမ်းညွှန်"),
-          const MyDivider(),
-          verticalHeight8,
-          CarouselSlider.builder(
-            itemCount: examples.length,
-            options: CarouselOptions(
-              aspectRatio: 573 / 283,
-              viewportFraction: 1,
-              autoPlay: examples.length > 1,
-              autoPlayInterval: Duration(milliseconds: 2500),
-            ),
-            itemBuilder: (_, i, _) =>
-                Image.asset(examples[i], fit: BoxFit.contain),
+    return MyCard(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(2.0),
+        child: CarouselSlider.builder(
+          itemCount: examples.length,
+          options: CarouselOptions(
+            aspectRatio: 573 / 283,
+            viewportFraction: 1,
+            autoPlay: examples.length > 1,
+            autoPlayInterval: Duration(milliseconds: 2500),
           ),
-        ],
+          itemBuilder: (_, i, _) => ClipRRect(
+            borderRadius: BorderRadius.circular(defaultRadius),
+            child: Image.asset(examples[i], fit: BoxFit.contain),
+          ),
+        ),
       ),
     );
   }

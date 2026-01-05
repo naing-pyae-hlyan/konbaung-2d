@@ -244,7 +244,7 @@ class BaseInputDialog {
           children: [
             verticalHeight8,
             if (headerLogo != null) ...[headerLogo, verticalHeight16],
-            headerText(title, textAlign: TextAlign.center),
+            headerText(title, textAlign: TextAlign.center, fontSize: 14),
             if (description?.isNotEmpty == true &&
                 descriptionNotifier == null) ...[
               verticalHeight6,
