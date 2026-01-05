@@ -6,8 +6,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart'
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'dart:async';
-import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
+import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart'; 
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen_old_design.dart';
 
 import '../widgets/bet_total_item.dart';

@@ -28,7 +28,7 @@ class _TopupRequestScreenOldDesignState
   final _lastFn = FocusNode();
 
   void _onConfirm() {
-    walletCubit.customEmit(WalletSateReset());
+    walletCubit.customEmit(WalletTopupReset());
     final last4 = _lastTxtCtrl.text.trim();
     if (last4.length < 4) {
       walletCubit.customEmit(
@@ -51,6 +51,10 @@ class _TopupRequestScreenOldDesignState
 
   void _walletStateListener(BuildContext context, WalletState state) {
     if (state is WalletTopupFail && mounted) {
+      if (state.err.code == -11) {
+        _lastFn.requestFocus();
+        return;
+      }
       MyAlertDialog.show(
         context,
         type: AlertType.fail,
@@ -94,11 +98,7 @@ class _TopupRequestScreenOldDesignState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "ငွေလွှဲအတည်ပြုရန်",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-      ),
+      appBar: MyBalanceAppBar(title: "ငွေလွှဲအတည်ပြုရန်"),
       body: BlocConsumer<WalletCubit, WalletState>(
         listener: _walletStateListener,
         buildWhen: (previous, current) => current is WalletTopupState,

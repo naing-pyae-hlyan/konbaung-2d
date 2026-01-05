@@ -59,10 +59,8 @@ class _TopupScreenOldDesignState extends State<TopupScreenOldDesign> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "ငွေဖြည့်ရန်",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
+      appBar: MyBalanceAppBar(
+        title: "ငွေဖြည့်ရန်", 
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -75,7 +73,6 @@ class _TopupScreenOldDesignState extends State<TopupScreenOldDesign> {
                     "အနည်းဆုံး ၁၀၀၀ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
                 blankSpace: 20,
                 startAfter: const Duration(seconds: 1),
-
                 scrollAxis: Axis.horizontal,
                 style: TextStyle(
                   fontSize: 14,

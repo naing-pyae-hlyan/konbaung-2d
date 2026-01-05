@@ -17,7 +17,7 @@ class ChooserDialog {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             verticalHeight8,
-            headerText(title, textAlign: TextAlign.center, fontSize: 14),
+            headerText(title, textAlign: TextAlign.center, fontSize: 15),
             verticalHeight12,
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: context.height - 300),

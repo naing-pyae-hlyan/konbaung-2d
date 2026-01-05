@@ -14,6 +14,8 @@ class WalletSateReset extends WalletState {}
 // 1. Topup
 abstract class WalletTopupState extends WalletState {}
 
+class WalletTopupReset extends WalletTopupState {}
+
 class WalletTopupLoading extends WalletTopupState {}
 
 class WalletTopupSuccess extends WalletTopupState {
@@ -28,6 +30,8 @@ class WalletTopupFail extends WalletTopupState {
 
 // 2. Withdraw
 abstract class WalletWithdrawState extends WalletState {}
+
+class WalletWithdrawReset extends WalletWithdrawState {}
 
 class WalletWithdrawLoading extends WalletWithdrawState {}
 

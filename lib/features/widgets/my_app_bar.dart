@@ -24,7 +24,12 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
         icon: Icon(Bootstrap.chevron_left, color: Colors.white),
       ),
       title: title != null
-          ? headerText(title, fontSize: 16, textColor: Colors.white)
+          ? headerText(
+              title,
+              fontSize: 16,
+              textColor: Colors.white,
+              fontFamily: "Pyidaungsu",
+            )
           : BlocBuilder<AuthCubit, AuthState>(
               buildWhen: (previous, current) => (current is ProfileDataState),
               builder: (_, state) {

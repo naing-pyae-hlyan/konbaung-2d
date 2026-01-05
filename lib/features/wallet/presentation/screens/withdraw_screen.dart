@@ -3,8 +3,8 @@ import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_re
 import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/withdraw_request_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_payment.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_withdraw.dart';
 
 class WithdrawScreen extends StatefulWidget {
   const WithdrawScreen({super.key});
@@ -60,10 +60,8 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MyAppBar(
+      appBar: MyBalanceAppBar(
         title: "ငွေထုတ်ရန်",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
         actions: [
           IconButton(
             icon: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
@@ -213,12 +211,12 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
       child: ListTile(
         onTap: () {
           if (method.approved == true) {
-            WithdrawDialog.show(
-              context,
-              payment: method,
-              paymentUrl: paymentUrl,
-            );
-
+            // WithdrawDialog.show(
+            //   context,
+            //   payment: method,
+            //   paymentUrl: paymentUrl,
+            // );
+            context.push(WithdrawRequestScreen(paymentMethod: method));
             return;
           } else {
             MyAlertDialog.show(
