@@ -86,6 +86,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
             za: widget.za2D,
             width: _width,
             key: widget.key,
+            date: date,
           ),
         ],
       ),

@@ -73,6 +73,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
             width: _width,
             key: widget.key,
             is3D: true,
+            date: date,
           ),
         ],
       ),

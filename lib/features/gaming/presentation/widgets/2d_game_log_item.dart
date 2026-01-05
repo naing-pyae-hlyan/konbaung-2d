@@ -57,6 +57,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
             za: widget.za2D,
             width: _width,
             key: widget.key,
+            date: date,
           ),
         ],
       ),
@@ -93,12 +94,14 @@ class BuildLogDateHeader extends StatelessWidget {
 }
 
 class BuildTotalLogItem extends StatelessWidget {
+  final String date;
   final GameData gameData;
   final int za;
   final double width;
   final bool is3D;
   const BuildTotalLogItem({
     super.key,
+    required this.date,
     required this.gameData,
     required this.za,
     required this.width,
@@ -125,7 +128,10 @@ class BuildTotalLogItem extends StatelessWidget {
         ),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          normalText(date, fontSize: 10, textColor: Colors.grey),
+          verticalHeight4,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
