@@ -1,4 +1,4 @@
-import 'package:shwebo2d_v2/core_exp.dart'; 
+import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen_old_design.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/transaction_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/withdraw_screen.dart';
@@ -42,7 +42,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
     width = context.width;
     return BlocBuilder<AuthCubit, AuthState>(
       buildWhen: (previous, current) => current is ProfileDataState,
-      builder: (_, auth) {
+      builder: (_, state) {
         final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
         final bool can0Bet = context.read<AuthCubit>().can0Bet;
         return Scaffold(

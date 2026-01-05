@@ -5,10 +5,12 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_ite
 class GameWeeklyLogItem2D extends StatefulWidget {
   final GameData gameData;
   final int za2D;
+  final bool isLast;
   const GameWeeklyLogItem2D({
     super.key,
     required this.gameData,
     required this.za2D,
+    this.isLast = false,
   });
 
   @override
@@ -41,7 +43,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
         "${dates?[0].parseToDate.ddMMMyyyyEE} to ${dates?[1].parseToDate.ddMMMyyyyEE}";
 
     return MyCard(
-      margin: EdgeInsets.zero,
+      margin: widget.isLast ? EdgeInsets.only(bottom: 24) : EdgeInsets.zero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -49,8 +49,13 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
                   itemCount: data.length,
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   separatorBuilder: (_, i) => verticalHeight16,
-                  itemBuilder: (_, index) =>
-                      GameWeeklyLogItem2D(gameData: data[index], za2D: za2D),
+                  itemBuilder: (_, index) {
+                    return GameWeeklyLogItem2D(
+                      gameData: data[index],
+                      za2D: za2D,
+                      isLast: index == data.length - 1,
+                    );
+                  },
                 );
               }
               return ListView.separated(
@@ -58,8 +63,11 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
                 itemCount: data.length,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (_, i) => verticalHeight16,
-                itemBuilder: (_, index) =>
-                    GameLogItem2D(gameData: data[index], za2D: za2D),
+                itemBuilder: (_, index) => GameLogItem2D(
+                  gameData: data[index],
+                  za2D: za2D,
+                  isLast: index == data.length - 1,
+                ),
               );
             }
             if (snapshot.data is ErrorResp) {

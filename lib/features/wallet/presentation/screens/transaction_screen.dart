@@ -54,13 +54,15 @@ class _TransactionScreenState extends State<TransactionScreen> {
             return Center(child: normalText("အချက်အလက်များမရှိသေးပါ။"));
           }
 
-          return ListView.builder(
-            itemCount: transactions.length,
-            shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            itemBuilder: (_, index) {
-              return _buildTransaction(transactions[index]);
-            },
+          return SafeArea(
+            child: ListView.builder(
+              itemCount: transactions.length,
+              shrinkWrap: true,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              itemBuilder: (_, index) {
+                return _buildTransaction(transactions[index]);
+              },
+            ),
           );
         },
       ),

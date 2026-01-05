@@ -115,11 +115,13 @@ class _GameScreen3DState extends State<GameScreen3D> {
           ),
 
           // 4. KeyboardButton
-          CircularIconButton(
-            icon: const Icon(Bootstrap.keyboard, color: Colors.white),
-            onPressed: () {
-              showKeyboard3D(context);
-            },
+          SafeArea(
+            child: CircularIconButton(
+              icon: const Icon(Bootstrap.keyboard, color: Colors.white),
+              onPressed: () {
+                showKeyboard3D(context);
+              },
+            ),
           ),
           verticalHeight8,
         ],

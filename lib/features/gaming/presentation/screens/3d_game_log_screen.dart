@@ -42,8 +42,11 @@ class _GameLogScreen3DState extends State<GameLogScreen3D> {
                 itemCount: data.length,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (_, i) => verticalHeight16,
-                itemBuilder: (_, index) =>
-                    GameLogItem3D(gameData: data[index], za3D: za3D),
+                itemBuilder: (_, index) => GameLogItem3D(
+                  gameData: data[index],
+                  za3D: za3D,
+                  isLast: index == data.length - 1,
+                ),
               );
             }
             if (snapshot.data is ErrorResp) {

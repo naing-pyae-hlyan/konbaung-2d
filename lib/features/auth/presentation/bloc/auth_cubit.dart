@@ -12,9 +12,10 @@ class AuthCubit extends Cubit<AuthState> {
   // 0. Global Values
   LoginData? loginData;
 
-  ProfileData? profileData;
+  ProfileData? _profileData;
+  ProfileData? get profileData => _profileData;
 
-  String get gem => profileData?.gem ?? "0";
+  String get gem => _profileData?.gem ?? "0";
   int get cor2D => loginData?.betLimits?.commession2D ?? 0;
   int get cor3D => loginData?.betLimits?.commession3D ?? 0;
   int get za2D => loginData?.betLimits?.compensation2D ?? defaultZa2D;
@@ -22,8 +23,8 @@ class AuthCubit extends Cubit<AuthState> {
 
   bool get alreadyLogin => loginData != null;
   bool get can0Bet => loginData?.zeroBet == 1;
-  bool get canBet2D => profileData?.status2D ?? true;
-  bool get canBet3D => profileData?.status3D ?? true;
+  bool get canBet2D => _profileData?.status2D ?? true;
+  bool get canBet3D => _profileData?.status3D ?? true;
 
   String parsedLogoUrlFromPaymentType(String? type) {
     if (type == null || type.isEmpty) return "";
@@ -280,7 +281,7 @@ class AuthCubit extends Cubit<AuthState> {
         }
 
         // Store profileData on memory
-        profileData = response.data;
+        _profileData = response.data;
         emit(ProfileDataSuccess(showToast: showToast));
       },
       catcH: (e) {

@@ -90,77 +90,79 @@ class __QuickSelectScreen3DState extends State<_QuickSelectScreen3D> {
     screenWidth = context.width;
     return Scaffold(
       appBar: const MyBalanceAppBar(),
-      body: Column(
-        children: [
-          BlocBuilder<QuickSelectCubit3D, QuickSelectState>(
-            builder: (context, state) {
-              return Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      headerText("အပူးဂဏန်းများ"),
-                      _builderLotayaGroup(
-                        lotayaBets: _quickSelectCubit.aPuuQuickBets,
-                        onTap: (index) {
-                          _quickSelectCubit.setSelectedBet(
-                            index,
-                            QuickSelectEnum3D.APUU,
-                          );
-                        },
-                      ),
-                      const MyDivider(),
-                      verticalHeight4,
-                      headerText("ရာဂဏန်းများ"),
-                      _builderLotayaGroup(
-                        lotayaBets: _quickSelectCubit.hundredQuickBets,
-                        onTap: (index) {
-                          _quickSelectCubit.setSelectedBet(
-                            index,
-                            QuickSelectEnum3D.HUNDRED,
-                          );
-                        },
-                      ),
-                    ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            BlocBuilder<QuickSelectCubit3D, QuickSelectState>(
+              builder: (context, state) {
+                return Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        headerText("အပူးဂဏန်းများ"),
+                        _builderLotayaGroup(
+                          lotayaBets: _quickSelectCubit.aPuuQuickBets,
+                          onTap: (index) {
+                            _quickSelectCubit.setSelectedBet(
+                              index,
+                              QuickSelectEnum3D.APUU,
+                            );
+                          },
+                        ),
+                        const MyDivider(),
+                        verticalHeight4,
+                        headerText("ရာဂဏန်းများ"),
+                        _builderLotayaGroup(
+                          lotayaBets: _quickSelectCubit.hundredQuickBets,
+                          onTap: (index) {
+                            _quickSelectCubit.setSelectedBet(
+                              index,
+                              QuickSelectEnum3D.HUNDRED,
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
+                );
+              },
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(8, 24, 8, 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(defaultRadius),
+                  topRight: Radius.circular(defaultRadius),
                 ),
-              );
-            },
-          ),
-          Container(
-            padding: const EdgeInsets.fromLTRB(8, 24, 8, 16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(defaultRadius),
-                topRight: Radius.circular(defaultRadius),
+                color: Colors.white,
               ),
-              color: Colors.white,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  KeyboardInputField(
+                    controller: controller,
+                    fn: fn,
+                    errorCode: -300,
+                    width: screenWidth * 0.5 - 16,
+                    hintText: "ငွေပမာဏ",
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
+                    ],
+                    readOnly: false,
+                  ),
+
+                  Keypad(
+                    text: "ထိုးမည်",
+                    width: screenWidth * 0.5 - 16,
+                    onTap: _onPressedBet,
+                  ),
+                ],
+              ),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                KeyboardInputField(
-                  controller: controller,
-                  fn: fn,
-                  errorCode: -300,
-                  width: screenWidth * 0.5 - 16,
-                  hintText: "ငွေပမာဏ",
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
-                  ],
-                  readOnly: false,
-                ),
-          
-                Keypad(
-                  text: "ထိုးမည်",
-                  width: screenWidth * 0.5 - 16,
-                  onTap: _onPressedBet,
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

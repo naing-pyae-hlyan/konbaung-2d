@@ -18,7 +18,7 @@ void showKeyboard3D(BuildContext context) {
     backgroundColor: Colors.white,
 
     builder: (ctx) {
-      return Wrap(children: [const Keyboard3D()]);
+      return SafeArea(child: Wrap(children: [const Keyboard3D()]));
     },
   );
 }

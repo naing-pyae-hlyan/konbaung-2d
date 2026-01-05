@@ -21,7 +21,7 @@ void showKeyboard2D(BuildContext context) {
 
     builder: (ctx) {
       // BlocProvider will close the cubit automatically when the sheet is dismissed.
-      return Wrap(children: [const Keyboard2D()]);
+      return SafeArea(child: Wrap(children: [const Keyboard2D()]));
     },
   );
 }

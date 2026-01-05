@@ -49,20 +49,18 @@ class BankCard extends StatelessWidget {
                               textColor: Colors.white,
                               fontFamily: "Pyidaungsu",
                             ),
-                            _buildAuthText(
-                              child: headerText(
-                                authCubit.gem.toCurrencyFormat(),
-                                textColor: Colors.white,
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                shadows: [
-                                  BoxShadow(
-                                    color: descriptionColor,
-                                    offset: Offset(0, 1),
-                                  ),
-                                ],
-                              ).withDia(color: Colors.white, size: 24),
-                            ),
+                            headerText(
+                              authCubit.gem.toCurrencyFormat(),
+                              textColor: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                              shadows: [
+                                BoxShadow(
+                                  color: descriptionColor,
+                                  offset: Offset(0, 1),
+                                ),
+                              ],
+                            ).withDia(color: Colors.white, size: 24),
                           ],
                         ),
                         // SIM Chip ပုံစံ
@@ -86,13 +84,11 @@ class BankCard extends StatelessWidget {
                                 fontFamily: "Pyidaungsu",
                               ),
                               verticalHeight4,
-                              _buildAuthText(
-                                child: normalText(
-                                  authCubit.profileData?.name,
-                                  textColor: Colors.white,
-                                  letterSpacing: 1.2,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                              normalText(
+                                authCubit.profileData?.name,
+                                textColor: Colors.white,
+                                letterSpacing: 1.2,
+                                fontWeight: FontWeight.bold,
                               ),
                             ],
                           ),
@@ -111,12 +107,4 @@ class BankCard extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildAuthText({required Widget child}) =>
-      BlocBuilder<AuthCubit, AuthState>(
-        buildWhen: (previous, current) => current is ProfileDataState,
-        builder: (_, state) {
-          return child;
-        },
-      );
 }

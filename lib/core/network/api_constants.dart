@@ -42,6 +42,6 @@ class ApiConstants {
   static const paymentMethodDelete = '/payment-method-delete';
 
   // Timeouts
-  static const int receiveTimeout = 15000; // 15 seconds
-  static const int connectionTimeout = 15000;
+  static const int receiveTimeout = 25000; // 15 seconds
+  static const int connectionTimeout = 25000;
 }

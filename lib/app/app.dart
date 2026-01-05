@@ -41,40 +41,31 @@ class _MainAppState extends State<MainApp> {
             constraints: BoxConstraints(
               maxWidth: kIsWeb ? defaultMaxWidth : double.infinity,
             ),
-            child: Material(
+            child: MaterialApp(
+              title: appName,
+              navigatorKey: navigatorKey,
+              debugShowCheckedModeBanner: false,
               color: scaffoldBackgroundColor,
-              surfaceTintColor: scaffoldBackgroundColor,
-              child: SafeArea(
-                top: false,
-                left: false,
-                right: false,
-                child: MaterialApp(
-                  title: appName,
-                  navigatorKey: navigatorKey,
-                  debugShowCheckedModeBanner: false,
-                  color: scaffoldBackgroundColor,
-                  theme: ThemeData(
-                    useMaterial3: true,
-                    fontFamily: 'Pyidaungsu',
-                    colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
-                    primaryColor: primaryColor,
-                    scaffoldBackgroundColor: scaffoldBackgroundColor,
-                    appBarTheme: AppBarTheme(
-                      backgroundColor: primaryColor,
-                      foregroundColor: Colors.white,
-                    ),
-                    floatingActionButtonTheme: FloatingActionButtonThemeData(
-                      backgroundColor: primaryColor,
-                    ),
-                    elevatedButtonTheme: ElevatedButtonThemeData(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryColor,
-                      ),
-                    ),
+              theme: ThemeData(
+                useMaterial3: true,
+                fontFamily: 'Pyidaungsu',
+                colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
+                primaryColor: primaryColor,
+                scaffoldBackgroundColor: scaffoldBackgroundColor,
+                appBarTheme: AppBarTheme(
+                  backgroundColor: primaryColor,
+                  foregroundColor: Colors.white,
+                ),
+                floatingActionButtonTheme: FloatingActionButtonThemeData(
+                  backgroundColor: primaryColor,
+                ),
+                elevatedButtonTheme: ElevatedButtonThemeData(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: primaryColor,
                   ),
-                  home: const SplashScreen(),
                 ),
               ),
+              home: const SplashScreen(),
             ),
           ),
         ),

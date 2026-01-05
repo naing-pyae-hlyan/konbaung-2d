@@ -6,7 +6,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart'
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
 import 'dart:async';
-import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart'; 
+import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen_old_design.dart';
 
 import '../widgets/bet_total_item.dart';
@@ -112,133 +112,135 @@ class _BetGameScreenState extends State<BetGameScreen> {
     screenWidth = context.width;
     return Scaffold(
       appBar: const MyBalanceAppBar(),
-      body: Column(
-        children: [
-          // 1. Header
-          BetHeader(screenWidth: screenWidth, addActionButtons: false),
-          verticalHeight8,
-          // 2. BetListView
-          BlocBuilder<BetUICubit, BetUIState>(
-            buildWhen: (previous, current) => false,
-            builder: (context, state) {
-              final List<BetModelGroup> groups = _betUICubit.betList;
-              return Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: groups.length,
-                        itemBuilder: (context, index) {
-                          return BetItem(index, groups[index]);
-                        },
+      body: SafeArea(
+        child: Column(
+          children: [
+            // 1. Header
+            BetHeader(screenWidth: screenWidth, addActionButtons: false),
+            verticalHeight8,
+            // 2. BetListView
+            BlocBuilder<BetUICubit, BetUIState>(
+              buildWhen: (previous, current) => false,
+              builder: (context, state) {
+                final List<BetModelGroup> groups = _betUICubit.betList;
+                return Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: ListView.builder(
+                          itemCount: groups.length,
+                          itemBuilder: (context, index) {
+                            return BetItem(index, groups[index]);
+                          },
+                        ),
                       ),
-                    ),
-                    BetTotalItem(
-                      totalBets: _betUICubit.totalBets(),
-                      totalAmount: _betUICubit.totalAmount(),
-                    ),
+                      BetTotalItem(
+                        totalBets: _betUICubit.totalBets(),
+                        totalAmount: _betUICubit.totalAmount(),
+                      ),
 
-                    ValueListenableBuilder(
-                      valueListenable: _showNoteField,
-                      builder: (context, bool show, _) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            if (show) ...[
+                      ValueListenableBuilder(
+                        valueListenable: _showNoteField,
+                        builder: (context, bool show, _) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              if (show) ...[
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  child: CommonInputWidget(
+                                    controller: _noteTxtCtrl,
+                                    hintText: "မှတ်ချက်",
+                                    title: null,
+                                    underLineInputColor: descriptionColor,
+                                    maxLines: 3,
+                                  ),
+                                ),
+                              ],
                               Padding(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
+                                  horizontal: 18,
                                 ),
-                                child: CommonInputWidget(
-                                  controller: _noteTxtCtrl,
-                                  hintText: "မှတ်ချက်",
-                                  title: null,
-                                  underLineInputColor: descriptionColor,
-                                  maxLines: 3,
+                                child: LabeledCheckbox(
+                                  label: "မှတ်ချက်ထည့်မည်",
+                                  value: show,
+                                  onChanged: (val) {
+                                    _showNoteField.value = val;
+                                  },
                                 ),
                               ),
                             ],
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                              ),
-                              child: LabeledCheckbox(
-                                label: "မှတ်ချက်ထည့်မည်",
-                                value: show,
-                                onChanged: (val) {
-                                  _showNoteField.value = val;
-                                },
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-          verticalHeight8,
-          // 3. Action Buttons
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Builder(
-              // child: BlocConsumer<BetCubit, BetState>(
-              // listener: _betCubitListener,
-              // listenWhen: (previous, current) => current is Bet2D,
-              // buildWhen: (previous, current) => current is Bet2D,
-              builder: (context) {
-                final balance = parseInt(_authCubit.gem);
-                final totalAmt = _betUICubit.totalAmount();
-                final hasEnoughBalance = balance >= totalAmt;
-                final canProceed = _authCubit.can0Bet || hasEnoughBalance;
-
-                return Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        ActionButton(
-                          backgroundColor: hintColor,
-                          labelColor: primaryColor,
-                          onPressed: () {
-                            context.pop();
-                          },
-                          label: "ပြန်ရွေးမည်",
-                          width: screenWidth * 0.45,
-                        ),
-
-                        ActionButton(
-                          onPressed: () {
-                            if (canProceed) {
-                              _doBet(totalAmt);
-                            } else {
-                              context.push(const TopupScreenOldDesign());
-                            }
-                          },
-                          label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
-                          width: screenWidth * 0.45,
-                        ),
-                      ],
-                    ),
-                    if (!canProceed) ...[
-                      verticalHeight8,
-                      normalText(
-                        "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။",
-                        textColor: errorColor,
-                        textAlign: TextAlign.center,
+                          );
+                        },
                       ),
-                      verticalHeight8,
                     ],
-                  ],
+                  ),
                 );
               },
             ),
-          ),
-          verticalHeight8,
-        ],
+            verticalHeight8,
+            // 3. Action Buttons
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Builder(
+                // child: BlocConsumer<BetCubit, BetState>(
+                // listener: _betCubitListener,
+                // listenWhen: (previous, current) => current is Bet2D,
+                // buildWhen: (previous, current) => current is Bet2D,
+                builder: (context) {
+                  final balance = parseInt(_authCubit.gem);
+                  final totalAmt = _betUICubit.totalAmount();
+                  final hasEnoughBalance = balance >= totalAmt;
+                  final canProceed = _authCubit.can0Bet || hasEnoughBalance;
+
+                  return Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          ActionButton(
+                            backgroundColor: hintColor,
+                            labelColor: primaryColor,
+                            onPressed: () {
+                              context.pop();
+                            },
+                            label: "ပြန်ရွေးမည်",
+                            width: screenWidth * 0.45,
+                          ),
+
+                          ActionButton(
+                            onPressed: () {
+                              if (canProceed) {
+                                _doBet(totalAmt);
+                              } else {
+                                context.push(const TopupScreenOldDesign());
+                              }
+                            },
+                            label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
+                            width: screenWidth * 0.45,
+                          ),
+                        ],
+                      ),
+                      if (!canProceed) ...[
+                        verticalHeight8,
+                        normalText(
+                          "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။",
+                          textColor: errorColor,
+                          textAlign: TextAlign.center,
+                        ),
+                        verticalHeight8,
+                      ],
+                    ],
+                  );
+                },
+              ),
+            ),
+            verticalHeight8,
+          ],
+        ),
       ),
     );
   }

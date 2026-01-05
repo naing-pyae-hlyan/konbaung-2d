@@ -4,7 +4,13 @@ import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 class GameLogItem2D extends StatefulWidget {
   final GameData gameData;
   final int za2D;
-  const GameLogItem2D({super.key, required this.gameData, required this.za2D});
+  final bool isLast;
+  const GameLogItem2D({
+    super.key,
+    required this.gameData,
+    required this.za2D,
+    this.isLast = false,
+  });
 
   @override
   State<GameLogItem2D> createState() => _GameLogItem2DState();
@@ -19,7 +25,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
     String date = widget.gameData.date.parseToDate.ddMMMyyyyEE;
 
     return MyCard(
-      margin: EdgeInsets.zero,
+      margin: widget.isLast ? EdgeInsets.only(bottom: 24) : EdgeInsets.zero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -33,7 +33,7 @@ class FCMUtils {
       // If device cannot support FCM (e.g., Android without Google Play
       // Services), treat messaging as unavailable and return false so callers
       // know not to attempt to configure/listen for messages.
-      if (!await isMessagingAvailable()) return false;
+      if (!await isMessagingAvailable()) return true;
 
       final settings = await FirebaseMessaging.instance
           .getNotificationSettings();
@@ -49,8 +49,6 @@ class FCMUtils {
 
   static Future<bool> requestNotificationPermission() async {
     try {
-      if (!await isMessagingAvailable()) return false;
-
       final settings = await FirebaseMessaging.instance.requestPermission(
         alert: true,
         sound: true,
