@@ -292,8 +292,8 @@ class BuildBetLogItem extends StatelessWidget {
           Expanded(
             child: Column(
               children: data.logs.map((GameBetModel model) {
-                final isWin = data.p == 1;
-                final isWinR = data.r == 1;
+                final isWin = model.p == 1;
+                final isWinR = model.r == 1;
                 final winwin = isWin || isWinR;
                 String number = model.number ?? "";
                 if (isWin) {

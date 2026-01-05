@@ -35,9 +35,9 @@ class _Result23dState extends State<Result23d> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _textWidget(
-                  isEvening ? data.m2D : data.e2D,
+                  isEvening ? data.e2D : data.m2D,
                   DateTime.now().toLocal().ddMMMyyyyE,
-                  isEvening ? "12:01 PM" : "4:30 PM",
+                  isEvening ? "4:30 PM" : "12:01 PM",
                 ),
                 horizontalWidth8,
                 _textWidget(data.last3D, data.last3Ddate.ddMMMyyyyE, "3:30 PM"),
