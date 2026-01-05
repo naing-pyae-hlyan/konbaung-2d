@@ -47,7 +47,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       onTapActionButton2: onCompleted,
       actionButtonLabel: "Allow",
       onTapActionButton: () async {
-        context.pop();
         await FCMUtils.requestNotificationPermission();
         onCompleted();
       },
@@ -75,8 +74,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       onTapActionButton: () {},
     );
   }
-
-  Future<void> _configureNotification() async {}
 
   @override
   void initState() {
