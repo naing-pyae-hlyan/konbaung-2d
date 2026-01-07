@@ -50,7 +50,47 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
         children: [
           verticalHeight8,
           BuildLogDateHeader(date: date, key: widget.key),
-          const MyDivider(),
+          verticalHeight8,
+          Container(
+            color: blueBackgroundColor,
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                headerText("ရက်စွဲ", fontSize: 13, fontFamily: "Pyidaungsu"),
+                Expanded(
+                  flex: 2,
+                  child: headerText(
+                    "ထိုးကြေး",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+
+                SizedBox(
+                  width: _width * 0.25,
+                  child: headerText(
+                    "ဂဏန်းများ",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+                SizedBox(
+                  width: _width * 0.25,
+                  child: headerText(
+                    "ပေါက်သီး",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          verticalHeight4,
+
           ..._grouped.entries.map((val) {
             String date = val.key.parseToDate.ddMMME; // ရက်စွဲ
             List<GameLogDataModel> morningBets =
@@ -59,25 +99,16 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
                 val.value['evening'] ?? []; // ညနေပိုင်းစာရင်း
             return Column(
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    BuildBetLogContainer(
-                      title: "$date Morning",
-                      isLeft: true,
-                      logs: morningBets,
-                      width: _width,
-                    ),
-                    BuildBetLogContainer(
-                      title: "Evening",
-                      isLeft: false,
-                      logs: eveningBets,
-                      width: _width,
-                    ),
-                  ],
-                ),
-                const MyDivider(),
+                ...morningBets.map((data) {
+                  return BuildBetLogItem2(
+                    data: data,
+                    screenWidth: _width,
+                    za: widget.za2D,
+                  );
+                }),
+                ...eveningBets.map((data) {
+                  return normalText(data.totalAmount.toCurrencyFormat());
+                }),
               ],
             );
           }),

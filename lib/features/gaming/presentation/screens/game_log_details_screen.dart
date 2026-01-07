@@ -3,7 +3,8 @@ import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 
 class GameLogDetailsScreen extends StatelessWidget {
   final GameLogDataModel data;
-  const GameLogDetailsScreen({super.key, required this.data});
+  final int za;
+  const GameLogDetailsScreen({super.key, required this.data, required this.za});
 
   String winText(int? p, int? r) {
     return (p == 1)
@@ -13,10 +14,21 @@ class GameLogDetailsScreen extends StatelessWidget {
         : '';
   }
 
+  int yawkyay() {
+    return data.logs.fold<int>(0, (previousValue, model) {
+      if (model.p == 1) {
+        return previousValue + ((model.amount ?? 0) * za);
+      } else if (model.r == 1) {
+        return previousValue + ((model.amount ?? 0) * za);
+      } else {
+        return previousValue;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final width = context.width;
-
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       appBar: MyAppBar(
@@ -105,7 +117,6 @@ class GameLogDetailsScreen extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
         ),
-
         Expanded(
           child: headerText(
             "ထိုးကြေး",
@@ -140,7 +151,7 @@ class GameLogDetailsScreen extends StatelessWidget {
               children: [
                 headerText(
                   "စုစုပေါင်းထိုးကြေး",
-                  fontSize: 14,
+                  fontSize: 13,
                   fontFamily: "Pyidaungsu",
                 ),
                 headerText(
@@ -156,7 +167,7 @@ class GameLogDetailsScreen extends StatelessWidget {
                 children: [
                   headerText(
                     "ကော်မရှင်",
-                    fontSize: 14,
+                    fontSize: 13,
                     fontFamily: "Pyidaungsu",
                   ),
                   headerText(
@@ -170,14 +181,52 @@ class GameLogDetailsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                headerText("သင့်ငွေ", fontSize: 14, fontFamily: "Pyidaungsu"),
+                headerText("လျော်ကြေး", fontSize: 13, fontFamily: "Pyidaungsu"),
                 headerText(
-                  "-${data.totalAmount.toCurrencyFormat()}",
+                  yawkyay().toCurrencyFormat(needPlusSign: true),
+                  fontSize: 14,
+                  textColor: currencyGreen,
+                ).withDia(),
+              ],
+            ),
+            verticalHeight4,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                headerText("သင့်ငွေ", fontSize: 13, fontFamily: "Pyidaungsu"),
+                headerText(
+                  "-${(data.totalBetAmount! - yawkyay()).toCurrencyFormat()}",
                   fontSize: 14,
                   textColor: currencyRed,
                 ).withDia(),
               ],
             ),
+            if (data.note?.isNotEmpty == true) ...[
+              verticalHeight4,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  headerText(
+                    "မှတ်ချက်",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                  ),
+                  Flexible(
+                    child: normalText(
+                      "Et ullamco elit ipsum consectetur voluptate commodo voluptate sint sint duis dolor anim do.",
+                      // data.note,
+                      fontSize: 13,
+                      textAlign: TextAlign.end,
+                      height: 1,
+                      wordSpacing: 1,
+                      letterSpacing: 1,
+                      maxLine: 4,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       ),

@@ -74,10 +74,18 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
           ),
           verticalHeight4,
           ...widget.gameData.eveningList.map((data) {
-            return BuildBetLogItem2(data: data, screenWidth: _width);
+            return BuildBetLogItem2(
+              data: data,
+              screenWidth: _width,
+              za: widget.za2D,
+            );
           }),
           ...widget.gameData.morningList.map((data) {
-            return BuildBetLogItem2(data: data, screenWidth: _width);
+            return BuildBetLogItem2(
+              data: data,
+              screenWidth: _width,
+              za: widget.za2D,
+            );
           }),
           verticalHeight8,
           BuildTotalLogItem(
@@ -207,7 +215,7 @@ class BuildTotalLogItem extends StatelessWidget {
                 fontSize: 15,
               ),
               CommonHeaderCell(
-                text: "-${charge.toCurrencyFormat()}",
+                text: balance.toCurrencyFormat(),
                 width: width * 0.25,
                 alignment: Alignment.centerRight,
                 fontWeight: FontWeight.bold,
@@ -307,10 +315,12 @@ class BuildBetLogContainer extends StatelessWidget {
 class BuildBetLogItem2 extends StatelessWidget {
   final GameLogDataModel data;
   final double screenWidth;
+  final int za;
   const BuildBetLogItem2({
     super.key,
     required this.data,
     required this.screenWidth,
+    required this.za,
   });
 
   @override
@@ -318,7 +328,7 @@ class BuildBetLogItem2 extends StatelessWidget {
     final isP = data.p == 1;
     return Clickable(
       onTap: () {
-        context.push(GameLogDetailsScreen(data: data));
+        context.push(GameLogDetailsScreen(data: data, za: za));
       },
       borderRadius: BorderRadius.zero,
       child: Container(

@@ -21,8 +21,8 @@ extension CurrencyExt on dynamic {
     // prefix = '(';
     // postfix = ')';
     // }
-    if (needPlusSign && !balance.contains('-')) {
-      prefix = '';
+    if (needPlusSign && !balance.contains('-') && balance != '0') {
+      prefix = '+';
     }
 
     if (double.tryParse(balance.toString()) == null) {
