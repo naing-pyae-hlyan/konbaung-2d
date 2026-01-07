@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_details_screen.dart';
 
 class GameLogItem2D extends StatefulWidget {
   final GameData gameData;
@@ -32,26 +33,53 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
         children: [
           verticalHeight8,
           BuildLogDateHeader(date: date, key: widget.key),
-          const MyDivider(),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              BuildBetLogContainer(
-                title: "မနက် (Morning)",
-                isLeft: true,
-                logs: widget.gameData.morningList,
-                width: _width,
-              ),
-              BuildBetLogContainer(
-                title: "ညနေ (Evening)",
-                isLeft: false,
-                logs: widget.gameData.eveningList,
-                width: _width,
-              ),
-            ],
+          verticalHeight8,
+          Container(
+            color: blueBackgroundColor,
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                headerText("အချိန်", fontSize: 13, fontFamily: "Pyidaungsu"),
+                Expanded(
+                  flex: 2,
+                  child: headerText(
+                    "ထိုးကြေး",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+
+                SizedBox(
+                  width: _width * 0.25,
+                  child: headerText(
+                    "ဂဏန်းများ",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+                SizedBox(
+                  width: _width * 0.25,
+                  child: headerText(
+                    "ပေါက်သီး",
+                    fontSize: 13,
+                    fontFamily: "Pyidaungsu",
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
+            ),
           ),
-          verticalHeight16,
+          verticalHeight4,
+          ...widget.gameData.eveningList.map((data) {
+            return BuildBetLogItem2(data: data, screenWidth: _width);
+          }),
+          ...widget.gameData.morningList.map((data) {
+            return BuildBetLogItem2(data: data, screenWidth: _width);
+          }),
+          verticalHeight8,
           BuildTotalLogItem(
             gameData: widget.gameData,
             za: widget.za2D,
@@ -130,8 +158,8 @@ class BuildTotalLogItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          normalText(date, fontSize: 10, textColor: Colors.grey),
-          verticalHeight4,
+          // normalText(date, fontSize: 10, textColor: Colors.grey),
+          // verticalHeight4,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -273,6 +301,89 @@ class BuildBetLogContainer extends StatelessWidget {
     } else {
       return Expanded(child: widget);
     }
+  }
+}
+
+class BuildBetLogItem2 extends StatelessWidget {
+  final GameLogDataModel data;
+  final double screenWidth;
+  const BuildBetLogItem2({
+    super.key,
+    required this.data,
+    required this.screenWidth,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isP = data.p == 1;
+    return Clickable(
+      onTap: () {
+        context.push(GameLogDetailsScreen(data: data));
+      },
+      borderRadius: BorderRadius.zero,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: hintColor, width: 0.3)),
+        ),
+        margin: const EdgeInsets.only(bottom: 1),
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            normalText(
+              data.date.formatHHmmAAA,
+              textColor: isP ? null : descriptionColor,
+              fontWeight: isP ? FontWeight.bold : FontWeight.normal,
+              fontSize: 12,
+            ),
+            Expanded(
+              flex: 2,
+              child: normalText(
+                data.totalAmount.toCurrencyFormat(),
+                textAlign: TextAlign.end,
+                fontWeight: isP ? FontWeight.bold : FontWeight.w500,
+              ),
+            ),
+            SizedBox(
+              width: screenWidth * 0.25,
+              child: normalText(
+                "${data.logs.length} ကွက်",
+                textAlign: TextAlign.end,
+                fontSize: 13,
+                fontFamily: "Pyidaungsu",
+              ),
+            ),
+            SizedBox(
+              width: screenWidth * 0.25,
+              child: RichText(
+                textAlign: TextAlign.end,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: isP ? "P" : "-",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 13,
+                        fontWeight: isP ? FontWeight.bold : FontWeight.normal,
+                        fontFamily: "Roboto",
+                      ),
+                    ),
+                    TextSpan(
+                      text: "  (နှိပ်ရန်)",
+                      style: TextStyle(
+                        color: primaryColor,
+                        fontSize: 13,
+                        fontFamily: "Pyidaungsu",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
