@@ -24,9 +24,9 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
     walletCubit.customEmit(WalletWithdrawReset());
     final amount = amtTxtCtrl.text.trim();
     final parsedAmt = parseInt(amount);
-    if (parsedAmt < 1000) {
+    if (parsedAmt < 1) {
       walletCubit.customEmit(
-        WalletWithdrawFail(err: simpleError(-12, "၁၀၀၀ကျပ် အနည်းဆုံး")),
+        WalletWithdrawFail(err: simpleError(-12, "၁ကျပ် အနည်းဆုံး")),
       );
       amtFn.requestFocus();
       return;
@@ -111,7 +111,7 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
               height: 32,
               child: Marquee(
                 text:
-                    "အနည်းဆုံး ၁၀၀၀ကျပ်မှ စ၍ မိမိအကောင့်ထဲတွင်ရှိသော ငွေပမာဏအားလုံး ထုတ်ယူနိုင်ပါသည်။",
+                    "အနည်းဆုံး ပမာဏ ၁ကျပ်မှ စ၍ မိမိအကောင့်ထဲတွင်ရှိသော ငွေပမာဏအားလုံး ထုတ်ယူနိုင်ပါသည်။",
                 blankSpace: 20,
                 startAfter: const Duration(seconds: 1),
                 scrollAxis: Axis.horizontal,

@@ -17,10 +17,9 @@ class BankCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(defaultRadius),
             gradient: const LinearGradient(
-              begin: Alignment.topLeft,
+              begin: Alignment.centerLeft,
               end: Alignment.bottomRight,
-              colors: [primaryColor, lighterPrimaryColor, darkerPrimaryColor],
-              stops: [0.0, 0.4, 1.0],
+              colors: [Color(0xffDC143C), Color(0xff008080)],
             ),
           ),
           child: Stack(
@@ -60,7 +59,7 @@ class BankCard extends StatelessWidget {
                                   offset: Offset(0, 1),
                                 ),
                               ],
-                            ).withDia(color: Colors.white, size: 24),
+                            ).withDia(size: 24),
                           ],
                         ),
                         // SIM Chip ပုံစံ
