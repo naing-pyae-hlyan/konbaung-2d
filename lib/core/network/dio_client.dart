@@ -79,7 +79,7 @@ class DioClient {
           );
           printDebugLog(tag: "Request Headers", log: options.headers);
           printDebugLog(tag: "Request Body", log: options.data);
-
+          printDebugLog(tag: "Request Param", log: options.queryParameters);
           return handler.next(options);
         },
         onResponse: (response, handler) {

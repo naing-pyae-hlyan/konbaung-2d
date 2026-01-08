@@ -90,8 +90,19 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           verticalHeight4,
 
           ..._grouped.entries.map((val) {
+            final grouped = val.value['morning'] ?? [];
+            if (grouped.isEmpty) return emptyUI;
             return _buildWeeklyLog(
-              grouped: val.value['evening'] ?? [],
+              grouped: grouped,
+              date: val.key.parseToDate.ddMMMyyyy,
+            );
+          }),
+
+          ..._grouped.entries.map((val) {
+            final grouped = val.value['evening'] ?? [];
+            if (grouped.isEmpty) return emptyUI;
+            return _buildWeeklyLog(
+              grouped: grouped,
               date: val.key.parseToDate.ddMMMyyyy,
             );
           }),

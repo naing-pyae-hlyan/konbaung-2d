@@ -22,9 +22,17 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
         : '';
   }
 
-  int yawkyay() {
-    return 0;
-    // return data.logs.fold<int>(0, (previousValue, model) {
+  int yawKyay(List<GameBetModel> games) {
+    return games.fold<int>(0, (previousValue, model) {
+      if (model.p == 1) {
+        return previousValue + ((model.amount ?? 0) * za);
+      } else if (model.r == 1) {
+        return previousValue + ((model.amount ?? 0) * za);
+      } else {
+        return previousValue;
+      }
+    });
+    // return logs.fold<int>(0, (previousValue, model) {
     //   if (model.p == 1) {
     //     return previousValue + ((model.amount ?? 0) * za);
     //   } else if (model.r == 1) {
@@ -48,33 +56,48 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          _buildTile(width),
+          _buildHeader(width),
           verticalHeight4,
           Expanded(
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: logs.length,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              separatorBuilder: (_, _) => const MyDivider(),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              separatorBuilder: (_, _) => verticalHeight16,
               itemBuilder: (_, index) {
                 final log = logs[index];
+                final yawkyay = yawKyay(log.logs);
                 // final isWin = log.p == 1 || log.r == 1;
-
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    normalText(log.date.formatHHmm),
-                    Expanded(
-                      child: Column(
-                        children: log.logs.map((GameBetModel model) {
+                return MyCard(
+                  color: descriptionColor,
+                  margin: EdgeInsets.zero,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: headerText(
+                          log.date.formatHHmmAAA,
+                          textColor: Colors.white,
+                        ),
+                      ),
+                      Column(
+                        children: List.generate(log.logs.length, (index) {
+                          final model = log.logs[index];
                           final isWin = model.p == 1;
                           final isWinR = model.r == 1;
                           final winwin = isWin || isWinR;
 
                           return Container(
-                            color: winwin
+                            color: isWin
                                 ? successColor
-                                : scaffoldBackgroundColor,
+                                : (index.isOdd
+                                      ? hintColor
+                                      : scaffoldBackgroundColor),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 4.0,
+                              horizontal: 16,
+                            ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -85,7 +108,7 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
                                         ? FontWeight.bold
                                         : FontWeight.w500,
 
-                                    textAlign: TextAlign.end,
+                                    textAlign: TextAlign.start,
                                   ),
                                 ),
                                 horizontalWidth8,
@@ -110,10 +133,78 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
                               ],
                             ),
                           );
-                        }).toList(),
+                        }),
                       ),
-                    ),
-                  ],
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            top: BorderSide(
+                              color: descriptionColor,
+                              width: 0.7,
+                            ),
+                          ),
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(defaultRadius),
+                            bottomRight: Radius.circular(defaultRadius),
+                          ),
+                          color: hintColor,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 8,
+                          horizontal: 16,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                headerText(
+                                  "ထိုးကြေး",
+                                  fontSize: 14,
+                                  fontFamily: "Pyidaungsu",
+                                ),
+                                verticalHeight4,
+                                headerText(
+                                  log.totalBetAmount.toCurrencyFormat(),
+                                  fontSize: 14,
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                headerText(
+                                  "လျော်ကြေး",
+                                  fontSize: 14,
+                                  fontFamily: "Pyidaungsu",
+                                ),
+                                verticalHeight4,
+                                headerText(
+                                  yawkyay.toCurrencyFormat(needPlusSign: true),
+                                  fontSize: 14,
+                                  textColor: currencyGreen,
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                headerText(
+                                  "သင့်ငွေ",
+                                  fontSize: 14,
+                                  fontFamily: "Pyidaungsu",
+                                ),
+                                verticalHeight4,
+                                headerText(
+                                  "-${(log.totalBetAmount! - yawkyay).toCurrencyFormat()}",
+                                  textColor: currencyRed,
+                                  fontSize: 14,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
@@ -125,23 +216,22 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTile(double width) => Container(
+  Widget _buildHeader(double width) => Container(
     color: hintColor,
     padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        headerText("အချိန်", fontSize: 13, fontFamily: "Pyidaungsu"),
+        // headerText("အချိန်", fontSize: 13, fontFamily: "Pyidaungsu"),
         Expanded(
           child: headerText(
             "ဂဏန်းများ",
             fontSize: 14,
             fontFamily: "Pyidaungsu",
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
           ),
         ),
         Expanded(
-          flex: 2,
           child: headerText(
             "ထိုးကြေး",
             fontSize: 14,
