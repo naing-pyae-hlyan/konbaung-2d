@@ -66,20 +66,20 @@ class _BetGameScreenState extends State<BetGameScreen> {
     }
   }
 
-  void _onBetGameIsSuccess(BetGameBetSuccess state) {
+  void _onBetGameIsSuccess(BetGameBetSuccess success) {
     if (!mounted) return;
-    String formatted = state.resp.unavailableNumbers ?? "";
+    String formatted = success.resp.unavailableNumbers ?? "";
     formatted = formatted
         .replaceAll("{", "")
         .replaceAll("}", "")
-        .replaceAll("'", "")
+        .replaceAll('"', "")
         .replaceAll(":", "=")
         .replaceAll(",", ", ");
     MyAlertDialog.show(
       context,
       type: AlertType.success,
       title: "Success",
-      description: state.resp.message ?? "",
+      description: success.resp.message ?? "",
       subDescription: formatted,
       onTapActionButton: () {
         if (!mounted) return;

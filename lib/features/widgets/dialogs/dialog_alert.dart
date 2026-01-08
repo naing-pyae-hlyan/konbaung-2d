@@ -129,22 +129,22 @@ class MyAlertDialog {
               child: ListView(
                 shrinkWrap: true,
                 children: [
+                  if (subDescription?.isNotEmpty == true) ...[
+                    normalText(
+                      subDescription,
+                      textAlign: TextAlign.start,
+                      textColor: errorColor,
+                      fontSize: 13,
+                      maxLine: 20,
+                    ),
+                    verticalHeight2,
+                  ],
                   normalText(
                     description ?? '',
                     textAlign: descTextAlign ?? TextAlign.center,
                     textColor: infoColor,
                     maxLine: descMaxLine,
                   ),
-                  if (subDescription?.isNotEmpty == true) ...[
-                    verticalHeight2,
-                    normalText(
-                      subDescription,
-                      textAlign: TextAlign.center,
-                      textColor: descriptionColor,
-                      fontSize: 13,
-                      maxLine: 20,
-                    ),
-                  ],
                 ],
               ),
             ),
