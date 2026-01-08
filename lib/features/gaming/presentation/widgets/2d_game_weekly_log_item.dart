@@ -1,6 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_2d_weekly_details_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_2d_3d_weekly_details_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_item.dart';
 
 class GameWeeklyLogItem2D extends StatefulWidget {
@@ -49,43 +49,11 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           verticalHeight8,
           BuildLogDateHeader(date: widget.gameData.date ?? "", key: widget.key),
           verticalHeight8,
-          Container(
-            color: blueBackgroundColor,
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                headerText("ရက်စွဲ", fontSize: 13, fontFamily: "Pyidaungsu"),
-                Expanded(
-                  flex: 2,
-                  child: headerText(
-                    "ထိုးကြေး",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-
-                SizedBox(
-                  width: _width * 0.25,
-                  child: headerText(
-                    "ဂဏန်းများ",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-                SizedBox(
-                  width: _width * 0.25,
-                  child: headerText(
-                    "ပေါက်သီး",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ],
-            ),
+          const BetLogTitle(
+            label1: "ရက်စွဲ",
+            label2: "ထိုးကြေး",
+            label3: "ဂဏန်းများ",
+            label4: "ပေါက်သီး",
           ),
           verticalHeight4,
 
@@ -134,7 +102,8 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
     return Clickable(
       onTap: () {
         context.push(
-          GameLog2DWeeklyDetailsScreen(
+          GameLog2DWeeklyAnd3DDetailsScreen(
+            title: "2D(Weekly)",
             logs: grouped,
             za: widget.za2D,
             totalAmount: totalAmount,

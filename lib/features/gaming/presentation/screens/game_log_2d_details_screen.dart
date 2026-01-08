@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_item.dart';
 
 class GameLog2DDetailsScreen extends StatelessWidget {
   final GameLogDataModel data;
@@ -216,11 +217,11 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                     fontSize: 13,
                     fontFamily: "Pyidaungsu",
                   ),
+                  horizontalWidth16,
                   Flexible(
                     child: normalText(
-                      "Et ullamco elit ipsum consectetur voluptate commodo voluptate sint sint duis dolor anim do.",
-                      // data.note,
-                      fontSize: 13,
+                      data.note,
+                      fontSize: 12,
                       textAlign: TextAlign.end,
                       height: 1,
                       wordSpacing: 1,

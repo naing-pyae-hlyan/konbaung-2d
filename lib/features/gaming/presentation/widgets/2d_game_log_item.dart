@@ -34,60 +34,18 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
           verticalHeight8,
           BuildLogDateHeader(date: date, key: widget.key),
           verticalHeight8,
-          Container(
-            color: blueBackgroundColor,
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                headerText("အချိန်", fontSize: 13, fontFamily: "Pyidaungsu"),
-                Expanded(
-                  flex: 2,
-                  child: headerText(
-                    "ထိုးကြေး",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-
-                SizedBox(
-                  width: _width * 0.25,
-                  child: headerText(
-                    "ဂဏန်းများ",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-                SizedBox(
-                  width: _width * 0.25,
-                  child: headerText(
-                    "ပေါက်သီး",
-                    fontSize: 13,
-                    fontFamily: "Pyidaungsu",
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ],
-            ),
+          const BetLogTitle(
+            label1: "အချိန်",
+            label2: "ထိုးကြေး",
+            label3: "ဂဏန်းများ",
+            label4: "ပေါက်သီး",
           ),
           verticalHeight4,
           ...widget.gameData.eveningList.map((data) {
-            return BuildBetLogItem2(
-              data: data,
-              date: data.date.formatHHmmAAA,
-              screenWidth: _width,
-              za: widget.za2D,
-            );
+            return _buildLog(data: data);
           }),
           ...widget.gameData.morningList.map((data) {
-            return BuildBetLogItem2(
-              data: data,
-              date: data.date.formatHHmmAAA,
-              screenWidth: _width,
-              za: widget.za2D,
-            );
+            return _buildLog(data: data);
           }),
           verticalHeight8,
           BuildTotalLogItem(
@@ -100,18 +58,94 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
       ),
     );
   }
+
+  Widget _buildLog({required GameLogDataModel data}) {
+    final date = data.date.formatHHmmAAA;
+    final isWin = data.p == 1;
+
+    return Clickable(
+      onTap: () {
+        context.push(GameLog2DDetailsScreen(data: data, za: widget.za2D));
+      },
+      borderRadius: BorderRadius.zero,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: hintColor, width: 0.3)),
+        ),
+        margin: const EdgeInsets.only(bottom: 1),
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            normalText(
+              date,
+              fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
+              fontSize: 12,
+              wordSpacing: 1,
+              letterSpacing: 1,
+            ),
+            Expanded(
+              flex: 2,
+              child: normalText(
+                data.totalAmount.toCurrencyFormat(),
+                textAlign: TextAlign.end,
+                fontWeight: isWin ? FontWeight.bold : FontWeight.w500,
+              ),
+            ),
+            SizedBox(
+              width: _width * 0.25,
+              child: normalText(
+                "${data.logs.length} ကွက်",
+                textAlign: TextAlign.end,
+                fontSize: 13,
+                fontFamily: "Pyidaungsu",
+              ),
+            ),
+            SizedBox(
+              width: _width * 0.25,
+              child: RichText(
+                textAlign: TextAlign.end,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: isWin ? "P" : "-",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 13,
+                        fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
+                        fontFamily: "Roboto",
+                      ),
+                    ),
+                    TextSpan(
+                      text: "  (နှိပ်ရန်)",
+                      style: TextStyle(
+                        color: primaryColor,
+                        fontSize: 13,
+                        fontFamily: "Pyidaungsu",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class BuildLogDateHeader extends StatelessWidget {
   final String date;
-  const BuildLogDateHeader({super.key, required this.date});
+  final IconData? icon;
+  const BuildLogDateHeader({super.key, required this.date, this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         horizontalWidth8,
-        Icon(Bootstrap.calendar2, size: 20, color: primaryColor),
+        Icon(icon ?? Bootstrap.calendar2, size: 20, color: primaryColor),
         horizontalWidth8,
         Flexible(
           child: Padding(
@@ -126,6 +160,63 @@ class BuildLogDateHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class BetLogTitle extends StatelessWidget {
+  final String label1;
+  final String label2;
+  final String label3;
+  final String label4;
+  const BetLogTitle({
+    super.key,
+    required this.label1,
+    required this.label2,
+    required this.label3,
+    required this.label4,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final width = context.width;
+    return Container(
+      color: blueBackgroundColor,
+      padding: const EdgeInsets.all(8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          headerText(label1, fontSize: 13, fontFamily: "Pyidaungsu"),
+          Expanded(
+            flex: 2,
+            child: headerText(
+              label2,
+              fontSize: 13,
+              fontFamily: "Pyidaungsu",
+              textAlign: TextAlign.end,
+            ),
+          ),
+
+          SizedBox(
+            width: width * 0.25,
+            child: headerText(
+              label3,
+              fontSize: 13,
+              fontFamily: "Pyidaungsu",
+              textAlign: TextAlign.end,
+            ),
+          ),
+          SizedBox(
+            width: width * 0.25,
+            child: headerText(
+              label4,
+              fontSize: 13,
+              fontFamily: "Pyidaungsu",
+              textAlign: TextAlign.end,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -165,8 +256,6 @@ class BuildTotalLogItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // normalText(date, fontSize: 10, textColor: Colors.grey),
-          // verticalHeight4,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -238,215 +327,4 @@ class BuildTotalLogItem extends StatelessWidget {
     );
   }
 }
-
-class BuildBetLogContainer extends StatelessWidget {
-  final List<GameLogDataModel> logs;
-  final double width;
-  final String title;
-  final bool isLeft;
-  final bool is3D;
-  const BuildBetLogContainer({
-    super.key,
-    required this.logs,
-    required this.width,
-    required this.title,
-    this.isLeft = false,
-    this.is3D = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final widget = Container(
-      width: is3D ? width : width * 0.5,
-      margin:
-          //  is3D
-          //     ? null
-          EdgeInsets.only(left: isLeft ? 2 : 1, right: isLeft ? 1 : 2),
-      child: Column(
-        crossAxisAlignment: is3D
-            ? CrossAxisAlignment.start
-            : CrossAxisAlignment.center,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(left: is3D ? 4 : 0),
-            child: headerText(title, fontSize: 14),
-          ),
-          verticalHeight4,
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(color: blueBackgroundColor),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                normalText("အချိန်"),
-                if (is3D) ...[
-                  horizontalWidth32,
-                  Expanded(child: normalText("ဂဏန်း")),
-                ] else
-                  normalText("ဂဏန်း"),
-                normalText("ပမာဏ"),
-              ],
-            ),
-          ),
-          if (logs.isEmpty) ...[
-            verticalHeight8,
-            normalText(
-              "No Data",
-              fontSize: 13,
-              textAlign: TextAlign.center,
-              textColor: descriptionColor,
-            ),
-          ] else
-            verticalHeight8,
-          ...logs.map((data) => BuildBetLogItem(data: data)),
-        ],
-      ),
-    );
-
-    if (is3D) {
-      return widget;
-    } else {
-      return Expanded(child: widget);
-    }
-  }
-}
-
-class BuildBetLogItem2 extends StatelessWidget {
-  final GameLogDataModel data;
-  final double screenWidth;
-  final int za;
-  final String date;
-  const BuildBetLogItem2({
-    super.key,
-    required this.data,
-    required this.screenWidth,
-    required this.za,
-    required this.date,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isP = data.p == 1;
-    return Clickable(
-      onTap: () {
-        context.push(GameLog2DDetailsScreen(data: data, za: za));
-      },
-      borderRadius: BorderRadius.zero,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: hintColor, width: 0.3)),
-        ),
-        margin: const EdgeInsets.only(bottom: 1),
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            normalText(
-              date,
-              fontWeight: isP ? FontWeight.bold : FontWeight.normal,
-              fontSize: 12,
-              wordSpacing: 1,
-              letterSpacing: 1,
-            ),
-            Expanded(
-              flex: 2,
-              child: normalText(
-                data.totalAmount.toCurrencyFormat(),
-                textAlign: TextAlign.end,
-                fontWeight: isP ? FontWeight.bold : FontWeight.w500,
-              ),
-            ),
-            SizedBox(
-              width: screenWidth * 0.25,
-              child: normalText(
-                "${data.logs.length} ကွက်",
-                textAlign: TextAlign.end,
-                fontSize: 13,
-                fontFamily: "Pyidaungsu",
-              ),
-            ),
-            SizedBox(
-              width: screenWidth * 0.25,
-              child: RichText(
-                textAlign: TextAlign.end,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: isP ? "P" : "-",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 13,
-                        fontWeight: isP ? FontWeight.bold : FontWeight.normal,
-                        fontFamily: "Roboto",
-                      ),
-                    ),
-                    TextSpan(
-                      text: "  (နှိပ်ရန်)",
-                      style: TextStyle(
-                        color: primaryColor,
-                        fontSize: 13,
-                        fontFamily: "Pyidaungsu",
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class BuildBetLogItem extends StatelessWidget {
-  final GameLogDataModel data;
-  const BuildBetLogItem({super.key, required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 2, right: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          normalText("(${data.date.formatHHmm})", textColor: descriptionColor),
-          horizontalWidth16,
-          Expanded(
-            child: Column(
-              children: data.logs.map((GameBetModel model) {
-                final isWin = model.p == 1;
-                final isWinR = model.r == 1;
-                final winwin = isWin || isWinR;
-                String number = model.number ?? "";
-                if (isWin) {
-                  number = "$number P";
-                } else if (isWinR) {
-                  number = "$number R";
-                }
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: normalText(
-                        number,
-                        fontWeight: winwin ? FontWeight.bold : FontWeight.w500,
-                        textColor: winwin ? currencyGreen : null,
-                      ),
-                    ),
-                    horizontalWidth8,
-                    normalText(
-                      model.amount.toCurrencyFormat(),
-                      fontWeight: winwin ? FontWeight.bold : FontWeight.w500,
-                      textColor: winwin ? currencyGreen : null,
-                    ),
-                  ],
-                );
-              }).toList(),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+ 

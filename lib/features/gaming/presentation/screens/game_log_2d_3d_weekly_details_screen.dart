@@ -1,46 +1,32 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_item.dart';
 
-class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
+class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
+  final String title;
   final List<GameLogDataModel> logs;
   final int za;
   final int totalAmount;
   final String date;
-  const GameLog2DWeeklyDetailsScreen({
+  const GameLog2DWeeklyAnd3DDetailsScreen({
     super.key,
+    required this.title,
     required this.logs,
     required this.za,
     required this.totalAmount,
     required this.date,
   });
 
-  String winText(int? p, int? r) {
-    return (p == 1)
-        ? 'P'
-        : (r == 1)
-        ? 'R'
-        : '';
-  }
-
   int yawKyay(List<GameBetModel> games) {
     return games.fold<int>(0, (previousValue, model) {
       if (model.p == 1) {
         return previousValue + ((model.amount ?? 0) * za);
       } else if (model.r == 1) {
-        return previousValue + ((model.amount ?? 0) * za);
+        return previousValue + ((model.amount ?? 0) * 10);
       } else {
         return previousValue;
       }
     });
-    // return logs.fold<int>(0, (previousValue, model) {
-    //   if (model.p == 1) {
-    //     return previousValue + ((model.amount ?? 0) * za);
-    //   } else if (model.r == 1) {
-    //     return previousValue + ((model.amount ?? 0) * za);
-    //   } else {
-    //     return previousValue;
-    //   }
-    // });
   }
 
   @override
@@ -49,7 +35,7 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       appBar: MyAppBar(
-        title: "2D(Weekly)",
+        title: title,
         automaticallyImplyLeading: true,
         centerTitle: false,
         actions: [normalText(date, textColor: Colors.white)],
@@ -65,22 +51,19 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               separatorBuilder: (_, _) => verticalHeight16,
               itemBuilder: (_, index) {
-                final log = logs[index];
+                final GameLogDataModel log = logs[index];
                 final yawkyay = yawKyay(log.logs);
-                // final isWin = log.p == 1 || log.r == 1;
                 return MyCard(
-                  color: descriptionColor,
                   margin: EdgeInsets.zero,
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: headerText(
-                          log.date.formatHHmmAAA,
-                          textColor: Colors.white,
-                        ),
+                      verticalHeight8,
+                      BuildLogDateHeader(
+                        date: log.date.formatHHmmAAA,
+                        icon: Bootstrap.clock_history,
                       ),
+                      verticalHeight8,
                       Column(
                         children: List.generate(log.logs.length, (index) {
                           final model = log.logs[index];
@@ -92,7 +75,7 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
                             color: isWin
                                 ? successColor
                                 : (index.isOdd
-                                      ? hintColor
+                                      ? Colors.white
                                       : scaffoldBackgroundColor),
                             padding: const EdgeInsets.symmetric(
                               vertical: 4.0,
@@ -125,7 +108,7 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
                                 SizedBox(
                                   width: width * 0.25,
                                   child: normalText(
-                                    winText(model.p, model.r),
+                                    model.p == 1 ? "P" : "-",
                                     fontSize: 14,
                                     textAlign: TextAlign.center,
                                   ),
@@ -135,19 +118,28 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
                           );
                         }),
                       ),
+                      if (log.note?.isNotEmpty == true) ...[
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: normalText(
+                            "မှတ်ချက်။ ${log.note}",
+                            fontSize: 12,
+                            textAlign: TextAlign.start,
+                            height: 1,
+                            wordSpacing: 1,
+                            letterSpacing: 1,
+                            maxLine: 4,
+                            fontFamily: "Pyidaungsu",
+                          ),
+                        ),
+                      ],
                       Container(
                         decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: descriptionColor,
-                              width: 0.7,
-                            ),
-                          ),
                           borderRadius: BorderRadius.only(
                             bottomLeft: Radius.circular(defaultRadius),
                             bottomRight: Radius.circular(defaultRadius),
                           ),
-                          color: hintColor,
+                          color: successBackgroundColor,
                         ),
                         padding: const EdgeInsets.symmetric(
                           vertical: 8,
@@ -251,99 +243,4 @@ class GameLog2DWeeklyDetailsScreen extends StatelessWidget {
       ],
     ),
   );
-
-  // Widget _buildTotal() => Padding(
-  //   padding: const EdgeInsets.symmetric(horizontal: 8),
-  //   child: MyCard(
-  //     child: Padding(
-  //       padding: const EdgeInsets.all(8.0),
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           Row(
-  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //             children: [
-  //               headerText(
-  //                 "စုစုပေါင်းထိုးကြေး",
-  //                 fontSize: 13,
-  //                 fontFamily: "Pyidaungsu",
-  //               ),
-  //               headerText(
-  //                 data.totalBetAmount.toCurrencyFormat(),
-  //                 fontSize: 14,
-  //               ).withDia(),
-  //             ],
-  //           ),
-  //           if ((data.commession ?? 0) > 0) ...[
-  //             verticalHeight4,
-  //             Row(
-  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //               children: [
-  //                 headerText(
-  //                   "ကော်မရှင်",
-  //                   fontSize: 13,
-  //                   fontFamily: "Pyidaungsu",
-  //                 ),
-  //                 headerText(
-  //                   data.commession.toCurrencyFormat(),
-  //                   fontSize: 14,
-  //                 ).withDia(),
-  //               ],
-  //             ),
-  //           ],
-  //           verticalHeight4,
-  //           Row(
-  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //             children: [
-  //               headerText("လျော်ကြေး", fontSize: 13, fontFamily: "Pyidaungsu"),
-  //               headerText(
-  //                 yawkyay().toCurrencyFormat(needPlusSign: true),
-  //                 fontSize: 14,
-  //                 textColor: currencyGreen,
-  //               ).withDia(),
-  //             ],
-  //           ),
-  //           verticalHeight4,
-  //           Row(
-  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //             children: [
-  //               headerText("သင့်ငွေ", fontSize: 13, fontFamily: "Pyidaungsu"),
-  //               headerText(
-  //                 "-${(data.totalBetAmount! - yawkyay()).toCurrencyFormat()}",
-  //                 fontSize: 14,
-  //                 textColor: currencyRed,
-  //               ).withDia(),
-  //             ],
-  //           ),
-  //           if (data.note?.isNotEmpty == true) ...[
-  //             verticalHeight4,
-  //             Row(
-  //               crossAxisAlignment: CrossAxisAlignment.start,
-  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //               children: [
-  //                 headerText(
-  //                   "မှတ်ချက်",
-  //                   fontSize: 13,
-  //                   fontFamily: "Pyidaungsu",
-  //                 ),
-  //                 Flexible(
-  //                   child: normalText(
-  //                     "Et ullamco elit ipsum consectetur voluptate commodo voluptate sint sint duis dolor anim do.",
-  //                     // data.note,
-  //                     fontSize: 13,
-  //                     textAlign: TextAlign.end,
-  //                     height: 1,
-  //                     wordSpacing: 1,
-  //                     letterSpacing: 1,
-  //                     maxLine: 4,
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //           ],
-  //         ],
-  //       ),
-  //     ),
-  //   ),
-  // );
 }
