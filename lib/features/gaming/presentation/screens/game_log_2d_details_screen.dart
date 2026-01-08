@@ -1,10 +1,14 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 
-class GameLogDetailsScreen extends StatelessWidget {
+class GameLog2DDetailsScreen extends StatelessWidget {
   final GameLogDataModel data;
   final int za;
-  const GameLogDetailsScreen({super.key, required this.data, required this.za});
+  const GameLog2DDetailsScreen({
+    super.key,
+    required this.data,
+    required this.za,
+  });
 
   String winText(int? p, int? r) {
     return (p == 1)

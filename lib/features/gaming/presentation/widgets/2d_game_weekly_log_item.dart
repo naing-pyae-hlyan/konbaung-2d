@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_2d_weekly_details_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_game_log_item.dart';
 
 class GameWeeklyLogItem2D extends StatefulWidget {
@@ -38,9 +39,6 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
   @override
   Widget build(BuildContext context) {
     _width = context.width;
-    final dates = widget.gameData.date?.split("to");
-    final date =
-        "${dates?[0].parseToDate.ddMMMyyyyEE} to ${dates?[1].parseToDate.ddMMMyyyyEE}";
 
     return MyCard(
       margin: widget.isLast ? EdgeInsets.only(bottom: 24) : EdgeInsets.zero,
@@ -49,7 +47,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           verticalHeight8,
-          BuildLogDateHeader(date: date, key: widget.key),
+          BuildLogDateHeader(date: widget.gameData.date ?? "", key: widget.key),
           verticalHeight8,
           Container(
             color: blueBackgroundColor,
@@ -92,24 +90,9 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
           verticalHeight4,
 
           ..._grouped.entries.map((val) {
-            String date = val.key.parseToDate.ddMMME; // ရက်စွဲ
-            List<GameLogDataModel> morningBets =
-                val.value['morning'] ?? []; // မနက်ပိုင်းစာရင်း
-            List<GameLogDataModel> eveningBets =
-                val.value['evening'] ?? []; // ညနေပိုင်းစာရင်း
-            return Column(
-              children: [
-                ...morningBets.map((data) {
-                  return BuildBetLogItem2(
-                    data: data,
-                    screenWidth: _width,
-                    za: widget.za2D,
-                  );
-                }),
-                ...eveningBets.map((data) {
-                  return normalText(data.totalAmount.toCurrencyFormat());
-                }),
-              ],
+            return _buildWeeklyLog(
+              grouped: val.value['evening'] ?? [],
+              date: val.key.parseToDate.ddMMMyyyy,
             );
           }),
           BuildTotalLogItem(
@@ -117,9 +100,100 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
             za: widget.za2D,
             width: _width,
             key: widget.key,
-            date: date,
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildWeeklyLog({
+    required String date,
+    required List<GameLogDataModel> grouped,
+  }) {
+    bool isP = false;
+    int totalAmount = 0;
+    final count = grouped.fold<int>(0, (previousValue, element) {
+      totalAmount += element.totalBetAmount ?? 0;
+      if (element.p == 1) {
+        isP = true;
+      }
+      return previousValue + (element.logs.length);
+    });
+
+    return Clickable(
+      onTap: () {
+        context.push(
+          GameLog2DWeeklyDetailsScreen(
+            logs: grouped,
+            za: widget.za2D,
+            totalAmount: totalAmount,
+            date: date,
+          ),
+        );
+      },
+      borderRadius: BorderRadius.zero,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: hintColor, width: 0.3)),
+        ),
+        margin: const EdgeInsets.only(bottom: 1),
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            normalText(
+              date,
+              fontWeight: isP ? FontWeight.bold : FontWeight.normal,
+              fontSize: 12,
+              wordSpacing: 1,
+              letterSpacing: 1,
+            ),
+            Expanded(
+              flex: 2,
+              child: normalText(
+                totalAmount.toCurrencyFormat(),
+                textAlign: TextAlign.end,
+                fontWeight: isP ? FontWeight.bold : FontWeight.w500,
+              ),
+            ),
+            SizedBox(
+              width: _width * 0.25,
+              child: normalText(
+                "$count ကွက်",
+                textAlign: TextAlign.end,
+                fontSize: 13,
+                fontFamily: "Pyidaungsu",
+              ),
+            ),
+            SizedBox(
+              width: _width * 0.25,
+              child: RichText(
+                textAlign: TextAlign.end,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: isP ? "P" : "-",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 13,
+                        fontWeight: isP ? FontWeight.bold : FontWeight.normal,
+                        fontFamily: "Roboto",
+                      ),
+                    ),
+                    TextSpan(
+                      text: "  (နှိပ်ရန်)",
+                      style: TextStyle(
+                        color: primaryColor,
+                        fontSize: 13,
+                        fontFamily: "Pyidaungsu",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -27,6 +27,6 @@ class MyDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Divider(thickness: 0.5, color: color ?? hintColor);
+    return Divider(thickness: 0.7, color: color ?? hintColor);
   }
 }

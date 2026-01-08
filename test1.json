@@ -2,10 +2,10 @@
     "code": 200,
     "message": "အောင်မြင်ပါတယ်ခင်ဗျာ ",
     "data": {
-        "2025-12-22 to 2025-12-26": {
-            "evening_bet_amount": 900,
+        "2026-01-05 to 2026-01-09": {
+            "evening_bet_amount": 6350,
             "evening_commession": 0,
-            "evening_charge": 900,
+            "evening_charge": 6350,
             "evening_win": 50,
             "evening": [
                 {
@@ -14,26 +14,45 @@
                             "number": "78",
                             "amount": 50,
                             "p": 0
+                        },
+                        {
+                            "number": "87",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "58",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "85",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "65",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "56",
+                            "amount": 50,
+                            "p": 0
                         }
                     ],
-                    "total_bet_amount": 50,
+                    "total_bet_amount": 300,
                     "commession": 0,
-                    "total_amount": 50,
-                    "date": "2025-12-22 12:46:00",
+                    "total_amount": 300,
+                    "date": "2026-01-05 15:11:00",
                     "status": "evening",
                     "p": 0,
                     "note": ""
-                }
-            ],
-            "morning_bet_amount": 50,
-            "morning_commession": 0,
-            "morning_charge": 50,
-            "morning_win": 0,
-            "morning": [
+                },
                 {
                     "bet": [
                         {
-                            "number": "50",
+                            "number": "88",
                             "amount": 50,
                             "p": 0
                         }
@@ -41,9 +60,520 @@
                     "total_bet_amount": 50,
                     "commession": 0,
                     "total_amount": 50,
-                    "date": "2025-12-23 11:27:00",
-                    "status": "morning",
+                    "date": "2026-01-05 14:58:00",
+                    "status": "evening",
                     "p": 0,
+                    "note": ""
+                },
+                {
+                    "bet": [
+                        {
+                            "number": "80",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "81",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "82",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "83",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "84",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "85",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "86",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "87",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "88",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "89",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "90",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "91",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "92",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "93",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "94",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "95",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "96",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "97",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "98",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "99",
+                            "amount": 100,
+                            "p": 0
+                        },
+                        {
+                            "number": "00",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "10",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "20",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "30",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "40",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "50",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "60",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "70",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "01",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "11",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "21",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "31",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "41",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "51",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "61",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "71",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "02",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "12",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "22",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "32",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "42",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "52",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "62",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "72",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "03",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "13",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "23",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "33",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "43",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "53",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "63",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "73",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "04",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "14",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "24",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "34",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "44",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "54",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "64",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "74",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "05",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "15",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "25",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "35",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "45",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "55",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "65",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "75",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "06",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "16",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "26",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "36",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "46",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "56",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "66",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "76",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "07",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "17",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "27",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "37",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "47",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "57",
+                            "amount": 50,
+                            "p": 1
+                        },
+                        {
+                            "number": "67",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "77",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "08",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "18",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "28",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "38",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "48",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "58",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "68",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "78",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "09",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "19",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "29",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "39",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "49",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "59",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "69",
+                            "amount": 50,
+                            "p": 0
+                        },
+                        {
+                            "number": "79",
+                            "amount": 50,
+                            "p": 0
+                        }
+                    ],
+                    "total_bet_amount": 6000,
+                    "commession": 0,
+                    "total_amount": 6000,
+                    "date": "2026-01-05 14:47:00",
+                    "status": "evening",
+                    "p": 1,
                     "note": ""
                 }
             ]

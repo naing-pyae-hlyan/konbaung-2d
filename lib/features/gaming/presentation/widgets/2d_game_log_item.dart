@@ -1,6 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_details_screen.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/screens/game_log_2d_details_screen.dart';
 
 class GameLogItem2D extends StatefulWidget {
   final GameData gameData;
@@ -76,6 +76,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
           ...widget.gameData.eveningList.map((data) {
             return BuildBetLogItem2(
               data: data,
+              date: data.date.formatHHmmAAA,
               screenWidth: _width,
               za: widget.za2D,
             );
@@ -83,6 +84,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
           ...widget.gameData.morningList.map((data) {
             return BuildBetLogItem2(
               data: data,
+              date: data.date.formatHHmmAAA,
               screenWidth: _width,
               za: widget.za2D,
             );
@@ -93,7 +95,6 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
             za: widget.za2D,
             width: _width,
             key: widget.key,
-            date: date,
           ),
         ],
       ),
@@ -130,14 +131,12 @@ class BuildLogDateHeader extends StatelessWidget {
 }
 
 class BuildTotalLogItem extends StatelessWidget {
-  final String date;
   final GameData gameData;
   final int za;
   final double width;
   final bool is3D;
   const BuildTotalLogItem({
     super.key,
-    required this.date,
     required this.gameData,
     required this.za,
     required this.width,
@@ -316,11 +315,13 @@ class BuildBetLogItem2 extends StatelessWidget {
   final GameLogDataModel data;
   final double screenWidth;
   final int za;
+  final String date;
   const BuildBetLogItem2({
     super.key,
     required this.data,
     required this.screenWidth,
     required this.za,
+    required this.date,
   });
 
   @override
@@ -328,7 +329,7 @@ class BuildBetLogItem2 extends StatelessWidget {
     final isP = data.p == 1;
     return Clickable(
       onTap: () {
-        context.push(GameLogDetailsScreen(data: data, za: za));
+        context.push(GameLog2DDetailsScreen(data: data, za: za));
       },
       borderRadius: BorderRadius.zero,
       child: Container(
@@ -341,10 +342,11 @@ class BuildBetLogItem2 extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             normalText(
-              data.date.formatHHmmAAA,
-              textColor: isP ? null : descriptionColor,
+              date,
               fontWeight: isP ? FontWeight.bold : FontWeight.normal,
               fontSize: 12,
+              wordSpacing: 1,
+              letterSpacing: 1,
             ),
             Expanded(
               flex: 2,
