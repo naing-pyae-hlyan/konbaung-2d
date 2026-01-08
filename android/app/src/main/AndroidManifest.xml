@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 <uses-permission android:name="android.permission.INTERNET" />
+<!-- Required on Android 13+ to post notifications to the system notification center -->
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<queries>
 		<!-- If your app opens https URLs -->
 		<intent>
@@ -38,6 +40,9 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <meta-data
+              android:name="flutter_local_notifications.default_icon"
+              android:resource="@mipmap/launcher_icon" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

@@ -99,6 +99,19 @@
   </script>
 </head>
 <body>
+  <script>
+    // Register the firebase messaging service worker so background notifications
+    // can be shown in the browser notification center. Replace or extend
+    // this file with firebase's recommended `firebase-messaging-sw.js` if needed.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/firebase-messaging-sw.js').then(function(reg) {
+        console.log('Service worker registered for FCM:', reg);
+      }).catch(function(err) {
+        console.warn('Service worker registration failed:', err);
+      });
+    }
+  </script>
+
   <script src="flutter_bootstrap.js" async=""></script>
 
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/core/services/local_notification_service.dart';
 
 class NotificationHelper {
   static void configure() {
@@ -45,28 +46,45 @@ Future<void> _handleNotification({
 Future<void> _showLocalNotification(RemoteMessage remoteMessage) async {
   printDebugLog(tag: '_showLocalNotification', log: 'called');
 
-  final title =
+  var title =
       remoteMessage.notification == null ||
           remoteMessage.notification!.title == null
       ? ''
       : HtmlUtils.parseString(remoteMessage.notification!.title!);
 
-  final body =
+  var body =
       remoteMessage.notification == null ||
           remoteMessage.notification!.body == null
       ? ''
       : HtmlUtils.parseString(remoteMessage.notification!.body!);
 
+  // Fallback to data payload fields if notification fields are empty
+  title = title.isNotEmpty ? title : (remoteMessage.data['title'] ?? '');
+  body = body.isNotEmpty ? body : (remoteMessage.data['body'] ?? '');
+
   final payLoad = jsonEncode(remoteMessage.data);
 
-  if (navigatorKey.currentContext == null) return;
-
-  MyLocalNotificaton.show(
-    navigatorKey.currentContext!,
-    title: title,
-    message: body,
-    onTap: () => onSelectNotification(payLoad),
-  );
+  // Post an OS-level notification so it also appears in the phone's
+  // notification center (Android notification shade / iOS notification center).
+  try {
+    await LocalNotificationService.showNotification(
+      title: title.isNotEmpty ? title : 'Notification',
+      body: body,
+      payload: payLoad,
+    );
+  } catch (e) {
+    printDebugLog(
+      tag: '_showLocalNotification',
+      log: 'Error showing OS notification: $e',
+    );
+    if (navigatorKey.currentContext == null) return;
+    MyLocalNotificaton.show(
+      navigatorKey.currentContext!,
+      title: title,
+      message: body,
+      onTap: () => onSelectNotification(payLoad),
+    );
+  }
 }
 
 Future<void> onSelectNotification(String? payload) async {
