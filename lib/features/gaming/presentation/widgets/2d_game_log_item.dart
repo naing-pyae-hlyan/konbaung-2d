@@ -303,12 +303,12 @@ class BuildTotalLogItem extends StatelessWidget {
                 fontSize: 15,
               ),
               CommonHeaderCell(
-                text: balance.toCurrencyFormat(),
+                text: balance.toCurrencyFormat(needPlusSign: true),
                 width: width * 0.25,
                 alignment: Alignment.centerRight,
                 fontWeight: FontWeight.bold,
                 textAlign: TextAlign.end,
-                textColor: currencyRed,
+                textColor: balance >= 0 ? currencyGreen : currencyRed,
                 fontSize: 15,
               ),
               CommonHeaderCell(

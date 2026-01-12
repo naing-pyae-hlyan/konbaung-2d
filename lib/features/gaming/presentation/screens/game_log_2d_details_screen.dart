@@ -18,7 +18,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
         : '';
   }
 
-  int yawkyay() {
+  int get yawkyay {
     return data.logs.fold<int>(0, (previousValue, model) {
       if (model.p == 1) {
         return previousValue + ((model.amount ?? 0) * za);
@@ -187,7 +187,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
               children: [
                 headerText("လျော်ကြေး", fontSize: 13, fontFamily: "Pyidaungsu"),
                 headerText(
-                  yawkyay().toCurrencyFormat(needPlusSign: true),
+                  yawkyay.toCurrencyFormat(needPlusSign: true),
                   fontSize: 14,
                   textColor: currencyGreen,
                 ).withDia(),
@@ -199,11 +199,13 @@ class GameLog2DDetailsScreen extends StatelessWidget {
               children: [
                 headerText("သင့်ငွေ", fontSize: 13, fontFamily: "Pyidaungsu"),
                 headerText(
-                  (data.totalBetAmount! - yawkyay()).toCurrencyFormat(
-                    needMinusSign: true,
+                  (yawkyay - data.totalBetAmount!).toCurrencyFormat(
+                    needPlusSign: true,
                   ),
                   fontSize: 14,
-                  textColor: currencyRed,
+                  textColor: (yawkyay - data.totalBetAmount!) >= 0
+                      ? currencyGreen
+                      : currencyRed,
                 ).withDia(),
               ],
             ),

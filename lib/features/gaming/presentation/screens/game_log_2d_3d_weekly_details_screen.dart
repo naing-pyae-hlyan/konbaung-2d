@@ -186,8 +186,12 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                                 ),
                                 verticalHeight4,
                                 headerText(
-                                  "-${(log.totalBetAmount! - yawkyay).toCurrencyFormat()}",
-                                  textColor: currencyRed,
+                                  (yawkyay - log.totalBetAmount!)
+                                      .toCurrencyFormat(needPlusSign: true),
+                                  textColor:
+                                      (yawkyay - log.totalBetAmount!) >= 0
+                                      ? currencyGreen
+                                      : currencyRed,
                                   fontSize: 14,
                                 ),
                               ],
