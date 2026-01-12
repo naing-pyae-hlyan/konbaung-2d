@@ -205,12 +205,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
               TabItem(
                 icon: const Icon(IonIcons.wallet, size: 18),
                 activeIcon: const Icon(IonIcons.wallet),
-                title: "ပိုက်ဆံအိပ်",
+                title: "ပိုက်ဆံအိတ်",
               ),
               TabItem(
                 icon: const Icon(Bootstrap.file_earmark_text, size: 18),
                 activeIcon: const Icon(Bootstrap.file_earmark_text_fill),
-                title: "စာရင်ချုပ်",
+                title: "စာရင်းချုပ်",
               ),
               TabItem(
                 icon: const Icon(Bootstrap.gear, size: 18),

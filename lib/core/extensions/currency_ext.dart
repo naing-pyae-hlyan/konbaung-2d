@@ -4,6 +4,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 extension CurrencyExt on dynamic {
   String toCurrencyFormat({
     String? countryIso,
+    bool needMinusSign = false,
     bool needPlusSign = false,
     bool useDecimal = false,
   }) {
@@ -23,6 +24,8 @@ extension CurrencyExt on dynamic {
     // }
     if (needPlusSign && !balance.contains('-') && balance != '0') {
       prefix = '+';
+    } else if (needMinusSign && !balance.contains("-")) {
+      prefix = "-";
     }
 
     if (double.tryParse(balance.toString()) == null) {

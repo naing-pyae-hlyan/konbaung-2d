@@ -32,8 +32,8 @@ class _ContactScreenState extends State<ContactScreen> {
             headerText("အကူအညီနှင့်ပံ့ပိုးမှု"),
             verticalHeight8,
             normalText(
-              "Admin များနှင့် တိုက်ရိုက်ဆက်သွယ်ရန်\nအောက်ပါ"
-              " Phone, Viber, Messenger များမှ တစ်ဆင့်\nဆက်သွယ်နိုင်ပါသည်။",
+              "Admin များနှင့် တိုက်ရိုက်ဆက်သွယ်ရန်\nအောက်ပါ "
+              "${contact?.getLabel()}များမှ တစ်ဆင့်\nဆက်သွယ်နိုင်ပါသည်။",
               maxLine: 4,
               fontSize: 13,
               textAlign: TextAlign.center,
@@ -53,6 +53,22 @@ class _ContactScreenState extends State<ContactScreen> {
                         tileColor: successBackgroundColor,
                         onTap: () {
                           UiUxUtils.openPhone(context, phone: contact?.phone);
+                        },
+                      ),
+                    ],
+                    if (contact?.telegram?.isNotEmpty == true) ...[
+                      verticalHeight16,
+                      _buildContactListTile(
+                        label: "Telegram မှ ဆက်သွယ်ရန်",
+                        subtitle: contact?.telegram,
+                        icon: LineAwesome.telegram,
+                        iconColor: telegramColor,
+                        tileColor: lightBlueBackgroundColor,
+                        onTap: () {
+                          UiUxUtils.openTelegram(
+                            context,
+                            messenger: contact?.telegram,
+                          );
                         },
                       ),
                     ],

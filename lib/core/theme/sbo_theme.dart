@@ -22,6 +22,7 @@ const Color disableColor = Color(0xfff8f9fa);
 const Color transparentColor = Color(0xFF222932);
 const Color viberColor = Color(0xff59267c);
 const Color messengerColor = Color(0xff0078FF);
+const Color telegramColor = Color(0xff0088cc);
 
 const Color goldColor = Color(0xffffda05);
 const Color silverColor = Color(0xffc2c2c2);
@@ -31,3 +32,4 @@ const Color importantColor = Color(0xffdf2023);
 const Color successBackgroundColor = Color(0xffecfdf2);
 const Color purpleBackgroundColor = Color(0xfffaf3ff);
 const Color blueBackgroundColor = Color(0xffecf5ff);
+const Color lightBlueBackgroundColor = Color(0xffe1f5fe);

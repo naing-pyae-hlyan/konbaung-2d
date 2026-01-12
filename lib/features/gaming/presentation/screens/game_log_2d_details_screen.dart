@@ -1,5 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart'; 
+import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
 
 class GameLog2DDetailsScreen extends StatelessWidget {
   final GameLogDataModel data;
@@ -199,7 +199,9 @@ class GameLog2DDetailsScreen extends StatelessWidget {
               children: [
                 headerText("သင့်ငွေ", fontSize: 13, fontFamily: "Pyidaungsu"),
                 headerText(
-                  "-${(data.totalBetAmount! - yawkyay()).toCurrencyFormat()}",
+                  (data.totalBetAmount! - yawkyay()).toCurrencyFormat(
+                    needMinusSign: true,
+                  ),
                   fontSize: 14,
                   textColor: currencyRed,
                 ).withDia(),

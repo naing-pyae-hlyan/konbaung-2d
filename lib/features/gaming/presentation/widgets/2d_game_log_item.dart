@@ -327,4 +327,3 @@ class BuildTotalLogItem extends StatelessWidget {
     );
   }
 }
- 

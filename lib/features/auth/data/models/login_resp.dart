@@ -156,13 +156,32 @@ class Contact {
   String? phone;
   String? viber;
   String? messenger;
-  Contact({this.phone, this.viber, this.messenger});
+  String? telegram;
+  Contact({this.phone, this.viber, this.messenger, this.telegram});
 
   factory Contact.fromJson(Map<String, dynamic> json) => Contact(
     phone: json['phone'] ?? '',
     viber: json['viber'] ?? '',
     messenger: json['messenger'] ?? '',
+    telegram: json['telegram'] ?? 't.me/naingpyaehlyan',
   );
+
+  String getLabel() {
+    String str = "";
+    if (phone?.isNotEmpty == true) {
+      str += "Phone, ";
+    }
+    if (telegram?.isNotEmpty == true) {
+      str += "Telegram, ";
+    }
+    if (viber?.isNotEmpty == true) {
+      str += "Viber, ";
+    }
+    if (messenger?.isNotEmpty == true) {
+      str += "Messenger ";
+    }
+    return str;
+  }
 }
 
 class AdsPhotos {

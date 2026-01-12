@@ -67,7 +67,11 @@ class FCMUtils {
     /// Update the iOS foreground notification presentation options to allow heads up notifications.
     try {
       if (!kIsWeb) {
-        await FirebaseMessaging.instance.subscribeToTopic("all");
+        try {
+          await FirebaseMessaging.instance.subscribeToTopic("all");
+        } catch (e) {
+          printDebugLog(tag: 'subscribeToTopic("All")', log: 'Error: $e');
+        }
       }
       await FirebaseMessaging.instance
           .setForegroundNotificationPresentationOptions(

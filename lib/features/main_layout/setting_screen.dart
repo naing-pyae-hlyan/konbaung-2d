@@ -100,7 +100,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
                         addCloseButton: true,
                         title: 'Warning',
                         description: 'ထွက်ခွာရန် သေချာပါသလား? ',
-                        actionButtonLabel2: "Cancel",
+                        actionButtonLabel2: "မလုပ်တော့ပါ",
                         actionButtonLabel: "Logout",
                         onTapActionButton2: () {},
                         onTapActionButton: () => UiUxUtils.logOut(context),

@@ -86,7 +86,7 @@ class BaseDialog extends StatelessWidget {
                         label: actionButtonLabel,
                         width: width * 0.5,
                         radius: 64,
-                        backgroundColor: darkBlue,
+                        backgroundColor: primaryColor,
                         onPressed: () {
                           if (onTapActionButtonNeedPop) context.pop();
                           onTapActionButton!();

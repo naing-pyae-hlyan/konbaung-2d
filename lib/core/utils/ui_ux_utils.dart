@@ -112,6 +112,25 @@ class UiUxUtils {
     }
   }
 
+
+  static Future<void> openTelegram(
+    BuildContext context, {
+    required String? messenger,
+  }) async {
+    if (messenger?.isEmpty == true) return;
+
+    if (await canLaunchUrlString("$messenger")) {
+      await launchUrlString(
+        '$messenger',
+        mode: LaunchMode.externalNonBrowserApplication,
+      );
+    } else {
+      if (context.mounted) {
+        MyAlertDialog.showErrorDialog(context, err: "Telegram ဖွင့်၍မရပါ။");
+      }
+    }
+  }
+
   static Future<void> updatePlayStore(BuildContext context) async {
     final url =
         "https://play.google.com/store/apps/details?id=site.ibetmm.shwebo2d";
