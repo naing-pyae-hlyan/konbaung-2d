@@ -5,6 +5,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
+import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -105,7 +106,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       MyAlertDialog.showRquireLoginDialog(context);
                       return;
                     }
-                  // TODO : Navigate to LotteryScreen
+                    context.push(const LotteryHomeScreen());
                   },
                 ),
               ],
