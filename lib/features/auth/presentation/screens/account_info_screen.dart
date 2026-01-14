@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_request.dart';
 
@@ -23,6 +24,49 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
       onEnteredPassword: (String password) {
         authCubit.changeUserName(request: ProfileRequest(name: name));
       },
+    );
+  }
+
+  Future<void> _uploadProfilePhoto(ImageSource source) async {
+    final base64 = await FileUtils.convertedXFileToBase64(source);
+    if (base64 == null) return;
+    Loading.show();
+    await authCubit.changeProfilePhoto(
+      request: ProfileRequest(photo: base64),
+      onSuccess: () async {
+        Loading.hide();
+        authCubit.profile(showToast: true);
+      },
+      onFailure: (ErrorResp err) {
+        Loading.hide();
+        MyAlertDialog.showErrorDialog(context, err: err);
+      },
+    );
+  }
+
+  Future<void> _chooseImage() async {
+    final data = [
+      (Bootstrap.camera, "Take Photo"),
+      (Bootstrap.image, "Choose Photo"),
+    ];
+    ChooserDialog.show(
+      context,
+      title: "Change Profile Picture",
+      itemCount: data.length,
+      itemBuilder: (ctx, index) => ListTile(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(defaultRadius),
+        ),
+        leading: Icon(data[index].$1, size: 36),
+        title: normalText(data[index].$2, fontSize: 13),
+        dense: true,
+        onTap: () {
+          ctx.pop(rootNavigator: true);
+          _uploadProfilePhoto(
+            index == 0 ? ImageSource.camera : ImageSource.gallery,
+          );
+        },
+      ),
     );
   }
 
@@ -137,7 +181,28 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                     ),
                   ),
                 ),
-                CircularProfile(size: 78, url: ""),
+                Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    CircularProfile(size: 78, url: authCubit.profileUrl),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(32),
+                      onTap: _chooseImage,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.grey[500]!.withValues(alpha: 0.4),
+                        ),
+                        padding: const EdgeInsets.all(4),
+                        child: const Icon(
+                          Icons.camera_alt_rounded,
+                          size: 16,
+                          color: primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             );
           },

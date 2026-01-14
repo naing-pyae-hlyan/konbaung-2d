@@ -16,6 +16,8 @@ class AuthCubit extends Cubit<AuthState> {
   ProfileData? get profileData => _profileData;
 
   String get gem => _profileData?.gem ?? "0";
+  String get profileUrl => _profileData?.profileUrl ?? "";
+
   int get cor2D => loginData?.betLimits?.commession2D ?? 0;
   int get cor3D => loginData?.betLimits?.commession3D ?? 0;
   int get za2D => loginData?.betLimits?.compensation2D ?? defaultZa2D;
@@ -370,6 +372,26 @@ class AuthCubit extends Cubit<AuthState> {
       },
       catcH: (err) {
         emit(ChangeNameFail(err: simpleError(-2, err.message)));
+      },
+    );
+  }
+
+  Future<void> changeProfilePhoto({
+    required ProfileRequest request,
+    required Function() onSuccess,
+    required Function(ErrorResp) onFailure,
+  }) async {
+    tryCatchApiCall(
+      trY: () async {
+        final response = await authRepository.updateProfile(request: request);
+        if (response.code != 201) {
+          onFailure(simpleError(response.code, response.message));
+          return;
+        }
+        onSuccess();
+      },
+      catcH: (err) {
+        onFailure(err);
       },
     );
   }
