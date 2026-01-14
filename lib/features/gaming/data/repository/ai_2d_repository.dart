@@ -59,99 +59,81 @@ class Ai2D {
     );
   }
 
-  static final RegExp _burmeseDigitsRegex = RegExp(r'[၁၂၃၄၅၆၇၈၉၀]');
-  static const Map<String, String> _burmeseDigitMap = {
-    '၁': '1',
-    '၂': '2',
-    '၃': '3',
-    '၄': '4',
-    '၅': '5',
-    '၆': '6',
-    '၇': '7',
-    '၈': '8',
-    '၉': '9',
-    '၀': '0',
-  };
+  static AiModel2D _textSplit(String item) {
+    AiEnum aiEnum = AiEnum.empty;
+    List<BetModelGroup> resultModelList = [];
 
-  static String _normalizeItem(String raw) {
-    String item = raw.trim().toLowerCase();
-
-    // group simple literal replacements first
-    final replacements = <String, String>{
-      'အာ': 'r',
-      '=r': 'r=',
-      '-r': 'r=',
-      '-': '=',
-      ' r': 'r ',
-    };
-
-    replacements.forEach((key, val) {
-      if (item.contains(key)) item = item.replaceAll(key, val);
-    });
+    item = item
+        .trim()
+        .toLowerCase()
+        .replaceAll('အာ', 'r')
+        .replaceAll('=r', 'r=')
+        .replaceAll('-r', 'r=')
+        .replaceAll('-', '=')
+        .replaceAll(' r', 'r ');
 
     if (item.contains('=')) {
       item = item.replaceAll(' ', '/');
     } else {
       item = item.replaceAll(' ', '_');
-      final temp = item.split('_');
-      final last = temp.isNotEmpty ? temp.last : '';
-      if (last.isNotEmpty) {
-        item = item.replaceAll(RegExp(r'_([^_]*)$'), '=$last');
-      }
+      List<String> temp = item.split('_');
+      String last = temp[temp.length - 1];
+      item = item.replaceAll(RegExp(r'_([^_]*)$'), "=$last");
       item = item.replaceAll('_', '/');
+    }
+    int r = 0;
+    if (item.contains('r')) {
+      r = 1;
+    }
+
+    if (item.split(' ').length == 2) {
+      item = item.replaceAll(' r', 'r');
+      item = item.replaceAll(' ', '=');
+    } else {
+      item = item.replaceAll(' ', '');
     }
 
     if (item.contains('r') && !item.contains('=')) {
-      item = item.replaceAll('.', '/').replaceAll('r', '=');
-    } else if (item.split('.').length == 2 &&
+      item = item.replaceAll('.', '/');
+      item = item.replaceAll('r', "=");
+    } else if (item.split(".").length == 2 &&
         !item.contains('=') &&
         !item.contains(',')) {
       item = item.replaceAll('.', '=');
-    } else if (item.split(',').length == 2 &&
+    } else if (item.split(",").length == 2 &&
         !item.contains('=') &&
         !item.contains('.')) {
       item = item.replaceAll(',', '=');
     } else if (item.contains('r') &&
         !item.contains('=') &&
         !item.contains('-')) {
-      item = item.replaceAll('r', 'r=');
-    }
-
-    item = item
-        .replaceAll('-', '=')
-        .replaceAll('==', '=')
-        .replaceAll(',', '/')
-        .replaceAll('.', '/')
-        .replaceAll('&', '/')
-        .replaceAll('r', '/');
-
-    // collapse multiple slashes
-    item = item.replaceAll(RegExp(r'/+'), '/');
-
-    // replace Burmese digits in one pass
-    item = item.replaceAllMapped(
-      _burmeseDigitsRegex,
-      (m) => _burmeseDigitMap[m[0]]!,
-    );
-
-    return item;
-  }
-
-  static AiModel2D _textSplit(String item) {
-    AiEnum aiEnum = AiEnum.empty;
-    List<BetModelGroup> resultModelList = [];
-
-    // Normalize the raw input in one place to reduce repeated allocations and make
-    // the transformation intent clearer. Keep the behavior identical while
-    // grouping replacements and using RegExp substitutions where possible.
-    item = _normalizeItem(item);
-
-    if (item.isEmpty) {
+      item = item.replaceAll('r', "r=");
+    } else if (item.isEmpty) {
       aiEnum = AiEnum.invalid;
     }
 
+    item = item.replaceAll('-', '=');
+    item = item.replaceAll('==', "=");
+    item = item.replaceAll(',', '/');
+    item = item.replaceAll('.', '/');
+    item = item.replaceAll('&', "/");
+    item = item.replaceAll('r', "/");
+    item = item.replaceAll('//', '/');
+
+    item = item.replaceAll('၁', "1");
+    item = item.replaceAll('၂', "2");
+    item = item.replaceAll('၃', "3");
+    item = item.replaceAll('၄', "4");
+    item = item.replaceAll('၅', "5");
+    item = item.replaceAll('၆', "6");
+    item = item.replaceAll('၇', "7");
+    item = item.replaceAll('၈', "8");
+    item = item.replaceAll('၉', "9");
+    item = item.replaceAll('၀', "0");
+
     if (item.contains('ထိပ်')) {
-      item = item.replaceAll('ထိပ်', "h=").replaceAll('==', '=');
+      item = item.replaceAll('ထိပ်', "h=");
+      item = item.replaceAll('==', '=');
       List<String> fast = item.split('h=');
       for (int i = 0, l = fast[0].length; i < l; i++) {
         item = '${fast[0][i]}h=${fast[1]}';
@@ -162,7 +144,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('နောက်')) {
-      item = item.replaceAll('နောက်', "n=").replaceAll('==', '=');
+      item = item.replaceAll('နောက်', "n=");
+      item = item.replaceAll('==', '=');
       List<String> last = item.split('n=');
       for (int i = 0, l = last[0].length; i < l; i++) {
         item = '${last[0][i]}n=${last[1]}';
@@ -174,7 +157,8 @@ class Ai2D {
 
       item = AiEnum.success.name;
     } else if (item.contains('ဘရိတ်')) {
-      item = item.replaceAll('ဘရိတ်', "b=").replaceAll('==', '=');
+      item = item.replaceAll('ဘရိတ်', "b=");
+      item = item.replaceAll('==', '=');
       List<String> breaky = item.split('b=');
       for (int i = 0, l = breaky[0].length; i < l; i++) {
         item = '${breaky[0][i]}b=${breaky[1]}';
@@ -185,7 +169,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('ပါဝါ')) {
-      item = item.replaceAll('ပါဝါ', 'pw=').replaceAll('==', '=');
+      item = item.replaceAll('ပါဝါ', 'pw=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -194,7 +179,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('နက္ခ')) {
-      item = item.replaceAll('နက္ခ', 'nk=').replaceAll('==', '=');
+      item = item.replaceAll('နက္ခ', 'nk=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -203,7 +189,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('အပူး')) {
-      item = item.replaceAll('အပူး', 'ap=').replaceAll('==', '=');
+      item = item.replaceAll('အပူး', 'ap=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -212,7 +199,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('စုံစုံ')) {
-      item = item.replaceAll('စုံစုံ', 'ss=').replaceAll('==', '=');
+      item = item.replaceAll('စုံစုံ', 'ss=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -221,7 +209,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('မမ')) {
-      item = item.replaceAll('မမ', 'mm=').replaceAll('==', '=');
+      item = item.replaceAll('မမ', 'mm=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -230,7 +219,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('စုံမ')) {
-      item = item.replaceAll('စုံမ', 'sm=').replaceAll('==', '=');
+      item = item.replaceAll('စုံမ', 'sm=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -239,7 +229,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('မစုံ')) {
-      item = item.replaceAll('မစုံ', 'ms=').replaceAll('==', '=');
+      item = item.replaceAll('မစုံ', 'ms=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -248,7 +239,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('စုံပူး')) {
-      item = item.replaceAll('စုံပူး', 'sp=').replaceAll('==', '=');
+      item = item.replaceAll('စုံပူး', 'sp=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -257,7 +249,8 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('မပူး')) {
-      item = item.replaceAll('မပူး', 'mp=').replaceAll('==', '=');
+      item = item.replaceAll('မပူး', 'mp=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -268,11 +261,10 @@ class Ai2D {
     } else if (item.contains('ညီနောင်') ||
         item.contains('ညီအကို') ||
         item.contains('ညီကို')) {
-      item = item
-          .replaceAll('ညီနောင်', 'nn=')
-          .replaceAll('ညီအကို', 'nn=')
-          .replaceAll('ညီကို', 'nn=')
-          .replaceAll('==', '=');
+      item = item.replaceAll('ညီနောင်', 'nn=');
+      item = item.replaceAll('ညီအကို', 'nn=');
+      item = item.replaceAll('ညီကို', 'nn=');
+      item = item.replaceAll('==', '=');
       List<String> list = item.split('=');
       if (list.length > 1) {
         item = '${list[0]}=${list[1]}';
@@ -281,10 +273,9 @@ class Ai2D {
       }
       item = AiEnum.success.name;
     } else if (item.contains('ပါ') && !item.contains('ခွေပူးပါ')) {
-      item = item
-          .replaceAll('အပါ', "ပါ")
-          .replaceAll('ပါ', "a=")
-          .replaceAll('==', '=');
+      item = item.replaceAll('အပါ', "ပါ");
+      item = item.replaceAll('ပါ', "a=");
+      item = item.replaceAll('==', '=');
       List<String> kway = item.split('a=');
       for (int i = 0, l = kway[0].length; i < l; i++) {
         item = '${kway[0][i]}a=${kway[1]}';
@@ -323,8 +314,9 @@ class Ai2D {
       }
     }
 
-    item = item.replaceAll(' ', '').replaceAll('==', '=').replaceAll('=/', '=');
-    int r = 0;
+    item = item.replaceAll(' ', '');
+    item = item.replaceAll('==', '=');
+    item = item.replaceAll('=/', '=');
     List<String> tmp = item.split('=');
     if (tmp.length > 1) {
       List<String> bet_array = tmp[0].split('/');
@@ -338,19 +330,15 @@ class Ai2D {
         for (final String betnum in bet_array) {
           if (betnum.length == 2) {
             if (bet_array.isNotEmpty && amount_array.isNotEmpty) {
-              // Use uppercase R for reversed operator per request
-              String operator = r == 1 ? 'R=' : '=';
-
-              // Sanitize amount pieces to only digits so trailing chars like
-              // '(', '/', '\n', '"', '\'' are removed
-              String sanitize(String s) => s.replaceAll(RegExp(r'[^0-9]'), '');
-
+              String operator = r == 1 ? 'r=' : '=';
               String amt =
-                  amount_array.length == 2 &&
-                      ((int.tryParse(sanitize(amount_array[1])) ?? 0) > 0)
-                  ? '${sanitize(amount_array[0])}/${sanitize(amount_array[1])}'
-                  : sanitize(amount_array[0]);
-
+                  (amount_array.length == 2 &&
+                      (int.tryParse(amount_array[1]) == null
+                              ? 0
+                              : int.parse(amount_array[1])) >
+                          0)
+                  ? '${amount_array[0]}/${amount_array[1]}'
+                  : amount_array[0];
               resultModelList.add(_checkDigit(betnum + operator + amt));
               aiEnum = AiEnum.success;
             } else {
@@ -380,13 +368,15 @@ class Ai2D {
   }
 
   static BetModelGroup _checkDigit(String item) {
-    item = item.replaceAll(' ', "").replaceAll('/=', "=").replaceAll('==', "=");
+    item = item.replaceAll(' ', "");
+    item = item.replaceAll('/=', "=");
+    item = item.replaceAll('==', "=");
 
     List<String> arr = item.split('='); // ရှေ့ကကောင် ဂဏန်း၊ နောက်ကကောင် ငွေ
 
     List<BetModel> toBetList = [];
     List<Map<String, String>> maps = [];
-    String name = '';
+    String nameOfBet = '';
     String amountOfBet = '';
     // 12R=500
     // arr[0] = 12R, arr[1] = 500
@@ -395,7 +385,7 @@ class Ai2D {
     // arr[0] = 12, arr[1] = 500/200
     // 12 = 500, 21 = 200
     if (arr.length > 1 && arr[0].length > 1) {
-      name = arr[0];
+      nameOfBet = arr[0];
       amountOfBet = arr[1];
       String f = arr[0][0];
       String s = arr[0][1];
@@ -403,40 +393,31 @@ class Ai2D {
           s.isDigit &&
           (arr[0].contains('r') || arr[1].contains('/'))) {
         if (arr[1].contains('/')) {
-          name = f + s;
+          nameOfBet = f + s;
           List<String> amounts = arr[1].split('/');
           // 12=500/200
           // arr[0] = 12, arr[1] = 500/200
           // amounts[0] = 500, amounts[1] = 200
           //  (f + s = amounts[0])
-          // Sanitize amounts (strip any non-digit chars)
-          String sanitize(String s) => s.replaceAll(RegExp(r'[^0-9]'), '');
-
-          if (f + s == s + f &&
-              (sanitize(amounts[0]).isNotEmpty &&
-                  sanitize(amounts[1]).isNotEmpty)) {
-            amounts[0] =
-                (int.parse(sanitize(amounts[0])) +
-                        int.parse(sanitize(amounts[1])))
-                    .toString();
+          if (f + s == s + f && (amounts[0].isDigit && amounts[1].isDigit)) {
+            amounts[0] = (int.parse(amounts[0]) + int.parse(amounts[1]))
+                .toString();
           }
-          maps.add({f + s: sanitize(amounts[0])}); // 12:500
+          maps.add({f + s: amounts[0]}); // 12:500
           if (f + s != s + f) {
             // အပူးမဟုတ်လျှင်
-            maps.add({s + f: sanitize(amounts[1])}); // 21:200
+            maps.add({s + f: amounts[1]}); // 21:200
           } else {
-            amountOfBet = sanitize(amounts[0]);
+            amountOfBet = amounts[0];
           }
-        } else if (arr[0].toLowerCase().contains('r')) {
+        } else if (arr[0].contains('r')) {
           //Format: 32/45/ 1000/
-          // sanitize amount
-          String sanitize(String s) => s.replaceAll(RegExp(r'[^0-9]'), '');
-          maps.add({f + s: sanitize(arr[1])});
+          maps.add({f + s: arr[1]});
           if (f + s != s + f) {
-            maps.add({s + f: sanitize(arr[1])});
+            maps.add({s + f: arr[1]});
           } else {
             // အပူးဖြစ်လျှင်
-            name = f + s;
+            nameOfBet = f + s;
           }
         }
       } else if (f.isDigit && arr[0].contains('a')) {
@@ -444,17 +425,17 @@ class Ai2D {
         for (String apar in apars) {
           maps.add({apar: arr[1]});
         }
-        name = '$fအပါ';
+        nameOfBet = '$fအပါ';
       } else if (f.isDigit && arr[0].contains('h')) {
         for (int i = 0; i < 10; i++) {
           maps.add({'$f$i': arr[1]});
         }
-        name = '$fထိပ်';
+        nameOfBet = '$fထိပ်';
       } else if (f.isDigit && arr[0].contains('n')) {
         for (int i = 0; i < 10; i++) {
           maps.add({'$i$f': arr[1]});
         }
-        name = '$fနောက်';
+        nameOfBet = '$fနောက်';
       } else if (f.isDigit && arr[0].contains('b')) {
         List<String> breakeys = GameBreakDigits.getFirstNumberWithBreakNumber(
           f,
@@ -462,95 +443,89 @@ class Ai2D {
         for (String brk in breakeys) {
           maps.add({brk: arr[1]});
         }
-        name = '$fဘရိတ်';
+        nameOfBet = '$fဘရိတ်';
       } else if (arr[0].contains('pw')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('pw');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'ပါဝါ';
+        nameOfBet = 'ပါဝါ';
       } else if (arr[0].contains('nk')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('nk');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'နက္ခ';
+        nameOfBet = 'နက္ခ';
       } else if (arr[0].contains('ap')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('ap');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'အပူး';
+        nameOfBet = 'အပူး';
       } else if (arr[0].contains('ss')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('ss');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'စုံစုံ';
+        nameOfBet = 'စုံစုံ';
       } else if (arr[0].contains('mm')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('mm');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'မမ';
+        nameOfBet = 'မမ';
       } else if (arr[0].contains('sm')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('sm');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'စုံမ';
+        nameOfBet = 'စုံမ';
       } else if (arr[0].contains('ms')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('ms');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'မစုံ';
+        nameOfBet = 'မစုံ';
       } else if (arr[0].contains('sp')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('sp');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'စုံပူး';
+        nameOfBet = 'စုံပူး';
       } else if (arr[0].contains('mp')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('mp');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'မပူး';
+        nameOfBet = 'မပူး';
       } else if (arr[0].contains('nn')) {
         List<String> list = GameSpecialDigits.getNameWithSpecialNumber('nn');
         for (String value in list) {
           maps.add({value: arr[1]});
         }
-        name = 'ညီနောင်';
+        nameOfBet = 'ညီနောင်';
       } else if (f.isDigit && s.isDigit && arr[1].isDigit) {
         // 12 = 10000
         maps.add({f + s: arr[1]});
       }
     }
-    // finalize BetModel list, sanitizing amounts and normalizing name markers
+
     for (var m in maps) {
-      final sanitizedAmount = (m.values.first).toString().replaceAll(
-        RegExp(r'[^0-9]'),
-        '',
-      );
       toBetList.add(
         BetModel(
           bet: m.keys.first,
           isSelected: true,
-          amount: parseInt(sanitizedAmount),
+          amount: parseInt(m.values.first),
         ),
       );
     }
-
-    // Replace lowercase 'r' markers in name with uppercase ' R' per request.
-    if (name.isNotEmpty == true) {
-      name = name
-          .replaceAll(RegExp(r'[rR]'), ' R')
-          .replaceAll(RegExp(r'\s+'), ' ')
-          .trim();
+    if (nameOfBet.contains("r")) {
+      nameOfBet = nameOfBet.replaceAll("r", "R");
     }
-
-    return BetModelGroup(name: name, gAmount: amountOfBet, betList: toBetList);
+    return BetModelGroup(
+      name: nameOfBet,
+      gAmount: amountOfBet,
+      betList: toBetList,
+    );
   }
 }
