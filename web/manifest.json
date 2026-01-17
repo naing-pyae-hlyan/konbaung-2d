@@ -1,11 +1,11 @@
 {
-    "name": "shwebo2d_v2",
-    "short_name": "shwebo2d_v2",
+    "name": "Shwebo2D",
+    "short_name": "Shwebo2D",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFFFFF",
+    "background_color": "#FF3253",
     "theme_color": "#FF3253",
-    "description": "A new Flutter project.",
+    "description": "",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
