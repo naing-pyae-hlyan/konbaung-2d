@@ -48,9 +48,7 @@ class UiUxUtils {
       context.pushAndRemoveUntil(const SplashScreen());
     }
   }
-
-  static bool checkIfIsMorning() => MyDateUtils.checkIfIsMorning();
-  static bool checkIfIsEvening() => MyDateUtils.checkIfIsEvening();
+ 
 
   static bool liveIsAlive() =>
       MyDateUtils.checkTime(
@@ -111,7 +109,6 @@ class UiUxUtils {
       }
     }
   }
-
 
   static Future<void> openTelegram(
     BuildContext context, {

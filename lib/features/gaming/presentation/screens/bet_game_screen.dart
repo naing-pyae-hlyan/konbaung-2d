@@ -30,11 +30,12 @@ class _BetGameScreenState extends State<BetGameScreen> {
 
   Future<void> _doBet(int totalAmount) async {
     if (widget.is2D) {
+      final isMorning = MyDateUtils.isFrom00To12AM();
       await _betCubit.place2DBet(
         totalAmount: totalAmount,
         list2D: _betUICubit.allBets,
         note: _showNoteField.value ? _noteTxtCtrl.text : "",
-        isMorning: UiUxUtils.checkIfIsMorning(),
+        isMorning: isMorning,
       );
     } else {
       await _betCubit.place3DBet(
