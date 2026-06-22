@@ -83,35 +83,46 @@ class LoginData {
 }
 
 class Payment {
-  String? type;
+  String? bankName;
   String? logoUrl;
-  String? account;
+  String? accountName;
+  String? accountPh;
   bool isSelected;
-  Payment({this.type, this.logoUrl, this.account, this.isSelected = false});
+  Payment({
+    this.bankName,
+    this.logoUrl,
+    this.accountPh,
+    this.isSelected = false,
+    this.accountName,
+  });
 
   static Payment clone(Payment p) => Payment(
-    type: p.type,
+    bankName: p.bankName,
     logoUrl: p.logoUrl,
-    account: p.account,
+    accountPh: p.accountPh,
     isSelected: p.isSelected,
+    accountName: p.accountName,
   );
 
   Payment copyWith({
     String? type,
     String? logoUrl,
-    String? account,
+    String? accountName,
+    String? accountPh,
     bool? isSelected,
   }) => Payment(
-    type: type ?? this.type,
+    bankName: type ?? this.bankName,
     logoUrl: logoUrl ?? this.logoUrl,
-    account: account ?? this.account,
+    accountName: accountName ?? this.accountName,
+    accountPh: accountPh ?? this.accountPh,
     isSelected: isSelected ?? this.isSelected,
   );
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
-    type: json['bank'] ?? '',
+    bankName: json['bank'] ?? '',
     logoUrl: json['logo'] ?? '',
-    account: json['account'],
+    accountPh: json['account'],
+    accountName: json['name'] ?? '',
     isSelected: false,
   );
 }

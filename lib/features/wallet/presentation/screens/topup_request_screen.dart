@@ -26,7 +26,7 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
   final _lastFn = FocusNode();
 
   void _onConfirm() {
-    walletCubit.customEmit(WalletSateReset());
+    walletCubit.customEmit(WalletTopupReset());
     final last4 = _lastTxtCtrl.text.trim();
     if (last4.length < 4) {
       walletCubit.customEmit(
@@ -40,8 +40,8 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
     walletCubit.topup(
       TopupRequest(
         amount: widget.amount,
-        phone: widget.payment.account,
-        type: widget.payment.type,
+        phone: widget.payment.accountPh,
+        type: widget.payment.bankName,
         log: last4,
       ),
     );
@@ -49,6 +49,10 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
 
   void _walletStateListener(BuildContext context, WalletState state) {
     if (state is WalletTopupFail && mounted) {
+      if (state.err.code == -11) {
+        _lastFn.requestFocus();
+        return;
+      }
       MyAlertDialog.show(
         context,
         type: AlertType.fail,
@@ -92,11 +96,7 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "ငွေလွှဲအတည်ပြုရန်",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-      ),
+      appBar: MyBalanceAppBar(title: "ငွေလွှဲအတည်ပြုရန်"),
       body: BlocConsumer<WalletCubit, WalletState>(
         listener: _walletStateListener,
         buildWhen: (previous, current) => current is WalletTopupState,
@@ -105,8 +105,16 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TopupExamplePaymentSlider(paymentType: widget.payment.type),
+                normalText(
+                  "ဖော်ပြပါ အကောင့်ကိုသာ ငွေလွှဲပေးပါ။ အခြားအကောင့်များသည် မိမိ၏ငွေဖြည့်သွင်းခြင်းကို နှောင့်နှေးစေနိုင်ပါသည်။",
+                  textAlign: TextAlign.start,
+                  fontWeight: FontWeight.bold,
+                  maxLine: 4,
+                  fontSize: 16,
+                  fontFamily: "Pyidaungsu",
+                ),
                 verticalHeight16,
                 _buildCopyToClipboardNumber(),
                 verticalHeight16,
@@ -130,12 +138,23 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                     ],
                   ),
                 ),
-                verticalHeight24,
+                verticalHeight16,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: normalText(
+                    "အထက်ဖော်ပြပါ ${widget.payment.bankName} နံပါတ်သို့ငွေလွှဲထားသော\n"
+                    "လုပ်ငန်းစဥ်နံပါတ် နောက်ဆုံး၄လုံးကိုထည့်ပါ။",
+                    fontFamily: "Pyidaungsu",
+                    fontSize: 13,
+                  ),
+                ),
+                verticalHeight16,
 
-                _buildWarningCard(),
+                TopupExamplePaymentSlider(paymentType: widget.payment.bankName),
+
                 verticalHeight32,
                 if (state is WalletTopupLoading)
-                  MyCircularProgress()
+                  Center(child: MyCircularProgress())
                 else
                   ActionButton(onPressed: _onConfirm, label: "အတည်ပြုမည်"),
               ],
@@ -146,41 +165,56 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
     );
   }
 
-  Widget _buildCopyToClipboardNumber() => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      border: Border.all(color: blueBackgroundColor),
-      borderRadius: BorderRadius.circular(defaultRadius),
-      color: Colors.white,
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              normalText("လွှဲရမည့် အကောင့်"),
-              normalText(
-                widget.payment.account,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ],
+  Widget _buildCopyToClipboardNumber() => MyCard(
+    margin: EdgeInsets.zero,
+    color: primaryColor,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      child: Row(
+        children: [
+          networkImage(
+            context,
+            size: const Size(42, 42),
+            imageUrl: widget.payment.logoUrl,
+            errWidget: const Icon(
+              Bootstrap.cash_coin,
+              size: 42,
+              color: darkBlue,
+            ),
           ),
-        ),
-        ActionIconButton(
-          label: "Copy",
-          width: 96,
-          backgroundColor: disableColor,
-          labelColor: Colors.black87,
-          icon: Icon(Bootstrap.copy, color: Colors.black87),
-          iconAlignment: IconAlignment.start,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          onPressed: () {
-            copyToClipBoard(context, widget.payment.account);
-          },
-        ),
-      ],
+          horizontalWidth8,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                normalText(
+                  widget.payment.accountName,
+                  // "လွှဲရမည့် အကောင့်",
+                  textColor: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+                headerText(
+                  widget.payment.accountPh,
+                  fontSize: 16,
+                  textColor: Colors.white,
+                ),
+              ],
+            ),
+          ),
+          ActionIconButton(
+            label: "Copy",
+            width: 96,
+            backgroundColor: disableColor,
+            labelColor: Colors.black87,
+            icon: Icon(Bootstrap.copy, color: Colors.black87),
+            iconAlignment: IconAlignment.start,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            onPressed: () {
+              copyToClipBoard(context, widget.payment.accountPh);
+            },
+          ),
+        ],
+      ),
     ),
   );
 

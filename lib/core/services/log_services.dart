@@ -1,17 +1,17 @@
 import 'dart:convert';
 
-// import 'package:flutter/foundation.dart';
-// import 'dart:developer' as dev;
+import 'package:flutter/foundation.dart';
+import 'dart:developer' as dev;
 
 void printDebugLog({String? tag, required dynamic log}) {
-  return;
-  // if (kDebugMode) {
-  //   if (kIsWeb) {
-  //     print("$tag: ${_getPrettyJSONString(log)}");
-  //   } else {
-  //     dev.log(_getPrettyJSONString(log), name: "$tag:");
-  //   }
-  // }
+  // return;
+  if (kDebugMode) {
+    if (kIsWeb) {
+      print("$tag: ${_getPrettyJSONString(log)}");
+    } else {
+      dev.log(_getPrettyJSONString(log), name: "$tag:");
+    }
+  }
 }
 
 dynamic _getPrettyJSONString(dynamic res) {

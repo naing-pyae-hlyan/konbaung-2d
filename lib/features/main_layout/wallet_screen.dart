@@ -1,5 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen_old_design.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/transaction_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/withdraw_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
@@ -71,7 +71,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                           can0Bet: can0Bet,
                           onComplete: () {
                             context.push(
-                              const TopupScreenOldDesign(),
+                              const TopupScreen(),
                               rootNavigator: true,
                             );
                           },

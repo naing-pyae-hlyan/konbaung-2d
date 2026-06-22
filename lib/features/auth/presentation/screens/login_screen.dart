@@ -66,102 +66,105 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: primaryColor,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
-        child: Column(
-          children: [
-            AppLogo(size: 128),
-            verticalHeight8,
-            versionText(color: Colors.white),
-            verticalHeight32,
-            BlocConsumer<AuthCubit, AuthState>(
-              listener: _loginListener,
-              buildWhen: (previous, current) =>
-                  (current is LoginState || current is ProfileDataState),
-              listenWhen: (previous, current) =>
-                  (current is LoginState || current is ProfileDataState),
-              builder: (context, state) {
-                return MyCard(
-                  margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 32,
-                      horizontal: 16,
-                    ),
-                    child: Form(
-                      child: Column(
-                        children: [
-                          CommonInputWidget(
-                            title: 'ဖုန်းနံပါတ်',
-                            controller: _phoneCtrl,
-                            focusNode: _phoneFN,
-                            hintText: '09123456789',
-                            textInputType: TextInputType.phone,
-                            textInputAction: TextInputAction.next,
-                            description: (state is LoginFail)
-                                ? state.err?.code == -1
-                                      ? state.err?.message
-                                      : null
-                                : null,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                RegExpUtils.allowPhone,
-                              ),
-                            ],
-                            prefixText: "+95 ",
-                          ),
-                          verticalHeight16,
-                          CommonPasswordInputWidget(
-                            title: 'လျှို့ဝှက်နံပါတ်',
-                            hintText: '******',
-                            controller: _pwdCtrl,
-                            focusNode: _pwdFN,
-                            textInputAction: TextInputAction.done,
-                            description:
-                                (state is LoginFail || state is ProfileDataFail)
-                                ? state.err?.code != -1
-                                      ? state.err?.message
-                                      : null
-                                : null,
-
-                            onFieldSubmitted: (str) => _submit(context),
-                          ),
-                          verticalHeight32,
-                          if (state is LoginLoading ||
-                              state is ProfileDataLoading)
-                            MyCircularProgress()
-                          else
-                            ActionButton(
-                              onPressed: () {
-                                _submit(context);
-                              },
-                              label: "အကောင့်ဝင်မည်",
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: primaryColor,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
+          child: Column(
+            children: [
+              AppLogo(size: 128),
+              verticalHeight8,
+              versionText(color: Colors.white),
+              verticalHeight32,
+              BlocConsumer<AuthCubit, AuthState>(
+                listener: _loginListener,
+                buildWhen: (previous, current) =>
+                    (current is LoginState || current is ProfileDataState),
+                listenWhen: (previous, current) =>
+                    (current is LoginState || current is ProfileDataState),
+                builder: (context, state) {
+                  return MyCard(
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 32,
+                        horizontal: 16,
+                      ),
+                      child: Form(
+                        child: Column(
+                          children: [
+                            CommonInputWidget(
+                              title: 'ဖုန်းနံပါတ်',
+                              controller: _phoneCtrl,
+                              focusNode: _phoneFN,
+                              hintText: '09123456789',
+                              textInputType: TextInputType.phone,
+                              textInputAction: TextInputAction.next,
+                              description: (state is LoginFail)
+                                  ? state.err?.code == -1
+                                        ? state.err?.message
+                                        : null
+                                  : null,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExpUtils.allowPhone,
+                                ),
+                              ],
+                              prefixText: "+95 ",
                             ),
-                        ],
+                            verticalHeight16,
+                            CommonPasswordInputWidget(
+                              title: 'လျှို့ဝှက်နံပါတ်',
+                              hintText: '******',
+                              controller: _pwdCtrl,
+                              focusNode: _pwdFN,
+                              textInputAction: TextInputAction.done,
+                              description:
+                                  (state is LoginFail ||
+                                      state is ProfileDataFail)
+                                  ? state.err?.code != -1
+                                        ? state.err?.message
+                                        : null
+                                  : null,
+
+                              onFieldSubmitted: (str) => _submit(context),
+                            ),
+                            verticalHeight32,
+                            if (state is LoginLoading ||
+                                state is ProfileDataLoading)
+                              MyCircularProgress()
+                            else
+                              ActionButton(
+                                onPressed: () {
+                                  _submit(context);
+                                },
+                                label: "အကောင့်ဝင်မည်",
+                              ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-            verticalHeight24,
-            _richText(
-              title: 'လျှို့ဝှက်နံပါတ် မမှတ်မိဘူးလား?  ',
-              subjest: 'ဒီမှာနှိပ်ပါ။',
-              onTap: () => context.push(const ForgotPwdScreen()),
-            ),
-            verticalHeight16,
-            const MyDivider(),
-            verticalHeight16,
-            _richText(
-              title: 'အကောင့်သစ်ဖွင့်ရန် ',
-              subjest: 'ဒီမှာနှိပ်ပါ။',
-              onTap: () => context.push(const RegisterScreen()),
-            ),
-            verticalHeight24,
-          ],
+                  );
+                },
+              ),
+              verticalHeight24,
+              _richText(
+                title: 'လျှို့ဝှက်နံပါတ် မမှတ်မိဘူးလား?  ',
+                subjest: 'ဒီမှာနှိပ်ပါ။',
+                onTap: () => context.push(const ForgotPwdScreen()),
+              ),
+              verticalHeight16,
+              const MyDivider(),
+              verticalHeight16,
+              _richText(
+                title: 'အကောင့်သစ်ဖွင့်ရန် ',
+                subjest: 'ဒီမှာနှိပ်ပါ။',
+                onTap: () => context.push(const RegisterScreen()),
+              ),
+              verticalHeight24,
+            ],
+          ),
         ),
       ),
     );

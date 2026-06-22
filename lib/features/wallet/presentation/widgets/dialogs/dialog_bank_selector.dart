@@ -35,14 +35,14 @@ class DialogBankSelector {
         ),
         title: normalText(
           removeExistingPayment
-              ? payments[index].type
-              : payments[index].account,
+              ? payments[index].bankName
+              : payments[index].accountPh,
           // fontWeight: FontWeight.w700,
           fontSize: 13,
         ),
         subtitle: removeExistingPayment
             ? null
-            : headerText(payments[index].type, fontSize: 14),
+            : headerText(payments[index].bankName, fontSize: 14),
         contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
       ),
     );

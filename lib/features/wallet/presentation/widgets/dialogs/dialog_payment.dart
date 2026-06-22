@@ -18,7 +18,7 @@ class PaymentDialog {
     required String paymentUrl,
   }) => _show(
     context,
-    payments: [Payment(type: method.type, logoUrl: paymentUrl)],
+    payments: [Payment(bankName: method.type, logoUrl: paymentUrl)],
     method: method,
   );
 
@@ -186,7 +186,7 @@ class PaymentDialog {
                     context.read<WalletCubit>().paymentActions(
                       method: PaymentMethod(
                         id: method?.id,
-                        type: payment?.type,
+                        type: payment?.bankName,
                         username: name,
                         phone: phone,
                         password: pwd,

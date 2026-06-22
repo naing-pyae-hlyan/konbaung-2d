@@ -1,0 +1,7 @@
+Flutter | (3.38.5) 
+Dart    | (3.10.4) 
+
+22/06/2026 (2.0.2+25)
+1. NEW: Added speckit ai orcherastration.
+2. UPDATE: Topup payment name added.
+3. FIXED: MM font gap.

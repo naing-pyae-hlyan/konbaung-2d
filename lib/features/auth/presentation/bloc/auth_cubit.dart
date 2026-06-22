@@ -33,7 +33,7 @@ class AuthCubit extends Cubit<AuthState> {
     final normalizedPayment = type.toLowerCase();
     final payments = loginData?.payments ?? [];
     final match = payments.firstWhere(
-      (p) => p.type?.toLowerCase() == normalizedPayment,
+      (p) => p.bankName?.toLowerCase() == normalizedPayment,
       orElse: () => Payment(),
     );
     return match.logoUrl ?? "";

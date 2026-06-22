@@ -4,8 +4,7 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_screen.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/important_card.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/payment_selector.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_bank_selector.dart';
 
 class TopupScreen extends StatefulWidget {
   const TopupScreen({super.key});
@@ -19,7 +18,6 @@ class _TopupScreenState extends State<TopupScreen> {
   final _amtFn = FocusNode();
   late AuthCubit authCubit;
   late WalletCubit walletCubit;
-  Payment? payment;
 
   Future<void> _onContinue() async {
     walletCubit.customEmit(WalletSateReset());
@@ -31,15 +29,16 @@ class _TopupScreenState extends State<TopupScreen> {
       _amtFn.requestFocus();
       return;
     }
-    if (payment == null) {
-      walletCubit.customEmit(
-        WalletTopupFail(
-          err: simpleError(-2, "ငွေဖြည့်မည့်အကောင့်တစ်ခုကိုရွေးပါ"),
-        ),
-      );
-      return;
-    }
-    context.push(TopupRequestScreen(amount: amount, payment: payment!));
+    DialogBankSelector.show(
+      context,
+      title: "ငွေဖြည့်မည့်အကောင့်တစ်ခုကိုရွေးပါ",
+      payments: authCubit.loginData?.payments ?? [],
+      onSelectedPayment: (Payment payment) {
+        context.push(
+          TopupRequestScreen(amount: amount, payment: payment),
+        );
+      },
+    );
   }
 
   @override
@@ -60,11 +59,7 @@ class _TopupScreenState extends State<TopupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "ငွေဖြည့်ရန်",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-      ),
+      appBar: MyBalanceAppBar(title: "ငွေဖြည့်ရန်"),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(
@@ -76,7 +71,6 @@ class _TopupScreenState extends State<TopupScreen> {
                     "အနည်းဆုံး ၁၀၀၀ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
                 blankSpace: 20,
                 startAfter: const Duration(seconds: 1),
-
                 scrollAxis: Axis.horizontal,
                 style: TextStyle(
                   fontSize: 14,
@@ -88,72 +82,39 @@ class _TopupScreenState extends State<TopupScreen> {
             verticalHeight8,
             BlocBuilder<WalletCubit, WalletState>(
               builder: (_, state) {
-                return MyCard(
-                  margin: const EdgeInsets.symmetric(
-                    vertical: 0,
-                    horizontal: 16,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CommonInputWidget(
-                          title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
-                          controller: _amtTxtCtrl,
-                          focusNode: _amtFn,
-                          hintText: '1000',
-                          textInputType: TextInputType.number,
-                          textInputAction: TextInputAction.done,
-                          description: (state is WalletTopupFail)
-                              ? state.err.code == -1
-                                    ? state.err.message
-                                    : null
-                              : null,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(
-                              RegExpUtils.allowPhone,
-                            ),
-                            LengthLimitingTextInputFormatter(10),
-                          ],
-                        ),
-                        verticalHeight16,
-                        headerText(
-                          "ငွေပေးခြေမှုစနစ် ရွေးချယ်ပါ။",
-                          fontFamily: "Pyidaungsu",
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        verticalHeight8,
-                        PaymentSelector(
-                          onSelectedPayment: (Payment p) {
-                            payment = p;
-                          },
-                        ),
-                        if (state is WalletTopupFail &&
-                            state.err.code == -2) ...[
-                          verticalHeight4,
-                          Padding(
-                            padding: const EdgeInsets.only(left: 8),
-                            child: normalText(
-                              state.err.message,
-                              textColor: errorColor,
-                              fontSize: 13,
-                            ),
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CommonInputWidget(
+                        title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
+                        controller: _amtTxtCtrl,
+                        focusNode: _amtFn,
+                        hintText: '1000',
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.done,
+                        description: (state is WalletTopupFail)
+                            ? state.err.code == -1
+                                  ? state.err.message
+                                  : null
+                            : null,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExpUtils.allowPhone,
                           ),
+                          LengthLimitingTextInputFormatter(10),
                         ],
-                        verticalHeight16,
-                        const ImportantCard(),
-                        verticalHeight16,
-                        if (state is WalletTopupLoading)
-                          MyCircularProgress()
-                        else
-                          ActionButton(
-                            onPressed: _onContinue,
-                            label: "ငွေဖြည့်ရန် ဆက်သွားမည်",
-                          ),
-                      ],
-                    ),
+                      ),
+                      verticalHeight32,
+                      if (state is WalletTopupLoading)
+                        MyCircularProgress()
+                      else
+                        ActionButton(
+                          onPressed: _onContinue,
+                          label: "ဆက်လုပ်မည်",
+                        ),
+                    ],
                   ),
                 );
               },

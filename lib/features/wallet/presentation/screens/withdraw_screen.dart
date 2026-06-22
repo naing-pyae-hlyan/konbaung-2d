@@ -128,7 +128,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
     final newPaymentBtnCanAdd = limit > paymentList.length;
     if (newPaymentBtnCanAdd) {
       remainingPayments.removeWhere(
-        (p) => paymentList.any((q) => p.type == q.type),
+        (p) => paymentList.any((q) => p.bankName == q.type),
       );
     }
 
