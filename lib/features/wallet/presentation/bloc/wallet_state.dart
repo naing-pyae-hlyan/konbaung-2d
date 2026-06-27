@@ -11,6 +11,7 @@ class WalletInitial extends WalletState {}
 
 class WalletSateReset extends WalletState {}
 
+
 // 1. Topup
 abstract class WalletTopupState extends WalletState {}
 
@@ -45,19 +46,19 @@ class WalletWithdrawSuccess extends WalletWithdrawState {
   WalletWithdrawSuccess(this.success);
 }
 
-// 3. PaymentList
-abstract class WalletPaymentsState extends WalletState {}
+// 3. Withdraw PaymentList
+abstract class WalletWithdrawPaymentsState extends WalletState {}
 
-class WalletPaymentsLoading extends WalletPaymentsState {}
+class WalletWithdrawPaymentsLoading extends WalletWithdrawPaymentsState {}
 
-class WalletPaymentsFail extends WalletPaymentsState {
+class WalletWithdrawPaymentsFail extends WalletWithdrawPaymentsState {
   final ErrorResp err;
-  WalletPaymentsFail(this.err);
+  WalletWithdrawPaymentsFail(this.err);
 }
 
-class WalletPaymentsSuccess extends WalletPaymentsState {
+class WalletWithdrawPaymentsSuccess extends WalletWithdrawPaymentsState {
   final WithdrawPaymentListResp resp;
-  WalletPaymentsSuccess(this.resp);
+  WalletWithdrawPaymentsSuccess(this.resp);
 }
 
 // 4. TransactionHistory

@@ -8,11 +8,14 @@ import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart'
 class WalletCubit extends Cubit<WalletState> {
   final WalletRepository walletRepository;
   WalletCubit({required this.walletRepository}) : super(WalletInitial());
+  void customEmit(WalletState state) {
+    emit(state);
+  }
 
   Future<void> fetchTransaction() async {
     emit(WalletHistoryLoading());
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.fetchTransaction();
         emit(WalletHistorySuccess(transactions: resp.transactions ?? []));
@@ -23,14 +26,23 @@ class WalletCubit extends Cubit<WalletState> {
     );
   }
 
-  void customEmit(WalletState state) {
-    emit(state);
+  Future<Object?> fetchTopupPayments() async {
+    Object? resp;
+    await tryCatchApiCall(
+      trY: () async {
+        resp = await walletRepository.fetchTopupPayments();
+      },
+      catcH: (err) {
+        resp = err;
+      },
+    );
+    return resp;
   }
 
   Future<void> topup(TopupRequest request) async {
     emit(WalletTopupLoading());
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.topup(request);
         if (resp.code != 201) {
@@ -48,7 +60,7 @@ class WalletCubit extends Cubit<WalletState> {
   Future<void> withdraw(WithdrawRequest request) async {
     emit(WalletWithdrawLoading());
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.withdraw(request);
         if (resp.code != 201) {
@@ -64,15 +76,15 @@ class WalletCubit extends Cubit<WalletState> {
   }
 
   Future<void> fetchWithdrawPayments() async {
-    emit(WalletPaymentsLoading());
+    emit(WalletWithdrawPaymentsLoading());
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.fetchWithdrawPayments();
-        emit(WalletPaymentsSuccess(resp));
+        emit(WalletWithdrawPaymentsSuccess(resp));
       },
       catcH: (err) {
-        emit(WalletPaymentsFail(err));
+        emit(WalletWithdrawPaymentsFail(err));
       },
     );
   }
@@ -85,7 +97,7 @@ class WalletCubit extends Cubit<WalletState> {
   }) async {
     final canEmit = onFailure == null && onSuccess == null;
     if (canEmit) emit(WalletPaymentActoinsLoading());
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await walletRepository.paymentActions(
           method: method,

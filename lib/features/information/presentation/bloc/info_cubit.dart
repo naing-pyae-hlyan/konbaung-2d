@@ -10,7 +10,7 @@ class InfoCubit extends Cubit<InfoState> {
   Future<void> fetchNoti() async {
     emit(InfoNotiLoading());
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await infoRepository.fetchNoti();
         final List<NotiData> notis = resp.notiData ?? [];
@@ -24,7 +24,7 @@ class InfoCubit extends Cubit<InfoState> {
 
   Future<void> fetchWinners() async {
     emit(InfoWinnersLoading());
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await infoRepository.fetchWinners();
         emit(InfoWinnersLoaded(resp: resp));
@@ -37,7 +37,7 @@ class InfoCubit extends Cubit<InfoState> {
 
   Future<void> fetchResults() async {
     emit(InfoResultsLoading());
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await infoRepository.fetchResults();
         emit(InfoResultsLoaded(resp: resp));

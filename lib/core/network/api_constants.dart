@@ -35,6 +35,7 @@ class ApiConstants {
   static const lotteryLog = '/log-lot';
 
   static const wallet = '/request';
+  static const walletTopupPaymentList = "/payment-list";
 
   static const paymentMethodList = '/payment-method-list';
   static const paymentMethodAdd = '/payment-method-add';

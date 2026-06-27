@@ -381,7 +381,7 @@ class AuthCubit extends Cubit<AuthState> {
     required Function() onSuccess,
     required Function(ErrorResp) onFailure,
   }) async {
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final response = await authRepository.updateProfile(request: request);
         if (response.code != 201) {

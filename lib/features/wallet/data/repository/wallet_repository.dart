@@ -5,6 +5,7 @@ import 'package:shwebo2d_v2/core/_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/error_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/wallet_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 
@@ -20,6 +21,8 @@ enum PamyentAction {
 // Parsing helpers to offload JSON decoding to a background isolate
 TransactionResp _parseTransactionResp(dynamic json) =>
     TransactionResp.fromJson(json);
+WalletTopupPaymentListResp _parseTopupPaymentListResp(dynamic json) =>
+    WalletTopupPaymentListResp.fromJson(json);
 WithdrawPaymentListResp _parseWithdrawPaymentListResp(dynamic json) =>
     WithdrawPaymentListResp.fromJson(json);
 ErrorResp _parseErrorResp(dynamic json) => ErrorResp.fromJson(json);
@@ -36,6 +39,17 @@ class WalletRepository {
       );
 
       return await compute(_parseTransactionResp, response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<WalletTopupPaymentListResp> fetchTopupPayments() async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.walletTopupPaymentList,
+      );
+      return await compute(_parseTopupPaymentListResp, response.data);
     } catch (e) {
       rethrow;
     }

@@ -72,12 +72,13 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
         ],
       ),
       body: BlocBuilder<WalletCubit, WalletState>(
-        buildWhen: (previous, current) => current is WalletPaymentsState,
+        buildWhen: (previous, current) =>
+            current is WalletWithdrawPaymentsState,
         builder: (_, state) {
-          if (state is WalletPaymentsLoading) {
+          if (state is WalletWithdrawPaymentsLoading) {
             return MyLinearProgressBar();
           }
-          if (state is WalletPaymentsFail) {
+          if (state is WalletWithdrawPaymentsFail) {
             if (state.err.code == -1) {
               walletCubit.fetchWithdrawPayments();
             } else {
@@ -86,7 +87,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             return emptyUI;
           }
 
-          if (state is WalletPaymentsSuccess) {
+          if (state is WalletWithdrawPaymentsSuccess) {
             return _buildWidgetBody(state.resp);
           }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/wallet_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_screen.dart';
@@ -29,14 +30,31 @@ class _TopupScreenState extends State<TopupScreen> {
       _amtFn.requestFocus();
       return;
     }
+
+    late List<Payment> payments;
+    Loading.show();
+    try {
+      final resp = await walletCubit.fetchTopupPayments();
+      if (resp is WalletTopupPaymentListResp) {
+        payments = resp.payments;
+      } else if (resp is ErrorResp) {
+        walletCubit.customEmit(
+          WalletTopupFail(err: simpleError(-1, resp.message)),
+        );
+        payments = authCubit.loginData?.payments ?? [];
+      } else {
+        payments = authCubit.loginData?.payments ?? [];
+      }
+    } finally {
+      Loading.hide();
+    }
+    if (!mounted) return;
     DialogBankSelector.show(
       context,
       title: "ငွေဖြည့်မည့်အကောင့်တစ်ခုကိုရွေးပါ",
-      payments: authCubit.loginData?.payments ?? [],
+      payments: payments,
       onSelectedPayment: (Payment payment) {
-        context.push(
-          TopupRequestScreen(amount: amount, payment: payment),
-        );
+        context.push(TopupRequestScreen(amount: amount, payment: payment));
       },
     );
   }

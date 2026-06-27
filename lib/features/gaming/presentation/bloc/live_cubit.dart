@@ -32,7 +32,7 @@ class LiveCubit extends Cubit<LiveState> {
     }
     _cancelToken = CancelToken();
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await liveRepository.fetchFullNumbers(
           cancelToken: _cancelToken,
@@ -96,7 +96,7 @@ class LiveCubit extends Cubit<LiveState> {
     _cancelToken = CancelToken();
     final currentCancel = _cancelToken;
 
-    tryCatchApiCall(
+    await tryCatchApiCall(
       trY: () async {
         final resp = await liveRepository.live(cancelToken: currentCancel);
         // If the request was cancelled, do not emit success
