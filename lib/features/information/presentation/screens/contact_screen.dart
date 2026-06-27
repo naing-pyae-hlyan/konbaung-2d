@@ -67,7 +67,7 @@ class _ContactScreenState extends State<ContactScreen> {
                         onTap: () {
                           UiUxUtils.openTelegram(
                             context,
-                            messenger: contact?.telegram,
+                            telegram: contact?.telegram,
                           );
                         },
                       ),

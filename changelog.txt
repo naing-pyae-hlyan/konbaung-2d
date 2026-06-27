@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+27/06/2026 (2.0.2+25)
+1. UPDATE: Contact cannot open.
+
 22/06/2026 (2.0.2+25)
 1. NEW: Added speckit ai orcherastration.
 2. UPDATE: Topup payment name added.

@@ -1,5 +1,6 @@
+import 'package:shwebo2d_v2/core/utils/contact_link_utils.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:version/version.dart';
 
 class UiUxUtils {
@@ -60,84 +61,111 @@ class UiUxUtils {
         end: (16 * 3600) + (30 * 60) + 1,
       );
 
+  static bool _isWebLaunchable(Uri uri) {
+    return uri.scheme == 'http' ||
+        uri.scheme == 'https' ||
+        uri.scheme == 'tel' ||
+        uri.scheme == 'mailto';
+  }
+
+  static Future<bool> _tryLaunchUri(Uri uri) async {
+    if (kIsWeb && !_isWebLaunchable(uri)) {
+      return false;
+    }
+
+    try {
+      return await launchUrl(
+        uri,
+        mode: kIsWeb
+            ? LaunchMode.platformDefault
+            : LaunchMode.externalApplication,
+        webOnlyWindowName: kIsWeb ? '_blank' : null,
+      );
+    } catch (e) {
+      printDebugLog(tag: 'launchUrl', log: 'Failed to open $uri: $e');
+      return false;
+    }
+  }
+
+  static Future<void> _launchWithFallbacks(
+    BuildContext context, {
+    required List<Uri> uris,
+    required String errorMessage,
+  }) async {
+    for (final uri in uris) {
+      if (await _tryLaunchUri(uri)) {
+        return;
+      }
+    }
+
+    if (context.mounted) {
+      MyAlertDialog.showErrorDialog(context, err: errorMessage);
+    }
+  }
+
   static Future<void> openPhone(
     BuildContext context, {
     required String? phone,
   }) async {
-    if (phone?.isEmpty == true) return;
-    if (await canLaunchUrlString("tel:$phone")) {
-      await launchUrlString("tel:$phone");
-    } else {
-      if (context.mounted) {
-        MyAlertDialog.showErrorDialog(context, err: "ခေါ်ဆို၍ မရနိုင်ပါ။");
-      }
-    }
+    if (ContactLinkUtils.normalizePhone(phone).isEmpty) return;
+
+    await _launchWithFallbacks(
+      context,
+      uris: [ContactLinkUtils.phoneDialUri(phone)],
+      errorMessage: 'ခေါ်ဆို၍ မရနိုင်ပါ။',
+    );
   }
 
   static Future<void> openViber(
     BuildContext context, {
     required String? viber,
   }) async {
-    if (viber?.isEmpty == true) return;
+    final uris = ContactLinkUtils.viberUris(viber);
+    if (uris.isEmpty) return;
 
-    if (await canLaunchUrlString('viber://chat?number=$viber')) {
-      await launchUrlString(
-        'viber://chat?number=$viber',
-        mode: LaunchMode.externalApplication,
-      );
-    } else {
-      if (context.mounted) {
-        MyAlertDialog.showErrorDialog(context, err: "Viber ဖွင့်၍မရပါ။");
-      }
-    }
+    await _launchWithFallbacks(
+      context,
+      uris: uris,
+      errorMessage: 'Viber ဖွင့်ရန် မရနိုင်ပါ။',
+    );
   }
 
   static Future<void> openMessenger(
     BuildContext context, {
     required String? messenger,
   }) async {
-    if (messenger?.isEmpty == true) return;
+    if (messenger?.trim().isEmpty != false) return;
 
-    if (await canLaunchUrlString("$messenger")) {
-      await launchUrlString(
-        '$messenger',
-        mode: LaunchMode.externalNonBrowserApplication,
-      );
-    } else {
-      if (context.mounted) {
-        MyAlertDialog.showErrorDialog(context, err: "Messenger ဖွင့်၍မရပါ။");
-      }
-    }
+    await _launchWithFallbacks(
+      context,
+      uris: [ContactLinkUtils.messengerUri(messenger)],
+      errorMessage: 'Messenger ဖွင့်ရန် မရနိုင်ပါ။',
+    );
   }
 
   static Future<void> openTelegram(
     BuildContext context, {
-    required String? messenger,
+    required String? telegram,
   }) async {
-    if (messenger?.isEmpty == true) return;
+    if (telegram?.trim().isEmpty != false) return;
 
-    if (await canLaunchUrlString("$messenger")) {
-      await launchUrlString(
-        '$messenger',
-        mode: LaunchMode.externalNonBrowserApplication,
-      );
-    } else {
-      if (context.mounted) {
-        MyAlertDialog.showErrorDialog(context, err: "Telegram ဖွင့်၍မရပါ။");
-      }
-    }
+    await _launchWithFallbacks(
+      context,
+      uris: ContactLinkUtils.telegramUris(
+        telegram,
+        includeAppScheme: !kIsWeb,
+      ),
+      errorMessage: 'Telegram ဖွင့်ရန် မရနိုင်ပါ။',
+    );
   }
 
   static Future<void> updatePlayStore(BuildContext context) async {
-    final url =
-        "https://play.google.com/store/apps/details?id=site.ibetmm.shwebo2d";
+    final uri = Uri.parse(
+      'https://play.google.com/store/apps/details?id=site.ibetmm.shwebo2d',
+    );
 
-    if (await canLaunchUrlString(url)) {
-      await launchUrlString(url, mode: LaunchMode.externalApplication);
-    } else {
-      if (context.mounted) {
-        MyAlertDialog.showErrorDialog(context, err: "Can not update");
-      }
+    if (!await _tryLaunchUri(uri) && context.mounted) {
+      MyAlertDialog.showErrorDialog(context, err: 'Can not update');
     }
   }
 

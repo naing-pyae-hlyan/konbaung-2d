@@ -105,13 +105,13 @@ class Payment {
   );
 
   Payment copyWith({
-    String? type,
+    String? bankName,
     String? logoUrl,
     String? accountName,
     String? accountPh,
     bool? isSelected,
   }) => Payment(
-    bankName: type ?? this.bankName,
+    bankName: bankName ?? this.bankName,
     logoUrl: logoUrl ?? this.logoUrl,
     accountName: accountName ?? this.accountName,
     accountPh: accountPh ?? this.accountPh,
@@ -174,7 +174,7 @@ class Contact {
     phone: json['phone'] ?? '',
     viber: json['viber'] ?? '',
     messenger: json['messenger'] ?? '',
-    telegram: json['telegram'] ?? 't.me/naingpyaehlyan',
+    telegram: json['telegram'] ?? '',
   );
 
   String getLabel() {
