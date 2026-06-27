@@ -124,8 +124,6 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
               date,
               fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
               fontSize: 12,
-              wordSpacing: 1,
-              letterSpacing: 1,
             ),
             Expanded(
               flex: 2,

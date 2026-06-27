@@ -43,7 +43,6 @@ class BankCard extends StatelessWidget {
                           children: [
                             normalText(
                               "လက်ကျန်ငွေ",
-                              letterSpacing: 2,
                               fontWeight: FontWeight.bold,
                               textColor: Colors.white,
                               fontFamily: "Pyidaungsu",
@@ -76,7 +75,6 @@ class BankCard extends StatelessWidget {
                             children: [
                               normalText(
                                 "ပိုင်ရှင်အမည်",
-                                letterSpacing: 1.5,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 textColor: Colors.white,
@@ -86,7 +84,6 @@ class BankCard extends StatelessWidget {
                               normalText(
                                 authCubit.profileData?.name,
                                 textColor: Colors.white,
-                                letterSpacing: 1.2,
                                 fontWeight: FontWeight.bold,
                               ),
                             ],

@@ -25,6 +25,8 @@ class CommonInputWidget extends StatelessWidget {
     this.descriptionTextColor,
     this.focusNode,
     this.textSize = 14.0,
+    this.textWeight,
+    this.textAlign,
     this.textColor,
     this.titleColor = Colors.black87,
     this.underLineInputColor,
@@ -49,6 +51,8 @@ class CommonInputWidget extends StatelessWidget {
   final Color? descriptionTextColor;
   final Color? textColor, titleColor;
   final double? textSize;
+  final FontWeight? textWeight;
+  final TextAlign? textAlign;
   final String? title;
   final Color? underLineInputColor;
   final FocusNode? focusNode;
@@ -87,7 +91,12 @@ class CommonInputWidget extends StatelessWidget {
                 keyboardType: textInputType,
                 inputFormatters: inputFormatters,
                 textInputAction: textInputAction,
-                style: TextStyle(color: textColor, fontSize: textSize),
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: textSize,
+                  fontWeight: textWeight,
+                ),
+                textAlign: textAlign ?? TextAlign.start,
                 decoration: InputDecoration(
                   errorText: description,
                   errorMaxLines: 3,

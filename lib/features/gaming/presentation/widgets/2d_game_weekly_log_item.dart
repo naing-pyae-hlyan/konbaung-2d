@@ -125,8 +125,6 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
               date,
               fontWeight: isP ? FontWeight.bold : FontWeight.normal,
               fontSize: 12,
-              wordSpacing: 1,
-              letterSpacing: 1,
             ),
             Expanded(
               flex: 2,

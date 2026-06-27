@@ -4,6 +4,11 @@ Dart    | (3.10.4)
 27/06/2026 (2.0.2+25)
 1. UPDATE: Contact cannot open.
 2. NEW: Topup /payment-list API is added.
+3. FIXED: MM font spacing on game log UI.
+4. FIXED: MM font spacing on transaction list.
+5. FIXED: MM font spacing on bank card.
+6. UPDATE: Bet keyboard input style (bold, center).
+7. UPDATE: CommonInputWidget textWeight and textAlign support.
 
 22/06/2026 (2.0.2+25)
 1. NEW: Added speckit ai orcherastration.

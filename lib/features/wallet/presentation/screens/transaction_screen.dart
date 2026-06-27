@@ -131,8 +131,6 @@ class _TransactionScreenState extends State<TransactionScreen> {
                           data.date.ddMMMHHmm,
                           fontSize: 12,
                           textColor: descriptionColor,
-                          wordSpacing: 1,
-                          letterSpacing: 1,
                         ),
                         _buildStatus(data, isSuccess, isTopup),
                       ],

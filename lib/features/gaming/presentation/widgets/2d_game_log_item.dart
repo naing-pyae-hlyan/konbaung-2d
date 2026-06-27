@@ -81,8 +81,6 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
               date,
               fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
               fontSize: 12,
-              wordSpacing: 1,
-              letterSpacing: 1,
             ),
             Expanded(
               flex: 2,
@@ -153,7 +151,6 @@ class BuildLogDateHeader extends StatelessWidget {
             child: normalText(
               date,
               fontSize: 15,
-              wordSpacing: 0.5,
               fontWeight: FontWeight.bold,
               // textColor: primaryColor,
             ),
