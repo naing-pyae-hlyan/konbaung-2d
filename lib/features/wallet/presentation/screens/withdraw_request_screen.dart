@@ -159,6 +159,7 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
                         ActionButton(
                           onPressed: _onConfirm,
                           label: "ငွေထုတ်မည်",
+                          isMMText: true,
                         ),
                     ],
                   ),

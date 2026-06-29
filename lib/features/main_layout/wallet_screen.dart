@@ -59,6 +59,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                   children: [
                     ActionIconButton(
                       label: "ငွေဖြည့်မည်",
+                      isMMText: true,
                       icon: const Icon(
                         Bootstrap.arrow_up_right,
                         color: Colors.white,
@@ -80,6 +81,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                     ),
                     ActionIconButton(
                       label: "ငွေထုတ်မည်",
+                      isMMText: true,
                       icon: const Icon(
                         Bootstrap.arrow_down_left,
                         color: primaryColor,
@@ -106,6 +108,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
                 verticalHeight16,
                 ActionIconButton(
                   label: "ငွေဖြည့်/ငွေထုတ် အခြေအနေ",
+                  isMMText: true,
                   icon: const Icon(
                     Bootstrap.clock_history,
                     color: Colors.white,

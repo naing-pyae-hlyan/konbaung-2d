@@ -7,6 +7,7 @@ const ACCESS_TOKEN = 'access_token';
 const FCM_TOKEN = 'fcm_token';
 const LOCALE = 'locale';
 const MAIN_LAYOUT_ONBOARDING_COMPLETED = 'main_layout_onboarding_completed';
+const TERMS_ACCEPTED = 'terms_accepted';
 
 class SpServices {
   static Future<String?> getString(String key) async {
@@ -84,6 +85,14 @@ class SpServices {
 
   static Future<void> setMainLayoutOnboardingCompleted(bool value) async {
     await setBool(MAIN_LAYOUT_ONBOARDING_COMPLETED, value);
+  }
+
+  static Future<bool> isTermsAccepted() async {
+    return getBool(TERMS_ACCEPTED);
+  }
+
+  static Future<void> setTermsAccepted(bool value) async {
+    await setBool(TERMS_ACCEPTED, value);
   }
 
   static Future clearSharePreferences() async {

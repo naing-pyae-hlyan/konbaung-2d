@@ -139,6 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: () {
                                   _submit(context);
                                 },
+                                isMMText: true,
                                 label: "အကောင့်ဝင်မည်",
                               ),
                           ],

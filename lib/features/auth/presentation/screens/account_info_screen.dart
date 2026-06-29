@@ -179,6 +179,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                           MyCircularProgress()
                         else
                           ActionButton(
+                            isMMText: true,
                             width: itemWidth,
                             label: "ပြောင်းမည်",
                             onPressed: _onChangeName,

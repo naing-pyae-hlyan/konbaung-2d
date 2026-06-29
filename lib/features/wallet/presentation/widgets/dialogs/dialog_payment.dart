@@ -150,6 +150,7 @@ class PaymentDialog {
                 }
                 return ActionButton(
                   label: "အတည်ပြုမည်",
+                  isMMText: true,
                   onPressed: () async {
                     nameErrListener.value = "";
                     phoneErrListener.value = "";

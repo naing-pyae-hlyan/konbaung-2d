@@ -169,6 +169,7 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                               onPressed: () {
                                 _changePassword(context);
                               },
+                              isMMText: true,
                               label: "လျှို့ဝှက်နံပါတ်ပြောင်းရန်",
                             ),
                         ],

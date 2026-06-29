@@ -10,6 +10,7 @@ export 'dialogs/dialog_otp.dart';
 export 'dialogs/dialog_password.dart';
 export 'dialogs/dialog_version_update.dart';
 export 'dialogs/dialog_chooser.dart';
+export 'dialogs/dialog_terms.dart'; 
 export 'local_notificaton_widget.dart';
 export 'my_checkboxs.dart';
 export 'clickable.dart';

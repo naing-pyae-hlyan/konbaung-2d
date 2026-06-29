@@ -156,7 +156,11 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                 if (state is WalletTopupLoading)
                   Center(child: MyCircularProgress())
                 else
-                  ActionButton(onPressed: _onConfirm, label: "အတည်ပြုမည်"),
+                  ActionButton(
+                    onPressed: _onConfirm,
+                    label: "အတည်ပြုမည်",
+                    isMMText: true,
+                  ),
               ],
             ),
           );

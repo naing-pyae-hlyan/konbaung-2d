@@ -161,6 +161,7 @@ class WithdrawDialog {
                 }
                 return ActionButton(
                   label: "အတည်ပြုမည်",
+                  isMMText: true,
                   onPressed: () async {
                     amtErrListener.value = "";
                     final amount = amtTxtCtrl.text;

@@ -22,6 +22,9 @@ class UiUxUtils {
     if (keepLoginCredentials && password?.isNotEmpty == true) {
       await SpServices.setString(PASSWORD, password ?? "");
     }
+
+    await SpServices.setTermsAccepted(false);
+
     printDebugLog(tag: 'Logout', log: 'Cleared Data!');
     if (context.mounted) {
       context.pushAndRemoveUntil(
@@ -49,7 +52,6 @@ class UiUxUtils {
       context.pushAndRemoveUntil(const SplashScreen());
     }
   }
- 
 
   static bool liveIsAlive() =>
       MyDateUtils.checkTime(
@@ -151,10 +153,7 @@ class UiUxUtils {
 
     await _launchWithFallbacks(
       context,
-      uris: ContactLinkUtils.telegramUris(
-        telegram,
-        includeAppScheme: !kIsWeb,
-      ),
+      uris: ContactLinkUtils.telegramUris(telegram, includeAppScheme: !kIsWeb),
       errorMessage: 'Telegram ဖွင့်ရန် မရနိုင်ပါ။',
     );
   }

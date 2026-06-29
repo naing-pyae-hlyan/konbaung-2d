@@ -101,6 +101,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
               children: [
                 ActionButton(
                   label: "Clear",
+                  isMMText: false,
                   width: screenWidth * 0.25,
                   backgroundColor: Colors.white,
                   labelColor: darkBlue,
@@ -110,6 +111,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
                 ),
                 ActionButton(
                   label: "Paste",
+                  isMMText: false,
                   width: screenWidth * 0.25,
                   backgroundColor: Colors.white,
                   labelColor: darkBlue,
@@ -117,6 +119,7 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
                 ),
                 ActionButton(
                   label: "Convert",
+                  isMMText: false,
                   width: screenWidth * 0.4,
                   onPressed: _doConvert,
                 ),

@@ -9,16 +9,18 @@ class ActionButton extends StatelessWidget {
   final double? width;
   final double? height;
   final double? radius;
+  final bool? isMMText;
   const ActionButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.labelColor,
     this.backgroundColor = primaryColor,
-    this.fontSize = 13,
+    this.fontSize,
     this.width,
     this.height = 34,
     this.radius,
+    this.isMMText = true,
   });
 
   @override
@@ -41,6 +43,7 @@ class ActionButton extends StatelessWidget {
           fontSize: fontSize,
           fontWeight: FontWeight.bold,
           textColor: labelColor ?? Colors.white,
+          fontFamily: isMMText == true ? "Pyidaungsu" : "Roboto",
         ),
       ),
     );
@@ -59,6 +62,7 @@ class ActionIconButton extends StatelessWidget {
   final double? radius;
   final IconAlignment? iconAlignment;
   final EdgeInsetsGeometry? padding;
+  final bool? isMMText;
   const ActionIconButton({
     super.key,
     required this.label,
@@ -66,12 +70,13 @@ class ActionIconButton extends StatelessWidget {
     required this.onPressed,
     this.labelColor,
     this.backgroundColor = primaryColor,
-    this.fontSize = 13,
+    this.fontSize,
     this.width,
     this.height = 34,
     this.radius,
     this.iconAlignment,
     this.padding,
+    this.isMMText,
   });
 
   @override
@@ -97,6 +102,7 @@ class ActionIconButton extends StatelessWidget {
           fontSize: fontSize,
           fontWeight: FontWeight.bold,
           textColor: labelColor ?? Colors.white,
+          fontFamily: isMMText == true ? "Pyidaungsu" : "Roboto",
         ),
       ),
     );

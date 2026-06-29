@@ -214,6 +214,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             _isShowingOtpDialog = false;
                             _doRegisterRequestOtp(context);
                           },
+                          isMMText: true,
                           label: "အကောင့်သစ်ဖွင့်မည်",
                         ),
                     ],

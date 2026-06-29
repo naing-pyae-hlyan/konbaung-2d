@@ -189,6 +189,7 @@ class _ForgotPwdScreenState extends State<ForgotPwdScreen> {
                             _isShowingOtpDialog = false;
                             _doForgotRequestOtp(context);
                           },
+                          isMMText: true,
                           label: "လျှို့ဝှက်နံပါတ်ပြောင်းရန်",
                         ),
                     ],

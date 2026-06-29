@@ -130,6 +130,7 @@ class _TopupScreenState extends State<TopupScreen> {
                       else
                         ActionButton(
                           onPressed: _onContinue,
+                          isMMText: true,
                           label: "ဆက်လုပ်မည်",
                         ),
                     ],

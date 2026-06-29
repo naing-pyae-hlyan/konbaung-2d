@@ -208,6 +208,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                             onPressed: () {
                               context.pop();
                             },
+                            isMMText: true,
                             label: "ပြန်ရွေးမည်",
                             width: screenWidth * 0.45,
                           ),
@@ -220,6 +221,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                                 context.push(const TopupScreen());
                               }
                             },
+                            isMMText: true,
                             label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
                             width: screenWidth * 0.45,
                           ),

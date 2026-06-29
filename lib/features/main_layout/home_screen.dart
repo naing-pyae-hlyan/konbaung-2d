@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/presentation/widgets/account_info.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
@@ -58,12 +60,26 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   label: '2D',
                   text: 'ထိုးမည်',
                   icon: 'assets/icons/game_2d.png',
-                  onTap: () {
+                  onTap: () async {
                     if (!_authCubit.alreadyLogin) {
                       MyAlertDialog.showRquireLoginDialog(context);
                       return;
                     }
-                    context.push(const GameScreen2D());
+
+                    await SpServices.isTermsAccepted().then((accepted) {
+                      if (accepted && mounted) {
+                        context.push(const GameScreen2D());
+                        return;
+                      }
+                      if (!mounted) return;
+                      DialogTerms.show(
+                        context,
+                        onAccepted: () {
+                          SpServices.setTermsAccepted(true);
+                          context.push(const GameScreen2D());
+                        },
+                      );
+                    });
                   },
                 ),
                 _buildButton(
