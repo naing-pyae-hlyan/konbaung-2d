@@ -22,6 +22,7 @@ class ChooserDialog {
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: context.height - 300),
               child: ListView.separated(
+                shrinkWrap: true,
                 padding: EdgeInsets.zero,
                 itemCount: itemCount,
                 itemBuilder: itemBuilder,

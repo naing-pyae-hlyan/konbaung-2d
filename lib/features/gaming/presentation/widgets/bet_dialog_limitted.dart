@@ -70,6 +70,7 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
                 SizedBox(
                   height: 28,
                   child: ListView.builder(
+                    shrinkWrap: true,
                     scrollDirection: Axis.horizontal,
                     itemCount: data.colorDescriptions.length,
                     itemBuilder: (_, i) {

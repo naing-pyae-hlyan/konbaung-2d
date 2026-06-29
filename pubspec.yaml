@@ -39,6 +39,7 @@ dependencies:
   convex_bottom_bar: ^3.2.0
   image_picker: ^1.2.1
   cached_network_image: ^3.4.1
+  onboarding_overlay: ^3.2.3
 
 dev_dependencies:
   flutter_test:

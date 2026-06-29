@@ -6,6 +6,7 @@ const PASSWORD = 'password';
 const ACCESS_TOKEN = 'access_token';
 const FCM_TOKEN = 'fcm_token';
 const LOCALE = 'locale';
+const MAIN_LAYOUT_ONBOARDING_COMPLETED = 'main_layout_onboarding_completed';
 
 class SpServices {
   static Future<String?> getString(String key) async {
@@ -76,6 +77,14 @@ class SpServices {
   static Future<String?> get password async => getString(PASSWORD);
 
   static Future<String?> get locale async => getString(LOCALE);
+
+  static Future<bool> isMainLayoutOnboardingCompleted() async {
+    return getBool(MAIN_LAYOUT_ONBOARDING_COMPLETED);
+  }
+
+  static Future<void> setMainLayoutOnboardingCompleted(bool value) async {
+    await setBool(MAIN_LAYOUT_ONBOARDING_COMPLETED, value);
+  }
 
   static Future clearSharePreferences() async {
     final prefs = await SharedPreferences.getInstance();
