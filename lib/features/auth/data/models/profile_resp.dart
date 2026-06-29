@@ -22,6 +22,8 @@ class ProfileData {
     this.limittedText3D,
     this.status2D = true,
     this.status3D = true,
+    this.reasonOfClosed2D = "",
+    this.reasonOfClosed3D = "",
   });
 
   String? name;
@@ -32,6 +34,8 @@ class ProfileData {
   String? limittedText3D;
   bool status2D;
   bool status3D;
+  String reasonOfClosed2D;
+  String reasonOfClosed3D;
 
   factory ProfileData.fromJson(Map<String, dynamic> json) => ProfileData(
     name: json["name"] ?? '',
@@ -42,5 +46,13 @@ class ProfileData {
     limittedText3D: json['notify3'],
     status2D: json['2d_status'].toString() == '1',
     status3D: json['3d_status'].toString() == '1',
+    reasonOfClosed2D:
+        json["2d_des"] ??
+        "ယနေ့ ပိတ်ရက်ဖြစ်သောကြောင့် 2D ပိတ်ပါသည်။"
+            "ကြွရောက် ချီးမြှင့်၊အားပေးကြသော ဖောက်သည်များအားလုံး စည်းပွားလာဘ်လာဘ ဒီရေအလားကြီးပွားတိုးတက်ပါစေ။",
+    reasonOfClosed3D:
+        json["3d_des"] ??
+        "ယနေ့ ပိတ်ရက်ဖြစ်သောကြောင့် 3D ပိတ်ပါသည်။"
+            "ကြွရောက် ချီးမြှင့်၊အားပေးကြသော ဖောက်သည်များအားလုံး စည်းပွားလာဘ်လာဘ ဒီရေအလားကြီးပွားတိုးတက်ပါစေ။",
   );
 }

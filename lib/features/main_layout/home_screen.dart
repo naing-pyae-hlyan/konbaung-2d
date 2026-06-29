@@ -66,6 +66,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       return;
                     }
 
+                    if (_authCubit.profileData?.status2D == false) {
+                      DialogCloseDay.show(
+                        context,
+                        message: _authCubit.profileData?.reasonOfClosed2D,
+                      );
+                      return;
+                    }
+
                     await SpServices.isTermsAccepted().then((accepted) {
                       if (accepted && mounted) {
                         context.push(const GameScreen2D());
@@ -89,6 +97,13 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   onTap: () {
                     if (!_authCubit.alreadyLogin) {
                       MyAlertDialog.showRquireLoginDialog(context);
+                      return;
+                    }
+                    if (_authCubit.profileData?.status3D == false) {
+                      DialogCloseDay.show(
+                        context,
+                        message: _authCubit.profileData?.reasonOfClosed3D,
+                      );
                       return;
                     }
                     context.push(const GameScreen3D());

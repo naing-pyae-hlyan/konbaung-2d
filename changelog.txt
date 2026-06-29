@@ -5,7 +5,8 @@ Dart    | (3.10.4)
 1. UPDATE: Updated can be memory leak issue.
 2. UPDATE: Using cached_network_image and shrinkWrap cleanup.
 3. NEW: Onboarding for main_layout_screen.
-4. UPDATE: New DialogTerms and ActionButton fontFamily.
+4. NEW: New DialogTerms and ActionButton fontFamily.
+5. NEW: Closed 2D3D Dialog.
 
 27/06/2026 (2.0.2+25)
 1. UPDATE: Contact cannot open.

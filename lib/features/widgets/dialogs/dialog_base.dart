@@ -10,6 +10,7 @@ class BaseDialog extends StatelessWidget {
   final bool? addCloseButton;
   final bool onTapActionButtonNeedPop;
   final Color? closeButtonColor;
+  final bool? barrierDismissible;
   const BaseDialog({
     super.key,
     required this.child,
@@ -21,6 +22,7 @@ class BaseDialog extends StatelessWidget {
     this.addCloseButton,
     this.onTapActionButtonNeedPop = true,
     this.closeButtonColor = Colors.black87,
+    this.barrierDismissible,
   });
 
   static void show(
@@ -34,11 +36,13 @@ class BaseDialog extends StatelessWidget {
     bool? addCloseButton = true,
     bool onTapActionButtonNeedPop = true,
     Color? closeButtonColor,
+    bool? barrierDismissible,
   }) {
     showDialog(
+      barrierDismissible: barrierDismissible ?? true,
       context: context,
       builder: (context) => PopScope(
-        canPop: false,
+        canPop: barrierDismissible ?? false,
         child: BaseDialog(
           onTapCloseButton: onTapCloseButton,
           onTapActionButton: onTapActionButton,

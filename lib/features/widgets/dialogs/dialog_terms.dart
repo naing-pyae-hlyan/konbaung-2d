@@ -11,7 +11,7 @@ class DialogTerms {
       child: Container(
         width: double.maxFinite,
         margin: const EdgeInsets.only(left: 4, top: 4, right: 4),
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             headerText(
@@ -28,8 +28,7 @@ class DialogTerms {
               "3.မနက်ပိုင်း 10:30 မတိုင်ခင် ထိုးလျှင် အကွက်စုံရပါသည်။ ညနေပိုင်းထိပ်စီး မပိတ်ပါ။"
               "\n"
               "4.2D၊3Dထိုးပြီးတိုင်း စာရင်းများကို မိမိကိုယ်တိုင်ပြန်လည်စစ်ဆေးရပါမည်။"
-              "",
-              fontSize: 13,
+              "", 
               textAlign: TextAlign.left,
               maxLine: 20,
               fontFamily: "Pyidaungsu",
