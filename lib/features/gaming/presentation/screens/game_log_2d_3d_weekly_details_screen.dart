@@ -46,7 +46,6 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
           verticalHeight4,
           Expanded(
             child: ListView.separated(
-              shrinkWrap: true,
               itemCount: logs.length,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               separatorBuilder: (_, _) => verticalHeight16,

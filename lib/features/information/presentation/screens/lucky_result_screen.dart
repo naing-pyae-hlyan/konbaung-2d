@@ -84,7 +84,6 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
         thumbColor: primaryColor,
         radius: Radius.circular(16),
         child: ListView.separated(
-          shrinkWrap: true,
           itemCount: results2D.length,
           padding: EdgeInsets.zero,
           separatorBuilder: (_, _) => verticalHeight12,
@@ -138,7 +137,6 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
         thumbColor: primaryColor,
         radius: Radius.circular(16),
         child: ListView.separated(
-          shrinkWrap: true,
           itemCount: results3D.length,
           padding: EdgeInsets.zero,
           separatorBuilder: (_, _) => verticalHeight12,

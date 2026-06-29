@@ -3,6 +3,7 @@ Dart    | (3.10.4)
 
 29/06/2026 (2.0.2+25)
 1. UPDATE: Updated can be memory leak issue.
+2. UPDATE: Using cached_network_image and shrinkWrap cleanup.
 
 
 27/06/2026 (2.0.2+25)

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
 Widget networkImage(
@@ -11,23 +12,17 @@ Widget networkImage(
     ? errWidget ?? Icon(Bootstrap.person)
     : ClipRRect(
         borderRadius: BorderRadius.circular(radius),
-        child: Image.network(
-          imageUrl,
+        child: CachedNetworkImage(
+          imageUrl: imageUrl,
           width: size.width,
           height: size.height,
           fit: BoxFit.cover,
-          loadingBuilder: needLoading
-              ? (context, child, loading) {
-                  if (loading == null) return child;
-                  return CircularProgressIndicator(
-                    value: loading.expectedTotalBytes != null
-                        ? loading.cumulativeBytesLoaded /
-                              loading.expectedTotalBytes!
-                        : null,
-                  );
-                }
+          progressIndicatorBuilder: needLoading
+              ? (context, url, progress) => CircularProgressIndicator(
+                  value: progress.progress,
+                )
               : null,
-          errorBuilder: (context, error, stackTrace) {
+          errorWidget: (context, url, error) {
             return errWidget ?? Icon(Bootstrap.person, size: size.width);
           },
         ),

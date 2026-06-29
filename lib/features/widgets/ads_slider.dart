@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
  
@@ -33,10 +34,12 @@ class _AdsSliderState extends State<AdsSlider> {
               autoPlayInterval: Duration(milliseconds: 5000),
             ),
             itemBuilder: (_, index, _) {
-              return Image.network(
-                photos[index].url!,
+              return CachedNetworkImage(
+                imageUrl: photos[index].url!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Center(child: normalText("Error")),
+                width: double.infinity,
+                errorWidget: (_, _, _) =>
+                    Center(child: normalText("Error")),
               );
             },
           );

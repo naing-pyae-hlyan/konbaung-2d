@@ -57,7 +57,6 @@ class _TransactionScreenState extends State<TransactionScreen> {
           return SafeArea(
             child: ListView.builder(
               itemCount: transactions.length,
-              shrinkWrap: true,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               itemBuilder: (_, index) {
                 return _buildTransaction(transactions[index]);

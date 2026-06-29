@@ -90,7 +90,6 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
         thumbColor: primaryColor,
         radius: Radius.circular(16),
         child: ListView.separated(
-          shrinkWrap: true,
           itemCount: winners.length,
           padding: EdgeInsets.zero,
           separatorBuilder: (_, _) => verticalHeight12,

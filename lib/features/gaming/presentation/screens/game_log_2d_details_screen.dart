@@ -47,7 +47,6 @@ class GameLog2DDetailsScreen extends StatelessWidget {
           verticalHeight4,
           Expanded(
             child: ListView.builder(
-              shrinkWrap: true,
               itemCount: data.logs.length,
               itemBuilder: (_, index) {
                 final log = data.logs[index];

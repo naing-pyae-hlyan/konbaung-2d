@@ -51,7 +51,6 @@ class _NotiScreenState extends State<NotiScreen> {
               thumbColor: primaryColor,
               radius: Radius.circular(16),
               child: ListView.builder(
-                shrinkWrap: true,
                 itemCount: notiList.length,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemBuilder: (_, index) {

@@ -76,7 +76,6 @@ class _GameScreen3DState extends State<GameScreen3D> {
                   children: [
                     Expanded(
                       child: ListView.builder(
-                        shrinkWrap: true,
                         itemCount: groups.length,
                         itemBuilder: (context, index) {
                           return BetItem(

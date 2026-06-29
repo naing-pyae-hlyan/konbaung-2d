@@ -127,7 +127,6 @@ class MyAlertDialog {
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: context.height - 300),
               child: ListView(
-                shrinkWrap: true,
                 children: [
                   if (subDescription?.isNotEmpty == true) ...[
                     normalText(

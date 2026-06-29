@@ -45,7 +45,6 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
                   (snapshot.data as GameLogResp).data ?? [];
               if (widget.isWeekly) {
                 return ListView.separated(
-                  shrinkWrap: true,
                   itemCount: data.length,
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   separatorBuilder: (_, i) => verticalHeight16,
@@ -59,7 +58,6 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
                 );
               }
               return ListView.separated(
-                shrinkWrap: true,
                 itemCount: data.length,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (_, i) => verticalHeight16,

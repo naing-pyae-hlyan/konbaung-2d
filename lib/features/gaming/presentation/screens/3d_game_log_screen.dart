@@ -38,7 +38,6 @@ class _GameLogScreen3DState extends State<GameLogScreen3D> {
                   (snapshot.data as GameLogResp).data ?? [];
 
               return ListView.separated(
-                shrinkWrap: true,
                 itemCount: data.length,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 separatorBuilder: (_, i) => verticalHeight16,
