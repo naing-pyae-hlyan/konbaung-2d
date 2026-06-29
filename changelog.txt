@@ -1,6 +1,10 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+29/06/2026 (2.0.2+25)
+1. UPDATE: Updated can be memory leak issue.
+
+
 27/06/2026 (2.0.2+25)
 1. UPDATE: Contact cannot open.
 2. NEW: Topup /payment-list API is added.

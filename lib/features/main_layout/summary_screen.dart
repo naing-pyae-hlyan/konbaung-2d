@@ -20,6 +20,12 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
   }
 
   @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: _tabBarViews.length,

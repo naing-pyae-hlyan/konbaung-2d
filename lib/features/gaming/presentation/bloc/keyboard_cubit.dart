@@ -75,6 +75,10 @@ class KeyboardCubit extends Cubit<KeyboardState> {
   // 0. Start Init
   void start({required bool is2D}) {
     _is2D = is2D;
+    digitTxtCtrl.dispose();
+    amountTxtCtrl.dispose();
+    digitFn.dispose();
+    amountFn.dispose();
     digitTxtCtrl = TextEditingController();
     amountTxtCtrl = TextEditingController();
     digitFn = FocusNode();

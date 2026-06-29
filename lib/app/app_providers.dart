@@ -17,35 +17,34 @@ List<SingleChildWidget> globalProviders = [
   // =========================================================
 
   // DioClient ကို Singleton အဖြစ် အသုံးပြုရန်
-  RepositoryProvider<DioClient>(create: (context) => DioClient()),
+  RepositoryProvider<DioClient>(create: (ctx) => DioClient()),
 
   // Repositories
   // 1. AuthRepository
   RepositoryProvider<AuthRepository>(
-    create: (_) => AuthRepository(dioClient: DioClient()),
+    create: (ctx) => AuthRepository(dioClient: ctx.read<DioClient>()),
   ),
   // 2. BetRepository
   RepositoryProvider<GameRepository>(
-    create: (_) => GameRepository(dioClient: DioClient()),
+    create: (ctx) => GameRepository(dioClient: ctx.read<DioClient>()),
   ),
   // 3. LiveRepository
   RepositoryProvider<LiveRepository>(
-    create: (_) => LiveRepository(dioClient: DioClient()),
+    create: (ctx) => LiveRepository(dioClient: ctx.read<DioClient>()),
   ),
   // 4. InformationRepository
   RepositoryProvider<InfoRepository>(
-    create: (_) => InfoRepository(dioClient: DioClient()),
+    create: (ctx) => InfoRepository(dioClient: ctx.read<DioClient>()),
   ),
   // 5. WalletRepository
   RepositoryProvider<WalletRepository>(
-    create: (_) => WalletRepository(dioClient: DioClient()),
+    create: (ctx) => WalletRepository(dioClient: ctx.read<DioClient>()),
   ),
 
   // Cubits
   // 1. AuthCubit
   BlocProvider<AuthCubit>(
-    create: (context) =>
-        AuthCubit(authRepository: context.read<AuthRepository>()),
+    create: (ctx) => AuthCubit(authRepository: ctx.read<AuthRepository>()),
   ),
   // 2. KeyboardCubit2D
   BlocProvider<KeyboardCubit>(create: (_) => KeyboardCubit()),
@@ -53,22 +52,19 @@ List<SingleChildWidget> globalProviders = [
   BlocProvider<BetUICubit>(create: (_) => BetUICubit()),
   // 4. BetCubit
   BlocProvider<GameCubit>(
-    create: (context) =>
-        GameCubit(betRepository: context.read<GameRepository>()),
+    create: (ctx) => GameCubit(betRepository: ctx.read<GameRepository>()),
   ),
   // 5. LiveCubit
   BlocProvider<LiveCubit>(
-    create: (context) =>
-        LiveCubit(liveRepository: context.read<LiveRepository>()),
+    create: (ctx) => LiveCubit(liveRepository: ctx.read<LiveRepository>()),
   ),
   // 6. InfoCubit
   BlocProvider<InfoCubit>(
-    create: (context) =>
-        InfoCubit(infoRepository: context.read<InfoRepository>()),
+    create: (ctx) => InfoCubit(infoRepository: ctx.read<InfoRepository>()),
   ),
   // 7. InfoCubit
   BlocProvider<WalletCubit>(
-    create: (context) =>
-        WalletCubit(walletRepository: context.read<WalletRepository>()),
+    create: (ctx) =>
+        WalletCubit(walletRepository: ctx.read<WalletRepository>()),
   ),
 ];

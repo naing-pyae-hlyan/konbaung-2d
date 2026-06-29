@@ -51,6 +51,13 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
   }
 
   @override
+  void dispose() {
+    txtController.dispose();
+    fn.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(

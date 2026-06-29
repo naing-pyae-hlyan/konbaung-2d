@@ -12,6 +12,7 @@ class HomeLuckyScreen extends StatefulWidget {
 class _HomeLuckyScreenState extends State<HomeLuckyScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  final List<Widget> _tabBarViews = [LuckyWinnerScreen(), LuckyResultScreen()];
 
   @override
   void initState() {
@@ -19,7 +20,11 @@ class _HomeLuckyScreenState extends State<HomeLuckyScreen>
     _tabController = TabController(length: _tabBarViews.length, vsync: this);
   }
 
-  final List<Widget> _tabBarViews = [LuckyWinnerScreen(), LuckyResultScreen()];
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

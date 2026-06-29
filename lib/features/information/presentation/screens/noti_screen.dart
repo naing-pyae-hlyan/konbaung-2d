@@ -27,7 +27,7 @@ class _NotiScreenState extends State<NotiScreen> {
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       appBar: MyAppBar(
-        title: "Notifications",
+        title: "အသိပေးချက်များ",
         centerTitle: false,
         automaticallyImplyLeading: true,
       ),

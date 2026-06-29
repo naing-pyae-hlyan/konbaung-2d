@@ -84,6 +84,13 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   }
 
   @override
+  void dispose() {
+    nameTxtCtrl.dispose();
+    nameFn.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final itemWidth = context.width * 0.65;
     return Scaffold(
