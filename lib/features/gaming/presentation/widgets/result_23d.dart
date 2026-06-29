@@ -91,16 +91,13 @@ class _Result23dState extends State<Result23d> {
     ),
   );
 
-  Widget _defaultWidget() => Container(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _textWidget("--", "----", "--"),
-        horizontalWidth8,
-        _textWidget("--", "----", "--"),
-      ],
-    ),
+  Widget _defaultWidget() => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      _textWidget("--", "----", "--"),
+      horizontalWidth8,
+      _textWidget("--", "----", "--"),
+    ],
   );
 
   Widget _textWidget(String? result, String? date, String? time) => SizedBox(
