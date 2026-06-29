@@ -69,18 +69,18 @@ class SpServices {
     await setString(LOCALE, locale);
   }
 
-  static Future<String?> get token async => getString(ACCESS_TOKEN);
+  static Future<String?> get token async => await getString(ACCESS_TOKEN);
 
-  static Future<String?> get fcmToken async => getString(FCM_TOKEN);
+  static Future<String?> get fcmToken async => await getString(FCM_TOKEN);
 
-  static Future<String?> get phone async => getString(PHONE);
+  static Future<String?> get phone async => await getString(PHONE);
 
-  static Future<String?> get password async => getString(PASSWORD);
+  static Future<String?> get password async => await getString(PASSWORD);
 
-  static Future<String?> get locale async => getString(LOCALE);
+  static Future<String?> get locale async => await getString(LOCALE);
 
   static Future<bool> isMainLayoutOnboardingCompleted() async {
-    return getBool(MAIN_LAYOUT_ONBOARDING_COMPLETED);
+    return await getBool(MAIN_LAYOUT_ONBOARDING_COMPLETED);
   }
 
   static Future<void> setMainLayoutOnboardingCompleted(bool value) async {
@@ -88,7 +88,7 @@ class SpServices {
   }
 
   static Future<bool> isTermsAccepted() async {
-    return getBool(TERMS_ACCEPTED);
+    return await getBool(TERMS_ACCEPTED);
   }
 
   static Future<void> setTermsAccepted(bool value) async {

@@ -74,20 +74,19 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       return;
                     }
 
-                    await SpServices.isTermsAccepted().then((accepted) {
-                      if (accepted && mounted) {
-                        context.push(const GameScreen2D());
-                        return;
-                      }
+                    if (await SpServices.isTermsAccepted()) {
                       if (!mounted) return;
-                      DialogTerms.show(
-                        context,
-                        onAccepted: () {
-                          SpServices.setTermsAccepted(true);
-                          context.push(const GameScreen2D());
-                        },
-                      );
-                    });
+                      context.push(const GameScreen2D());
+                      return;
+                    }
+                    if (!mounted) return;
+                    DialogTerms.show(
+                      context,
+                      onAccepted: () {
+                        SpServices.setTermsAccepted(true);
+                        context.push(const GameScreen2D());
+                      },
+                    );
                   },
                 ),
                 _buildButton(
