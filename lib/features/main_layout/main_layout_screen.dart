@@ -243,23 +243,25 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             onTap: _onItemTap,
           ),
           IgnorePointer(
-            child: Row(
-              children: [
-                const Expanded(child: SizedBox(height: 50)),
-                const Expanded(child: SizedBox(height: 50)),
-                Expanded(
-                  child: Focus(
-                    focusNode: _focusTabSummary,
-                    child: const SizedBox(height: 50),
+            child: SafeArea(
+              child: Row(
+                children: [
+                  const Expanded(child: SizedBox(height: 50)),
+                  const Expanded(child: SizedBox(height: 50)),
+                  Expanded(
+                    child: Focus(
+                      focusNode: _focusTabSummary,
+                      child: SizedBox(height: 50),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Focus(
-                    focusNode: _focusTabSettings,
-                    child: const SizedBox(height: 50),
+                  Expanded(
+                    child: Focus(
+                      focusNode: _focusTabSettings,
+                      child: SizedBox(height: 50),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

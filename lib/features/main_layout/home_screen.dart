@@ -110,8 +110,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     if (!mounted) return;
                     DialogTerms.show(
                       context,
-                      onAccepted: () {
-                        SpServices.setTermsAccepted(true);
+                      onAccepted: () async {
+                        await SpServices.setTermsAccepted(true);
                         context.push(const GameScreen2D());
                       },
                     );

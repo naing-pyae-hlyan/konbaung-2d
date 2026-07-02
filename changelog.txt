@@ -3,6 +3,7 @@ Dart    | (3.10.4)
 
 02/07/2026 (2.0.2+25)
 1. UPDATE: Common AnnouncementMarqueeText widget.
+2. UPDATE: Onboarding UI.
 
 29/06/2026 (2.0.2+25)
 1. UPDATE: Updated can be memory leak issue.
