@@ -1,5 +1,6 @@
 import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
@@ -44,25 +45,7 @@ class _GameScreen3DState extends State<GameScreen3D> {
       body: Column(
         children: [
           // 1. MarqueeText limitted message for 2d
-          BlocBuilder<AuthCubit, AuthState>(
-            buildWhen: (previous, current) => current is ProfileDataState,
-            builder: (_, state) {
-              final limit = _authCubit.profileData?.limittedText3D;
-              if (limit?.isNotEmpty == true) {
-                return SizedBox(
-                  height: 32,
-                  child: Marquee(
-                    text: limit!,
-                    style: TextStyle(color: errorColor, fontSize: 14),
-                    scrollAxis: Axis.horizontal,
-                    blankSpace: 20,
-                    startAfter: const Duration(seconds: 1),
-                  ),
-                );
-              }
-              return emptyUI;
-            },
-          ),
+          AnnouncementMarqueeText(type: ProfileNotifyType.notify3),
 
           // 2. စဥ် ဂဏန်း ငွေပမာဏ ပြင်/ဖျက်
           BetHeader(screenWidth: screenWidth, addActionButtons: true),

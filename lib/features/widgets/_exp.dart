@@ -22,3 +22,4 @@ export 'circular_profile.dart';
 export 'ads_slider.dart';
 export 'custom_switch.dart';
 export 'my_card.dart';
+export 'announcement_marquee_text.dart';

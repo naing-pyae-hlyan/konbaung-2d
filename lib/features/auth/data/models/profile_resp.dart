@@ -1,3 +1,5 @@
+enum ProfileNotifyType { notify1, notify2, notify3 }
+
 class ProfileResp {
   ProfileResp({this.code, this.message, this.data});
 
@@ -18,6 +20,7 @@ class ProfileData {
     this.phone,
     this.gem,
     this.profileUrl,
+    this.homeNotifyText,
     this.limittedText2D,
     this.limittedText3D,
     this.status2D = true,
@@ -30,6 +33,7 @@ class ProfileData {
   String? phone;
   String? gem;
   String? profileUrl;
+  String? homeNotifyText;
   String? limittedText2D;
   String? limittedText3D;
   bool status2D;
@@ -37,15 +41,27 @@ class ProfileData {
   String reasonOfClosed2D;
   String reasonOfClosed3D;
 
+  String getNotify(ProfileNotifyType type) {
+    switch (type) {
+      case ProfileNotifyType.notify1:
+        return homeNotifyText ?? '';
+      case ProfileNotifyType.notify2:
+        return limittedText2D ?? '';
+      case ProfileNotifyType.notify3:
+        return limittedText3D ?? '';
+    }
+  }
+
   factory ProfileData.fromJson(Map<String, dynamic> json) => ProfileData(
     name: json["name"] ?? '',
     phone: json["phone"],
     gem: json["gem"] ?? '0',
     profileUrl: json['profile_url'],
+    homeNotifyText: json['notify'],
     limittedText2D: json['notify2'],
     limittedText3D: json['notify3'],
-    status2D: json['2d_status'].toString() == '1',
-    status3D: json['3d_status'].toString() == '1',
+    status2D: json['2d_status']?.toString() == '1',
+    status3D: json['3d_status']?.toString() == '1',
     reasonOfClosed2D:
         json["2d_des"] ??
         "ယနေ့ ပိတ်ရက်ဖြစ်သောကြောင့် 2D ပိတ်ပါသည်။"

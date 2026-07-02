@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/auth/presentation/widgets/account_info.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.dart';
@@ -8,6 +9,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
 import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
+import 'package:shwebo2d_v2/features/ranking/presentation/screens/ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -51,6 +53,32 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                 }
               },
             ),
+
+            if (_authCubit.profileData?.homeNotifyText?.isNotEmpty == true) ...[
+              verticalHeight16,
+              Container(
+                decoration: BoxDecoration(
+                  color: primaryColor,
+                  borderRadius: BorderRadius.circular(defaultRadius),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                child: AnnouncementMarqueeText(
+                  type: ProfileNotifyType.notify1,
+                  textColor: Colors.white,
+                  prefix: Transform.rotate(
+                    angle: 345 * (3.14 / 180),
+                    child: Icon(
+                      Bootstrap.megaphone,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ),
+            ],
 
             verticalHeight16,
             Row(
@@ -136,6 +164,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       MyAlertDialog.showRquireLoginDialog(context);
                       return;
                     }
+                    // context.push(const LeaderboardPodiumApp());
                     context.push(const LotteryHomeScreen());
                   },
                 ),

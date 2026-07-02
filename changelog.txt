@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+02/07/2026 (2.0.2+25)
+1. UPDATE: Common AnnouncementMarqueeText widget.
+
 29/06/2026 (2.0.2+25)
 1. UPDATE: Updated can be memory leak issue.
 2. UPDATE: Using cached_network_image and shrinkWrap cleanup.
