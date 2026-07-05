@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shwebo2d_v2/core/_exp.dart';
+import 'package:shwebo2d_v2/features/_exp.dart';
+import 'package:shwebo2d_v2/features/ranking/presentation/widgets/ranking_view.dart';
 
 class PodiumPlayer {
   final String name;
@@ -14,8 +17,32 @@ class PodiumPlayer {
   });
 }
 
-class LeaderboardPodiumApp extends StatelessWidget {
-  const LeaderboardPodiumApp({super.key});
+class HomeRankingScreen extends StatefulWidget {
+  const HomeRankingScreen({super.key});
+
+  @override
+  State<HomeRankingScreen> createState() => _HomeRankingScreenState();
+}
+
+class _HomeRankingScreenState extends State<HomeRankingScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  final _tabBarViews = <Widget>[
+    RankingView(status: RankingStatus.twoD),
+    RankingView(status: RankingStatus.threeD),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: _tabBarViews.length, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,61 +68,117 @@ class LeaderboardPodiumApp extends StatelessWidget {
           "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
     );
     final players = [player1, player2, player3];
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF101828), Color(0xFF23395D), Color(0xFF0F766E)],
-            ),
-          ),
-          child: Stack(
-            children: [
-              const Positioned.fill(
-                child: CustomPaint(painter: _LeaderboardBackdropPainter()),
-              ),
-              SafeArea(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final isShort = constraints.maxHeight < 640;
-                    final verticalPadding = isShort ? 42.0 : 64.0;
-                    final minHeight = constraints.maxHeight > verticalPadding
-                        ? constraints.maxHeight - verticalPadding
-                        : 0.0;
-
-                    return SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(
-                        18,
-                        isShort ? 20 : 30,
-                        18,
-                        isShort ? 22 : 34,
-                      ),
-                      physics: const BouncingScrollPhysics(),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: minHeight),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _buildHeader(players),
-                            SizedBox(height: isShort ? 28 : 42),
-                            CustomPodium(
-                              firstPlace: player1,
-                              secondPlace: player2,
-                              thirdPlace: player3,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      appBar: MyAppBar(
+        title: "Ranking",
+        automaticallyImplyLeading: true,
+        centerTitle: false,
+      ),
+      body: DefaultTabController(
+        length: _tabBarViews.length,
+        child: Column(
+          children: [
+            Material(
+              child: Container(
+                height: 56,
+                color: scaffoldBackgroundColor,
+                child: TabBar(
+                  controller: _tabController,
+                  isScrollable: false,
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  labelPadding: EdgeInsets.zero,
+                  dividerColor: Colors.transparent,
+                  indicator: BoxDecoration(
+                    color: primaryColor,
+                    borderRadius: BorderRadius.circular(32),
+                  ),
+                  labelColor: Colors.white,
+                  unselectedLabelColor: primaryColor,
+                  labelStyle: const TextStyle(
+                    fontSize: 15,
+                    fontFamily: "Roboto",
+                    fontWeight: FontWeight.bold,
+                  ),
+                  tabs: const [
+                    Tab(text: "2D"),
+                    Tab(text: "3D"),
+                  ],
                 ),
               ),
-            ],
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: TabBarView(
+                  controller: _tabController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: _tabBarViews,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    return Scaffold(
+      appBar: MyAppBar(
+        title: "Ranking",
+        automaticallyImplyLeading: true,
+        centerTitle: false,
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF101828), Color(0xFF23395D), Color(0xFF0F766E)],
           ),
+        ),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: CustomPaint(painter: _LeaderboardBackdropPainter()),
+            ),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isShort = constraints.maxHeight < 640;
+                  final verticalPadding = isShort ? 42.0 : 64.0;
+                  final minHeight = constraints.maxHeight > verticalPadding
+                      ? constraints.maxHeight - verticalPadding
+                      : 0.0;
+
+                  return SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(
+                      18,
+                      isShort ? 20 : 30,
+                      18,
+                      isShort ? 22 : 34,
+                    ),
+                    physics: const BouncingScrollPhysics(),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: minHeight),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildHeader(players),
+                          SizedBox(height: isShort ? 28 : 42),
+                          CustomPodium(
+                            firstPlace: player1,
+                            secondPlace: player2,
+                            thirdPlace: player3,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
     );

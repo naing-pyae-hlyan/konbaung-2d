@@ -1,4 +1,3 @@
-import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
@@ -18,14 +17,12 @@ class GameScreen3D extends StatefulWidget {
 }
 
 class _GameScreen3DState extends State<GameScreen3D> {
-  late AuthCubit _authCubit;
   late BetUICubit _betUICubit;
   double screenWidth = 0;
 
   @override
   void initState() {
     super.initState();
-    _authCubit = context.read<AuthCubit>();
     _betUICubit = context.read<BetUICubit>();
     doAfterBuild(() async {
       _betUICubit.reset();

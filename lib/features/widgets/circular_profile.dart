@@ -5,7 +5,15 @@ import 'package:shwebo2d_v2/core_exp.dart';
 class CircularProfile extends StatelessWidget {
   final String? url;
   final double size;
-  const CircularProfile({super.key, this.size = 48, required this.url});
+  final double? radius;
+  final Color? bgColor;
+  const CircularProfile({
+    super.key,
+    this.size = 48,
+    required this.url,
+    this.radius,
+    this.bgColor,
+  });
   @override
   Widget build(BuildContext context) {
     const double padding = 1.0;
@@ -15,8 +23,9 @@ class CircularProfile extends StatelessWidget {
       padding: const EdgeInsets.all(padding),
       decoration: BoxDecoration(
         border: Border.all(width: 2, color: disableColor),
-        borderRadius: BorderRadius.circular(size),
-        color: blueBackgroundColor,
+        shape: radius != null ? BoxShape.rectangle : BoxShape.circle,
+        borderRadius: radius != null ? BorderRadius.circular(radius!) : null,
+        color: bgColor ?? blueBackgroundColor,
       ),
       child: networkImage(
         context,

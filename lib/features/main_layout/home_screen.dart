@@ -9,7 +9,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
 import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/screens/ranking_screen.dart';
+import 'package:shwebo2d_v2/features/ranking/presentation/screens/home_ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -164,8 +164,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       MyAlertDialog.showRquireLoginDialog(context);
                       return;
                     }
-                    // context.push(const LeaderboardPodiumApp());
-                    context.push(const LotteryHomeScreen());
+                    context.push(const HomeRankingScreen());
+                    // context.push(const LotteryHomeScreen());
                   },
                 ),
               ],
