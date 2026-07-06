@@ -69,58 +69,60 @@ class _HomeRankingScreenState extends State<HomeRankingScreen>
     );
     final players = [player1, player2, player3];
     return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
+      backgroundColor: primaryColor,
       appBar: MyAppBar(
         title: "Ranking",
         automaticallyImplyLeading: true,
         centerTitle: false,
+        elevation: 0,
       ),
-      body: DefaultTabController(
-        length: _tabBarViews.length,
-        child: Column(
-          children: [
-            Material(
-              child: Container(
-                height: 56,
-                color: scaffoldBackgroundColor,
-                child: TabBar(
-                  controller: _tabController,
-                  isScrollable: false,
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelPadding: EdgeInsets.zero,
-                  dividerColor: Colors.transparent,
-                  indicator: BoxDecoration(
-                    color: primaryColor,
-                    borderRadius: BorderRadius.circular(32),
-                  ),
-                  labelColor: Colors.white,
-                  unselectedLabelColor: primaryColor,
-                  labelStyle: const TextStyle(
-                    fontSize: 15,
-                    fontFamily: "Roboto",
-                    fontWeight: FontWeight.bold,
-                  ),
-                  tabs: const [
-                    Tab(text: "2D"),
-                    Tab(text: "3D"),
-                  ],
-                ),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: _tabBarViews,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      body: RankingView(status: RankingStatus.twoD),
+      // DefaultTabController(
+      //   length: _tabBarViews.length,
+      //   child: Column(
+      //     children: [
+      //       Material(
+      //         child: Container(
+      //           height: 56,
+      //           color: scaffoldBackgroundColor,
+      //           child: TabBar(
+      //             controller: _tabController,
+      //             isScrollable: false,
+      //             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      //             indicatorSize: TabBarIndicatorSize.tab,
+      //             labelPadding: EdgeInsets.zero,
+      //             dividerColor: Colors.transparent,
+      //             indicator: BoxDecoration(
+      //               color: primaryColor,
+      //               borderRadius: BorderRadius.circular(32),
+      //             ),
+      //             labelColor: Colors.white,
+      //             unselectedLabelColor: primaryColor,
+      //             labelStyle: const TextStyle(
+      //               fontSize: 15,
+      //               fontFamily: "Roboto",
+      //               fontWeight: FontWeight.bold,
+      //             ),
+      //             tabs: const [
+      //               Tab(text: "2D"),
+      //               Tab(text: "3D"),
+      //             ],
+      //           ),
+      //         ),
+      //       ),
+      //       Expanded(
+      //         child: Padding(
+      //           padding: const EdgeInsets.symmetric(horizontal: 8),
+      //           child: TabBarView(
+      //             controller: _tabController,
+      //             physics: const NeverScrollableScrollPhysics(),
+      //             children: _tabBarViews,
+      //           ),
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // ),
     );
 
     return Scaffold(
