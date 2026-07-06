@@ -17,7 +17,7 @@ class ActionButton extends StatelessWidget {
     required this.onPressed,
     this.labelColor,
     this.backgroundColor = primaryColor,
-    this.fontSize,
+    this.fontSize = 14,
     this.width,
     this.height = 34,
     this.radius,
@@ -36,7 +36,7 @@ class ActionButton extends StatelessWidget {
           backgroundColor: backgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(
-              radius ?? defaultRadius,
+              radius ?? defaultRadius * 2,
             ),
           ),
         ),

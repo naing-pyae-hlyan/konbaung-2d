@@ -44,7 +44,7 @@ class PodiumBlock extends StatelessWidget {
                     //     _rankLabel(rank!),
                     //     style: TextStyle(
                     //       color: labelColor.withValues(alpha: 0.72),
-                    //       fontSize: 13,
+                    //       fontSize: 14,
                     //       fontWeight: FontWeight.bold,
                     //       letterSpacing: 2,
                     //     ),

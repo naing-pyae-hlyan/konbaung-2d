@@ -43,7 +43,6 @@ class VersionUpdateDialog {
             normalText(
               "ပိုမိုကောင်းမွန်စွာ အသုံးပြုရန် ခုပဲ ဗားရှင်းမြှင့်လိုက်ပါ။",
               textColor: Colors.white,
-              fontSize: 13,
               textAlign: TextAlign.center,
             ),
             normalText(

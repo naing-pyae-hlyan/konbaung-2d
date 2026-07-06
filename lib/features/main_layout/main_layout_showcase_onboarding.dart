@@ -11,7 +11,7 @@ abstract final class MainLayoutShowcaseStepIds {
   static const profileRefreshBody = '(ငွေသွင်းပြီး ငွေမရောက်ခဲ့ပါကနှိပ်ရန်)';
   static const notificationBellBody = '(ကြေငြာချက်၊ထွက်ဂဏန်းများကြည့်ရန်)';
   static const tabSummaryBody =
-      '(2D၊3Dထိုးပြီးတိုင်း ထိုးစာရင်းများပြန်ကြည့်ရန်)';
+      '(2D၊3D ထိုးပြီးတိုင်း ထိုးစာရင်းများပြန်ကြည့်ရန်)';
   static const tabSettingsBody =
       '(လျှို့ဝှက်နံပါတ်ပြောင်းရန်၊ Viber၊ Telegram များဆက်သွယ်ရန်)';
 

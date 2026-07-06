@@ -95,7 +95,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
               child: normalText(
                 "${data.logs.length} ကွက်",
                 textAlign: TextAlign.end,
-                fontSize: 13,
+                fontSize: 14,
                 fontFamily: "Pyidaungsu",
               ),
             ),
@@ -109,7 +109,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
                       text: isWin ? "P" : "-",
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
                         fontFamily: "Roboto",
                       ),
@@ -118,7 +118,7 @@ class _GameLogItem2DState extends State<GameLogItem2D> {
                       text: "  (နှိပ်ရန်)",
                       style: TextStyle(
                         color: primaryColor,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontFamily: "Pyidaungsu",
                       ),
                     ),
@@ -183,12 +183,12 @@ class BetLogTitle extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          headerText(label1, fontSize: 13, fontFamily: "Pyidaungsu"),
+          headerText(label1, fontSize: 14, fontFamily: "Pyidaungsu"),
           Expanded(
             flex: 2,
             child: headerText(
               label2,
-              fontSize: 13,
+              fontSize: 14,
               fontFamily: "Pyidaungsu",
               textAlign: TextAlign.end,
             ),
@@ -198,7 +198,7 @@ class BetLogTitle extends StatelessWidget {
             width: width * 0.25,
             child: headerText(
               label3,
-              fontSize: 13,
+              fontSize: 14,
               fontFamily: "Pyidaungsu",
               textAlign: TextAlign.end,
             ),
@@ -207,7 +207,7 @@ class BetLogTitle extends StatelessWidget {
             width: width * 0.25,
             child: headerText(
               label4,
-              fontSize: 13,
+              fontSize: 14,
               fontFamily: "Pyidaungsu",
               textAlign: TextAlign.end,
             ),

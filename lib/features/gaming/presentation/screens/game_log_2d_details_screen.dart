@@ -65,7 +65,6 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: normalText(
                           log.number,
-                          fontSize: 13,
                           textAlign: TextAlign.start,
                           fontWeight: isWin
                               ? FontWeight.bold
@@ -75,7 +74,6 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                       Expanded(
                         child: normalText(
                           log.amount.toCurrencyFormat(),
-                          fontSize: 13,
                           textAlign: TextAlign.end,
                           fontWeight: isWin
                               ? FontWeight.bold
@@ -86,7 +84,6 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                         width: width * 0.25,
                         child: normalText(
                           winText(log.p, log.r),
-                          fontSize: 13,
                           textAlign: TextAlign.end,
                           fontWeight: isWin
                               ? FontWeight.bold
@@ -154,7 +151,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
               children: [
                 headerText(
                   "စုစုပေါင်းထိုးကြေး",
-                  fontSize: 13,
+                  fontSize: 14,
                   fontFamily: "Pyidaungsu",
                 ),
                 headerText(
@@ -170,7 +167,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                 children: [
                   headerText(
                     "ကော်မရှင်",
-                    fontSize: 13,
+                    fontSize: 14,
                     fontFamily: "Pyidaungsu",
                   ),
                   headerText(
@@ -184,7 +181,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                headerText("လျော်ကြေး", fontSize: 13, fontFamily: "Pyidaungsu"),
+                headerText("လျော်ကြေး", fontSize: 14, fontFamily: "Pyidaungsu"),
                 headerText(
                   yawkyay.toCurrencyFormat(needPlusSign: true),
                   fontSize: 14,
@@ -196,7 +193,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                headerText("သင့်ငွေ", fontSize: 13, fontFamily: "Pyidaungsu"),
+                headerText("သင့်ငွေ", fontSize: 14, fontFamily: "Pyidaungsu"),
                 headerText(
                   (yawkyay - data.totalBetAmount!).toCurrencyFormat(
                     needPlusSign: true,
@@ -216,7 +213,7 @@ class GameLog2DDetailsScreen extends StatelessWidget {
                 children: [
                   headerText(
                     "မှတ်ချက်",
-                    fontSize: 13,
+                    fontSize: 14,
                     fontFamily: "Pyidaungsu",
                   ),
                   horizontalWidth16,

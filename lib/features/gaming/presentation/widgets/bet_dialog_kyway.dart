@@ -120,7 +120,7 @@ class BetKywayDialog {
             fn: khwayFn,
             errorCode: -101,
             title: 'ခွေဂဏန်းများ',
-            hintText: "ငွေပမာဏ",
+            hintText: "123",
             inputFormatters: [
               LengthLimitingTextInputFormatter(10),
               FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),

@@ -81,19 +81,9 @@ class _NotiScreenState extends State<NotiScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        headerText(
-          data.title,
-          maxLine: 4,
-          fontSize: 14,
-          fontFamily: "Pyidaungsu",
-        ),
+        headerText(data.title, maxLine: 4, fontFamily: "Pyidaungsu"),
         verticalHeight4,
-        normalText(
-          data.body,
-          maxLine: 100,
-          fontSize: 13,
-          fontFamily: "Pyidaungsu",
-        ),
+        normalText(data.body, maxLine: 100, fontFamily: "Pyidaungsu"),
 
         if (data.createdAt != null) ...[
           verticalHeight4,
@@ -102,7 +92,7 @@ class _NotiScreenState extends State<NotiScreen> {
             child: normalText(
               data.createdAt.ddMMMyyyyHHmm,
               textAlign: TextAlign.end,
-              fontSize: 12,
+              fontSize: 14,
               textColor: descriptionColor,
             ),
           ),

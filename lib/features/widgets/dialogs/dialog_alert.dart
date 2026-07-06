@@ -134,7 +134,6 @@ class MyAlertDialog {
                       subDescription,
                       textAlign: TextAlign.start,
                       textColor: errorColor,
-                      fontSize: 13,
                       maxLine: 20,
                     ),
                     verticalHeight2,

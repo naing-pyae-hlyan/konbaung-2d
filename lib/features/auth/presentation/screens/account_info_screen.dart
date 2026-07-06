@@ -58,7 +58,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
           borderRadius: BorderRadius.circular(defaultRadius),
         ),
         leading: Icon(data[index].$1, size: 36),
-        title: normalText(data[index].$2, fontSize: 13),
+        title: normalText(data[index].$2, fontSize: 14),
         dense: true,
         onTap: () {
           ctx.pop(rootNavigator: true);

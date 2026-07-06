@@ -60,7 +60,7 @@ class KeyboardInputField extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
                   child: normalText(
                     (state.err?.code == errorCode) ? state.err?.message : "",
-                    fontSize: 13,
+                    fontSize: 14,
                     textColor: errorColor,
                   ),
                 );

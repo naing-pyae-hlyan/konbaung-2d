@@ -84,7 +84,7 @@ class _PaymentSelectorState extends State<PaymentSelector> {
                     ),
                   ),
                   verticalHeight8,
-                  headerText(payment.bankName, fontSize: 13),
+                  headerText(payment.bankName, fontSize: 14),
                 ],
               ),
             ),

@@ -33,40 +33,49 @@ class _MainSummaryScreenState extends State<MainSummaryScreen>
         backgroundColor: scaffoldBackgroundColor,
         body: Column(
           children: [
-            Material(
-              child: Container(
-                height: 56,
+            verticalHeight8,
+            Container(
+              height: 56,
+              margin: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(
                 color: Colors.white,
-                child: TabBar(
-                  controller: _tabController,
-                  isScrollable: false,
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelPadding: EdgeInsets.zero,
-                  dividerColor: Colors.transparent,
-
-                  indicator: BoxDecoration(
-                    color: primaryColor,
-                    borderRadius: BorderRadius.circular(32),
+                borderRadius: BorderRadius.circular(defaultRadius),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.15),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
                   ),
-                  labelColor: Colors.white,
-                  unselectedLabelColor: primaryColor,
-                  labelStyle: const TextStyle(
-                    fontSize: 15,
-                    fontFamily: "Roboto",
-                    fontWeight: FontWeight.bold,
-                  ),
-                  tabs: const [
-                    Tab(text: "2D"),
-                    Tab(text: "2D(Weekly)"),
-                    Tab(text: "3D"),
-                  ],
+                ],
+              ),
+              child: TabBar(
+                controller: _tabController,
+                isScrollable: false,
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelPadding: EdgeInsets.zero,
+                dividerColor: Colors.transparent,
+                indicator: BoxDecoration(
+                  color: primaryColor,
+                  borderRadius: BorderRadius.circular(defaultRadius),
                 ),
+                labelColor: Colors.white,
+                unselectedLabelColor: primaryColor,
+                labelStyle: const TextStyle(
+                  fontSize: 16,
+                  fontFamily: "Pyidaungsu",
+                  fontWeight: FontWeight.bold,
+                ),
+                tabs: const [
+                  Tab(text: "2D စာရင်း"),
+                  Tab(text: "2D(Weekly)"),
+                  Tab(text: "3D စာရင်း"),
+                ],
               ),
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
                 child: TabBarView(
                   controller: _tabController,
                   physics: const NeverScrollableScrollPhysics(),

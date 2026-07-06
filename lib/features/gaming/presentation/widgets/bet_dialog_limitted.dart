@@ -48,12 +48,11 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              headerText(data.title, fontSize: 14, maxLine: 100),
+              headerText(data.title, maxLine: 100),
               verticalHeight4,
               normalText(
                 data.updated?.formatHHmmAAA,
                 maxLine: 2,
-                fontSize: 10,
                 textColor: descriptionColor,
               ),
               verticalHeight8,
@@ -83,10 +82,7 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
                             color: data.colorDescriptions[i].color,
                           ),
                           horizontalWidth2,
-                          normalText(
-                            data.colorDescriptions[i].description,
-                            fontSize: 12,
-                          ),
+                          normalText(data.colorDescriptions[i].description),
                           horizontalWidth16,
                         ],
                       );
@@ -105,15 +101,21 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
       ? emptyUI
       : Container(
           margin: const EdgeInsets.all(2),
-          padding: const EdgeInsets.all(2),
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             border: Border.all(color: primaryColor),
           ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              normalText(fullNumber.number),
+              normalText(
+                fullNumber.number,
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+              verticalHeight4,
               _colorIndicator(
                 fullNumber.color,
                 indicator: fullNumber.available,

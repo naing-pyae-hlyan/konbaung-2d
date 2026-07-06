@@ -99,7 +99,6 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                   "သင့်အကောင့်လုံခြုံရေးအတွက် နံပါတ်အသစ်ကို\nသေချာစွာ ထည့်သွင်းပေးပါ။",
                   textAlign: TextAlign.center,
                   textColor: descriptionColor,
-                  fontSize: 13,
                 ),
                 verticalHeight8,
                 MyCard(
@@ -136,12 +135,12 @@ class _ChangePwdScreenState extends State<ChangePwdScreen> {
                                       : null
                                 : null,
                           ),
-                          verticalHeight2,
+                          verticalHeight8,
                           Align(
                             alignment: Alignment.centerLeft,
                             child: normalText(
                               "* အနည်းဆုံး ဂဏန်း (၆) လုံး ရှိရပါမည်။",
-                              fontSize: 12,
+                              fontSize: 14,
                               textColor: descriptionColor,
                               fontFamily: "Pyidaungsu",
                             ),

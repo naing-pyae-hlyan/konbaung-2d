@@ -24,7 +24,7 @@ class ImportantCard extends StatelessWidget {
           RichText(
             text: TextSpan(
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 fontFamily: "Pyidaungsu",
                 color: Color(0xff94181a),
                 height: 1.5,

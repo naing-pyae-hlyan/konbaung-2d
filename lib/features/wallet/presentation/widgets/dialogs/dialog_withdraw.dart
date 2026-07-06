@@ -51,7 +51,6 @@ class WithdrawDialog {
 
             subtitle: normalText(
               "${payment.phone} (${payment.username})",
-              fontSize: 13,
               fontWeight: FontWeight.bold,
             ),
           ),

@@ -27,7 +27,8 @@ class _AccountInfoState extends State<AccountInfo> {
           }
           context.push(const AccountInfoScreen());
         },
-        child: Padding(
+        child: Container(
+          width: context.width,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: BlocBuilder<AuthCubit, AuthState>(
             buildWhen: (previous, current) => current is ProfileDataState,
@@ -44,6 +45,7 @@ class _AccountInfoState extends State<AccountInfo> {
                       backgroundColor: darkBlue,
                       isMMText: true,
                       radius: defaultRadius * 2,
+                      fitSize: true,
                       onPressed: () {
                         context.pushAndRemoveUntil(
                           const LoginScreen(),
@@ -58,22 +60,22 @@ class _AccountInfoState extends State<AccountInfo> {
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  CircularProfile(url: data?.profileUrl),
+                  CircularProfile(url: data.profileUrl),
                   horizontalWidth16,
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       normalText(
-                        data?.name ?? "အကောင့်ဝင်မည်",
+                        data.name ?? "အကောင့်ဝင်မည်",
                         fontWeight: FontWeight.bold,
                       ),
                       normalText(
-                        data?.phone ?? "***********",
+                        data.phone ?? "***********",
                         fontFamily: "Pyidaungsu",
                       ),
                       if (!authCubit.can0Bet)
                         normalText(
-                          "လက်ကျန်ငွေ : ${(data?.gem ?? "0").toCurrencyFormat()}",
+                          "လက်ကျန်ငွေ : ${(data.gem ?? "0").toCurrencyFormat()}",
                           fontFamily: "Pyidaungsu",
                         ).withDia(),
                     ],

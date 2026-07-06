@@ -70,7 +70,6 @@ Widget versionText({Color? color, FontWeight? fontWeight}) {
         (snapshot.hasData && snapshot.data != null)
             ? "Version ${snapshot.data}"
             : "Version",
-        fontSize: 13,
         textColor: color ?? Colors.black87,
         fontWeight: fontWeight,
       );

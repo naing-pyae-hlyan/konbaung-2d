@@ -257,7 +257,7 @@ class _HomeRankingScreenState extends State<HomeRankingScreen>
                 "TOP 3 | $totalScore pts",
                 style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.86),
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
               ),

@@ -115,9 +115,9 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                   fontSize: 16,
                   fontFamily: "Pyidaungsu",
                 ),
-                verticalHeight16,
+                verticalHeight24,
                 _buildCopyToClipboardNumber(),
-                verticalHeight16,
+                verticalHeight24,
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: CommonInputWidget(
@@ -145,13 +145,10 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                     "အထက်ဖော်ပြပါ ${widget.payment.bankName} နံပါတ်သို့ငွေလွှဲထားသော\n"
                     "လုပ်ငန်းစဥ်နံပါတ် နောက်ဆုံး၄လုံးကိုထည့်ပါ။",
                     fontFamily: "Pyidaungsu",
-                    fontSize: 13,
                   ),
                 ),
-                verticalHeight16,
-
+                verticalHeight24,
                 TopupExamplePaymentSlider(paymentType: widget.payment.bankName),
-
                 verticalHeight32,
                 if (state is WalletTopupLoading)
                   Center(child: MyCircularProgress())
@@ -239,7 +236,7 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
           child: RichText(
             text: TextSpan(
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 fontFamily: "Pyidaungsu",
                 color: Color(0xff94181a),
                 height: 1.5,

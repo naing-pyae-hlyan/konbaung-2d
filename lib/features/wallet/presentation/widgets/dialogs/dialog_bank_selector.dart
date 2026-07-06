@@ -37,8 +37,8 @@ class DialogBankSelector {
           removeExistingPayment
               ? payments[index].bankName
               : payments[index].accountPh,
+
           // fontWeight: FontWeight.w700,
-          fontSize: 13,
         ),
         subtitle: removeExistingPayment
             ? null

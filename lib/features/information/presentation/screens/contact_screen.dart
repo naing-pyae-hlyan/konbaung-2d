@@ -35,7 +35,7 @@ class _ContactScreenState extends State<ContactScreen> {
               "Admin များနှင့် တိုက်ရိုက်ဆက်သွယ်ရန်\nအောက်ပါ "
               "${contact?.getLabel()}များမှ တစ်ဆင့်\nဆက်သွယ်နိုင်ပါသည်။",
               maxLine: 4,
-              fontSize: 13,
+              fontSize: 14,
               textAlign: TextAlign.center,
             ),
             verticalHeight16,
@@ -149,7 +149,7 @@ class _ContactScreenState extends State<ContactScreen> {
     contentPadding: EdgeInsets.symmetric(horizontal: 16),
     tileColor: tileColor,
     onTap: onTap,
-    title: normalText(label, fontWeight: FontWeight.bold, fontSize: 13),
+    title: normalText(label, fontWeight: FontWeight.bold, fontSize: 14),
     subtitle: normalText(subtitle, fontSize: 12, textColor: descriptionColor),
     dense: true,
     shape: RoundedRectangleBorder(
@@ -187,7 +187,7 @@ class _ContactScreenState extends State<ContactScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            normalText(label, fontWeight: FontWeight.bold, fontSize: 13),
+            normalText(label, fontWeight: FontWeight.bold, fontSize: 14),
             normalText(
               subtitle,
               fontSize: 12,

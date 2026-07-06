@@ -261,7 +261,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
               ),
           ],
         ),
-        subtitle: normalText(method.phone, fontSize: 13),
+        subtitle: normalText(method.phone, fontSize: 14),
         trailing: method.approved == true
             ? Row(
                 mainAxisSize: MainAxisSize.min,

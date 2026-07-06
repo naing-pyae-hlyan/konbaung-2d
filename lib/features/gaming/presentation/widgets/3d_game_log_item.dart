@@ -138,7 +138,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
               child: normalText(
                 "$count ကွက်",
                 textAlign: TextAlign.end,
-                fontSize: 13,
+                fontSize: 14,
                 fontFamily: "Pyidaungsu",
               ),
             ),
@@ -156,7 +156,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
                           : "-",
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: isWin ? FontWeight.bold : FontWeight.normal,
                         fontFamily: "Roboto",
                       ),
@@ -165,7 +165,7 @@ class _GameLogItem3DState extends State<GameLogItem3D> {
                       text: "  (နှိပ်ရန်)",
                       style: TextStyle(
                         color: primaryColor,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontFamily: "Pyidaungsu",
                       ),
                     ),

@@ -139,7 +139,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
               child: normalText(
                 "$count ကွက်",
                 textAlign: TextAlign.end,
-                fontSize: 13,
+                fontSize: 14,
                 fontFamily: "Pyidaungsu",
               ),
             ),
@@ -153,7 +153,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
                       text: isP ? "P" : "-",
                       style: TextStyle(
                         color: Colors.black,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: isP ? FontWeight.bold : FontWeight.normal,
                         fontFamily: "Roboto",
                       ),
@@ -162,7 +162,7 @@ class _GameWeeklyLogItem2DState extends State<GameWeeklyLogItem2D> {
                       text: "  (နှိပ်ရန်)",
                       style: TextStyle(
                         color: primaryColor,
-                        fontSize: 13,
+                        fontSize: 14,
                         fontFamily: "Pyidaungsu",
                       ),
                     ),

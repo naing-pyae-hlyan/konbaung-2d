@@ -28,7 +28,7 @@ class DialogTerms {
               "3.မနက်ပိုင်း 10:30 မတိုင်ခင် ထိုးလျှင် အကွက်စုံရပါသည်။ ညနေပိုင်းထိပ်စီး မပိတ်ပါ။"
               "\n"
               "4.2D၊3Dထိုးပြီးတိုင်း စာရင်းများကို မိမိကိုယ်တိုင်ပြန်လည်စစ်ဆေးရပါမည်။"
-              "", 
+              "",
               textAlign: TextAlign.left,
               maxLine: 20,
               fontFamily: "Pyidaungsu",
@@ -36,7 +36,6 @@ class DialogTerms {
             verticalHeight8,
             normalText(
               "အထက်ပါအချက်အလက်များအား\nသိရှိကြောင်း သဘောတူပါသည်",
-              fontSize: 13,
               textAlign: TextAlign.center,
               fontFamily: "Pyidaungsu",
             ),

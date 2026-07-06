@@ -254,7 +254,6 @@ class BaseInputDialog {
               verticalHeight6,
               normalText(
                 description,
-                fontSize: 13,
                 textColor: descriptionColor,
                 textAlign: TextAlign.center,
                 maxLine: 10,
@@ -266,7 +265,7 @@ class BaseInputDialog {
               ValueListenableBuilder(
                 valueListenable: descriptionNotifier,
                 builder: (_, desc, _) =>
-                    normalText(desc, fontSize: 13, textAlign: TextAlign.center),
+                    normalText(desc, textAlign: TextAlign.center),
               ),
             ],
 

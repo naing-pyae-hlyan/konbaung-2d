@@ -108,7 +108,6 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                                   width: width * 0.25,
                                   child: normalText(
                                     model.p == 1 ? "P" : "-",
-                                    fontSize: 14,
                                     textAlign: TextAlign.center,
                                   ),
                                 ),
@@ -122,7 +121,7 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           child: normalText(
                             "မှတ်ချက်။ ${log.note}",
-                            fontSize: 12,
+                            fontSize: 14,
                             textAlign: TextAlign.start,
                             maxLine: 4,
                             fontFamily: "Pyidaungsu",
@@ -148,13 +147,11 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                               children: [
                                 headerText(
                                   "ထိုးကြေး",
-                                  fontSize: 14,
                                   fontFamily: "Pyidaungsu",
                                 ),
                                 verticalHeight4,
                                 headerText(
                                   log.totalBetAmount.toCurrencyFormat(),
-                                  fontSize: 14,
                                 ),
                               ],
                             ),
@@ -162,24 +159,19 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                               children: [
                                 headerText(
                                   "လျော်ကြေး",
-                                  fontSize: 14,
                                   fontFamily: "Pyidaungsu",
                                 ),
                                 verticalHeight4,
                                 headerText(
                                   yawkyay.toCurrencyFormat(needPlusSign: true),
-                                  fontSize: 14,
+
                                   textColor: currencyGreen,
                                 ),
                               ],
                             ),
                             Column(
                               children: [
-                                headerText(
-                                  "သင့်ငွေ",
-                                  fontSize: 14,
-                                  fontFamily: "Pyidaungsu",
-                                ),
+                                headerText("သင့်ငွေ", fontFamily: "Pyidaungsu"),
                                 verticalHeight4,
                                 headerText(
                                   (yawkyay - log.totalBetAmount!)
@@ -188,7 +180,6 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
                                       (yawkyay - log.totalBetAmount!) >= 0
                                       ? currencyGreen
                                       : currencyRed,
-                                  fontSize: 14,
                                 ),
                               ],
                             ),
@@ -214,7 +205,7 @@ class GameLog2DWeeklyAnd3DDetailsScreen extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // headerText("အချိန်", fontSize: 13, fontFamily: "Pyidaungsu"),
+        // headerText("အချိန်", fontSize: 14, fontFamily: "Pyidaungsu"),
         Expanded(
           child: headerText(
             "ဂဏန်းများ",

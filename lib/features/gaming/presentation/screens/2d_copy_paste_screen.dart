@@ -143,21 +143,15 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
             normalText(
               "Viber / Messenger / Telegram တို့မှာဝင်လာသော စာများကို Copy ကူးယူ၍ အောက်ဖော်ပြပါ စာရိုက်ရန်ပေးထားသောနေရာတွင် Paste ချခြင်းဖြင့် လွယ်ကူလျင်မြန်စေမည် ဖြစ်ပါသည်။",
               maxLine: 5,
-              fontSize: 13,
               textAlign: TextAlign.center,
             ),
             verticalHeight8,
-            normalText("ဥပမာ-", textColor: errorColor, fontSize: 13),
+            normalText("ဥပမာ-", textColor: errorColor, fontSize: 14),
             verticalHeight4,
-            normalText(
-              twoDCopyPasteExample,
-              maxLine: 100,
-              fontSize: 13,
-              textColor: darkBlue,
-            ),
+            normalText(twoDCopyPasteExample, maxLine: 100, textColor: darkBlue),
             normalText(
               "စသည်ဖြင့် ရေးပို့ထားသောစာများကို Copy ကူးယူ၍ အောက်တွင်ရှိသော Paste ခလုပ်အားနှိပ်ပါ။\nထို့နောက် Convert အားနှိပ်လိုက်ပါက ထိုးကဏန်းများပေါ်လာပါလိမ့်မည်။",
-              fontSize: 13,
+
               textColor: errorColor,
               maxLine: 5,
             ),
