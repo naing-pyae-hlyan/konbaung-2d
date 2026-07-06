@@ -33,6 +33,28 @@ class _AccountInfoState extends State<AccountInfo> {
             buildWhen: (previous, current) => current is ProfileDataState,
             builder: (_, state) {
               final data = authCubit.profileData;
+              if (data == null) {
+                return Column(
+                  children: [
+                    verticalHeight16,
+                    headerText("ကြိုဆိုပါတယ်!", fontFamily: "Pyidaungsu"),
+                    verticalHeight16,
+                    ActionButton(
+                      label: "အကောင့်ဖွင့်ပါ (သို့) login ဝင်ပါ",
+                      backgroundColor: darkBlue,
+                      isMMText: true,
+                      radius: defaultRadius * 2,
+                      onPressed: () {
+                        context.pushAndRemoveUntil(
+                          const LoginScreen(),
+                          rootNavigator: true,
+                        );
+                      },
+                    ),
+                    verticalHeight16,
+                  ],
+                );
+              }
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [

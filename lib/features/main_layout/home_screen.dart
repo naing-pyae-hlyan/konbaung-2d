@@ -164,8 +164,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       MyAlertDialog.showRquireLoginDialog(context);
                       return;
                     }
-                    context.push(const HomeRankingScreen());
-                    // context.push(const LotteryHomeScreen());
+                    // context.push(const HomeRankingScreen());
+                    context.push(const LotteryHomeScreen());
                   },
                 ),
               ],

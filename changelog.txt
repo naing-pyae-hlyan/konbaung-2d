@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+06/07/2026 (2.0.2+25)
+1. UPDATE: MainLayoutShowCaseOnboading.
+
 02/07/2026 (2.0.2+25)
 1. UPDATE: Common AnnouncementMarqueeText widget.
 2. UPDATE: Onboarding UI.

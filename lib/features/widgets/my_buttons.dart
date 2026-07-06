@@ -10,6 +10,7 @@ class ActionButton extends StatelessWidget {
   final double? height;
   final double? radius;
   final bool? isMMText;
+  final bool? fitSize;
   const ActionButton({
     super.key,
     required this.label,
@@ -20,13 +21,14 @@ class ActionButton extends StatelessWidget {
     this.width,
     this.height = 34,
     this.radius,
+    this.fitSize,
     this.isMMText = true,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: width ?? double.infinity,
+      width: fitSize == true ? null : width ?? double.infinity,
       height: height,
       child: ElevatedButton(
         onPressed: onPressed,

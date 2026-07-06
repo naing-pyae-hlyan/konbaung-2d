@@ -5,9 +5,9 @@ class BottomNavBarStyle extends StyleHook {
   @override
   TextStyle textStyle(Color color, String? fontFamily) {
     return TextStyle(
-      fontSize: 10,
+      fontSize: 14,
       color: color,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w600,
       fontFamily: 'Pyidaungsu',
     );
   }

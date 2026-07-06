@@ -1,10 +1,10 @@
 import "package:convex_bottom_bar/convex_bottom_bar.dart";
-import "package:onboarding_overlay/onboarding_overlay.dart";
+import "package:showcaseview/showcaseview.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
 import "package:shwebo2d_v2/features/information/presentation/screens/noti_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
-import "package:shwebo2d_v2/features/main_layout/main_layout_onboarding.dart";
+import "package:shwebo2d_v2/features/main_layout/main_layout_showcase_onboarding.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/wallet_screen.dart";
@@ -21,13 +21,11 @@ class MainLayoutScreen extends StatefulWidget {
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _selectedIndex = 0;
   late AuthCubit _authCubit;
-  final GlobalKey<OnboardingState> _onboardingKey =
-      GlobalKey<OnboardingState>();
-  late final FocusNode _focusProfileRefresh;
-  late final FocusNode _focusNotificationBell;
-  late final FocusNode _focusTabSummary;
-  late final FocusNode _focusTabSettings;
-  List<OnboardingStep>? _onboardingSteps;
+  late final ShowcaseView _showcaseView;
+  final GlobalKey _showcaseProfileRefreshKey = GlobalKey();
+  final GlobalKey _showcaseNotificationBellKey = GlobalKey();
+  final GlobalKey _showcaseTabSummaryKey = GlobalKey();
+  final GlobalKey _showcaseTabSettingsKey = GlobalKey();
 
   Future<void> _checkVersionUpdate() async {
     UiUxUtils.checkAndVersionUpdate(
@@ -85,14 +83,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   Future<void> _maybeStartOnboarding() async {
-    // TO Test: Uncomment the below line to show onboarding again for testing
-    // await SpServices.setMainLayoutOnboardingCompleted(false);
+    SpServices.setMainLayoutOnboardingCompleted(false);
     if (await SpServices.isMainLayoutOnboardingCompleted()) return;
     if (!mounted) return;
 
-    final onboarding = _onboardingKey.currentState;
-    if (onboarding == null) return;
-    if (onboarding.controller.isVisible) return;
+    if (_showcaseView.isShowcaseRunning) return;
 
     if (_selectedIndex != 0) {
       setState(() => _selectedIndex = 0);
@@ -100,24 +95,44 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _onboardingKey.currentState?.show();
+      if (_showcaseView.isShowcaseRunning) return;
+      _showcaseView.startShowCase(
+        buildMainLayoutShowcaseKeys(
+          profileRefreshKey: _showcaseProfileRefreshKey,
+          notificationBellKey: _showcaseNotificationBellKey,
+          tabSummaryKey: _showcaseTabSummaryKey,
+          tabSettingsKey: _showcaseTabSettingsKey,
+        ),
+      );
     });
   }
 
-  void _onOnboardingEnd(int index) {
-    SpServices.setMainLayoutOnboardingCompleted(true);
+  void _markOnboardingCompleted() {
+    SpServices.setMainLayoutOnboardingCompleted(false);
   }
 
   @override
   void initState() {
     super.initState();
     _authCubit = context.read<AuthCubit>();
-    _focusProfileRefresh = FocusNode(debugLabel: 'onboarding_profile_refresh');
-    _focusNotificationBell = FocusNode(
-      debugLabel: 'onboarding_notification_bell',
+    _showcaseView = ShowcaseView.register(
+      scope: mainLayoutShowcaseScope,
+      onFinish: _markOnboardingCompleted,
+      onComplete: (index, key) {
+        if (index == MainLayoutShowcaseStepIds.lastStepIndex ||
+            key == _showcaseTabSettingsKey) {
+          _markOnboardingCompleted();
+        }
+      },
+      onDismiss: (key) {
+        if (key == _showcaseTabSettingsKey) {
+          _markOnboardingCompleted();
+        }
+      },
+      disableBarrierInteraction: true,
+      overlayColor: Colors.black38,
+      overlayOpacity: 0.5,
     );
-    _focusTabSummary = FocusNode(debugLabel: 'onboarding_tab_summary');
-    _focusTabSettings = FocusNode(debugLabel: 'onboarding_tab_settings');
     doAfterBuild(() {
       _requestNotificationPermission(
         onCompleted: () async {
@@ -131,10 +146,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   @override
   void dispose() {
-    _focusProfileRefresh.dispose();
-    _focusNotificationBell.dispose();
-    _focusTabSummary.dispose();
-    _focusTabSettings.dispose();
+    _showcaseView.unregister();
     super.dispose();
   }
 
@@ -153,55 +165,35 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   ];
   @override
   Widget build(BuildContext context) {
-    _onboardingSteps ??= buildMainLayoutOnboardingSteps(
-      focusNodes: [
-        _focusProfileRefresh,
-        _focusNotificationBell,
-        _focusTabSummary,
-        _focusTabSettings,
-      ],
-      context: context,
-    );
-
     return Theme(
       data: ThemeData(
         iconTheme: const IconThemeData(color: Colors.white, size: 24),
       ),
-      child: Onboarding(
-        key: _onboardingKey,
-        steps: _onboardingSteps!,
-        autoSizeTexts: true,
-        onEnd: _onOnboardingEnd,
-        child: Scaffold(
-          backgroundColor: scaffoldBackgroundColor,
-          appBar: MyAppBar(
-            title: appName,
-            centerTitle: true,
-            automaticallyImplyLeading: false,
-            actions: [
-              if (_selectedIndex != 2)
-                Focus(
-                  focusNode: _focusProfileRefresh,
-                  child: const ProfileRefreshButton(),
-                ),
-              Focus(
-                focusNode: _focusNotificationBell,
-                child: IconButton(
-                  icon: const Icon(
-                    Bootstrap.bell,
-                    color: Colors.white,
-                    size: 20,
-                  ),
-                  onPressed: () {
-                    context.push(const NotiScreen());
-                  },
-                ),
+      child: Scaffold(
+        backgroundColor: scaffoldBackgroundColor,
+        appBar: MyAppBar(
+          title: appName,
+          centerTitle: true,
+          automaticallyImplyLeading: false,
+          actions: [
+            if (_selectedIndex != 2)
+              buildProfileRefreshShowcase(
+                key: _showcaseProfileRefreshKey,
+                child: const ProfileRefreshButton(),
               ),
-            ],
-          ),
-          body: _tabs()[_selectedIndex],
-          bottomNavigationBar: _buildBottomNavigationBar(),
+            buildNotificationBellShowcase(
+              key: _showcaseNotificationBellKey,
+              child: IconButton(
+                icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
+                onPressed: () {
+                  context.push(const NotiScreen());
+                },
+              ),
+            ),
+          ],
         ),
+        body: _tabs()[_selectedIndex],
+        bottomNavigationBar: _buildBottomNavigationBar(),
       ),
     );
   }
@@ -215,7 +207,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           ConvexAppBar(
             style: TabStyle.react,
             top: -18,
-            height: 50,
+            height: 54,
             curveSize: 100,
             backgroundColor: primaryColor,
             items: const [
@@ -244,23 +236,37 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           ),
           IgnorePointer(
             child: SafeArea(
-              child: Row(
-                children: [
-                  const Expanded(child: SizedBox(height: 50)),
-                  const Expanded(child: SizedBox(height: 50)),
-                  Expanded(
-                    child: Focus(
-                      focusNode: _focusTabSummary,
-                      child: SizedBox(height: 50),
+              child: SizedBox(
+                height: 50,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Expanded(child: SizedBox(height: 50)),
+                    const Expanded(child: SizedBox(height: 50)),
+                    Expanded(
+                      child: Center(
+                        child: buildSummaryTabShowcase(
+                          key: _showcaseTabSummaryKey,
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: Icon(Icons.circle, color: Colors.transparent),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Focus(
-                      focusNode: _focusTabSettings,
-                      child: SizedBox(height: 50),
+                    Expanded(
+                      child: Center(
+                        child: buildSettingsTabShowcase(
+                          key: _showcaseTabSettingsKey,
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: Icon(Icons.circle, color: Colors.transparent),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
