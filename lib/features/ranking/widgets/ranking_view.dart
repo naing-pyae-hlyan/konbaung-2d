@@ -1,6 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/widgets/podium_block_ribbon.dart';
+import 'package:shwebo2d_v2/features/ranking/widgets/podium_block_ribbon.dart';
 
 class RankingView extends StatefulWidget {
   final List<WinnerData> winners;
@@ -28,24 +28,28 @@ class _RankingViewState extends State<RankingView> {
 
   @override
   Widget build(BuildContext context) {
-    final length = widget.winners.length;
+    // API order preserved; display at most the first 100 winners.
+    final limited = widget.winners.length > 100
+        ? widget.winners.sublist(0, 100)
+        : widget.winners;
+    final one = limited.isNotEmpty ? limited[0] : WinnerData();
+    final two = limited.length > 1 ? limited[1] : WinnerData();
+    final three = limited.length > 2 ? limited[2] : WinnerData();
+    final listCount = limited.length > 3 ? limited.length - 3 : 0;
     return SingleChildScrollView(
       controller: scrollController,
       padding: const EdgeInsets.symmetric(horizontal: 0),
       physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
-          _podiumRibbonBlock(
-            one: widget.winners[0],
-            two: widget.winners[1],
-            three: widget.winners[2],
-          ),
+          _podiumRibbonBlock(one: one, two: two, three: three),
           verticalHeight48,
           Column(
             mainAxisSize: MainAxisSize.min,
-            children: List.generate(length >= 100 ? 100 : length, (index) {
+            children: List.generate(listCount, (index) {
+              final winnerIndex = index + 3;
               if (index < 3) return emptyUI;
-              return _buildListTile(widget.winners[index], index);
+              return _buildListTile(limited[winnerIndex], winnerIndex);
             }),
           ),
         ],
@@ -122,7 +126,7 @@ class _RankingViewState extends State<RankingView> {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           PodiumBlockRibbon(
-            winner: one,
+            winner: two,
             width: width * 0.33 - 12,
             height: 110,
             color: primaryColor,
@@ -130,7 +134,7 @@ class _RankingViewState extends State<RankingView> {
             rank: 2,
           ),
           PodiumBlockRibbon(
-            winner: two,
+            winner: one,
             width: width * 0.33 - 4,
             height: 130,
             color: primaryColor,

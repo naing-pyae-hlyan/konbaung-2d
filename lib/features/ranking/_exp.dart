@@ -1,2 +1,2 @@
-export 'presentation/screens/home_ranking_screen.dart';
-export 'presentation/widgets/ranking_view.dart';
+export 'screens/home_ranking_screen.dart';
+export 'widgets/ranking_view.dart';

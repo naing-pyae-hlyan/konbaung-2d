@@ -8,7 +8,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/screens/home_ranking_screen.dart';
+import 'package:shwebo2d_v2/features/ranking/screens/home_ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;

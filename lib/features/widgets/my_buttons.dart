@@ -19,7 +19,7 @@ class ActionButton extends StatelessWidget {
     this.backgroundColor = primaryColor,
     this.fontSize = 14,
     this.width,
-    this.height = 34,
+    this.height = 38,
     this.radius,
     this.fitSize,
     this.isMMText = true,
@@ -39,6 +39,7 @@ class ActionButton extends StatelessWidget {
               radius ?? defaultRadius * 2,
             ),
           ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 0),
         ),
         child: normalText(
           label,

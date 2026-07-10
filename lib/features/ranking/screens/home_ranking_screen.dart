@@ -1,7 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/widgets/ranking_view.dart';
+import 'package:shwebo2d_v2/features/ranking/widgets/ranking_view.dart';
 
 class HomeRankingScreen extends StatefulWidget {
   const HomeRankingScreen({super.key});
@@ -81,11 +81,11 @@ class _HomeRankingScreenState extends State<HomeRankingScreen> {
         fixedColor: Colors.white,
         items: [
           BottomNavigationBarItem(
-            icon: headerText("2D", fontSize: 24, textColor: Colors.white),
+            icon: headerText("2D", fontSize: 28, textColor: Colors.white),
             label: "ကံထူးရှင်များ",
           ),
           BottomNavigationBarItem(
-            icon: headerText("3D", fontSize: 24, textColor: Colors.white),
+            icon: headerText("3D", fontSize: 28, textColor: Colors.white),
             label: "ကံထူးရှင်များ",
           ),
         ],

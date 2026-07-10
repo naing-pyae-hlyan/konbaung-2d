@@ -4,6 +4,7 @@ Dart    | (3.10.4)
 10/07/2026 (2.0.2+25)
 1. UPDATE: Summary UI removed TabView and using simple buttons.
 2. NEW: WinnerList is changed to Ranking UI.
+3. UPDATE: HomeLuckyScreen is Updated.
 
 06/07/2026 (2.0.2+25)
 1. UPDATE: MainLayoutShowCaseOnboading.
