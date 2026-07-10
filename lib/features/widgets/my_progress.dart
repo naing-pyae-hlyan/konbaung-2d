@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shwebo2d_v2/core/_exp.dart';
+import 'package:shwebo2d_v2/features/widgets/texts.dart';
 
 class MyLinearProgressBar extends StatelessWidget {
   final double? width;
@@ -9,6 +10,9 @@ class MyLinearProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        verticalHeight4,
+        normalText("ခေတ္တစောင့်ပါ..."),
+        verticalHeight4,
         SizedBox(
           width: width,
           child: LinearProgressIndicator(color: Colors.black87),

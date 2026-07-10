@@ -22,55 +22,62 @@ class _GameLogScreen3DState extends State<GameLogScreen3D> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthCubit, AuthState>(
-      builder: (_, auth) {
-        // Non-Login User
-        if (authCubit.alreadyLogin == false) return emptyUI;
+    return Scaffold(
+      appBar: MyAppBar(
+        title: "3D ထိုးစာရင်းများ",
+        centerTitle: false,
+        automaticallyImplyLeading: true,
+      ),
+      body: BlocBuilder<AuthCubit, AuthState>(
+        builder: (_, auth) {
+          // Non-Login User
+          if (authCubit.alreadyLogin == false) return emptyUI;
 
-        return FutureBuilder(
-          future: context.read<GameCubit>().placeGameLog(is2D: false),
-          builder: (_, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return MyLinearProgressBar();
-            }
-            if (snapshot.data is GameLogResp) {
-              final List<GameData> data =
-                  (snapshot.data as GameLogResp).data ?? [];
-
-              return ListView.separated(
-                itemCount: data.length,
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                separatorBuilder: (_, i) => verticalHeight16,
-                itemBuilder: (_, index) => GameLogItem3D(
-                  gameData: data[index],
-                  za3D: za3D,
-                  isLast: index == data.length - 1,
-                ),
-              );
-            }
-            if (snapshot.data is ErrorResp) {
-              ErrorResp err = snapshot.data;
-              if (err.code == 401) {
-                MyAlertDialog.showErrorDialog(context, err: err);
-                return emptyUI;
+          return FutureBuilder(
+            future: context.read<GameCubit>().placeGameLog(is2D: false),
+            builder: (_, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return MyLinearProgressBar();
               }
-              if (err.code == 404) {
-                return Center(
-                  child: normalText(
-                    err.message ?? "အချက်အလက်များမရှိသေးပါ။",
-                    textAlign: TextAlign.center,
+              if (snapshot.data is GameLogResp) {
+                final List<GameData> data =
+                    (snapshot.data as GameLogResp).data ?? [];
+
+                return ListView.separated(
+                  itemCount: data.length,
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  separatorBuilder: (_, i) => verticalHeight16,
+                  itemBuilder: (_, index) => GameLogItem3D(
+                    gameData: data[index],
+                    za3D: za3D,
+                    isLast: index == data.length - 1,
                   ),
                 );
               }
+              if (snapshot.data is ErrorResp) {
+                ErrorResp err = snapshot.data;
+                if (err.code == 401) {
+                  MyAlertDialog.showErrorDialog(context, err: err);
+                  return emptyUI;
+                }
+                if (err.code == 404) {
+                  return Center(
+                    child: normalText(
+                      err.message ?? "အချက်အလက်များမရှိသေးပါ။",
+                      textAlign: TextAlign.center,
+                    ),
+                  );
+                }
 
-              return Center(
-                child: normalText(err.message, textAlign: TextAlign.center),
-              );
-            }
-            return emptyUI;
-          },
-        );
-      },
+                return Center(
+                  child: normalText(err.message, textAlign: TextAlign.center),
+                );
+              }
+              return emptyUI;
+            },
+          );
+        },
+      ),
     );
   }
 }

@@ -9,89 +9,113 @@ class MainSummaryScreen extends StatefulWidget {
   State<MainSummaryScreen> createState() => _MainSummaryScreenState();
 }
 
-class _MainSummaryScreenState extends State<MainSummaryScreen>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: _tabBarViews.length, vsync: this);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: _tabBarViews.length,
-      child: Scaffold(
-        backgroundColor: scaffoldBackgroundColor,
-        body: Column(
-          children: [
-            verticalHeight8,
-            Container(
-              height: 56,
-              margin: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(defaultRadius),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: TabBar(
-                controller: _tabController,
-                isScrollable: false,
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-                indicatorSize: TabBarIndicatorSize.tab,
-                labelPadding: EdgeInsets.zero,
-                dividerColor: Colors.transparent,
-                indicator: BoxDecoration(
-                  color: primaryColor,
-                  borderRadius: BorderRadius.circular(defaultRadius),
-                ),
-                labelColor: Colors.white,
-                unselectedLabelColor: primaryColor,
-                labelStyle: const TextStyle(
-                  fontSize: 16,
-                  fontFamily: "Pyidaungsu",
-                  fontWeight: FontWeight.bold,
-                ),
-                tabs: const [
-                  Tab(text: "2D စာရင်း"),
-                  Tab(text: "2D(Weekly)"),
-                  Tab(text: "3D စာရင်း"),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: _tabBarViews,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+class _MainSummaryScreenState extends State<MainSummaryScreen> {
+  // with SingleTickerProviderStateMixin {
+  // late TabController _tabController;
 
   final List<Widget> _tabBarViews = const [
     GameLogScreen2D(),
     GameLogScreen2D(isWeekly: true),
     GameLogScreen3D(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // _tabController = TabController(length: _tabBarViews.length, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    // _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(width: context.width),
+          verticalHeight8,
+          ActionButton(
+            label: "2D ထိုးစာရင်းများ",
+            onPressed: () {
+              context.push(const GameLogScreen2D(isWeekly: false));
+            },
+            fitSize: true,
+          ),
+          verticalHeight16,
+          ActionButton(
+            label: "3D ထိုးစာရင်းများ",
+            onPressed: () {
+              context.push(const GameLogScreen3D());
+            },
+            fitSize: true,
+          ),
+          verticalHeight16,
+          ActionButton(
+            label: "အပါတ်စဥ် စာရင်းများ",
+            onPressed: () {
+              context.push(const GameLogScreen2D(isWeekly: true));
+            },
+            fitSize: true,
+          ),
+
+          // Container(
+          //   height: 56,
+          //   margin: const EdgeInsets.symmetric(horizontal: 8),
+          //   decoration: BoxDecoration(
+          //     color: Colors.white,
+          //     borderRadius: BorderRadius.circular(defaultRadius),
+          //     boxShadow: [
+          //       BoxShadow(
+          //         color: Colors.black.withValues(alpha: 0.15),
+          //         blurRadius: 4,
+          //         offset: const Offset(0, 2),
+          //       ),
+          //     ],
+          //   ),
+          //   child: TabBar(
+          //     controller: _tabController,
+          //     isScrollable: false,
+          //     padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          //     indicatorSize: TabBarIndicatorSize.tab,
+          //     labelPadding: EdgeInsets.zero,
+          //     dividerColor: Colors.transparent,
+          //     indicator: BoxDecoration(
+          //       color: primaryColor,
+          //       borderRadius: BorderRadius.circular(defaultRadius),
+          //     ),
+          //     labelColor: Colors.white,
+          //     unselectedLabelColor: primaryColor,
+          //     labelStyle: const TextStyle(
+          //       fontSize: 16,
+          //       fontFamily: "Pyidaungsu",
+          //       fontWeight: FontWeight.bold,
+          //     ),
+          //     tabs: const [
+          //       Tab(text: "2D စာရင်း"),
+          //       Tab(text: "2D(Weekly)"),
+          //       Tab(text: "3D စာရင်း"),
+          //     ],
+          //   ),
+          // ),
+          // Expanded(
+          //   child: Padding(
+          //     padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+          //     child: TabBarView(
+          //       controller: _tabController,
+          //       physics: const NeverScrollableScrollPhysics(),
+          //       children: _tabBarViews,
+          //     ),
+          //   ),
+          // ),
+        ],
+      ),
+    );
+  }
 }

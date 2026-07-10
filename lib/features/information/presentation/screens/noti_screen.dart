@@ -92,7 +92,6 @@ class _NotiScreenState extends State<NotiScreen> {
             child: normalText(
               data.createdAt.ddMMMyyyyHHmm,
               textAlign: TextAlign.end,
-              fontSize: 14,
               textColor: descriptionColor,
             ),
           ),

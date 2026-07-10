@@ -25,72 +25,79 @@ class _GameLogScreen2DState extends State<GameLogScreen2D> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthCubit, AuthState>(
-      buildWhen: (previous, current) => current is ProfileDataState,
-      builder: (_, auth) {
-        // Non-Login User
-        if (authCubit.alreadyLogin == false) return emptyUI;
+    return Scaffold(
+      appBar: MyAppBar(
+        title: widget.isWeekly ? "အပါတ်စဥ် စာရင်းများ" : "2D ထိုးစာရင်းများ",
+        centerTitle: false,
+        automaticallyImplyLeading: true,
+      ),
+      body: BlocBuilder<AuthCubit, AuthState>(
+        buildWhen: (previous, current) => current is ProfileDataState,
+        builder: (_, auth) {
+          // Non-Login User
+          if (authCubit.alreadyLogin == false) return emptyUI;
 
-        return FutureBuilder(
-          future: context.read<GameCubit>().placeGameLog(
-            is2D: true,
-            isWeekly: widget.isWeekly,
-          ),
-          builder: (_, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return MyLinearProgressBar();
-            }
-            if (snapshot.data is GameLogResp) {
-              final List<GameData> data =
-                  (snapshot.data as GameLogResp).data ?? [];
-              if (widget.isWeekly) {
+          return FutureBuilder(
+            future: context.read<GameCubit>().placeGameLog(
+              is2D: true,
+              isWeekly: widget.isWeekly,
+            ),
+            builder: (_, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return MyLinearProgressBar();
+              }
+              if (snapshot.data is GameLogResp) {
+                final List<GameData> data =
+                    (snapshot.data as GameLogResp).data ?? [];
+                if (widget.isWeekly) {
+                  return ListView.separated(
+                    itemCount: data.length,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    separatorBuilder: (_, i) => verticalHeight16,
+                    itemBuilder: (_, index) {
+                      return GameWeeklyLogItem2D(
+                        gameData: data[index],
+                        za2D: za2D,
+                        isLast: index == data.length - 1,
+                      );
+                    },
+                  );
+                }
                 return ListView.separated(
                   itemCount: data.length,
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   separatorBuilder: (_, i) => verticalHeight16,
-                  itemBuilder: (_, index) {
-                    return GameWeeklyLogItem2D(
-                      gameData: data[index],
-                      za2D: za2D,
-                      isLast: index == data.length - 1,
-                    );
-                  },
-                );
-              }
-              return ListView.separated(
-                itemCount: data.length,
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                separatorBuilder: (_, i) => verticalHeight16,
-                itemBuilder: (_, index) => GameLogItem2D(
-                  gameData: data[index],
-                  za2D: za2D,
-                  isLast: index == data.length - 1,
-                ),
-              );
-            }
-            if (snapshot.data is ErrorResp) {
-              ErrorResp err = snapshot.data;
-              if (err.code == 401) {
-                MyAlertDialog.showErrorDialog(context, err: err);
-                return emptyUI;
-              }
-              if (err.code == 404) {
-                return Center(
-                  child: normalText(
-                    err.message ?? "အချက်အလက်များမရှိသေးပါ။",
-                    textAlign: TextAlign.center,
+                  itemBuilder: (_, index) => GameLogItem2D(
+                    gameData: data[index],
+                    za2D: za2D,
+                    isLast: index == data.length - 1,
                   ),
                 );
               }
+              if (snapshot.data is ErrorResp) {
+                ErrorResp err = snapshot.data;
+                if (err.code == 401) {
+                  MyAlertDialog.showErrorDialog(context, err: err);
+                  return emptyUI;
+                }
+                if (err.code == 404) {
+                  return Center(
+                    child: normalText(
+                      err.message ?? "အချက်အလက်များမရှိသေးပါ။",
+                      textAlign: TextAlign.center,
+                    ),
+                  );
+                }
 
-              return Center(
-                child: normalText(err.message, textAlign: TextAlign.center),
-              );
-            }
-            return emptyUI;
-          },
-        );
-      },
+                return Center(
+                  child: normalText(err.message, textAlign: TextAlign.center),
+                );
+              }
+              return emptyUI;
+            },
+          );
+        },
+      ),
     );
   }
 }

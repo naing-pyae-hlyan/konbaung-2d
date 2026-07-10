@@ -83,7 +83,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   Future<void> _maybeStartOnboarding() async {
-    SpServices.setMainLayoutOnboardingCompleted(false);
+    // SpServices.setMainLayoutOnboardingCompleted(false);
     if (await SpServices.isMainLayoutOnboardingCompleted()) return;
     if (!mounted) return;
 
@@ -108,7 +108,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   void _markOnboardingCompleted() {
-    SpServices.setMainLayoutOnboardingCompleted(false);
+    SpServices.setMainLayoutOnboardingCompleted(true);
   }
 
   @override
