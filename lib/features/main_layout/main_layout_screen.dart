@@ -179,7 +179,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             if (_selectedIndex != 2)
               buildProfileRefreshShowcase(
                 key: _showcaseProfileRefreshKey,
-                child: const ProfileRefreshButton(),
+                child: ProfileRefreshButton(isHome: _selectedIndex == 0),
               ),
             buildNotificationBellShowcase(
               key: _showcaseNotificationBellKey,

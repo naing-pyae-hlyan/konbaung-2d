@@ -22,10 +22,8 @@ class _AccountInfoState extends State<AccountInfo> {
       margin: EdgeInsets.zero,
       child: Clickable(
         onTap: () {
-          if (!authCubit.alreadyLogin) {
-            MyAlertDialog.showRquireLoginDialog(context);
-            return;
-          }
+          if (!authCubit.alreadyLogin) return;
+
           context.push(const AccountInfoScreen());
         },
         child: Container(
@@ -37,6 +35,7 @@ class _AccountInfoState extends State<AccountInfo> {
               final data = authCubit.profileData;
               if (data == null) {
                 return Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     verticalHeight16,
                     headerText("ကြိုဆိုပါတယ်!", fontFamily: "Pyidaungsu"),

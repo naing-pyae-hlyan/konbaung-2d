@@ -75,10 +75,11 @@ class _Result23dState extends State<Result23d> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 headerText(
-                  "ကံထူးရှင်များ နှင့် ထီပေါက်စဥ်များ",
+                  "ပေါက်စဥ်များ ကြည့်ရန် နှိပ်ပါ",
                   fontSize: 14,
                   textColor: Colors.white,
                 ),
+                horizontalWidth8,
                 const Icon(Bootstrap.chevron_double_right, size: 16),
               ],
             ),

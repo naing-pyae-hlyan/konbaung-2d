@@ -27,48 +27,55 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: Switch2d3d(
-              onSelectedTab: (bool is2D) {
-                switchIs2DListener.value = is2D;
+    return Scaffold(
+      appBar: MyAppBar(
+        title: appName,
+        automaticallyImplyLeading: true,
+        centerTitle: false,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.centerRight,
+              child: Switch2d3d(
+                onSelectedTab: (bool is2D) {
+                  switchIs2DListener.value = is2D;
+                },
+              ),
+            ),
+            verticalHeight16,
+            BlocBuilder<InfoCubit, InfoState>(
+              buildWhen: (previous, current) => current is InfoWinnersState,
+              builder: (context, state) {
+                if (state is InfoWinnersLoading) {
+                  return MyLinearProgressBar();
+                }
+                if (state is InfoWinnersFail) {
+                  if (state.err.code == 401) {
+                    MyAlertDialog.showErrorDialog(context, err: state.err);
+                    return emptyUI;
+                  }
+                  return Center(child: normalText(state.err.message));
+                }
+
+                if (state is InfoWinnersLoaded) {
+                  final WinnersData? data = state.resp.data;
+                  return ValueListenableBuilder(
+                    valueListenable: switchIs2DListener,
+                    builder: (_, bool is2D, _) {
+                      return _buildWinners(
+                        (is2D ? data?.winner2D : data?.winner3D) ?? [],
+                      );
+                    },
+                  );
+                }
+                return emptyUI;
               },
             ),
-          ),
-          verticalHeight16,
-          BlocBuilder<InfoCubit, InfoState>(
-            buildWhen: (previous, current) => current is InfoWinnersState,
-            builder: (context, state) {
-              if (state is InfoWinnersLoading) {
-                return MyLinearProgressBar();
-              }
-              if (state is InfoWinnersFail) {
-                if (state.err.code == 401) {
-                  MyAlertDialog.showErrorDialog(context, err: state.err);
-                  return emptyUI;
-                }
-                return Center(child: normalText(state.err.message));
-              }
-
-              if (state is InfoWinnersLoaded) {
-                final WinnersData? data = state.resp.data;
-                return ValueListenableBuilder(
-                  valueListenable: switchIs2DListener,
-                  builder: (_, bool is2D, _) {
-                    return _buildWinners(
-                      (is2D ? data?.winner2D : data?.winner3D) ?? [],
-                    );
-                  },
-                );
-              }
-              return emptyUI;
-            },
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -84,17 +91,12 @@ class _LuckyWinnerScreenState extends State<LuckyWinnerScreen> {
       );
     }
     return Expanded(
-      child: RawScrollbar(
-        thickness: 4,
-        thumbVisibility: true,
-        thumbColor: primaryColor,
-        radius: Radius.circular(16),
-        child: ListView.separated(
-          itemCount: winners.length,
-          padding: EdgeInsets.zero,
-          separatorBuilder: (_, _) => verticalHeight12,
-          itemBuilder: (_, index) => _buildWinnerTile(winners[index], index),
-        ),
+      child: ListView.separated(
+        itemCount: winners.length,
+        padding: EdgeInsets.zero,
+        physics: const BouncingScrollPhysics(),
+        separatorBuilder: (_, _) => verticalHeight12,
+        itemBuilder: (_, index) => _buildWinnerTile(winners[index], index),
       ),
     );
   }

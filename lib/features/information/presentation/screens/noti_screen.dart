@@ -45,21 +45,16 @@ class _NotiScreenState extends State<NotiScreen> {
             if (notiList.isEmpty) {
               return Center(child: normalText("အချက်အလက်များမရှိသေးပါ။"));
             }
-            return RawScrollbar(
-              thickness: 4,
-              thumbVisibility: true,
-              thumbColor: primaryColor,
-              radius: Radius.circular(16),
-              child: ListView.builder(
-                itemCount: notiList.length,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemBuilder: (_, index) {
-                  return Container(
-                    margin: index == 0 ? const EdgeInsets.only(top: 8) : null,
-                    child: _buildNotiItem(notiList[index], index),
-                  );
-                },
-              ),
+            return ListView.builder(
+              itemCount: notiList.length,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemBuilder: (_, index) {
+                return Container(
+                  margin: index == 0 ? const EdgeInsets.only(top: 8) : null,
+                  child: _buildNotiItem(notiList[index], index),
+                );
+              },
             );
           }
 

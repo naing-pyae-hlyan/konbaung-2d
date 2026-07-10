@@ -7,8 +7,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
-import 'package:shwebo2d_v2/features/information/presentation/screens/home_lucky_screen.dart';
-import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
+import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
 import 'package:shwebo2d_v2/features/ranking/presentation/screens/home_ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
@@ -49,7 +48,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             Result23d(
               onTap: () {
                 if (_authCubit.alreadyLogin) {
-                  context.push(const HomeLuckyScreen());
+                  context.push(const LuckyResultScreen());
                 }
               },
             ),
@@ -156,8 +155,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   },
                 ),
                 _buildButton(
-                  label: 'မဲ',
-                  text: 'ကစားမည်',
+                  label: 'Rank',
+                  text: 'ကံထူးရှင်များ',
                   icon: 'assets/icons/game_spin.png',
                   onTap: () {
                     if (!_authCubit.alreadyLogin) {
@@ -208,6 +207,12 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   normalText(
                     label,
                     fontSize: 32,
+                    shadows: [
+                      BoxShadow(
+                        color: darkBlue.withValues(alpha: 0.75),
+                        offset: Offset(0, -4),
+                      ),
+                    ],
                     textColor: Colors.white,
                     fontWeight: FontWeight.w900,
                   ),
@@ -215,7 +220,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     text,
                     textColor: Colors.white,
                     // fontWeight: FontWeight.w900,
-                    // fontFamily: "Pyidaungsu",
+                    fontFamily: "Pyidaungsu",
                   ),
                 ],
               ),

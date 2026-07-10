@@ -1,7 +1,9 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
 
 class ProfileRefreshButton extends StatefulWidget {
-  const ProfileRefreshButton({super.key});
+  final bool isHome;
+  const ProfileRefreshButton({super.key, this.isHome = false});
 
   @override
   State<ProfileRefreshButton> createState() => _ProfileRefreshButtonState();
@@ -68,6 +70,9 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
           onPressed: () {
             if (alreadyLogin) {
               context.read<AuthCubit>().profile(showToast: true);
+              if (widget.isHome) {
+                context.read<LiveCubit>().live();
+              }
             }
           },
         );
