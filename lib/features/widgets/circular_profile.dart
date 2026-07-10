@@ -7,12 +7,18 @@ class CircularProfile extends StatelessWidget {
   final double size;
   final double? radius;
   final Color? bgColor;
+  final Color? borderColor;
+  final double borderWidth;
+  final Widget? errorWidget;
   const CircularProfile({
     super.key,
     this.size = 48,
     required this.url,
     this.radius,
     this.bgColor,
+    this.borderColor,
+    this.borderWidth = 2,
+    this.errorWidget,
   });
   @override
   Widget build(BuildContext context) {
@@ -22,7 +28,12 @@ class CircularProfile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(padding),
       decoration: BoxDecoration(
-        border: Border.all(width: 2, color: disableColor),
+        border: borderWidth == 0
+            ? null
+            : Border.all(
+                width: borderWidth,
+                color: borderColor ?? disableColor,
+              ),
         shape: radius != null ? BoxShape.rectangle : BoxShape.circle,
         borderRadius: radius != null ? BorderRadius.circular(radius!) : null,
         color: bgColor ?? blueBackgroundColor,
@@ -33,10 +44,12 @@ class CircularProfile extends StatelessWidget {
         size: Size(innerSize, innerSize),
         needLoading: false,
         radius: innerSize,
-        errWidget: leadingAssetImage(
-          "assets/icons/profile.gif",
-          size: Size(innerSize, innerSize),
-        ),
+        errWidget: errorWidget != null
+            ? SizedBox(width: innerSize, height: innerSize, child: errorWidget)
+            : leadingAssetImage(
+                "assets/icons/profile.gif",
+                size: Size(innerSize, innerSize),
+              ),
       ),
     );
   }

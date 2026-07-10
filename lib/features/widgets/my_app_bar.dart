@@ -79,6 +79,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
     this.agentBalance,
     this.elevation = 1,
+    this.appBarColor,
     super.key,
   });
 
@@ -89,12 +90,13 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? agentBalance;
   final bool automaticallyImplyLeading;
   final List<Widget>? actions;
+  final Color? appBarColor;
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       elevation: elevation,
-      backgroundColor: primaryColor,
+      backgroundColor: appBarColor?? primaryColor,
       title: headerText(
         title,
         fontSize: 16,

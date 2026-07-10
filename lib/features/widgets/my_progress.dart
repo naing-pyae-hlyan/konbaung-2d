@@ -4,15 +4,18 @@ import 'package:shwebo2d_v2/features/widgets/texts.dart';
 
 class MyLinearProgressBar extends StatelessWidget {
   final double? width;
-  const MyLinearProgressBar({super.key, this.width});
+  final bool showLabel;
+  const MyLinearProgressBar({super.key, this.width, this.showLabel = true});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        verticalHeight4,
-        normalText("ခေတ္တစောင့်ပါ..."),
-        verticalHeight4,
+        if (showLabel) ...[
+          verticalHeight4,
+          normalText("ခေတ္တစောင့်ပါ..."),
+          verticalHeight4,
+        ],
         SizedBox(
           width: width,
           child: LinearProgressIndicator(color: Colors.black87),

@@ -1,20 +1,23 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
 
 class PodiumBlockRibbon extends StatelessWidget {
   final double width;
   final double height;
   final Color color;
   final String label;
-  final int? rank;
+  final int rank;
   final double depth;
+  final WinnerData winner;
   const PodiumBlockRibbon({
     super.key,
+    required this.winner,
     required this.width,
     required this.height,
     required this.color,
     required this.label,
     this.depth = 24,
-    this.rank,
+    required this.rank,
   });
 
   Color get _rankColor => rank == 1
@@ -26,8 +29,7 @@ class PodiumBlockRibbon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      // color: Colors.purple,
-      height: height + 54 + 24,
+      height: height + 54 + 32,
       child: Stack(
         alignment: Alignment.topCenter,
         children: [
@@ -37,24 +39,61 @@ class PodiumBlockRibbon extends StatelessWidget {
             child: CustomPaint(
               painter: _PodiumPainter(color: color, depth: depth),
               child: Container(
-                // color: Colors.amber,
-                margin: const EdgeInsets.only(top: 18),
-                padding: const EdgeInsets.all(12.0),
+                // color: Colors.black,
+                padding: EdgeInsets.fromLTRB(4, 12, 4, 0),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    verticalHeight4,
                     leadingAssetImage(
                       "assets/icons/badge$rank.png",
-                      size: Size(width * 0.75, width * 0.75),
+                      size: rank == 1 ? const Size(62, 62) : const Size(52, 52),
+                    ),
+                    verticalHeight2,
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          if (winner.name?.isNotEmpty == true)
+                            headerText(
+                              winner.name,
+                              textColor: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              maxLine: 1,
+                            ),
+                          normalText(
+                            winner.phone,
+                            textColor: scaffoldBackgroundColor,
+                            maxLine: 1,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: headerText(
+                                  winner.amount.toCurrencyFormat(),
+                                  textColor: Colors.amber,
+                                  maxLine: 1,
+                                ),
+                              ),
+                              horizontalWidth2,
+                              const Icon(
+                                IonIcons.diamond,
+                                size: 14,
+                                color: Colors.amber,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
           ),
-          CircularProfile(url: "", size: 64, radius: 12),
+          CircularProfile(url: winner.profileUrl, size: 64, radius: 12),
         ],
       ),
     );
@@ -74,8 +113,8 @@ class _PodiumPainter extends CustomPainter {
 
     // --- Drop shadow ---
     final shadowPaint = Paint()
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10)
-      ..color = Colors.black.withValues(alpha: 0.5);
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12)
+      ..color = Colors.black54.withValues(alpha: 0.5);
 
     final shadowRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(4, depth + 6, w - 8, h + 8),
@@ -87,14 +126,14 @@ class _PodiumPainter extends CustomPainter {
     final frontPaint = Paint()
       ..shader = LinearGradient(
         colors: [
-          Color(0xffD62828),
-          Color(0xffA4161A),
-          Color(0xff6A040F),
+          rubyColor3,
+          rubyColor2,
+          rubyColor1,
           //
         ],
         stops: const [0.0, 0.46, 1.0],
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
       ).createShader(frontRect);
 
     final frontRRect = RRect.fromRectAndRadius(

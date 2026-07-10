@@ -1,7 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
 extension DiaExt on Text {
-  Widget withDia({double size = 13, Color? color}) => Row(
+  Widget withDia({double size = 14, Color? color}) => Row(
     mainAxisSize: MainAxisSize.min,
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.center,

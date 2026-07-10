@@ -1,6 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
-enum AlertType { success, fail, warning, info }
+enum AlertType { success, fail, warning, info, disable }
 
 Icon _getIcon(AlertType type) {
   switch (type) {
@@ -10,8 +10,10 @@ Icon _getIcon(AlertType type) {
       return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
     case AlertType.warning:
       return Icon(Bootstrap.exclamation_circle, color: warningColor, size: 80);
-    default:
-      return Icon(Bootstrap.info_circle, color: infoColor, size: 80);
+    case AlertType.info:
+      return Icon(Bootstrap.shield_exclamation, color: infoColor, size: 80);
+    case AlertType.disable:
+      return Icon(Bootstrap.ban, color: infoColor, size: 80);
   }
 }
 

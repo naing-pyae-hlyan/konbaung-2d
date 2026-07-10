@@ -58,6 +58,9 @@ flutter:
         - asset: assets/fonts/Pyidaungsu-Regular.ttf
         - asset: assets/fonts/Pyidaungsu-Bold.ttf
           weight: 700
+    - family: SuperMario
+      fonts:
+        - asset: assets/fonts/SuperMario.ttf
   assets:
     - assets/icons/icon.png
     - assets/icons/

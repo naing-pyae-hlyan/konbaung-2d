@@ -1,133 +1,154 @@
-import 'package:flutter/material.dart';
-import 'package:shwebo2d_v2/core/_exp.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/widgets/podium_block.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
 import 'package:shwebo2d_v2/features/ranking/presentation/widgets/podium_block_ribbon.dart';
-import 'package:shwebo2d_v2/features/ranking/presentation/widgets/podium_ribbon.dart';
-
-enum RankingStatus { twoD, threeD }
 
 class RankingView extends StatefulWidget {
-  const RankingView({super.key, required this.status});
-  final RankingStatus status;
+  final List<WinnerData> winners;
+  const RankingView({super.key, required this.winners});
 
   @override
   State<RankingView> createState() => _RankingViewState();
 }
 
 class _RankingViewState extends State<RankingView> {
+  late ScrollController scrollController;
+  @override
+  void initState() {
+    scrollController = ScrollController();
+    super.initState();
+  }
+
+  @override
+  void didUpdateWidget(covariant RankingView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    doAfterBuild(() {
+      scrollController.jumpTo(0.0);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final length = widget.winners.length;
     return SingleChildScrollView(
+      controller: scrollController,
+      padding: const EdgeInsets.symmetric(horizontal: 0),
       physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
-          verticalHeight8,
-          // _podiumRibbon(),
-          // verticalHeight8,
-          // _podium(),
-          // verticalHeight8,
-          _podiumRibbonBlock(),
+          _podiumRibbonBlock(
+            one: widget.winners[0],
+            two: widget.winners[1],
+            three: widget.winners[2],
+          ),
+          verticalHeight48,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: List.generate(length >= 100 ? 100 : length, (index) {
+              if (index < 3) return emptyUI;
+              return _buildListTile(widget.winners[index], index);
+            }),
+          ),
         ],
       ),
     );
   }
 
-  Widget _podium() {
-    final width = context.width;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.end,
+  Widget _buildListTile(WinnerData winner, int index) => Container(
+    decoration: BoxDecoration(
+      border: Border(bottom: BorderSide(color: rubyColor3, width: 1)),
+    ),
+    margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+    padding: const EdgeInsets.fromLTRB(0, 4, 12, 4),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        PodiumBlock(
-          width: width * 0.3 - 4,
-          height: 110,
-          color: primaryColor,
-          label: "2",
-          rank: 2,
+        SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: normalText(
+              "${index + 1}",
+              fontFamily: "SuperMario",
+              fontSize: 24,
+              textColor: rubyColor3,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        CircularProfile(
+          url: winner.profileUrl,
+          size: 36,
+          borderColor: rubyColor3,
+          bgColor: Colors.white,
+          errorWidget: Icon(Icons.person, size: 28, color: rubyColor3),
+        ),
+        horizontalWidth8,
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (winner.name?.isNotEmpty == true)
+                headerText(
+                  winner.name,
+                  textColor: rubyColor3,
+                  fontWeight: FontWeight.w500,
+                ),
+              normalText(winner.phone, textColor: rubyColor3),
+            ],
+          ),
         ),
         horizontalWidth4,
-        PodiumBlock(
-          width: width * 0.3,
-          height: 140,
-          color: primaryColor,
-          label: "1",
-          rank: 1,
-        ),
-        horizontalWidth4,
-        PodiumBlock(
-          width: width * 0.3 - 4,
-          height: 100,
-          color: primaryColor,
-          label: "3",
-          rank: 3,
-        ),
+        headerText(
+          winner.amount.toCurrencyFormat(),
+          textColor: rubyColor3,
+          fontSize: 18,
+        ).withDia(size: 18, color: rubyColor3),
       ],
+    ),
+  );
+
+  Widget _podiumRibbonBlock({
+    required WinnerData one,
+    required WinnerData two,
+    required WinnerData three,
+  }) {
+    final width = context.width;
+    return Container(
+      color: Colors.amber,
+      padding: const EdgeInsets.fromLTRB(12, 24, 12, 0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          PodiumBlockRibbon(
+            winner: one,
+            width: width * 0.33 - 12,
+            height: 110,
+            color: primaryColor,
+            label: "2",
+            rank: 2,
+          ),
+          PodiumBlockRibbon(
+            winner: two,
+            width: width * 0.33 - 4,
+            height: 130,
+            color: primaryColor,
+            label: "1",
+            rank: 1,
+          ),
+          PodiumBlockRibbon(
+            winner: three,
+            width: width * 0.33 - 12,
+            height: 105,
+            color: primaryColor,
+            label: "3",
+            rank: 3,
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _podiumRibbon() {
-    final width = context.width;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PodiumRibbon(
-          width: width * 0.3 - 4,
-          height: 160,
-          color: primaryColor,
-          label: "2",
-          rank: 2,
-        ),
-        horizontalWidth8,
-        PodiumRibbon(
-          width: width * 0.3,
-          height: 180,
-          color: primaryColor,
-          label: "1",
-          rank: 1,
-        ),
-        horizontalWidth8,
-        PodiumRibbon(
-          width: width * 0.3 - 4,
-          height: 140,
-          color: primaryColor,
-          label: "3",
-          rank: 3,
-        ),
-      ],
-    );
-  }
-
-  Widget _podiumRibbonBlock() {
-    final width = context.width;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        PodiumBlockRibbon(
-          width: width * 0.3 - 4,
-          height: 160,
-          color: primaryColor,
-          label: "2",
-          rank: 2,
-        ),
-        horizontalWidth8,
-        PodiumBlockRibbon(
-          width: width * 0.3,
-          height: 180,
-          color: primaryColor,
-          label: "1",
-          rank: 1,
-        ),
-        horizontalWidth8,
-        PodiumBlockRibbon(
-          width: width * 0.3 - 4,
-          height: 140,
-          color: primaryColor,
-          label: "3",
-          rank: 3,
-        ),
-      ],
-    );
-  }
+  //
 }

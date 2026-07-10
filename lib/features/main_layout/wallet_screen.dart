@@ -27,7 +27,7 @@ class _MainWalletScreenState extends State<MainWalletScreen> {
     if (can0Bet) {
       MyAlertDialog.show(
         context,
-        type: AlertType.info,
+        type: AlertType.disable,
         onTapActionButton: () {},
         title: 'Info',
         description: 'အသုံးပြု၍မရပါ။',

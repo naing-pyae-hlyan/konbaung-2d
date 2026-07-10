@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   (current is LoginState || current is ProfileDataState),
               builder: (_, state) {
                 if (state is LoginLoading) {
-                  return MyLinearProgressBar(width: 96);
+                  return MyLinearProgressBar(width: 96, showLabel: false);
                 }
                 return emptyUI;
               },
