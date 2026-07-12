@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+12/07/2026 (2.0.2+25)
+1. UPDATE: Live API response updated for last 2d date and time.
+
 10/07/2026 (2.0.2+25)
 1. UPDATE: Summary UI removed TabView and using simple buttons.
 2. NEW: WinnerList is changed to Ranking UI.

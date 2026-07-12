@@ -13,7 +13,7 @@ class WinnersResp {
 
 class WinnersData {
   List<WinnerData>? winner2D;
-  List<WinnerData>? winner3D; 
+  List<WinnerData>? winner3D;
 
   WinnersData({this.winner2D, this.winner3D});
   factory WinnersData.fromJson(Map<String, dynamic> json) => WinnersData(
@@ -33,20 +33,19 @@ class WinnerData {
   String? profileUrl;
   String? phone;
   int? amount;
-  String? result;
-  WinnerData({
-    this.name,
-    this.profileUrl,
-    this.phone,
-    this.amount,
-    this.result,
-  });
+  WinnerData({this.name, this.profileUrl, this.phone, this.amount});
+
+  WinnerData copyWith(WinnerData data) => WinnerData(
+    name: data.name,
+    profileUrl: data.profileUrl,
+    phone: data.phone,
+    amount: data.amount,
+  );
 
   factory WinnerData.fromJson(Map<String, dynamic> json) => WinnerData(
     name: json["name"] ?? "",
     profileUrl: json['profile_url'],
     phone: json["phone"],
     amount: json["amount"],
-    result: json["result"],
   );
 }

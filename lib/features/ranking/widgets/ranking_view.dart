@@ -29,13 +29,10 @@ class _RankingViewState extends State<RankingView> {
   @override
   Widget build(BuildContext context) {
     // API order preserved; display at most the first 100 winners.
-    final limited = widget.winners.length > 100
-        ? widget.winners.sublist(0, 100)
-        : widget.winners;
-    final one = limited.isNotEmpty ? limited[0] : WinnerData();
-    final two = limited.length > 1 ? limited[1] : WinnerData();
-    final three = limited.length > 2 ? limited[2] : WinnerData();
-    final listCount = limited.length > 3 ? limited.length - 3 : 0;
+    final length = widget.winners.length;
+    final one = length > 0 ? widget.winners[0] : WinnerData();
+    final two = length > 1 ? widget.winners[1] : WinnerData();
+    final three = length > 2 ? widget.winners[2] : WinnerData();
     return SingleChildScrollView(
       controller: scrollController,
       padding: const EdgeInsets.symmetric(horizontal: 0),
@@ -46,10 +43,9 @@ class _RankingViewState extends State<RankingView> {
           verticalHeight48,
           Column(
             mainAxisSize: MainAxisSize.min,
-            children: List.generate(listCount, (index) {
-              final winnerIndex = index + 3;
+            children: List.generate(length, (index) {
               if (index < 3) return emptyUI;
-              return _buildListTile(limited[winnerIndex], winnerIndex);
+              return _buildListTile(widget.winners[index], index);
             }),
           ),
         ],

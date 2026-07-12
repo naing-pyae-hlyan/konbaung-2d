@@ -33,36 +33,40 @@ class _MainSummaryScreenState extends State<MainSummaryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final width = context.width;
     return Scaffold(
       backgroundColor: scaffoldBackgroundColor,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(width: context.width),
+          SizedBox(width: width),
           verticalHeight8,
           ActionButton(
+            width: width * 0.5,
             label: "2D ထိုးစာရင်းများ",
             onPressed: () {
               context.push(const GameLogScreen2D(isWeekly: false));
             },
-            fitSize: true,
+            // fitSize: true,
           ),
           verticalHeight16,
           ActionButton(
+            width: width * 0.5,
             label: "3D ထိုးစာရင်းများ",
             onPressed: () {
               context.push(const GameLogScreen3D());
             },
-            fitSize: true,
+            // fitSize: true,
           ),
           verticalHeight16,
           ActionButton(
+            width: width * 0.5,
             label: "အပါတ်စဥ် စာရင်းများ",
             onPressed: () {
               context.push(const GameLogScreen2D(isWeekly: true));
             },
-            fitSize: true,
+            // fitSize: true,
           ),
 
           // Container(
