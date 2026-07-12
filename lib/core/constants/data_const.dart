@@ -56,24 +56,7 @@ ProfileData tempProfile = ProfileData(
 );
 
 LiveScoreData tempLiveScoreResp() {
-  final now = DateTime.now().toLocal();
-  return LiveScoreData(
-    last3D: '---',
-    last3Ddate: now,
-    next3Ddate: now,
-    m2D: '--',
-    mInternet: '--',
-    mModern: '--',
-    e2D: '--',
-    eInternet: '--',
-    eModern: '--',
-    live: '--',
-    liveSet: '------',
-    liveValue: '------',
-    status: '--',
-    part: '--',
-    lastUpdate: now,
-  );
+  return LiveScoreData.empty();
 }
 
 // TwoDWeeklyData tempWeeklyData = TwoDWeeklyData(

@@ -28,16 +28,14 @@ class _Result23dState extends State<Result23d> {
       builder: (_, state) {
         if (state is LiveScoreLoaded) {
           final data = state.success.liveData ?? tempLiveScoreResp();
-          final from00To430PM = MyDateUtils.isFrom00To430PM();
-
           return _buildCard(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _textWidget(
-                  from00To430PM ? data.m2D : data.e2D,
-                  DateTime.now().toLocal().ddMMMyyyyE,
-                  from00To430PM ? "12:01 PM" : "4:30 PM",
+                  data.last2D,
+                  data.last2DDate.ddMMMyyyyE,
+                  data.last2DTime,
                 ),
                 horizontalWidth8,
                 _textWidget(data.last3D, data.last3Ddate.ddMMMyyyyE, "3:30 PM"),
