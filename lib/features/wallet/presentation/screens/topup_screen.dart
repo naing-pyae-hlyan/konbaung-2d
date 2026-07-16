@@ -45,6 +45,8 @@ class _TopupScreenState extends State<TopupScreen> {
       } else {
         payments = authCubit.loginData?.payments ?? [];
       }
+    } catch (_) {
+      payments = authCubit.loginData?.payments ?? [];
     } finally {
       Loading.hide();
     }

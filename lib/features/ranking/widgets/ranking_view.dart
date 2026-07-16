@@ -28,7 +28,6 @@ class _RankingViewState extends State<RankingView> {
 
   @override
   Widget build(BuildContext context) {
-    // API order preserved; display at most the first 100 winners.
     final length = widget.winners.length;
     final one = length > 0 ? widget.winners[0] : WinnerData();
     final two = length > 1 ? widget.winners[1] : WinnerData();
@@ -90,7 +89,7 @@ class _RankingViewState extends State<RankingView> {
             children: [
               if (winner.name?.isNotEmpty == true)
                 headerText(
-                  winner.name,
+                  CommonUtils.takeFirstName(winner.name),
                   textColor: rubyColor3,
                   fontWeight: FontWeight.w500,
                 ),

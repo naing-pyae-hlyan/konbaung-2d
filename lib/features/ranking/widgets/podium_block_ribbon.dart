@@ -56,7 +56,7 @@ class PodiumBlockRibbon extends StatelessWidget {
                         children: [
                           if (winner.name?.isNotEmpty == true)
                             headerText(
-                              winner.name,
+                              CommonUtils.takeFirstName(winner.name),
                               textColor: Colors.white,
                               fontWeight: FontWeight.w500,
                               maxLine: 1,

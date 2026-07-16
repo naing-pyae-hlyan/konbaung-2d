@@ -42,28 +42,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const AccountInfo(),
-            verticalHeight8,
-            AdsSlider(),
-            verticalHeight8,
-            Result23d(
-              onTap: () {
-                if (_authCubit.alreadyLogin) {
-                  context.push(const LuckyResultScreen());
-                }
-              },
-            ),
-
             if (_authCubit.profileData?.homeNotifyText?.isNotEmpty == true) ...[
-              verticalHeight16,
+              verticalHeight8,
               Container(
                 decoration: BoxDecoration(
                   color: primaryColor,
                   borderRadius: BorderRadius.circular(defaultRadius),
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.fromLTRB(8, 2, 0, 2),
                 child: AnnouncementMarqueeText(
                   type: ProfileNotifyType.notify1,
                   textColor: Colors.white,
@@ -78,6 +64,16 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                 ),
               ),
             ],
+            verticalHeight8,
+            AdsSlider(),
+            verticalHeight8,
+            Result23d(
+              onTap: () {
+                if (_authCubit.alreadyLogin) {
+                  context.push(const LuckyResultScreen());
+                }
+              },
+            ),
 
             verticalHeight16,
             Row(

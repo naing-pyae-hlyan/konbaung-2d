@@ -36,6 +36,7 @@ class AnnouncementMarqueeText extends StatelessWidget {
             return Row(
               children: [
                 prefix!,
+                horizontalWidth2,
                 Expanded(child: ui),
               ],
             );

@@ -39,6 +39,17 @@ class CommonUtils {
     }
   }
 
+  static String takeFirstName(String? name) {
+    if (name == null || name.isEmpty) return "";
+    final trimmedName = name.trim();
+    final firstName = trimmedName.split(" ").first;
+    if (firstName.length > 5) {
+      final first5Chars = firstName.substring(0, 5);
+      return first5Chars.padRight(trimmedName.length, "*");
+    }
+    return firstName.padRight(trimmedName.length, '*');
+  }
+
   static String starWithLast7String(String? str) {
     if (str == null || str.length < 5) return '';
     return '*******${str.substring(str.length - 4)}';

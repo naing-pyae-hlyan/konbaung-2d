@@ -1,6 +1,20 @@
-{
-    "profile_url": "",
-    "phone": "0942025***",
-    "amount": 500,
-    "result": "495"
-}
+[
+    {
+        "bank": "KBZ Pay",
+        "logo": "https://shwebo2d.com/download/bank_logo/kbz_pay.png",
+        "account": "09884805012",
+        "name": "HtooMyat"
+    },
+    {
+        "bank": "Wave Pay",
+        "logo": "https://shwebo2d.com/download/bank_logo/wave_pay.png",
+        "account": "09775781202",
+        "name": "YaMin"
+    },
+    {
+        "bank": "AYA Pay",
+        "logo": "https://shwebo2d.com/download/bank_logo/aya_pay.png",
+        "account": "09775781202",
+        "name": "YaMin"
+    }
+]
