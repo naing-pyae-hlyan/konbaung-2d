@@ -19,7 +19,7 @@ class ActionButton extends StatelessWidget {
     this.backgroundColor = primaryColor,
     this.fontSize = 14,
     this.width,
-    this.height = 38,
+    this.height = 42,
     this.radius,
     this.fitSize,
     this.isMMText = true,

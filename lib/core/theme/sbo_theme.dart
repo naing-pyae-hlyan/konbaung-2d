@@ -28,9 +28,12 @@ const Color goldColor = Color(0xffffda05);
 const Color silverColor = Color(0xffc2c2c2);
 const Color bronzeColor = Color(0xffcd7f32);
 
-const Color rubyColor1 = Color(0xff6A040F);
-const Color rubyColor2 = Color(0xffA4161A);
-const Color rubyColor3 = Color(0xffD62828);
+const Color rubyColor1 = Color(0xff03045E);
+// const Color rubyColor1 = Color(0xff6A040F);
+const Color rubyColor2 = Color(0xff0077B6);
+// const Color rubyColor2 = Color(0xffA4161A);
+const Color rubyColor3 = Color(0xff0096C7);
+// const Color rubyColor3 = Color(0xffD62828);
 
 const Color importantColor = Color(0xffdf2023);
 const Color successBackgroundColor = Color(0xffecfdf2);

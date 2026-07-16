@@ -10,13 +10,15 @@ class HomeRankingScreen extends StatefulWidget {
   State<HomeRankingScreen> createState() => _HomeRankingScreenState();
 }
 
-class _HomeRankingScreenState extends State<HomeRankingScreen> {
-  int _currentIndex = 0;
+class _HomeRankingScreenState extends State<HomeRankingScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController; 
   late InfoCubit _infoCubit;
   @override
   void initState() {
     _infoCubit = context.read<InfoCubit>();
     super.initState();
+    _tabController = TabController(length: 2, vsync: this);
     doAfterBuild(() {
       _infoCubit.fetchWinners();
     });
@@ -24,71 +26,92 @@ class _HomeRankingScreenState extends State<HomeRankingScreen> {
 
   @override
   void dispose() {
+    _tabController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "ကံထူးရှင်များ",
-        appBarColor: rubyColor3,
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-        elevation: 0,
-        actions: [
-          // headerText(_currentIndex == 0 ? "2D" : "3D", textColor: Colors.white),
-        ],
-      ),
-      body: BlocBuilder<InfoCubit, InfoState>(
-        buildWhen: (pre, cur) => cur is InfoWinnersState,
-        builder: (ctx, state) {
-          if (state is InfoWinnersLoading) {
-            return MyLinearProgressBar();
-          }
-          if (state is InfoWinnersFail) {
-            MyAlertDialog.showErrorDialog(context, err: state.err);
-          }
-          if (state is InfoWinnersLoaded) {
-            final two = state.resp.data?.winner2D ?? [];
-            final three = state.resp.data?.winner3D ?? [];
-            return RankingView(winners: _currentIndex == 0 ? two : three);
-          }
-          return emptyUI;
-        },
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: rubyColor3,
-        currentIndex: _currentIndex,
-        showUnselectedLabels: false,
-        onTap: (index) {
-          if (_currentIndex == index) return;
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        selectedLabelStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "Pyidaungsu",
-          color: Colors.white,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: scaffoldBackgroundColor,
+        appBar: MyAppBar(
+          title: "ကံထူးရှင်များ",
+          appBarColor: rubyColor3,
+          automaticallyImplyLeading: true,
+          centerTitle: false,
+          elevation: 0,
         ),
-        unselectedLabelStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "Pyidaungsu",
-          color: Colors.white,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Container(
+                height: 56,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(defaultRadius),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.15),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: TabBar(
+                  controller: _tabController,
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  labelPadding: EdgeInsets.zero,
+                  dividerColor: Colors.transparent,
+                  indicator: BoxDecoration(
+                    color: rubyColor3,
+                    borderRadius: BorderRadius.circular(defaultRadius),
+                  ),
+                  labelColor: Colors.white,
+                  unselectedLabelColor: rubyColor3,
+                  labelStyle: const TextStyle(
+                    fontSize: 16,
+                    fontFamily: "Pyidaungsu",
+                    fontWeight: FontWeight.bold,
+                  ),
+                  tabs: const [
+                    Tab(text: "2D ကံထူးရှင်များ"),
+                    Tab(text: "3D ကံထူးရှင်များ"),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: BlocBuilder<InfoCubit, InfoState>(
+                  buildWhen: (pre, cur) => cur is InfoWinnersState,
+                  builder: (ctx, state) {
+                    if (state is InfoWinnersLoading) {
+                      return MyLinearProgressBar();
+                    }
+                    if (state is InfoWinnersFail) {
+                      MyAlertDialog.showErrorDialog(context, err: state.err);
+                    }
+                    if (state is InfoWinnersLoaded) {
+                      final two = state.resp.data?.winner2D ?? [];
+                      final three = state.resp.data?.winner3D ?? [];
+
+                      return TabBarView(
+                        controller: _tabController,
+                        children: [
+                          RankingView(winners: two),
+                          RankingView(winners: three),
+                        ],
+                      );
+                    }
+                    return emptyUI;
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
-        fixedColor: Colors.white,
-        items: [
-          BottomNavigationBarItem(
-            icon: headerText("2D", fontSize: 28, textColor: Colors.white),
-            label: "ကံထူးရှင်များ",
-          ),
-          BottomNavigationBarItem(
-            icon: headerText("3D", fontSize: 28, textColor: Colors.white),
-            label: "ကံထူးရှင်များ",
-          ),
-        ],
       ),
     );
   }

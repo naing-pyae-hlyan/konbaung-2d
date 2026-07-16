@@ -79,30 +79,31 @@ class _RankingViewState extends State<RankingView> {
           size: 36,
           borderColor: rubyColor3,
           bgColor: Colors.white,
+          radius: defaultRadius,
           errorWidget: Icon(Icons.person, size: 28, color: rubyColor3),
         ),
         horizontalWidth8,
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (winner.name?.isNotEmpty == true)
-                headerText(
-                  CommonUtils.takeFirstName(winner.name),
-                  textColor: rubyColor3,
-                  fontWeight: FontWeight.w500,
-                ),
-              normalText(winner.phone, textColor: rubyColor3),
-            ],
-          ),
-        ),
+        Expanded(child: normalText(winner.phone, textColor: rubyColor3)),
+        // Expanded(
+        //   child: Column(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     crossAxisAlignment: CrossAxisAlignment.start,
+        //     children: [
+        //       if (winner.name?.isNotEmpty == true)
+        //         headerText(
+        //           CommonUtils.takeFirstName(winner.name),
+        //           textColor: rubyColor3,
+        //           fontWeight: FontWeight.w500,
+        //         ),
+        //       normalText(winner.phone, textColor: rubyColor3),
+        //     ],
+        //   ),
+        // ),
         horizontalWidth4,
         headerText(
           winner.amount.toCurrencyFormat(),
           textColor: rubyColor3,
-          fontSize: 18,
-        ).withDia(size: 18, color: rubyColor3),
+        ).withDia(color: rubyColor3),
       ],
     ),
   );
@@ -114,34 +115,28 @@ class _RankingViewState extends State<RankingView> {
   }) {
     final width = context.width;
     return Container(
-      color: Colors.amber,
-      padding: const EdgeInsets.fromLTRB(12, 24, 12, 0),
+      // color: Colors.amber,
+      padding: const EdgeInsets.fromLTRB(8, 24, 8, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           PodiumBlockRibbon(
             winner: two,
-            width: width * 0.33 - 12,
+            width: width * 0.33 - 8,
             height: 110,
-            color: primaryColor,
-            label: "2",
             rank: 2,
           ),
           PodiumBlockRibbon(
             winner: one,
-            width: width * 0.33 - 4,
+            width: width * 0.33,
             height: 130,
-            color: primaryColor,
-            label: "1",
             rank: 1,
           ),
           PodiumBlockRibbon(
             winner: three,
-            width: width * 0.33 - 12,
+            width: width * 0.33 - 8,
             height: 105,
-            color: primaryColor,
-            label: "3",
             rank: 3,
           ),
         ],

@@ -4,8 +4,6 @@ import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
 class PodiumBlockRibbon extends StatelessWidget {
   final double width;
   final double height;
-  final Color color;
-  final String label;
   final int rank;
   final double depth;
   final WinnerData winner;
@@ -14,8 +12,6 @@ class PodiumBlockRibbon extends StatelessWidget {
     required this.winner,
     required this.width,
     required this.height,
-    required this.color,
-    required this.label,
     this.depth = 24,
     required this.rank,
   });
@@ -37,63 +33,74 @@ class PodiumBlockRibbon extends StatelessWidget {
             width: width,
             padding: const EdgeInsets.only(top: 54),
             child: CustomPaint(
-              painter: _PodiumPainter(color: color, depth: depth),
-              child: Container(
-                // color: Colors.black,
-                padding: EdgeInsets.fromLTRB(4, 12, 4, 0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    leadingAssetImage(
-                      "assets/icons/badge$rank.png",
-                      size: rank == 1 ? const Size(62, 62) : const Size(52, 52),
-                    ),
-                    verticalHeight2,
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          if (winner.name?.isNotEmpty == true)
-                            headerText(
-                              CommonUtils.takeFirstName(winner.name),
-                              textColor: Colors.white,
-                              fontWeight: FontWeight.w500,
-                              maxLine: 1,
+              painter: _PodiumPainter(depth: depth),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        // if (winner.name?.isNotEmpty == true)
+                        //   headerText(
+                        //     CommonUtils.takeFirstName(winner.name),
+                        //     textColor: Colors.white,
+                        //     fontWeight: FontWeight.w500,
+                        //     maxLine: 1,
+                        //   ),
+                        normalText(
+                          winner.phone,
+                          textColor: scaffoldBackgroundColor,
+                          maxLine: 1,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Flexible(
+                              child: headerText(
+                                winner.amount.toCurrencyFormat(),
+                                textColor: Colors.amber,
+                                maxLine: 1,
+                              ),
                             ),
-                          normalText(
-                            winner.phone,
-                            textColor: scaffoldBackgroundColor,
-                            maxLine: 1,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: headerText(
-                                  winner.amount.toCurrencyFormat(),
-                                  textColor: Colors.amber,
-                                  maxLine: 1,
-                                ),
-                              ),
-                              horizontalWidth2,
-                              const Icon(
-                                IonIcons.diamond,
-                                size: 14,
-                                color: Colors.amber,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                            horizontalWidth2,
+                            const Icon(
+                              IonIcons.diamond,
+                              size: 14,
+                              color: Colors.amber,
+                            ),
+                          ],
+                        ),
+
+                        headerText(
+                          "$rank",
+                          fontFamily: "SuperMario",
+                          fontSize: rank == 1
+                              ? 62
+                              : rank == 2
+                              ? 50
+                              : 44,
+                          textColor: scaffoldBackgroundColor,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
-          CircularProfile(url: winner.profileUrl, size: 64, radius: 12),
+          CircularProfile(
+            url: winner.profileUrl,
+            size: 54,
+            borderWidth: 4,
+            radius: defaultRadius,
+            borderColor: _rankColor,
+            bgColor: Colors.white,
+            errorWidget: Icon(Icons.person, size: 48, color: _rankColor),
+          ),
+          // CircularProfile(url: winner.profileUrl, size: 64, radius: 12),
         ],
       ),
     );
@@ -101,9 +108,8 @@ class PodiumBlockRibbon extends StatelessWidget {
 }
 
 class _PodiumPainter extends CustomPainter {
-  final Color color;
   final double depth;
-  _PodiumPainter({required this.color, required this.depth});
+  _PodiumPainter({required this.depth});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -156,7 +162,7 @@ class _PodiumPainter extends CustomPainter {
         end: Alignment.bottomCenter,
       ).createShader(Rect.fromLTWH(0, 0, w, h))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
+      ..strokeWidth = 1.5
       ..strokeJoin = StrokeJoin.round;
     canvas.drawRRect(frontRRect, borderPaint);
 
@@ -183,6 +189,7 @@ class _PodiumPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PodiumPainter old) {
-    return old.color != color;
+    return false;
+    // return old.color != color;
   }
 }

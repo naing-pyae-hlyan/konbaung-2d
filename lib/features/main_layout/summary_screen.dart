@@ -13,11 +13,11 @@ class _MainSummaryScreenState extends State<MainSummaryScreen> {
   // with SingleTickerProviderStateMixin {
   // late TabController _tabController;
 
-  final List<Widget> _tabBarViews = const [
-    GameLogScreen2D(),
-    GameLogScreen2D(isWeekly: true),
-    GameLogScreen3D(),
-  ];
+  // final List<Widget> _tabBarViews = const [
+  //   GameLogScreen2D(),
+  //   GameLogScreen2D(isWeekly: true),
+  //   GameLogScreen3D(),
+  // ];
 
   @override
   void initState() {
