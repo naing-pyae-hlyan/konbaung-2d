@@ -20,6 +20,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 ---
 
+
+
 ## Phase 1: Setup (Shared Infrastructure)
 
 **Purpose**: Confirm feature scope and touch points before code changes
@@ -28,6 +30,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 - [x] T002 [P] Inventory call sites of `live()` / `tempLiveScoreResp()` in `lib/features/gaming/presentation/widgets/result_23d.dart`, `lib/features/gaming/presentation/bloc/live_cubit.dart`, and `lib/core/constants/data_const.dart`
 
 ---
+
+
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -42,6 +46,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 **Checkpoint**: Cubit holds last-success across loading/fail
 
 ---
+
+
 
 ## Phase 3: User Story 1 - Instant last-known score on home (Priority: P1) 🎯 MVP
 
@@ -60,6 +66,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 ---
 
+
+
 ## Phase 4: User Story 2 - Non-blocking background refresh (Priority: P1)
 
 **Goal**: Refresh stays async; loading/fail never blank the card when last-known exists
@@ -75,6 +83,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 **Checkpoint**: US1 + US2 stale-while-revalidate on home card
 
 ---
+
+
 
 ## Phase 5: User Story 3 - Lightweight session cache without traffic bloat (Priority: P2)
 
@@ -94,6 +104,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 ---
 
+
+
 ## Phase 6: Web Slow-Network Hardening (from plan / `contracts/web-slow-network.md`)
 
 **Purpose**: DevTools-proven Flutter Web bottlenecks; measure **release** builds only
@@ -104,7 +116,7 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 - [x] T018 [P] Guard Dio forbidden headers on web in `lib/core/network/dio_client.dart` (`kIsWeb`: omit `Accept-Encoding` and do not set `User-Agent`) per `contracts/web-slow-network.md` C-WEB-004
 - [x] T019 [P] Fix FCM vs Flutter SW conflict: change registration in `web/index.html` so `firebase-messaging-sw.js` does not steal root `/` (dedicated push scope or documented merge); keep Flutter `flutter_service_worker.js` as root controller in release per C-WEB-002
-- [x] T020 Reduce unused `icons_plus` font payload: stop blanket `export 'package:icons_plus/icons_plus.dart'` in `lib/core_exp.dart` and switch call sites to a single icon family (or Material) so `FontManifest` / SW precache no longer ship all ~15 TTFs (~4.3 MB)
+- [x] T020 Reduce unused `icons_plus` font payload: stop blanket `export 'package:icons_plus/icons_plus.dart'` in `lib/core_exp.dart` and switch call sites to a single icon family (or Material) so `FontManifest` / SW precache no longer ship all ~~15 TTFs (~~4.3 MB)
 - [x] T021 [P] Fix bank logo CORS failures for web: replace `shwebo2d.com/download/bank_logo/*` usage with CORS-safe CDN/S3 or bundled assets (files under wallet/topup payment UI, e.g. `lib/features/wallet/presentation/`)
 - [x] T022 [P] Document or request S3/CDN long `Cache-Control` for immutable profile/slider keys (ops note in `specs/004-live-score-cache/research.md` or deploy docs) — app code change only if URL builder lives in-repo
 
@@ -112,18 +124,24 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 ---
 
+
+
 ## Phase 7: Polish & Cross-Cutting Concerns
 
 **Purpose**: Validate full quickstart; keep diffs focused
 
 - [ ] T023 Run manual validation for Scenarios A–D (mobile or web) per `specs/004-live-score-cache/quickstart.md`
 - [ ] T024 [P] Run release web validation Scenarios E–G per `specs/004-live-score-cache/quickstart.md` and `contracts/web-slow-network.md`
-- [ ] T025 [P] Confirm unrelated lottery business rules untouched; scope limited to listed files
-- [ ] T026 Review FR-005/FR-006/FR-007 and C-WEB-* compliance against final diff
+- [x] T025 [P] Confirm unrelated lottery business rules untouched; scope limited to listed files
+- [x] T026 Review FR-005/FR-006/FR-007 and C-WEB-* compliance against final diff
 
 ---
 
+
+
 ## Dependencies & Execution Order
+
+
 
 ### Phase Dependencies
 
@@ -135,11 +153,15 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 - **Web (Phase 6)**: Can start in parallel with T016 (different files); T020 may touch many UI imports — sequence after T018/T019 if staffing limited
 - **Polish (Phase 7)**: After T016–T022 desired set
 
+
+
 ### User Story Dependencies
 
 - **US1 (P1)**: Complete
 - **US2 (P1)**: Complete (depends on US1 wiring)
 - **US3 (P2)**: Remaining coalesce (T016) depends on `live_cubit.dart` from Phase 2
+
+
 
 ### Parallel Opportunities
 
@@ -149,6 +171,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 - T023 ∥ T024 after implementation (mobile vs web)
 
 ---
+
+
 
 ## Parallel Example: Remaining work
 
@@ -165,12 +189,18 @@ Task: "T020 Trim icons_plus fonts via lib/core_exp.dart + call sites"
 
 ---
 
+
+
 ## Implementation Strategy
+
+
 
 ### MVP First (already delivered)
 
 1. Phases 1–4 (US1 + US2) — last-known home card — **done**
 2. Validate Scenario A–B on device if not yet
+
+
 
 ### Next increment (recommended)
 
@@ -179,11 +209,15 @@ Task: "T020 Trim icons_plus fonts via lib/core_exp.dart + call sites"
 3. **T020** — largest slow-net win (~4.3 MB fonts)
 4. T021–T022 then Phase 7 validation
 
+
+
 ### Suggested remaining MVP for “web fast on slow nets”
 
 **T016, T018, T019, T020** then T024.
 
 ---
+
+
 
 ## Notes
 
@@ -192,3 +226,4 @@ Task: "T020 Trim icons_plus fonts via lib/core_exp.dart + call sites"
 - Do not claim debug DDC size/memory as prod KPIs (C-WEB-001)
 - Prefer SW scope separation over merging FCM into Flutter SW unless product requires it
 - `2d_live_screen.dart` alignment remains optional follow-up
+
