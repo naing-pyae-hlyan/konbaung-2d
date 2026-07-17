@@ -100,14 +100,16 @@
 </head>
 <body>
   <script>
-    // Register the firebase messaging service worker so background notifications
-    // can be shown in the browser notification center. Replace or extend
-    // this file with firebase's recommended `firebase-messaging-sw.js` if needed.
+    // FCM push SW uses a dedicated scope so Flutter's flutter_service_worker.js
+    // keeps root `/` for asset caching (C-WEB-002). Scope must be under script path.
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/firebase-messaging-sw.js').then(function(reg) {
-        console.log('Service worker registered for FCM:', reg);
+      navigator.serviceWorker.register(
+        '/firebase-cloud-messaging-push-scope/firebase-messaging-sw.js',
+        { scope: '/firebase-cloud-messaging-push-scope/' }
+      ).then(function(reg) {
+        console.log('FCM service worker registered (scoped):', reg.scope);
       }).catch(function(err) {
-        console.warn('Service worker registration failed:', err);
+        console.warn('FCM service worker registration failed:', err);
       });
     }
   </script>

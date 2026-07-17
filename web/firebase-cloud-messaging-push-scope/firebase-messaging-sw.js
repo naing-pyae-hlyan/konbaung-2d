@@ -1,6 +1,6 @@
-/* Simple service worker to show notifications sent via Push (FCM). If you use the Firebase SDK,
-   you can replace this with the recommended firebase-messaging-sw.js from Firebase docs and
-   initialize firebase in the SW using your web config.
+/* FCM push service worker — scoped to /firebase-cloud-messaging-push-scope/
+   so Flutter's flutter_service_worker.js remains root controller (C-WEB-002).
+   Replace with Firebase SDK init if needed per Firebase docs.
 */
 
 self.addEventListener('push', function (event) {
