@@ -43,8 +43,8 @@ class _MainSummaryScreenState extends State<MainSummaryScreen> {
           SizedBox(width: width),
           verticalHeight8,
           ActionButton(
-            width: width * 0.5,
-            label: "2D ထိုးစာရင်းများ",
+            width: width * 0.65,
+            label: "2D ထိုးစာရင်းများကြည့်ရန်",
             onPressed: () {
               context.push(const GameLogScreen2D(isWeekly: false));
             },
@@ -52,8 +52,8 @@ class _MainSummaryScreenState extends State<MainSummaryScreen> {
           ),
           verticalHeight16,
           ActionButton(
-            width: width * 0.5,
-            label: "3D ထိုးစာရင်းများ",
+            width: width * 0.65,
+            label: "3D ထိုးစာရင်းများကြည့်ရန်",
             onPressed: () {
               context.push(const GameLogScreen3D());
             },
@@ -61,8 +61,8 @@ class _MainSummaryScreenState extends State<MainSummaryScreen> {
           ),
           verticalHeight16,
           ActionButton(
-            width: width * 0.5,
-            label: "အပါတ်စဥ် စာရင်းများ",
+            width: width * 0.65,
+            label: "အပါတ်စဥ် စာရင်းများကြည့်ရန်",
             onPressed: () {
               context.push(const GameLogScreen2D(isWeekly: true));
             },
