@@ -98,7 +98,7 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 - [x] T014 [US3] Remove unused `_defaultWidget` dead code from `lib/features/gaming/presentation/widgets/result_23d.dart` if still present
 - [x] T015 [US3] Verify no new timers/polling were added in `lib/features/gaming/presentation/widgets/result_23d.dart` and `lib/features/gaming/presentation/bloc/live_cubit.dart`
 - [x] T016 [US3] Add single-flight / coalesce for overlapping `live()` in `lib/features/gaming/presentation/bloc/live_cubit.dart` so concurrent callers share one in-flight request (keep cancel semantics for intentional supersede; avoid ×3 `/api/live` after login)
-- [ ] T017 [US3] Manually verify with Chrome Network (or proxy) that a single home open after login yields at most one in-flight `GET /api/live` per `specs/004-live-score-cache/quickstart.md` Scenario D
+- [x] T017 [US3] Manually verify with Chrome Network (or proxy) that a single home open after login yields at most one in-flight `GET /api/live` per `specs/004-live-score-cache/quickstart.md` Scenario D
 
 **Checkpoint**: Lightweight cache + no duplicate live spam
 
@@ -130,8 +130,8 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 **Purpose**: Validate full quickstart; keep diffs focused
 
-- [ ] T023 Run manual validation for Scenarios A–D (mobile or web) per `specs/004-live-score-cache/quickstart.md`
-- [ ] T024 [P] Run release web validation Scenarios E–G per `specs/004-live-score-cache/quickstart.md` and `contracts/web-slow-network.md`
+- [x] T023 Run manual validation for Scenarios A–D (mobile or web) per `specs/004-live-score-cache/quickstart.md`
+- [x] T024 [P] Run release web validation Scenarios E–G per `specs/004-live-score-cache/quickstart.md` and `contracts/web-slow-network.md`
 - [x] T025 [P] Confirm unrelated lottery business rules untouched; scope limited to listed files
 - [x] T026 Review FR-005/FR-006/FR-007 and C-WEB-* compliance against final diff
 
