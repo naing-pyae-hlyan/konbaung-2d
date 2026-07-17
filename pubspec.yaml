@@ -20,7 +20,6 @@ dependencies:
   provider: ^6.1.5+1
   package_info_plus: ^9.0.0
   device_info_plus: ^12.3.0
-  icons_plus: ^5.0.0
   firebase_core: ^4.2.1
   firebase_messaging: ^16.0.4
   intl: ^0.20.2
@@ -61,6 +60,9 @@ flutter:
     - family: SuperMario
       fonts:
         - asset: assets/fonts/SuperMario.ttf
+    - family: Bootstrap
+      fonts:
+        - asset: assets/fonts/Bootstrap.ttf
   assets:
     - assets/icons/icon.png
     - assets/icons/

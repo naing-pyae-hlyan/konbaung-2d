@@ -48,7 +48,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       _buildContactListTile(
                         label: "ဖုန်းဖြင့် တိုက်ရိုက်ခေါ်ဆိုရန်",
                         subtitle: contact?.phone,
-                        icon: LineAwesome.phone_solid,
+                        icon: Bootstrap.telephone,
                         iconColor: darkBlue,
                         tileColor: successBackgroundColor,
                         onTap: () {
@@ -61,7 +61,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       _buildContactListTile(
                         label: "Telegram မှ ဆက်သွယ်ရန်",
                         subtitle: contact?.telegram,
-                        icon: LineAwesome.telegram,
+                        icon: Bootstrap.telegram,
                         iconColor: telegramColor,
                         tileColor: lightBlueBackgroundColor,
                         onTap: () {
@@ -77,7 +77,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       _buildContactListTile(
                         label: "Viber မှ ဆက်သွယ်ရန်",
                         subtitle: "ချက်ချင်းအကြောင်းပြန်ပေးပါမည်",
-                        icon: LineAwesome.viber,
+                        icon: Bootstrap.chat,
                         iconColor: viberColor,
                         tileColor: purpleBackgroundColor,
                         onTap: () {
@@ -90,7 +90,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       _buildContactListTile(
                         label: "Messenger မှ ဆက်သွယ်ရန်",
                         subtitle: "Facebook မှတစ်ဆင့် မေးမြန်းရန်",
-                        icon: LineAwesome.facebook_messenger,
+                        icon: Bootstrap.messenger,
                         iconColor: messengerColor,
                         tileColor: blueBackgroundColor,
                         onTap: () {

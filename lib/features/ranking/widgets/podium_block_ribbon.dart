@@ -67,7 +67,7 @@ class PodiumBlockRibbon extends StatelessWidget {
                             ),
                             horizontalWidth2,
                             const Icon(
-                              IonIcons.diamond,
+                              Icons.diamond,
                               size: 14,
                               color: Colors.amber,
                             ),

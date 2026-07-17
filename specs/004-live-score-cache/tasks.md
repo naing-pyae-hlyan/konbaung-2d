@@ -104,7 +104,7 @@ Flutter paths under `lib/`, `web/`; feature docs under `specs/004-live-score-cac
 
 - [x] T018 [P] Guard Dio forbidden headers on web in `lib/core/network/dio_client.dart` (`kIsWeb`: omit `Accept-Encoding` and do not set `User-Agent`) per `contracts/web-slow-network.md` C-WEB-004
 - [x] T019 [P] Fix FCM vs Flutter SW conflict: change registration in `web/index.html` so `firebase-messaging-sw.js` does not steal root `/` (dedicated push scope or documented merge); keep Flutter `flutter_service_worker.js` as root controller in release per C-WEB-002
-- [ ] T020 Reduce unused `icons_plus` font payload: stop blanket `export 'package:icons_plus/icons_plus.dart'` in `lib/core_exp.dart` and switch call sites to a single icon family (or Material) so `FontManifest` / SW precache no longer ship all ~15 TTFs (~4.3 MB)
+- [x] T020 Reduce unused `icons_plus` font payload: stop blanket `export 'package:icons_plus/icons_plus.dart'` in `lib/core_exp.dart` and switch call sites to a single icon family (or Material) so `FontManifest` / SW precache no longer ship all ~15 TTFs (~4.3 MB)
 - [ ] T021 [P] Fix bank logo CORS failures for web: replace `shwebo2d.com/download/bank_logo/*` usage with CORS-safe CDN/S3 or bundled assets (files under wallet/topup payment UI, e.g. `lib/features/wallet/presentation/`)
 - [ ] T022 [P] Document or request S3/CDN long `Cache-Control` for immutable profile/slider keys (ops note in `specs/004-live-score-cache/research.md` or deploy docs) — app code change only if URL builder lives in-repo
 

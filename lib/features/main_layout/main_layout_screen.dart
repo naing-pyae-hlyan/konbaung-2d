@@ -217,8 +217,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 title: "ပင်မ",
               ),
               TabItem(
-                icon: Icon(IonIcons.wallet, size: 18),
-                activeIcon: Icon(IonIcons.wallet),
+                icon: Icon(Icons.account_balance_wallet_outlined, size: 18),
+                activeIcon: Icon(Icons.account_balance_wallet),
                 title: "ပိုက်ဆံအိတ်",
               ),
               TabItem(

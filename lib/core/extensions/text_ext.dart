@@ -8,7 +8,7 @@ extension DiaExt on Text {
     children: <Widget>[
       this,
       horizontalWidth4,
-      Icon(IonIcons.diamond, size: size, color: color ?? currencyGreen),
+      Icon(Icons.diamond, size: size, color: color ?? currencyGreen),
     ],
   );
 }
