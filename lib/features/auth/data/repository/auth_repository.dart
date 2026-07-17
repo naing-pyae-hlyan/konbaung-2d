@@ -17,10 +17,13 @@ class AuthRepository {
     try {
       var map = {"phone": phone, "password": password};
 
+      final version = await PackageInfoUtils.appVersion;
       final dInfo = await DeviceInfoUtils.getDeviceInfo();
       final fcmToken = await SpServices.fcmToken;
       map['device_id'] = dInfo.udid;
       map['fcm_token'] = fcmToken ?? "";
+      map['user_agent'] =
+          "beo v$version ${dInfo.osPlatform} ${dInfo.osVersion} + ${dInfo.model} + ${dInfo.userAgent}";
 
       final response = await dioClient.post(
         ApiConstants.login,

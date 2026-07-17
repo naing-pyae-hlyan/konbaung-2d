@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
 
 class DeviceInfoUtils {
   static DeviceInfo? _deviceInfo;
@@ -11,6 +12,16 @@ class DeviceInfoUtils {
     final DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
 
     try {
+      if (kIsWeb) {
+        WebBrowserInfo info = await deviceInfoPlugin.webBrowserInfo;
+        _deviceInfo = DeviceInfo(
+          udid: info.vendor ?? "",
+          model: info.browserName.name,
+          osPlatform: info.platform ?? "Web",
+          osVersion: info.vendor ?? "",
+          userAgent: info.userAgent ?? "",
+        );
+      }
       if (Platform.isAndroid) {
         AndroidDeviceInfo build = await deviceInfoPlugin.androidInfo;
 
@@ -19,6 +30,7 @@ class DeviceInfoUtils {
           model: build.model,
           osPlatform: 'Android',
           osVersion: build.version.release,
+          userAgent: build.brand,
         );
       } else if (Platform.isIOS) {
         IosDeviceInfo build = await deviceInfoPlugin.iosInfo;
@@ -28,6 +40,7 @@ class DeviceInfoUtils {
           model: build.name,
           osPlatform: 'iOS',
           osVersion: build.systemVersion,
+          userAgent: build.systemName,
         );
       }
     } catch (e) {
@@ -36,6 +49,7 @@ class DeviceInfoUtils {
         model: '',
         osPlatform: '',
         osVersion: '',
+        userAgent: '',
       );
     }
 
@@ -48,11 +62,13 @@ class DeviceInfo {
   final String model;
   final String osPlatform;
   final String osVersion;
+  final String userAgent;
 
   DeviceInfo({
     required this.udid,
     required this.model,
     required this.osPlatform,
     required this.osVersion,
+    required this.userAgent,
   });
 }

@@ -1,8 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/information/data/models/results_resp.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
-import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
-import 'package:shwebo2d_v2/features/information/presentation/widgets/switch2d3d.dart';
+import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart'; 
 
 class LuckyResultScreen extends StatefulWidget {
   const LuckyResultScreen({super.key});

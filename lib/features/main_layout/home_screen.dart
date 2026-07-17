@@ -1,7 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/auth/presentation/widgets/account_info.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_live_screen.dart';
