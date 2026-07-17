@@ -26,7 +26,7 @@ class DioClient {
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Accept-Encoding': 'gzip',
+        if (!kIsWeb) 'Accept-Encoding': 'gzip',
       },
     );
 
@@ -58,18 +58,16 @@ class DioClient {
             _cachedToken = null;
           }
 
-          // 1. Default User-Agent ကို ရယူခြင်း (ရှိရင်)
-          final defaultUserAgent =
-              options.headers['User-Agent'] as String? ?? 'Flutter-Client';
-
-          // 2. တန်ဖိုးအသစ်ကို ပူးတွဲခြင်း
-          options.headers['User-Agent'] = '$defaultUserAgent (beo)';
-
-          // Console မှာ log ထုတ်ကြည့်ရင် ပိုရှင်းပါလိမ့်မယ်။
-          printDebugLog(
-            tag: "User-Agents",
-            log: "${options.headers['User-Agent']}",
-          );
+          // Browsers forbid setting User-Agent and Accept-Encoding (C-WEB-004).
+          if (!kIsWeb) {
+            final defaultUserAgent =
+                options.headers['User-Agent'] as String? ?? 'Flutter-Client';
+            options.headers['User-Agent'] = '$defaultUserAgent (beo)';
+            printDebugLog(
+              tag: "User-Agents",
+              log: "${options.headers['User-Agent']}",
+            );
+          }
 
           // Console logs only in debug builds (avoid overhead in release)
 
