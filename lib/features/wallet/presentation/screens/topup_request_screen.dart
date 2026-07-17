@@ -168,7 +168,6 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
 
   Widget _buildCopyToClipboardNumber() => MyCard(
     margin: EdgeInsets.zero,
-    color: primaryColor,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       child: Row(
@@ -191,21 +190,16 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
                 normalText(
                   widget.payment.accountName,
                   // "လွှဲရမည့် အကောင့်",
-                  textColor: Colors.white,
                   fontWeight: FontWeight.w600,
                 ),
-                headerText(
-                  widget.payment.accountPh,
-                  fontSize: 16,
-                  textColor: Colors.white,
-                ),
+                headerText(widget.payment.accountPh, fontSize: 16),
               ],
             ),
           ),
           ActionIconButton(
             label: "Copy",
             width: 96,
-            backgroundColor: disableColor,
+            backgroundColor: blueBackgroundColor,
             labelColor: Colors.black87,
             icon: Icon(Bootstrap.copy, color: Colors.black87),
             iconAlignment: IconAlignment.start,

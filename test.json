@@ -1,15 +1,15 @@
 [
     {
-        "bank": "KBZ Pay",
-        "logo": "https://shwebo2d.com/download/bank_logo/kbz_pay.png",
-        "account": "09884805012",
-        "name": "HtooMyat"
-    },
-    {
         "bank": "Wave Pay",
         "logo": "https://shwebo2d.com/download/bank_logo/wave_pay.png",
         "account": "09775781202",
         "name": "YaMin"
+    },
+    {
+        "bank": "KBZ Pay",
+        "logo": "https://shwebo2d.com/download/bank_logo/kbz_pay.png",
+        "account": "09783390016",
+        "name": "Nant LaPyae Wun"
     },
     {
         "bank": "AYA Pay",

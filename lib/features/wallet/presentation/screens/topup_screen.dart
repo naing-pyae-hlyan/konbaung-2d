@@ -23,9 +23,9 @@ class _TopupScreenState extends State<TopupScreen> {
   Future<void> _onContinue() async {
     walletCubit.customEmit(WalletSateReset());
     final amount = _amtTxtCtrl.text.trim();
-    if (parseInt(amount) < 1000) {
+    if (parseInt(amount) < 5000) {
       walletCubit.customEmit(
-        WalletTopupFail(err: simpleError(-1, "၁၀၀၀ကျပ် အနည်းဆုံး")),
+        WalletTopupFail(err: simpleError(-1, "၅၀၀၀ကျပ် အနည်းဆုံး")),
       );
       _amtFn.requestFocus();
       return;
@@ -88,7 +88,7 @@ class _TopupScreenState extends State<TopupScreen> {
               height: 32,
               child: Marquee(
                 text:
-                    "အနည်းဆုံး ၁၀၀၀ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
+                    "အနည်းဆုံး ၅၀၀၀ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
                 blankSpace: 20,
                 startAfter: const Duration(seconds: 1),
                 scrollAxis: Axis.horizontal,
@@ -111,7 +111,7 @@ class _TopupScreenState extends State<TopupScreen> {
                         title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
                         controller: _amtTxtCtrl,
                         focusNode: _amtFn,
-                        hintText: '1000',
+                        hintText: '5000',
                         textInputType: TextInputType.number,
                         textInputAction: TextInputAction.done,
                         description: (state is WalletTopupFail)
