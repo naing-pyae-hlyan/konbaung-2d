@@ -12,6 +12,9 @@ class LiveCubit extends Cubit<LiveState> {
   Timer? _timer;
   CancelToken? _cancelToken;
 
+  /// Shared in-flight `live()` request so concurrent callers coalesce.
+  Future<void>? _inFlightLive;
+
   /// Session last successful live score for stale-while-revalidate UI.
   LiveScoreData? _lastKnownLiveScore;
 
@@ -95,6 +98,22 @@ class LiveCubit extends Cubit<LiveState> {
       emit(LiveScoreLoading());
     }
 
+    final inFlight = _inFlightLive;
+    if (inFlight != null) {
+      return inFlight;
+    }
+
+    final request = _performLive();
+    _inFlightLive = request;
+    request.whenComplete(() {
+      if (identical(_inFlightLive, request)) {
+        _inFlightLive = null;
+      }
+    });
+    return request;
+  }
+
+  Future<void> _performLive() async {
     // Cancel previous request and use a fresh CancelToken for this call
     if (_cancelToken != null && !_cancelToken!.isCancelled) {
       _cancelToken!.cancel("cancelled_by_new_request");
