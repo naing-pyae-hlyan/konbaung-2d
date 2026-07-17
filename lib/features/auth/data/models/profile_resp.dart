@@ -20,7 +20,8 @@ class ProfileData {
     this.phone,
     this.gem,
     this.profileUrl,
-    this.homeNotifyText,
+    this.announcement,
+    this.announcementUrl,
     this.limittedText2D,
     this.limittedText3D,
     this.status2D = true,
@@ -33,7 +34,8 @@ class ProfileData {
   String? phone;
   String? gem;
   String? profileUrl;
-  String? homeNotifyText;
+  String? announcement;
+  String? announcementUrl;
   String? limittedText2D;
   String? limittedText3D;
   bool status2D;
@@ -44,7 +46,7 @@ class ProfileData {
   String getNotify(ProfileNotifyType type) {
     switch (type) {
       case ProfileNotifyType.notify1:
-        return homeNotifyText ?? '';
+        return announcement ?? '';
       case ProfileNotifyType.notify2:
         return limittedText2D ?? '';
       case ProfileNotifyType.notify3:
@@ -57,7 +59,8 @@ class ProfileData {
     phone: json["phone"],
     gem: json["gem"] ?? '0',
     profileUrl: json['profile_url'],
-    homeNotifyText: json['notify'],
+    announcement: json['notify'],
+    announcementUrl: json["notify_url"],
     limittedText2D: json['notify2'],
     limittedText3D: json['notify3'],
     status2D: json['2d_status']?.toString() == '1',

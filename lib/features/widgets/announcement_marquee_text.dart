@@ -2,6 +2,43 @@ import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 
+class HomeAccouncement extends StatelessWidget {
+  final String? announcementUrl;
+  const HomeAccouncement({super.key, required this.announcementUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    final widget = Container(
+      decoration: BoxDecoration(
+        color: primaryColor,
+        borderRadius: BorderRadius.circular(defaultRadius),
+      ),
+      padding: const EdgeInsets.fromLTRB(8, 2, 0, 2),
+      child: AnnouncementMarqueeText(
+        type: ProfileNotifyType.notify1,
+        textColor: Colors.white,
+        prefix: Transform.rotate(
+          angle: 345 * (3.14 / 180),
+          child: Icon(Bootstrap.megaphone, color: Colors.white, size: 20),
+        ),
+      ),
+    );
+    if (announcementUrl != null) {
+      return Clickable(
+        child: widget,
+        onTap: () {
+          UiUxUtils.launchWithFallbacks(
+            context,
+            uris: [Uri.parse(announcementUrl ?? "")],
+            errorMessage: "မရနိုင်ပါ။",
+          );
+        },
+      );
+    }
+    return widget;
+  }
+}
+
 class AnnouncementMarqueeText extends StatelessWidget {
   final ProfileNotifyType type;
   final Widget? prefix;

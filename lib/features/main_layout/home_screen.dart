@@ -42,26 +42,10 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const AccountInfo(),
-            if (_authCubit.profileData?.homeNotifyText?.isNotEmpty == true) ...[
+            if (_authCubit.profileData?.announcement?.isNotEmpty == true) ...[
               verticalHeight8,
-              Container(
-                decoration: BoxDecoration(
-                  color: primaryColor,
-                  borderRadius: BorderRadius.circular(defaultRadius),
-                ),
-                padding: const EdgeInsets.fromLTRB(8, 2, 0, 2),
-                child: AnnouncementMarqueeText(
-                  type: ProfileNotifyType.notify1,
-                  textColor: Colors.white,
-                  prefix: Transform.rotate(
-                    angle: 345 * (3.14 / 180),
-                    child: Icon(
-                      Bootstrap.megaphone,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                ),
+              HomeAccouncement(
+                announcementUrl: _authCubit.profileData?.announcementUrl,
               ),
             ],
             verticalHeight8,

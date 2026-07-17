@@ -89,7 +89,7 @@ class UiUxUtils {
     }
   }
 
-  static Future<void> _launchWithFallbacks(
+  static Future<void> launchWithFallbacks(
     BuildContext context, {
     required List<Uri> uris,
     required String errorMessage,
@@ -111,7 +111,7 @@ class UiUxUtils {
   }) async {
     if (ContactLinkUtils.normalizePhone(phone).isEmpty) return;
 
-    await _launchWithFallbacks(
+    await launchWithFallbacks(
       context,
       uris: [ContactLinkUtils.phoneDialUri(phone)],
       errorMessage: 'ခေါ်ဆို၍ မရနိုင်ပါ။',
@@ -125,7 +125,7 @@ class UiUxUtils {
     final uris = ContactLinkUtils.viberUris(viber);
     if (uris.isEmpty) return;
 
-    await _launchWithFallbacks(
+    await launchWithFallbacks(
       context,
       uris: uris,
       errorMessage: 'Viber ဖွင့်ရန် မရနိုင်ပါ။',
@@ -138,7 +138,7 @@ class UiUxUtils {
   }) async {
     if (messenger?.trim().isEmpty != false) return;
 
-    await _launchWithFallbacks(
+    await launchWithFallbacks(
       context,
       uris: [ContactLinkUtils.messengerUri(messenger)],
       errorMessage: 'Messenger ဖွင့်ရန် မရနိုင်ပါ။',
@@ -151,7 +151,7 @@ class UiUxUtils {
   }) async {
     if (telegram?.trim().isEmpty != false) return;
 
-    await _launchWithFallbacks(
+    await launchWithFallbacks(
       context,
       uris: ContactLinkUtils.telegramUris(telegram, includeAppScheme: !kIsWeb),
       errorMessage: 'Telegram ဖွင့်ရန် မရနိုင်ပါ။',
