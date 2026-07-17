@@ -7,6 +7,22 @@ class FCMUtils {
   static bool _cachedMessagingAvailableChecked = false;
   static bool _cachedMessagingAvailable = false;
 
+  /// Scoped FCM SW path — must match `web/index.html` registration (C-WEB-002).
+  /// Default scope of this script URL is `/firebase-cloud-messaging-push-scope/`,
+  /// so Flutter's root SW keeps `/`.
+  static const String _webFcmServiceWorkerScriptPath =
+      '/firebase-cloud-messaging-push-scope/firebase-messaging-sw.js';
+
+  static const String _webVapidKey =
+      'BMKXsb3w6gOqrefYgs9gGVjIQWZp3G-PrndcL85aHGjlAouIK1EFrTwSjU_ITbb0SFvpAm3yLxIk3Iu5tQRzGXE';
+
+  static Future<String?> _getToken() {
+    return FirebaseMessaging.instance.getToken(
+      vapidKey: kIsWeb ? _webVapidKey : null,
+      serviceWorkerScriptPath: kIsWeb ? _webFcmServiceWorkerScriptPath : null,
+    );
+  }
+
   static Future<bool> isMessagingAvailable() async {
     if (_cachedMessagingAvailableChecked) return _cachedMessagingAvailable;
     _cachedMessagingAvailableChecked = true;
@@ -17,9 +33,7 @@ class FCMUtils {
     }
 
     try {
-      final token = await FirebaseMessaging.instance.getToken().timeout(
-        const Duration(seconds: 3),
-      );
+      final token = await _getToken().timeout(const Duration(seconds: 3));
       _cachedMessagingAvailable = token != null;
     } catch (_) {
       _cachedMessagingAvailable = false;
@@ -128,11 +142,7 @@ class FCMUtils {
   static Future<String?> getFcmToken() async {
     if (!await isMessagingAvailable()) return null;
 
-    return await FirebaseMessaging.instance.getToken(
-      vapidKey: kIsWeb
-          ? 'BMKXsb3w6gOqrefYgs9gGVjIQWZp3G-PrndcL85aHGjlAouIK1EFrTwSjU_ITbb0SFvpAm3yLxIk3Iu5tQRzGXE'
-          : null,
-    );
+    return _getToken();
   }
 }
 

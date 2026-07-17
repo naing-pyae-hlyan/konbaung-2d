@@ -7,6 +7,10 @@ import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart'
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_bank_selector.dart';
 
+// TODO : Increase to 5000, ၅၀၀၀ before release to PlayStore
+const topupLimitMM = "၁၀၀၀";
+const topupLimitEn = 1000;
+
 class TopupScreen extends StatefulWidget {
   const TopupScreen({super.key});
 
@@ -23,9 +27,9 @@ class _TopupScreenState extends State<TopupScreen> {
   Future<void> _onContinue() async {
     walletCubit.customEmit(WalletSateReset());
     final amount = _amtTxtCtrl.text.trim();
-    if (parseInt(amount) < 5000) {
+    if (parseInt(amount) < topupLimitEn) {
       walletCubit.customEmit(
-        WalletTopupFail(err: simpleError(-1, "၅၀၀၀ကျပ် အနည်းဆုံး")),
+        WalletTopupFail(err: simpleError(-1, "$topupLimitMMကျပ် အနည်းဆုံး")),
       );
       _amtFn.requestFocus();
       return;
@@ -88,7 +92,7 @@ class _TopupScreenState extends State<TopupScreen> {
               height: 32,
               child: Marquee(
                 text:
-                    "အနည်းဆုံး ၅၀၀၀ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
+                    "အနည်းဆုံး $topupLimitMMကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
                 blankSpace: 20,
                 startAfter: const Duration(seconds: 1),
                 scrollAxis: Axis.horizontal,
@@ -111,7 +115,7 @@ class _TopupScreenState extends State<TopupScreen> {
                         title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
                         controller: _amtTxtCtrl,
                         focusNode: _amtFn,
-                        hintText: '5000',
+                        hintText: '$topupLimitEn',
                         textInputType: TextInputType.number,
                         textInputAction: TextInputAction.done,
                         description: (state is WalletTopupFail)
