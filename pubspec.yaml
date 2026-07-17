@@ -67,6 +67,8 @@ flutter:
     - assets/icons/icon.png
     - assets/icons/
     - assets/images/
+    # Subdirs are NOT included by `assets/images/` — list explicitly (Flutter asset rule).
+    - assets/images/bank_logo/
 
  
 
