@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/live_score_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_state.dart';
 
@@ -12,6 +13,7 @@ class Result23d extends StatefulWidget {
 
 class _Result23dState extends State<Result23d> {
   late LiveCubit liveCubit;
+
   @override
   void initState() {
     super.initState();
@@ -21,30 +23,35 @@ class _Result23dState extends State<Result23d> {
     });
   }
 
+  LiveScoreData _displayData(LiveState state) {
+    if (state is LiveScoreLoaded) {
+      return state.success.liveData ??
+          liveCubit.lastKnownLiveScore ??
+          tempLiveScoreResp();
+    }
+    return liveCubit.lastKnownLiveScore ?? tempLiveScoreResp();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LiveCubit, LiveState>(
       buildWhen: (previous, current) => current is LiveScoreState,
       builder: (_, state) {
-        if (state is LiveScoreLoaded) {
-          final data = state.success.liveData ?? tempLiveScoreResp();
-          return _buildCard(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _textWidget(
-                  data.last2D,
-                  data.last2DDate.ddMMMyyyyE,
-                  data.last2DTime,
-                ),
-                horizontalWidth8,
-                _textWidget(data.last3D, data.last3Ddate.ddMMMyyyyE, "3:30 PM"),
-              ],
-            ),
-          );
-        }
-
-        return _buildCard(child: _defaultWidget());
+        final data = _displayData(state);
+        return _buildCard(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _textWidget(
+                data.last2D,
+                data.last2DDate.ddMMMyyyyE,
+                data.last2DTime,
+              ),
+              horizontalWidth8,
+              _textWidget(data.last3D, data.last3Ddate.ddMMMyyyyE, "3:30 PM"),
+            ],
+          ),
+        );
       },
     );
   }
@@ -90,17 +97,7 @@ class _Result23dState extends State<Result23d> {
     ),
   );
 
-  Widget _defaultWidget() => Row(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      _textWidget("--", "----", "--"),
-      horizontalWidth8,
-      _textWidget("--", "----", "--"),
-    ],
-  );
-
   Widget _textWidget(String? result, String? date, String? time) => SizedBox(
-    // color: Colors.amber,
     width: context.width * 0.4,
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,

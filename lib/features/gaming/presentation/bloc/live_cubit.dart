@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/limitted_numbers_model.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/live_score_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
 
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_state.dart';
@@ -11,7 +12,12 @@ class LiveCubit extends Cubit<LiveState> {
   Timer? _timer;
   CancelToken? _cancelToken;
 
+  /// Session last successful live score for stale-while-revalidate UI.
+  LiveScoreData? _lastKnownLiveScore;
+
   LiveCubit({required this.liveRepository}) : super(LiveInitial());
+
+  LiveScoreData? get lastKnownLiveScore => _lastKnownLiveScore;
 
   void fetchFullNumbers() {
     _fetchFullNumbers();
@@ -101,10 +107,14 @@ class LiveCubit extends Cubit<LiveState> {
         final resp = await liveRepository.live(cancelToken: currentCancel);
         // If the request was cancelled, do not emit success
         if (currentCancel?.isCancelled ?? false) return;
+        final data = resp.liveData;
+        if (data != null) {
+          _lastKnownLiveScore = data;
+        }
         emit(LiveScoreLoaded(resp));
       },
       catcH: (err) {
-        // Ignore cancellation errors
+        // Ignore cancellation errors; keep last-known on fail
         if (currentCancel?.isCancelled ?? false) return;
         emit(LiveScoreFail(err));
       },

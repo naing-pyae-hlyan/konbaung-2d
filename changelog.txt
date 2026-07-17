@@ -7,6 +7,7 @@ Dart    | (3.10.4)
 3. UPDATE: LuckyResultScreen updated with TabBar.
 4. UPDATE: Home AnnouncementMarqueeText updated clickable.
 5. UPDATE: Login Request added user_agent value.
+6. UPDATE: LiveScore cache.
 
 16/07/2026 (2.0.2+25)
 1. UPDATE: Rank Theme changed.

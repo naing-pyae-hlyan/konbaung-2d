@@ -55,6 +55,7 @@ ProfileData tempProfile = ProfileData(
   gem: '0',
 );
 
+/// Placeholder empty live score (not a cached API response).
 LiveScoreData tempLiveScoreResp() {
   return LiveScoreData.empty();
 }
