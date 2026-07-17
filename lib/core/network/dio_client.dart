@@ -58,17 +58,6 @@ class DioClient {
             _cachedToken = null;
           }
 
-          // Browsers forbid setting User-Agent and Accept-Encoding (C-WEB-004).
-          if (!kIsWeb) {
-            final defaultUserAgent =
-                options.headers['User-Agent'] as String? ?? 'Flutter-Client';
-            options.headers['User-Agent'] = '$defaultUserAgent (beo)';
-            printDebugLog(
-              tag: "User-Agents",
-              log: "${options.headers['User-Agent']}",
-            );
-          }
-
           // Console logs only in debug builds (avoid overhead in release)
 
           printDebugLog(
