@@ -11,7 +11,9 @@ class LuckyResultScreen extends StatefulWidget {
   State<LuckyResultScreen> createState() => _LuckyResultScreenState();
 }
 
-class _LuckyResultScreenState extends State<LuckyResultScreen> {
+class _LuckyResultScreenState extends State<LuckyResultScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
   late InfoCubit infoCubit;
   final switchIs2DListener = ValueNotifier<bool>(true);
 
@@ -19,63 +21,72 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
   void initState() {
     super.initState();
     infoCubit = context.read<InfoCubit>();
+    _tabController = TabController(length: 2, vsync: this);
     doAfterBuild(() {
       infoCubit.fetchResults();
     });
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MyAppBar(
-        title: "ပေါက်ဂဏန်းများ",
-        automaticallyImplyLeading: true,
-        centerTitle: false,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          children: [
-            verticalHeight8,
-            Align(
-              alignment: Alignment.centerRight,
-              child: Switch2d3d(
-                onSelectedTab: (bool is2D) {
-                  switchIs2DListener.value = is2D;
-                },
-              ),
-            ),
-            verticalHeight8,
-            BlocBuilder<InfoCubit, InfoState>(
-              buildWhen: (previous, current) => current is InfoResultsState,
-              builder: (context, state) {
-                if (state is InfoResultsLoading) {
-                  return MyLinearProgressBar();
-                }
-                if (state is InfoResultsFail) {
-                  if (state.err.code == 401) {
-                    MyAlertDialog.showErrorDialog(context, err: state.err);
-                    return emptyUI;
-                  }
-                  return Center(child: normalText(state.err.message));
-                }
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
-                if (state is InfoResultsLoaded) {
-                  final ResultsData? data = state.resp.data;
-                  return ValueListenableBuilder(
-                    valueListenable: switchIs2DListener,
-                    builder: (_, bool is2D, _) {
-                      if (is2D) {
-                        return _buildResults2D(data?.results2D ?? []);
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: scaffoldBackgroundColor,
+        appBar: MyAppBar(
+          title: "ပေါက်ဂဏန်းများ",
+          automaticallyImplyLeading: true,
+          centerTitle: false,
+          elevation: 0,
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              CommonTabbar(
+                tabController: _tabController,
+                indicatorColor: primaryColor,
+                tabs: [
+                  Tab(text: "2D ထွက်ဂဏန်းများ"),
+                  Tab(text: "3D ထွက်ဂဏန်းများ"),
+                ],
+              ),
+              Expanded(
+                child: BlocBuilder<InfoCubit, InfoState>(
+                  buildWhen: (previous, current) => current is InfoResultsState,
+                  builder: (context, state) {
+                    if (state is InfoResultsLoading) {
+                      return MyLinearProgressBar();
+                    }
+                    if (state is InfoResultsFail) {
+                      if (state.err.code == 401) {
+                        MyAlertDialog.showErrorDialog(context, err: state.err);
+                        return emptyUI;
                       }
-                      return _buildResults3D(data?.results3D ?? []);
-                    },
-                  );
-                }
-                return emptyUI;
-              },
-            ),
-          ],
+                      return Center(child: normalText(state.err.message));
+                    }
+
+                    if (state is InfoResultsLoaded) {
+                      final ResultsData? data = state.resp.data;
+                      return TabBarView(
+                        controller: _tabController,
+                        children: [
+                          _buildResults2D(data?.results2D ?? []),
+                          _buildResults3D(data?.results3D ?? []),
+                        ],
+                      );
+                    }
+                    return emptyUI;
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -85,20 +96,18 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
     if (results2D.isEmpty) {
       return _build404Text();
     }
-    return Expanded(
-      child: ListView.separated(
-        itemCount: results2D.length,
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.zero,
-        separatorBuilder: (_, _) => verticalHeight12,
-        itemBuilder: (_, index) => _build2DTile(results2D[index]),
-      ),
+    return ListView.separated(
+      itemCount: results2D.length,
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.only(top: 12),
+      separatorBuilder: (_, _) => verticalHeight12,
+      itemBuilder: (_, index) => _build2DTile(results2D[index]),
     );
   }
 
   Widget _build2DTile(Result2D result) {
     return MyCard(
-      margin: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(horizontal: 12),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -133,20 +142,18 @@ class _LuckyResultScreenState extends State<LuckyResultScreen> {
     if (results3D.isEmpty) {
       return _build404Text();
     }
-    return Expanded(
-      child: ListView.separated(
-        physics: const BouncingScrollPhysics(),
-        itemCount: results3D.length,
-        padding: EdgeInsets.zero,
-        separatorBuilder: (_, _) => verticalHeight12,
-        itemBuilder: (_, index) => _build3DTile(results3D[index]),
-      ),
+    return ListView.separated(
+      itemCount: results3D.length,
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.only(top: 12),
+      separatorBuilder: (_, _) => verticalHeight12,
+      itemBuilder: (_, index) => _build3DTile(results3D[index]),
     );
   }
 
   Widget _build3DTile(Result3D result) {
     return MyCard(
-      margin: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(horizontal: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

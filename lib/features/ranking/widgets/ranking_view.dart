@@ -34,7 +34,7 @@ class _RankingViewState extends State<RankingView> {
     final three = length > 2 ? widget.winners[2] : WinnerData();
     return SingleChildScrollView(
       controller: scrollController,
-      padding: const EdgeInsets.symmetric(horizontal: 0),
+      padding: EdgeInsets.zero,
       physics: const BouncingScrollPhysics(),
       child: Column(
         children: [

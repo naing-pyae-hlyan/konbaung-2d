@@ -12,7 +12,7 @@ class HomeRankingScreen extends StatefulWidget {
 
 class _HomeRankingScreenState extends State<HomeRankingScreen>
     with SingleTickerProviderStateMixin {
-  late TabController _tabController; 
+  late TabController _tabController;
   late InfoCubit _infoCubit;
   @override
   void initState() {
@@ -46,42 +46,12 @@ class _HomeRankingScreenState extends State<HomeRankingScreen>
         body: SafeArea(
           child: Column(
             children: [
-              Container(
-                height: 56,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(defaultRadius),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.15),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: TabBar(
-                  controller: _tabController,
-                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelPadding: EdgeInsets.zero,
-                  dividerColor: Colors.transparent,
-                  indicator: BoxDecoration(
-                    color: rubyColor3,
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
-                  labelColor: Colors.white,
-                  unselectedLabelColor: rubyColor3,
-                  labelStyle: const TextStyle(
-                    fontSize: 16,
-                    fontFamily: "Pyidaungsu",
-                    fontWeight: FontWeight.bold,
-                  ),
-                  tabs: const [
-                    Tab(text: "2D ကံထူးရှင်များ"),
-                    Tab(text: "3D ကံထူးရှင်များ"),
-                  ],
-                ),
+              CommonTabbar(
+                tabController: _tabController,
+                tabs: [
+                  Tab(text: "2D ကံထူးရှင်များ"),
+                  Tab(text: "3D ကံထူးရှင်များ"),
+                ],
               ),
               Expanded(
                 child: BlocBuilder<InfoCubit, InfoState>(
