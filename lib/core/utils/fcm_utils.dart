@@ -8,10 +8,12 @@ class FCMUtils {
   static bool _cachedMessagingAvailable = false;
 
   /// Scoped FCM SW path — must match `web/index.html` registration (C-WEB-002).
-  /// Default scope of this script URL is `/firebase-cloud-messaging-push-scope/`,
-  /// so Flutter's root SW keeps `/`.
-  static const String _webFcmServiceWorkerScriptPath =
-      '/firebase-cloud-messaging-push-scope/firebase-messaging-sw.js';
+  /// Resolved against [Uri.base] so subdirectory deploys (e.g. `--base-href /web/`)
+  /// register `/web/firebase-cloud-messaging-push-scope/...` instead of domain-root
+  /// paths that redirect and fail SW registration with SecurityError.
+  static String get _webFcmServiceWorkerScriptPath => Uri.base
+      .resolve('firebase-cloud-messaging-push-scope/firebase-messaging-sw.js')
+      .path;
 
   static const String _webVapidKey =
       'BMKXsb3w6gOqrefYgs9gGVjIQWZp3G-PrndcL85aHGjlAouIK1EFrTwSjU_ITbb0SFvpAm3yLxIk3Iu5tQRzGXE';

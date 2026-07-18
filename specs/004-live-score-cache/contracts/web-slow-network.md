@@ -13,6 +13,7 @@
 - Flutter release **MUST** own root scope via `flutter_service_worker.js` for asset caching.
 - FCM registration **MUST NOT** permanently replace Flutter’s root SW.
 - Acceptable: FCM under dedicated push scope, or push handlers merged into Flutter SW.
+- FCM SW script/scope URLs **MUST** resolve against `<base href>` / `Uri.base` (e.g. `--base-href /web/`). Domain-root absolute paths that redirect to the app base break registration (`SecurityError: script resource is behind a redirect`).
 
 ## C-WEB-003 — Cache Storage
 

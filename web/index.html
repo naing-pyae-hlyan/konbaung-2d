@@ -102,11 +102,21 @@
   <script>
     // FCM push SW uses a dedicated scope so Flutter's flutter_service_worker.js
     // keeps root `/` for asset caching (C-WEB-002). Scope must be under script path.
+    // Resolve against <base href> (e.g. `--base-href /web/`) so SW URLs are not
+    // domain-root paths that redirect and fail with SecurityError (C-WEB-002).
     // Dart getToken must pass the same serviceWorkerScriptPath (see FCMUtils).
     if ('serviceWorker' in navigator) {
+      var fcmSwScript = new URL(
+        'firebase-cloud-messaging-push-scope/firebase-messaging-sw.js',
+        document.baseURI
+      );
+      var fcmSwScope = new URL(
+        'firebase-cloud-messaging-push-scope/',
+        document.baseURI
+      );
       navigator.serviceWorker.register(
-        '/firebase-cloud-messaging-push-scope/firebase-messaging-sw.js',
-        { scope: '/firebase-cloud-messaging-push-scope/' }
+        fcmSwScript.href,
+        { scope: fcmSwScope.href }
       ).then(function(reg) {
         console.log('FCM service worker registered (scoped):', reg.scope);
       }).catch(function(err) {
