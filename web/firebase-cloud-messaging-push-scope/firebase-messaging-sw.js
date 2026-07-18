@@ -33,7 +33,8 @@ self.addEventListener('notificationclick', function (event) {
       if (clientList.length > 0) {
         return clientList[0].focus();
       }
-      return clients.openWindow('/');
+      // Relative to this SW URL → app base (e.g. /web/), not domain root.
+      return clients.openWindow('../');
     })
   );
 });

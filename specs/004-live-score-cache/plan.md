@@ -11,6 +11,7 @@ Improve slow-network UX for home live results **and** address DevTools-proven Fl
 1. **P1 (spec)**: Session **last-success `LiveScoreData`** on `LiveCubit`; paint immediately during loading/fail; refresh async. Coalesce duplicate `live()` (observed ×3 after login).
 2. **P1 (web, from audit)**: Cut unused `icons_plus` font payload (~4.3 MB); resolve FCM vs Flutter **service worker scope conflict** on `/`.
 3. **P2**: Stop setting forbidden Dio headers on web; fix bank logo CORS/assets (**must declare `assets/images/bank_logo/` in pubspec — Flutter does not recurse `assets/images/`**); improve S3 cache headers.
+4. **P1 (prod)**: FCM SW registration must resolve against `<base href="/web/">` — root-absolute `/firebase-…` hits a **302 → /web/** and browsers throw SecurityError. See [research-sw-web-base.md](./research-sw-web-base.md).
 
 `tempLiveScoreResp()` remains a placeholder factory only—not a cache.
 
