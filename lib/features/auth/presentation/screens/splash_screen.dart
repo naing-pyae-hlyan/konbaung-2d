@@ -12,12 +12,22 @@ class _SplashScreenState extends State<SplashScreen> {
   late AuthCubit _authCubit;
   String? _phone;
   String? _password;
+  bool _bootstrapping = true;
+
+  Future<void> _bootstrapThenLogin() async {
+    // Paint Splash first; Firebase/FCM may hang offline — do not block runApp.
+    await AppBootstrap.ensureInitialized();
+    if (!mounted) return;
+    setState(() => _bootstrapping = false);
+    await _checkCredentials();
+  }
 
   Future<void> _checkCredentials() async {
     // context.pushAndRemoveUntil(const MainLayoutScreen(isRegistred: false));
     // return;
     _phone = await SpServices.phone;
     _password = await SpServices.password;
+    if (!mounted) return;
     _authCubit.login(_phone, _password);
   }
 
@@ -57,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     _authCubit = context.read<AuthCubit>();
     doAfterBuild(() {
-      _checkCredentials();
+      _bootstrapThenLogin();
     });
   }
 
@@ -81,7 +91,7 @@ class _SplashScreenState extends State<SplashScreen> {
               listenWhen: (previous, current) =>
                   (current is LoginState || current is ProfileDataState),
               builder: (_, state) {
-                if (state is LoginLoading) {
+                if (_bootstrapping || state is LoginLoading) {
                   return MyLinearProgressBar(width: 96, showLabel: false);
                 }
                 return emptyUI;
