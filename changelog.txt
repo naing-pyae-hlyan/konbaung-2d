@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+18/07/2026 (2.0.2+25)
+1. FIXED: Contact viber not open issue and viber icon.
+
 17/07/2026 (2.0.2+25)
 1. UPDATE: Topup limit set to 5000.
 2. UPDATE: Copy to clipboard design.

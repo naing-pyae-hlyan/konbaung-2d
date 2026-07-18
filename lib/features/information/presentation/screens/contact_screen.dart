@@ -77,7 +77,9 @@ class _ContactScreenState extends State<ContactScreen> {
                       _buildContactListTile(
                         label: "Viber မှ ဆက်သွယ်ရန်",
                         subtitle: "ချက်ချင်းအကြောင်းပြန်ပေးပါမည်",
-                        icon: Bootstrap.chat,
+                        // icon: Bootstrap.chat,
+                        icon: null,
+                        assetPath: "assets/icons/viber.png",
                         iconColor: viberColor,
                         tileColor: purpleBackgroundColor,
                         onTap: () {
@@ -141,7 +143,8 @@ class _ContactScreenState extends State<ContactScreen> {
   Widget _buildContactListTile({
     required String label,
     required String? subtitle,
-    required IconData icon,
+    required IconData? icon,
+    String? assetPath,
     Color? tileColor,
     Color? iconColor,
     required Function()? onTap,
@@ -161,7 +164,9 @@ class _ContactScreenState extends State<ContactScreen> {
         color: Colors.white,
       ),
       padding: const EdgeInsets.all(8),
-      child: Icon(icon, size: 20, color: iconColor),
+      child: icon == null
+          ? leadingAssetImage(assetPath!, size: Size(20, 20), color: iconColor)
+          : Icon(icon, size: 20, color: iconColor),
     ),
   );
 

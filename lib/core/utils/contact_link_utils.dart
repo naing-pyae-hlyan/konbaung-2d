@@ -53,11 +53,11 @@ class ContactLinkUtils {
     final normalized = normalizePhone(viber);
     if (normalized.isEmpty) return [];
 
-    final encodedNumber = Uri.encodeComponent(normalized);
+    final encodedNumber = Uri.encodeComponent(normalized.replaceAll("+", ""));
     return [
-      Uri.parse('viber://chat?number=$encodedNumber'),
-      Uri.parse('viber://contact?number=$encodedNumber'),
-      Uri.parse('https://vb.me/$encodedNumber'),
+      Uri.parse('https://viber.me/$encodedNumber'),
+      // Uri.parse('viber://chat?number=$encodedNumber'),
+      // Uri.parse('viber://contact?number=$encodedNumber'),
     ];
   }
 
