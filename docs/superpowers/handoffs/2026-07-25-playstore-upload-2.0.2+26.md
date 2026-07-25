@@ -14,7 +14,7 @@
 2. Discard or supersede any draft that still uses versionCode **25**.
 3. Create/continue a release; upload **`app-release.aab`** (versionCode **26** / versionName **2.0.2**).
 4. Confirm Play shows **target SDK 36**.
-5. If native debug symbols warning appears: upload symbols zip from the Native symbols path above (App bundle explorer → that version → upload debug symbols).
+5. Native symbols are already embedded in this AAB — usually no separate upload. If Play still shows the missing-symbols warning, use App bundle explorer → this version → upload debug symbols, and generate a zip from `build/app/intermediates/native_debug_symbols/` (or ask for a rebuild) rather than treating the table path as a zip file.
 6. If Console asks for deobfuscation file: upload `mapping.txt`.
 7. Checklist before Send for review:
    - Data safety matches login / FCM / prefs / network / image picker
