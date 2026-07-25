@@ -49,7 +49,7 @@ class UiUxUtils {
       log: 'Cleared Data! & Saved Phone & Password.',
     );
     if (context.mounted) {
-      context.pushAndRemoveUntil(const SplashScreen());
+      context.pushAndRemoveUntil(const SplashScreen(requiredBootstrap: false));
     }
   }
 

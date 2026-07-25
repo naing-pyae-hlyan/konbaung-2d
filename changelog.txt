@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+25/07/2026 (2.0.2+25)
+1. UPDATE: SplashScreen boostraping is checked.
+
 18/07/2026 (2.0.2+25)
 1. FIXED: Contact viber not open issue and viber icon.
 

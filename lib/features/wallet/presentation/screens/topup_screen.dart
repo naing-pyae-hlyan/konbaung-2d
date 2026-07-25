@@ -8,8 +8,8 @@ import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_s
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_bank_selector.dart';
 
 // TODO : Increase to 5000, ၅၀၀၀ before release to PlayStore
-const topupLimitMM = "၁၀၀၀";
-const topupLimitEn = 1000;
+const topupLimitMM = "၃၀၀၀";
+const topupLimitEn = 3000;
 
 class TopupScreen extends StatefulWidget {
   const TopupScreen({super.key});

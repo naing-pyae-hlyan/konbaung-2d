@@ -2,7 +2,8 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final bool requiredBootstrap;
+  const SplashScreen({super.key, this.requiredBootstrap = true});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -16,8 +17,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _bootstrapThenLogin() async {
     // Paint Splash first; Firebase/FCM may hang offline — do not block runApp.
-    await AppBootstrap.ensureInitialized();
-    if (!mounted) return;
+    if (widget.requiredBootstrap) {
+      await AppBootstrap.ensureInitialized();
+      if (!mounted) return;
+    }
     setState(() => _bootstrapping = false);
     await _checkCredentials();
   }
@@ -44,6 +47,10 @@ class _SplashScreenState extends State<SplashScreen> {
       context.pushAndRemoveUntil(const MainLayoutScreen());
     }
     if (state is LoginFail) {
+      if (state.err?.message != null &&
+          state.err?.message?.isNotEmpty == true) {
+        ToastServices.show(state.err?.message ?? "");
+      }
       // Maybe server-error, saved password was changed issue
       if (_phone != null && _password != null) {
         context.pushAndRemoveUntil(
@@ -56,6 +63,10 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     if (state is ProfileDataFail) {
+      if (state.err?.message != null &&
+          state.err?.message?.isNotEmpty == true) {
+        ToastServices.show(state.err?.message ?? "");
+      }
       context.pushAndRemoveUntil(
         LoginScreen(phone: _phone, password: _password),
       );
