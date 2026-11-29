@@ -12,7 +12,7 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 ## Shared UI
 
 - Look in `lib/features/widgets/` for `MyCard`, `Clickable`, `MyAppBar`, action buttons, text helpers, inputs, image helpers, the announcement marquee, ad slider, and `dialogs/`.
-- Home and Settings share `AccountInfo` in `lib/features/auth/presentation/widgets/`. Home’s live result panel is `Result23d` in `lib/features/gaming/presentation/widgets/`.
+- Home and Settings share `AccountInfo` in `lib/features/auth/presentation/widgets/`. `AccountInfo` and Wallet’s `BankCard` use `BalanceInfo` in `lib/features/widgets/balance_info.dart`. Home’s live result panel is `Result23d` in `lib/features/gaming/presentation/widgets/`.
 - The shared native `AppBottomNavBar` lives in `lib/core/theme/bottom_navbar_style.dart`. Preserve destination order and labels.
 
 ## Material 3 and Myanmar UX
@@ -26,5 +26,6 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 - [x] Step 1 — Install the Material 3 theme and brand color scheme at `MaterialApp`. The main shell still supplies a local `ThemeData` to its tabs.
 - [x] Step 2 — Replace the convex bar with `AppBottomNavBar` and remove `convex_bottom_bar` from the manifest and lockfile.
 - [x] Step 3 — Migrate the Home layout, app bar, shared account and balance card, announcement, results history action, and stacked 2D and 3D actions to Material 3.
-- [ ] Share the AppBar presentation across tabs, then remove the temporary Home-specific styling in `MainLayoutScreen` and `ProfileRefreshButton`. Keep Home’s existing live-score refresh when simplifying the refresh button API.
-- [ ] Remaining screens — Wallet, Summary, Settings, and the auth, gaming, information, ranking, and lottery screens await screen-level migration.
+- [x] Share the AppBar presentation across tabs. Home requests its live-score refresh through the shared profile button callback.
+- [x] Wallet tab — Migrate the balance card, transaction actions, history entry, and payment notice to Material 3.
+- [ ] Remaining screens — Wallet flow screens, Summary, Settings, and the auth, gaming, information, ranking, and lottery screens await screen-level migration.

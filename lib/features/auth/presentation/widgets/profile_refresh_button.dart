@@ -1,9 +1,8 @@
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
 
 class ProfileRefreshButton extends StatefulWidget {
-  final bool isHome;
-  const ProfileRefreshButton({super.key, this.isHome = false});
+  final VoidCallback? onRefresh;
+  const ProfileRefreshButton({super.key, this.onRefresh});
 
   @override
   State<ProfileRefreshButton> createState() => _ProfileRefreshButtonState();
@@ -63,20 +62,15 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
       builder: (context, state) {
         final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
         return IconButton(
-          tooltip: widget.isHome ? "လက်ကျန်ငွေ ပြန်စစ်ရန်" : null,
+          tooltip: "လက်ကျန်ငွေ ပြန်စစ်ရန်",
           icon: RotationTransition(
             turns: _rotationController,
-            child: Icon(
-              widget.isHome ? Icons.refresh_rounded : Bootstrap.arrow_repeat,
-              color: Colors.white,
-            ),
+            child: const Icon(Icons.refresh_rounded, color: Colors.white),
           ),
           onPressed: () {
             if (alreadyLogin) {
               context.read<AuthCubit>().profile(showToast: true);
-              if (widget.isHome) {
-                context.read<LiveCubit>().live();
-              }
+              widget.onRefresh?.call();
             }
           },
         );

@@ -5,79 +5,78 @@ class ImportantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border.all(width: 1, color: const Color(0xffffdddd)),
-        color: const Color(0xfffef1f1),
-        borderRadius: BorderRadius.circular(defaultRadius),
+        border: Border.all(color: scheme.outlineVariant),
+        color: const Color(0xFFFCF7F3),
+        borderRadius: BorderRadius.circular(20),
       ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          _buildWarningTextRow(
-            icon: Bootstrap.info_circle,
-            label: "အရေးကြီးသောအချက်များ",
-            color: importantColor,
-            isHeader: true,
-          ),
-          verticalHeight4,
-          RichText(
-            text: TextSpan(
-              style: const TextStyle(
-                fontSize: 14,
-                fontFamily: "Pyidaungsu",
-                color: Color(0xff94181a),
-                height: 1.5,
-              ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            Row(
+              spacing: 8,
               children: [
-                TextSpan(text: "ငွေသွင်း/ငွေထုတ်ပြုလုပ်ရာတွင် "),
-                TextSpan(
-                  text: "App အတွင်း ဖော်ပြထားသော တရားဝင် အကောင့်များ",
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.underline,
+                Icon(Icons.info_rounded, color: scheme.primary, size: 20),
+                Expanded(
+                  child: headerText(
+                    'အရေးကြီးသောအချက်များ',
+                    textColor: scheme.primary,
+                    fontFamily: null,
+                    maxLine: null,
+                    textScaler: null,
                   ),
                 ),
-                TextSpan(text: " ဖြင့်သာ လုပ်ဆောင်ပေးပါရန် အသိပေးအပ်ပါသည်။"),
               ],
             ),
-          ),
-          verticalHeight4,
-
-          _buildWarningTextRow(
-            icon: Bootstrap.dot,
-            label: "ငွေမလွှဲမီ အကောင့်နံပါတ်ကို အမြဲဦးစွာ စစ်ဆေးပါ။",
-            color: const Color(0xff94181a),
-          ),
-          _buildWarningTextRow(
-            icon: Bootstrap.dot,
-            label:
-                "အပြင်လူ သို့မဟုတ် App ပြင်ပမှ ပေးသော အကောင့်များသို့ လွှဲမိပါက တာဝန်ယူမည် မဟုတ်ပါ။",
-            color: const Color(0xff94181a),
-          ),
-        ],
+            richText(
+              TextSpan(
+                style: TextStyle(
+                  fontSize: 14,
+                  color: scheme.onSurface,
+                  height: 1.5,
+                ),
+                children: const [
+                  TextSpan(text: 'ငွေသွင်း/ငွေထုတ်ပြုလုပ်ရာတွင် '),
+                  TextSpan(
+                    text: 'App အတွင်း ဖော်ပြထားသော တရားဝင် အကောင့်များ',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  TextSpan(text: ' ဖြင့်သာ လုပ်ဆောင်ပေးပါရန် အသိပေးအပ်ပါသည်။'),
+                ],
+              ),
+            ),
+            _bullet('ငွေမလွှဲမီ အကောင့်နံပါတ်ကို အမြဲဦးစွာ စစ်ဆေးပါ။', scheme),
+            _bullet(
+              'အပြင်လူ သို့မဟုတ် App ပြင်ပမှ ပေးသော အကောင့်များသို့ လွှဲမိပါက တာဝန်ယူမည် မဟုတ်ပါ။',
+              scheme,
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildWarningTextRow({
-    required IconData icon,
-    required String label,
-    required Color color,
-    bool isHeader = false,
-  }) => Row(
+  Widget _bullet(String label, ColorScheme scheme) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 6,
     children: [
-      Icon(icon, color: color, size: 18),
-      horizontalWidth4,
-      Flexible(
+      Icon(Bootstrap.dot, color: scheme.primary, size: 18),
+      Expanded(
         child: normalText(
           label,
-          textColor: color,
-          fontWeight: isHeader ? FontWeight.bold : FontWeight.normal,
-          maxLine: 4,
-          fontSize: isHeader ? 14 : 13,
-          fontFamily: "Pyidaungsu",
+          textColor: scheme.onSurface,
+          fontFamily: null,
+          height: 1.5,
+          maxLine: null,
+          textScaler: null,
         ),
       ),
     ],

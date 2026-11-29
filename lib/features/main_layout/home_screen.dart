@@ -81,28 +81,8 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = AppTheme.light;
-    const textColor = Color(0xFF1F1916);
-    const borderColor = Color(0xFFE8DFD8);
     return Theme(
-      data: theme.copyWith(
-        colorScheme: theme.colorScheme.copyWith(
-          onSurface: textColor,
-          onSurfaceVariant: const Color(0xFF6E625A),
-          outlineVariant: borderColor,
-        ),
-        textTheme: theme.textTheme.apply(
-          bodyColor: textColor,
-          displayColor: textColor,
-        ),
-        cardTheme: theme.cardTheme.copyWith(
-          margin: EdgeInsets.zero,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(20)),
-            side: BorderSide(color: borderColor),
-          ),
-        ),
-      ),
+      data: AppTheme.mainTab,
       child: Scaffold(
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -128,7 +108,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     child: headerText(
                       'ဂဏန်းထိုးရန် နှိပ်ပါ',
                       fontSize: 19,
-                      textColor: textColor,
+                      textColor: AppTheme.mainTabTextColor,
                       fontFamily: null,
                       maxLine: null,
                       textScaler: null,

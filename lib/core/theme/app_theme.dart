@@ -11,19 +11,44 @@ class AppTheme {
   AppTheme._();
 
   static const String fontFamily = 'Pyidaungsu';
+  static const Color mainTabTextColor = Color(0xFF1F1916);
+  static const Color _mainTabOutline = Color(0xFFE8DFD8);
 
-  static ColorScheme get lightColorScheme => ColorScheme.fromSeed(
-    seedColor: primaryColor,
-    // Fidelity keeps generated tones close to the brand seed.
-    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-  ).copyWith(
-    primary: primaryColor,
-    onPrimary: Colors.white,
-    surface: surfaceColor,
-    onSurface: const Color(0xFF1F1B19),
-    surfaceContainerLowest: cardColor,
-    outlineVariant: cardBorderColor,
-  );
+  static ThemeData get mainTab {
+    final theme = light;
+    return theme.copyWith(
+      colorScheme: theme.colorScheme.copyWith(
+        onSurface: mainTabTextColor,
+        onSurfaceVariant: const Color(0xFF6E625A),
+        outlineVariant: _mainTabOutline,
+      ),
+      textTheme: theme.textTheme.apply(
+        bodyColor: mainTabTextColor,
+        displayColor: mainTabTextColor,
+      ),
+      cardTheme: theme.cardTheme.copyWith(
+        margin: EdgeInsets.zero,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+          side: BorderSide(color: _mainTabOutline),
+        ),
+      ),
+    );
+  }
+
+  static ColorScheme get lightColorScheme =>
+      ColorScheme.fromSeed(
+        seedColor: primaryColor,
+        // Fidelity keeps generated tones close to the brand seed.
+        dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+      ).copyWith(
+        primary: primaryColor,
+        onPrimary: Colors.white,
+        surface: surfaceColor,
+        onSurface: const Color(0xFF1F1B19),
+        surfaceContainerLowest: cardColor,
+        outlineVariant: cardBorderColor,
+      );
 
   static ThemeData get light {
     final scheme = lightColorScheme;

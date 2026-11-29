@@ -1,104 +1,20 @@
 import 'package:shwebo2d_v2/core_exp.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/decorative_circle.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/master_card_logo.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/sim_chip.dart';
+import 'package:shwebo2d_v2/features/widgets/balance_info.dart';
 
 class BankCard extends StatelessWidget {
   const BankCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final authCubit = context.read<AuthCubit>();
-    return AspectRatio(
-      aspectRatio: 1.786,
-      child: MyCard(
-        margin: EdgeInsets.zero,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(defaultRadius),
-            gradient: const LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xffDC143C), Color(0xff008080)],
-            ),
-          ),
-          child: Stack(
-            children: [
-              // နောက်ခံ အလင်းဝိုင်းလေးများ (Decorative Circles)
-              const DecorativeCircle(),
-
-              // ကတ်အတွင်းမှ စာသားများနှင့် အချက်အလက်များ
-              Padding(
-                padding: const EdgeInsets.all(28.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            normalText(
-                              "လက်ကျန်ငွေ",
-                              fontWeight: FontWeight.bold,
-                              textColor: Colors.white,
-                              fontFamily: "Pyidaungsu",
-                            ),
-                            headerText(
-                              authCubit.gem.toCurrencyFormat(),
-                              textColor: Colors.white,
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              shadows: [
-                                BoxShadow(
-                                  color: descriptionColor,
-                                  offset: Offset(0, 1),
-                                ),
-                              ],
-                            ).withDia(size: 24),
-                          ],
-                        ),
-                        // SIM Chip ပုံစံ
-                        const SimChip(),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              normalText(
-                                "ပိုင်ရှင်အမည်",
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                textColor: Colors.white,
-                                fontFamily: "Pyidaungsu",
-                              ),
-                              verticalHeight4,
-                              normalText(
-                                authCubit.profileData?.name,
-                                textColor: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Mastercard Logo ပုံစံ
-                        const MasterCardLogo(),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: BlocBuilder<AuthCubit, AuthState>(
+          buildWhen: (_, current) => current is ProfileDataState,
+          builder: (context, state) {
+            final auth = context.read<AuthCubit>();
+            return BalanceInfo(amount: auth.gem, canToggle: auth.alreadyLogin);
+          },
         ),
       ),
     );

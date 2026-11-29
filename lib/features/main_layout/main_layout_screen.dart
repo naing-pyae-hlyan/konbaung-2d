@@ -1,5 +1,6 @@
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
+import "package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart";
 import "package:shwebo2d_v2/features/information/presentation/screens/noti_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
@@ -99,27 +100,25 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   ];
   @override
   Widget build(BuildContext context) {
-    final isHome = _selectedIndex == 0;
     final shellTheme = ThemeData(
       iconTheme: const IconThemeData(color: Colors.white, size: 24),
     );
     final actions = [
-      if (_selectedIndex != 2) ProfileRefreshButton(isHome: isHome),
-      IconButton(
-        tooltip: isHome ? "အသိပေးချက်များ" : null,
-        icon: Icon(
-          isHome ? Icons.notifications_none_rounded : Bootstrap.bell,
-          color: Colors.white,
-          size: isHome ? 24 : 20,
+      if (_selectedIndex != 2)
+        ProfileRefreshButton(
+          onRefresh: _selectedIndex == 0
+              ? () => context.read<LiveCubit>().live()
+              : null,
         ),
+      IconButton(
+        tooltip: "အသိပေးချက်များ",
+        icon: const Icon(Icons.notifications_none_rounded, color: Colors.white),
         onPressed: () {
           context.push(const NotiScreen());
         },
       ),
     ];
-    final appBar = isHome
-        ? _buildHomeAppBar(context, actions)
-        : MyAppBar(title: appName, centerTitle: false, actions: actions);
+    final appBar = _buildAppBar(context, actions);
 
     return Theme(
       data: shellTheme,
@@ -150,7 +149,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     );
   }
 
-  AppBar _buildHomeAppBar(BuildContext context, List<Widget> actions) {
+  AppBar _buildAppBar(BuildContext context, List<Widget> actions) {
     const titleSpacing = 16.0;
     const actionPadding = 8.0;
     const actionSpacing = 4.0;

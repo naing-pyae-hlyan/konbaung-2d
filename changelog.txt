@@ -9,6 +9,7 @@ Dart    | (3.10.4)
 5. UPDATE: Replace the convex bottom bar with the native Material 3 NavigationBar.
 6. UPDATE: Remove the first-launch onboarding walkthrough and its dependency.
 7. UPDATE: Refresh the Home UI with Material 3 cards, scalable Myanmar text, and clearer actions.
+8. UPDATE: Migrate the Wallet tab to Material 3 and share balance visibility with Home.
 
 25/07/2026 (2.0.2+25)
 1. UPDATE: SplashScreen boostraping is checked.
