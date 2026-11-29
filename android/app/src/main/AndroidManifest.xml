@@ -40,7 +40,7 @@
 		</intent>
 	</queries>
     <application
-        android:label="ShweBo2D"
+        android:label="Konbaung 2D App"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity

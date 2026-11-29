@@ -1,7 +1,7 @@
 name: shwebo2d_v2
-description: "Shwebo2D"
+description: "Konbaung 2D App"
 publish_to: 'none'
-version: 2.0.2+26
+version: 1.0.0+1
 
 environment:
   sdk: ^3.10.4

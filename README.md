@@ -1,28 +1,15 @@
-# Shwebo2D-V2 (4000k)
-| Tools   | Version  |
-| ------- | -------- |
-| Flutter | (3.38.5) |
-| Dart    | (3.10.4) |
+# Konbaung 2D App (`v2-clone`)
 
+| Property | Value |
+| --- | --- |
+| App Name | `Konbaung 2D App` |
+| Package Name (`applicationId`) | `com.konbaung.app2d` |
+| Version | `1.0.0+1` |
+| Flutter / Dart | `3.38.5` / `^3.10.4` |
 
-| 16/12/2025 | (2.0.0+20)                                                                     |
-| ---------- | ------------------------------------------------------------------------------ |
-| NEW        | OTP notificaton setup for register & forgotpassword.                           |
-| NEW        | DioClient validated to set cacheToken for /login, /register and /verify route. |
-| NEW        |                                                                                |
+## Documentation
 
-
-| 14/12/2025 | (2.0.0+20)                        |
-| ---------- | --------------------------------- |
-| UPDATE     | Dio client is pudated.            |
-| NEW        | FCM.                              |
-| NEW        | Register requestOTP & activateOTP |
-
-
-| 13/12/2025 | (2.0.0+20)         |
-| ---------- | ------------------ |
-| INIT       | Init the project.  |
-| NEW        | Project Structure. |
-| NEW        | Dio Client.        |
-| UPDATE     | App icon pudated.  |
-| NEW        | Login API.         |
+- **[AGENT.md](./AGENT.md)** — Architecture overview, coding conventions, and domain rules for developers & AI agents.
+- **[Setup & Branding Checklist](./docs/v2-clone/setup-and-branding.md)** — Completed rebrand items and external setup steps (Firebase/FCM, API URL, icons/splash, keystore) required before Play Store release.
+- **[Commission (`cor`) & Roadmap](./docs/v2-clone/commission-and-roadmap.md)** — Phase 1 user commission specification, Phase 2 Admin/Agent betting plan, and Phase 3 summary log notes.
+- **[RELEASE.md](./RELEASE.md)** — Android release signing & bundle build reference.

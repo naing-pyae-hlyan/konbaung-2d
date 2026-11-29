@@ -160,7 +160,7 @@ class UiUxUtils {
 
   static Future<void> updatePlayStore(BuildContext context) async {
     final uri = Uri.parse(
-      'https://play.google.com/store/apps/details?id=site.ibetmm.shwebo2d',
+      'https://play.google.com/store/apps/details?id=com.konbaung.app2d',
     );
 
     if (!await _tryLaunchUri(uri) && context.mounted) {

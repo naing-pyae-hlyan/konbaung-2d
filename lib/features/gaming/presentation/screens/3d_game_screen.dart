@@ -86,6 +86,7 @@ class _GameScreen3DState extends State<GameScreen3D> {
                     BetTotalItem(
                       totalBets: _betUICubit.totalBets(),
                       totalAmount: _betUICubit.totalAmount(),
+                      is2D: false,
                     ),
                   ],
                 ),

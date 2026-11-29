@@ -42,7 +42,7 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
 
     PasswordDialog.show(
       context,
-      title: "ငွေထုတ်ရန် ShweBo စကားဝှက်ထည့်ပါ",
+      title: "ငွေထုတ်ရန် အကောင့်စကားဝှက်ထည့်ပါ",
       onEnteredPassword: (String password) {
         walletCubit.withdraw(
           WithdrawRequest(

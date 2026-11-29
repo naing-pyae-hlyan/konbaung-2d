@@ -1,4 +1,4 @@
-package site.ibetmm.shwebo2d
+package com.konbaung.app2d
 
 import io.flutter.embedding.android.FlutterActivity
 

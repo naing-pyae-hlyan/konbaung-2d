@@ -3,7 +3,7 @@ import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/limitted_numbers_model.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/live_score_resp.dart';
 
-const String appName = 'ShweBo2D';
+const String appName = 'Konbaung 2D App';
 const int atLeaseBetAmt = 50;
 const String atLeaseBetAmtBurmese = "၅၀ကျပ်";
 const int defaultZa2D = 85;

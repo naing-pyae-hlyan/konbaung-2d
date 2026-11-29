@@ -139,6 +139,7 @@ class _BetGameScreenState extends State<BetGameScreen> {
                       BetTotalItem(
                         totalBets: _betUICubit.totalBets(),
                         totalAmount: _betUICubit.totalAmount(),
+                        is2D: widget.is2D,
                       ),
 
                       ValueListenableBuilder(
