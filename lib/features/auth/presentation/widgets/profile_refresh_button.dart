@@ -63,9 +63,13 @@ class _ProfileRefreshButtonState extends State<ProfileRefreshButton>
       builder: (context, state) {
         final bool alreadyLogin = context.read<AuthCubit>().alreadyLogin;
         return IconButton(
+          tooltip: widget.isHome ? "လက်ကျန်ငွေ ပြန်စစ်ရန်" : null,
           icon: RotationTransition(
             turns: _rotationController,
-            child: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
+            child: Icon(
+              widget.isHome ? Icons.refresh_rounded : Bootstrap.arrow_repeat,
+              color: Colors.white,
+            ),
           ),
           onPressed: () {
             if (alreadyLogin) {

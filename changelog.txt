@@ -8,6 +8,7 @@ Dart    | (3.10.4)
 4. UPDATE: Adopt the Material 3 theme with #80391E as the primary color.
 5. UPDATE: Replace the convex bottom bar with the native Material 3 NavigationBar.
 6. UPDATE: Remove the first-launch onboarding walkthrough and its dependency.
+7. UPDATE: Refresh the Home UI with Material 3 cards, scalable Myanmar text, and clearer actions.
 
 25/07/2026 (2.0.2+25)
 1. UPDATE: SplashScreen boostraping is checked.

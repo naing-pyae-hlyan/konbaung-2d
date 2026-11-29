@@ -1,0 +1,204 @@
+import 'package:firebase_core/firebase_core.dart';
+// ignore: depend_on_referenced_packages
+import 'package:firebase_core_platform_interface/test.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
+import 'package:shwebo2d_v2/features/information/data/repository/info_repository.dart';
+import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
+import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
+import 'package:shwebo2d_v2/features/main_layout/home_screen.dart';
+import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    setupFirebaseCoreMocks();
+    await Firebase.initializeApp();
+
+    final font = FontLoader(AppTheme.fontFamily)
+      ..addFont(rootBundle.load('assets/fonts/Pyidaungsu-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Pyidaungsu-Bold.ttf'));
+    await font.load();
+  });
+
+  testWidgets('guest Home gives both bets full-width actions at 200% text', (
+    tester,
+  ) async {
+    await _pumpHome(tester, scale: 2);
+    expect(find.text('မှတ်တမ်းကြည့်ရန်'), findsNothing);
+    expect(find.text('2D တိုက်ရိုက်'), findsNothing);
+    expect(find.text('ကံထူးရှင်များ'), findsNothing);
+    expect(find.byType(HomeAccouncement), findsNothing);
+    expect(find.byType(AdsSlider), findsNothing);
+
+    for (final label in ['2D ထိုးမည်', '3D ထိုးမည်']) {
+      final text = find.text(label);
+      final tile = find.ancestor(of: text, matching: find.byType(InkWell));
+      final size = tester.getSize(tile);
+      expect(size.width, 288);
+      expect(size.height, greaterThanOrEqualTo(48));
+
+      await tester.ensureVisible(text);
+      await tester.tap(text);
+      await tester.pumpAndSettle();
+      expect(find.text('Login သို့သွားရန်'), findsOneWidget);
+
+      Navigator.of(tester.element(find.text('Login သို့သွားရန်'))).pop();
+      await tester.pumpAndSettle();
+    }
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home keeps both result cards side by side at normal text size', (
+    tester,
+  ) async {
+    await _pumpHome(tester);
+    final result2D = tester.getTopLeft(find.text('2D ပေါက်စဉ်'));
+    final result3D = tester.getTopLeft(find.text('3D ပေါက်စဉ်'));
+    expect(result2D.dy, result3D.dy);
+    expect(result2D.dx, lessThan(result3D.dx));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('signed-in Home supports balance and history at 300% text', (
+    tester,
+  ) async {
+    await _pumpHome(
+      tester,
+      scale: 3,
+      width: 280,
+      profile: ProfileData(
+        name: 'မောင်မောင် အလွန်ရှည်သော အကောင့်အမည်',
+        phone: '09123456789',
+        gem: '123456789',
+        announcement: 'ကြေညာချက်',
+        announcementUrl: 'https://example.com',
+      ),
+    );
+
+    expect(find.byType(HomeAccouncement), findsOneWidget);
+    final amount = find.text('123,456,789 ကျပ်');
+    expect(amount, findsOneWidget);
+    final hide = find.ancestor(
+      of: find.text('ဖျောက်မည်'),
+      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+    );
+    expect(tester.getSize(hide).height, greaterThanOrEqualTo(48));
+    await tester.ensureVisible(hide);
+    await tester.tap(hide);
+    await tester.pump();
+    expect(amount, findsNothing);
+    expect(find.text('••••••'), findsOneWidget);
+    await tester.tap(find.text('ပြမည်'));
+    await tester.pump();
+    expect(amount, findsOneWidget);
+
+    final result2D = tester.getTopLeft(find.text('2D ပေါက်စဉ်'));
+    final result3D = tester.getTopLeft(find.text('3D ပေါက်စဉ်'));
+    expect(result2D.dy, lessThan(result3D.dy));
+
+    final history = find.ancestor(
+      of: find.text('မှတ်တမ်းကြည့်ရန်'),
+      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+    );
+    expect(tester.getSize(history).height, greaterThanOrEqualTo(48));
+    await tester.ensureVisible(history);
+    await tester.tap(history);
+    await tester.pump();
+    // Advance the route transition without waiting for the scrolling notice.
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(LuckyResultScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home AppBar keeps both 48dp actions at 300% text', (
+    tester,
+  ) async {
+    const messaging = MethodChannel('plugins.flutter.io/firebase_messaging');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(messaging, (_) async => null);
+    addTearDown(() => messenger.setMockMethodCallHandler(messaging, null));
+    await _pumpHome(tester, scale: 3, width: 280, shell: true);
+
+    final title = find.text(appName);
+    final appBar = find.byType(AppBar);
+    expect(tester.widget<AppBar>(appBar).backgroundColor, primaryColor);
+    expect(tester.getRect(appBar).contains(tester.getCenter(title)), isTrue);
+    for (final tooltip in ['လက်ကျန်ငွေ ပြန်စစ်ရန်', 'အသိပေးချက်များ']) {
+      final button = find.byTooltip(tooltip);
+      final style = IconButtonTheme.of(tester.element(button)).style;
+      expect(
+        style?.backgroundColor?.resolve({}),
+        Colors.white.withValues(alpha: 0.19),
+      );
+      final size = tester.getSize(button);
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+    }
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+Future<void> _pumpHome(
+  WidgetTester tester, {
+  ProfileData? profile,
+  double scale = 1,
+  double width = 320,
+  bool shell = false,
+}) async {
+  await tester.binding.setSurfaceSize(Size(width, 640));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  await tester.pumpWidget(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthCubit>(create: (_) => _HomeAuthCubit(profile)),
+        BlocProvider<LiveCubit>(create: (_) => _HomeLiveCubit()),
+        BlocProvider<InfoCubit>(create: (_) => _HomeInfoCubit()),
+      ],
+      child: MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
+        home: shell ? const MainLayoutScreen() : const MainHomeScreen(),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+class _HomeAuthCubit extends AuthCubit {
+  _HomeAuthCubit(this.profileData)
+    : super(authRepository: AuthRepository(dioClient: DioClient())) {
+    if (profileData != null) loginData = LoginData();
+  }
+
+  @override
+  final ProfileData? profileData;
+}
+
+class _HomeLiveCubit extends LiveCubit {
+  _HomeLiveCubit()
+    : super(liveRepository: LiveRepository(dioClient: DioClient()));
+
+  @override
+  Future<void> live({bool animate = false}) async {}
+}
+
+class _HomeInfoCubit extends InfoCubit {
+  _HomeInfoCubit()
+    : super(infoRepository: InfoRepository(dioClient: DioClient()));
+
+  @override
+  Future<void> fetchResults() async {}
+}

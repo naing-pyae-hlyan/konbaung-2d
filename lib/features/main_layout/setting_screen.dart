@@ -24,7 +24,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AccountInfo(),
+                Theme(data: AppTheme.light, child: const AccountInfo()),
                 verticalHeight16,
                 Padding(
                   padding: const EdgeInsets.only(left: 16),

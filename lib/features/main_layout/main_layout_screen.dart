@@ -99,30 +99,104 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   ];
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: ThemeData(
-        iconTheme: const IconThemeData(color: Colors.white, size: 24),
+    final isHome = _selectedIndex == 0;
+    final shellTheme = ThemeData(
+      iconTheme: const IconThemeData(color: Colors.white, size: 24),
+    );
+    final actions = [
+      if (_selectedIndex != 2) ProfileRefreshButton(isHome: isHome),
+      IconButton(
+        tooltip: isHome ? "အသိပေးချက်များ" : null,
+        icon: Icon(
+          isHome ? Icons.notifications_none_rounded : Bootstrap.bell,
+          color: Colors.white,
+          size: isHome ? 24 : 20,
+        ),
+        onPressed: () {
+          context.push(const NotiScreen());
+        },
       ),
+    ];
+    final appBar = isHome
+        ? _buildHomeAppBar(context, actions)
+        : MyAppBar(title: appName, centerTitle: false, actions: actions);
+
+    return Theme(
+      data: shellTheme,
       child: Scaffold(
         backgroundColor: scaffoldBackgroundColor,
-        appBar: MyAppBar(
-          title: appName,
-          centerTitle: true,
-          automaticallyImplyLeading: false,
-          actions: [
-            if (_selectedIndex != 2)
-              ProfileRefreshButton(isHome: _selectedIndex == 0),
-            IconButton(
-              icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
-              onPressed: () {
-                context.push(const NotiScreen());
-              },
+        appBar: PreferredSize(
+          preferredSize: appBar.preferredSize,
+          child: Theme(
+            data: AppTheme.light.copyWith(
+              iconButtonTheme: IconButtonThemeData(
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.white.withValues(alpha: 0.19),
+                  foregroundColor: Colors.white,
+                  overlayColor: Colors.white,
+                  fixedSize: const Size.square(48),
+                  visualDensity: VisualDensity.standard,
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  shape: const CircleBorder(),
+                ),
+              ),
             ),
-          ],
+            child: appBar,
+          ),
         ),
         body: _tabs()[_selectedIndex],
         bottomNavigationBar: _buildBottomNavigationBar(),
       ),
+    );
+  }
+
+  AppBar _buildHomeAppBar(BuildContext context, List<Widget> actions) {
+    const titleSpacing = 16.0;
+    const actionPadding = 8.0;
+    const actionSpacing = 4.0;
+    const actionTouchWidth = 48.0;
+    final title = headerText(
+      appName,
+      textColor: Colors.white,
+      fontFamily: AppTheme.fontFamily,
+      fontSize: 20,
+      height: 1.2,
+      maxLine: null,
+      textScaler: null,
+    );
+    final titleWidth =
+        context.width -
+        2 * titleSpacing -
+        actions.length * actionTouchWidth -
+        (actions.length - 1) * actionSpacing -
+        actionPadding;
+    final titlePainter = TextPainter(
+      text: TextSpan(text: title.data, style: title.style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: titleWidth.clamp(0.0, double.infinity));
+    final toolbarHeight = (titlePainter.height + 16)
+        .clamp(kToolbarHeight, double.infinity)
+        .ceilToDouble();
+    titlePainter.dispose();
+
+    return AppBar(
+      automaticallyImplyLeading: false,
+      centerTitle: false,
+      backgroundColor: primaryColor,
+      foregroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      titleSpacing: titleSpacing,
+      toolbarHeight: toolbarHeight,
+      title: title,
+      actionsPadding: const EdgeInsets.only(right: actionPadding),
+      actions: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: actionSpacing,
+          children: actions,
+        ),
+      ],
     );
   }
 

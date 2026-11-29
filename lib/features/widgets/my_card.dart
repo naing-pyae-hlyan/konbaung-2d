@@ -6,25 +6,38 @@ class MyCard extends StatelessWidget {
   final Color? color;
   final EdgeInsetsGeometry? margin;
   final double? radius;
+
+  /// Defaults keep the legacy look (elevation 4, no border).
+  final double elevation;
+  final BorderSide side;
+  final Clip clipBehavior;
+  final Color? shadowColor;
+
   const MyCard({
     super.key,
     required this.child,
     this.margin,
     this.color,
     this.radius,
+    this.elevation = 4,
+    this.side = BorderSide.none,
+    this.clipBehavior = Clip.none,
+    this.shadowColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: margin,
-      elevation: 4,
+      elevation: elevation,
       color: color ?? Colors.white,
       surfaceTintColor: color ?? Colors.white,
+      clipBehavior: clipBehavior,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius ?? defaultRadius),
+        side: side,
       ),
-      shadowColor: purpleBackgroundColor,
+      shadowColor: shadowColor ?? purpleBackgroundColor,
       child: child,
     );
   }

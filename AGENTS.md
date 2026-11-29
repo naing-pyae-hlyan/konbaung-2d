@@ -1,3 +1,30 @@
-# AGENTS.md
+# Konbaung 2D App
 
-See [AGENT.md](./AGENT.md) for the complete architecture, domain rules, clone configuration (`Konbaung 2D App` / `com.konbaung.app2d` / `1.0.0+1`), and multi-phase commission (`cor`) roadmap for this repository.
+See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, version `1.0.0+1`, Dart package `shwebo2d_v2`), commission rules, the roadmap, and Git conventions.
+
+## Architecture
+
+- `lib/main.dart` installs the repositories and Cubits from `lib/app/app_providers.dart`. `MainApp` configures the theme and starts at `SplashScreen`. `AppBootstrap` handles deferred startup services.
+- `lib/features/` groups auth, gaming, wallet, information, ranking, lottery, and the main layout. Data-backed features keep models and repositories under `data/` and Cubits, states, screens, and widgets under `presentation/`.
+- `lib/core/` holds the shared Dio client, services, constants, themes, extensions, and utilities. Screens consume existing Cubits through `flutter_bloc`. Keep refresh timing, state filters, and repository calls intact during visual changes.
+- `lib/features/main_layout/` owns Home, Wallet, Summary, and Settings. The shell owns the selected tab. Page navigation uses the Navigator helpers and `CustomPageRoute` in `lib/core/extensions/context_ext.dart`.
+
+## Shared UI
+
+- Look in `lib/features/widgets/` for `MyCard`, `Clickable`, `MyAppBar`, action buttons, text helpers, inputs, image helpers, the announcement marquee, ad slider, and `dialogs/`.
+- Home and Settings share `AccountInfo` in `lib/features/auth/presentation/widgets/`. Home’s live result panel is `Result23d` in `lib/features/gaming/presentation/widgets/`.
+- The shared native `AppBottomNavBar` lives in `lib/core/theme/bottom_navbar_style.dart`. Preserve destination order and labels.
+
+## Material 3 and Myanmar UX
+
+- Use `AppTheme.light` in `lib/core/theme/app_theme.dart` and the palette in `sbo_theme.dart`. Use primary `#80391E` with white text for main actions, warm off-white `#FAF7F5` for page backgrounds, and white cards with a subtle `#E8DED8` outline.
+- Give actions a visible Myanmar label, a recognizable button shape, tap feedback, and a target of at least 48 × 48 logical pixels. Use quiet surfaces for balances, dates, and scores. Show a link affordance only when the user can follow it.
+- Use the bundled Pyidaungsu font for Myanmar. Pass it explicitly to `normalText` and `headerText`, which default to Roboto. Keep the existing `TextScaler.noScaling` default for legacy screens. Home uses `textScaler: null` and `maxLine: null` so text follows the system setting and can wrap. Allow enough height for stacked glyphs on narrow phones.
+
+## Migration checklist
+
+- [x] Step 1 — Install the Material 3 theme and brand color scheme at `MaterialApp`. The main shell still supplies a local `ThemeData` to its tabs.
+- [x] Step 2 — Replace the convex bar with `AppBottomNavBar` and remove `convex_bottom_bar` from the manifest and lockfile.
+- [x] Step 3 — Migrate the Home layout, app bar, shared account and balance card, announcement, results history action, and stacked 2D and 3D actions to Material 3.
+- [ ] Share the AppBar presentation across tabs, then remove the temporary Home-specific styling in `MainLayoutScreen` and `ProfileRefreshButton`. Keep Home’s existing live-score refresh when simplifying the refresh button API.
+- [ ] Remaining screens — Wallet, Summary, Settings, and the auth, gaming, information, ranking, and lottery screens await screen-level migration.

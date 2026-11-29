@@ -4,7 +4,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_state.dart';
 
 class Result23d extends StatefulWidget {
-  final Function() onTap;
+  final VoidCallback? onTap;
   const Result23d({super.key, required this.onTap});
 
   @override
@@ -36,76 +36,169 @@ class _Result23dState extends State<Result23d> {
   Widget build(BuildContext context) {
     return BlocBuilder<LiveCubit, LiveState>(
       buildWhen: (previous, current) => current is LiveScoreState,
-      builder: (_, state) {
+      builder: (context, state) {
+        final scheme = Theme.of(context).colorScheme;
         final data = _displayData(state);
-        return _buildCard(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _textWidget(
-                data.last2D,
-                data.last2DDate.ddMMMyyyyE,
-                data.last2DTime,
-              ),
-              horizontalWidth8,
-              _textWidget(data.last3D, data.last3Ddate.ddMMMyyyyE, "3:30 PM"),
-            ],
+        final results = [
+          _WinningResult(
+            label: '2D ပေါက်စဉ်',
+            value: data.last2D,
+            date: data.last2DDate.ddMMMyyyy,
+            time: data.last2DTime,
           ),
+          _WinningResult(
+            label: '3D ပေါက်စဉ်',
+            value: data.last3D,
+            date: data.last3Ddate.ddMMMyyyy,
+            time: '3:30 PM',
+          ),
+        ];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                headerText(
+                  'ပေါက်စဉ်များ',
+                  fontSize: 19,
+                  textColor: scheme.onSurface,
+                  fontFamily: null,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                if (widget.onTap != null)
+                  FilledButton.tonalIcon(
+                    onPressed: widget.onTap,
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      foregroundColor: primaryColor,
+                      backgroundColor: primaryTonalColor,
+                    ),
+                    iconAlignment: IconAlignment.end,
+                    icon: const Icon(Icons.chevron_right),
+                    label: normalText(
+                      'မှတ်တမ်းကြည့်ရန်',
+                      textAlign: TextAlign.center,
+                      textColor: scheme.primary,
+                      fontFamily: null,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+              ],
+            ),
+            verticalHeight12,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const gap = 12.0;
+                final minCardWidth =
+                    24 + 1.8 * MediaQuery.textScalerOf(context).scale(42);
+                if (constraints.maxWidth < 2 * minCardWidth + gap) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: gap,
+                    children: results,
+                  );
+                }
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: gap,
+                    children: [
+                      for (final result in results) Expanded(child: result),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
         );
       },
     );
   }
+}
 
-  Widget _buildCard({required Widget child}) => MyCard(
-    margin: EdgeInsets.zero,
-    child: Column(
-      children: [
-        Clickable(
-          onTap: widget.onTap,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(defaultRadius),
-            topRight: Radius.circular(defaultRadius),
-          ),
-          child: Container(
-            width: double.maxFinite,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(defaultRadius),
-                topRight: Radius.circular(defaultRadius),
+class _WinningResult extends StatelessWidget {
+  const _WinningResult({
+    required this.label,
+    required this.value,
+    required this.date,
+    required this.time,
+  });
+
+  final String label;
+  final String? value;
+  final String date;
+  final String? time;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: 8,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: primaryTonalColor,
+                borderRadius: BorderRadius.circular(24),
               ),
-              color: primaryColor,
-            ),
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                headerText(
-                  "ပေါက်စဥ်များ ကြည့်ရန် နှိပ်ပါ",
-                  fontSize: 14,
-                  textColor: Colors.white,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
                 ),
-                horizontalWidth8,
-                const Icon(Bootstrap.chevron_double_right, size: 16),
-              ],
+                child: headerText(
+                  label,
+                  textAlign: TextAlign.center,
+                  textColor: scheme.primary,
+                  fontSize: 13,
+                  fontFamily: null,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+              ),
             ),
-          ),
+            headerText(
+              value,
+              textAlign: TextAlign.center,
+              textColor: scheme.primary,
+              fontSize: 42,
+              fontWeight: FontWeight.w800,
+              height: 1.15,
+              fontFamily: null,
+              maxLine: null,
+              textScaler: null,
+            ),
+            headerText(
+              date,
+              textAlign: TextAlign.center,
+              textColor: scheme.onSurface,
+              fontSize: 13,
+              fontFamily: null,
+              maxLine: null,
+              textScaler: null,
+            ),
+            normalText(
+              time,
+              textAlign: TextAlign.center,
+              textColor: scheme.onSurfaceVariant,
+              fontSize: 13,
+              fontFamily: null,
+              maxLine: null,
+              textScaler: null,
+            ),
+          ],
         ),
-        verticalHeight8,
-        child,
-        verticalHeight16,
-      ],
-    ),
-  );
-
-  Widget _textWidget(String? result, String? date, String? time) => SizedBox(
-    width: context.width * 0.4,
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        headerText(result, fontSize: 48, textColor: primaryColor),
-        normalText(date, textColor: descriptionColor, fontSize: 12, height: 1),
-        normalText(time, textColor: descriptionColor, fontSize: 12, height: 1),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
