@@ -23,17 +23,11 @@ class AppBottomNavBar extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final List<AppNavItem> items;
 
-  /// Optional wrapper for the unselected icon of a tab (e.g. onboarding
-  /// showcase targets). Only the unselected icon is wrapped so a GlobalKey is
-  /// never mounted twice.
-  final Widget Function(int index, Widget icon)? iconWrapper;
-
   const AppBottomNavBar({
     super.key,
     required this.selectedIndex,
     required this.onDestinationSelected,
     required this.items,
-    this.iconWrapper,
   });
 
   static const double barHeight = 72;
@@ -90,13 +84,11 @@ class AppBottomNavBar extends StatelessWidget {
             indicatorColor: primaryColor.withValues(alpha: 0.16),
             indicatorShape: const StadiumBorder(),
             destinations: [
-              for (var i = 0; i < items.length; i++)
+              for (final item in items)
                 NavigationDestination(
-                  icon:
-                      iconWrapper?.call(i, Icon(items[i].icon)) ??
-                      Icon(items[i].icon),
-                  selectedIcon: Icon(items[i].selectedIcon),
-                  label: items[i].label,
+                  icon: Icon(item.icon),
+                  selectedIcon: Icon(item.selectedIcon),
+                  label: item.label,
                 ),
             ],
           ),

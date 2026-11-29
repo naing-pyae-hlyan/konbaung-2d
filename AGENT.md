@@ -29,7 +29,7 @@ This document is the primary architectural and operational guide for AI agents a
   - `gaming/` — 2D/3D betting screens, custom keyboards, quick-select (Lotaya), AI copy-paste parser, commission calculation (`CommissionUtils`), and bet logs (`GameLogScreen2D`, `GameLogScreen3D`).
   - `wallet/` — Top-up, withdrawal, payment methods, transaction history.
   - `ranking/` & `information/` — Winner podium/ranking, lucky results, announcements, contact links, notifications.
-  - `main_layout/` — Bottom navigation shell (`Home`, `Wallet`, `Summary`, `Account`) and showcase onboarding.
+  - `main_layout/` — Bottom navigation shell (`Home`, `Wallet`, `Summary`, `Account`).
 
 ---
 

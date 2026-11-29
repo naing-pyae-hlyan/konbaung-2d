@@ -1,9 +1,7 @@
-import "package:showcaseview/showcaseview.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
 import "package:shwebo2d_v2/features/information/presentation/screens/noti_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/home_screen.dart";
-import "package:shwebo2d_v2/features/main_layout/main_layout_showcase_onboarding.dart";
 import "package:shwebo2d_v2/features/main_layout/setting_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/summary_screen.dart";
 import "package:shwebo2d_v2/features/main_layout/wallet_screen.dart";
@@ -20,11 +18,6 @@ class MainLayoutScreen extends StatefulWidget {
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _selectedIndex = 0;
   late AuthCubit _authCubit;
-  late final ShowcaseView _showcaseView;
-  final GlobalKey _showcaseProfileRefreshKey = GlobalKey();
-  final GlobalKey _showcaseNotificationBellKey = GlobalKey();
-  final GlobalKey _showcaseTabSummaryKey = GlobalKey();
-  final GlobalKey _showcaseTabSettingsKey = GlobalKey();
 
   Future<void> _checkVersionUpdate() async {
     UiUxUtils.checkAndVersionUpdate(
@@ -81,72 +74,14 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     );
   }
 
-  Future<void> _maybeStartOnboarding() async {
-    // SpServices.setMainLayoutOnboardingCompleted(false);
-    if (await SpServices.isMainLayoutOnboardingCompleted()) return;
-    if (!mounted) return;
-
-    if (_showcaseView.isShowcaseRunning) return;
-
-    if (_selectedIndex != 0) {
-      setState(() => _selectedIndex = 0);
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (_showcaseView.isShowcaseRunning) return;
-      _showcaseView.startShowCase(
-        buildMainLayoutShowcaseKeys(
-          profileRefreshKey: _showcaseProfileRefreshKey,
-          notificationBellKey: _showcaseNotificationBellKey,
-          tabSummaryKey: _showcaseTabSummaryKey,
-          tabSettingsKey: _showcaseTabSettingsKey,
-        ),
-      );
-    });
-  }
-
-  void _markOnboardingCompleted() {
-    SpServices.setMainLayoutOnboardingCompleted(true);
-  }
-
   @override
   void initState() {
     super.initState();
     _authCubit = context.read<AuthCubit>();
-    _showcaseView = ShowcaseView.register(
-      scope: mainLayoutShowcaseScope,
-      onFinish: _markOnboardingCompleted,
-      onComplete: (index, key) {
-        if (index == MainLayoutShowcaseStepIds.lastStepIndex ||
-            key == _showcaseTabSettingsKey) {
-          _markOnboardingCompleted();
-        }
-      },
-      onDismiss: (key) {
-        if (key == _showcaseTabSettingsKey) {
-          _markOnboardingCompleted();
-        }
-      },
-      disableBarrierInteraction: true,
-      overlayColor: Colors.black38,
-      overlayOpacity: 0.5,
-    );
     doAfterBuild(() {
-      _requestNotificationPermission(
-        onCompleted: () async {
-          await _checkNotificationPermission();
-          if (mounted) await _maybeStartOnboarding();
-        },
-      );
+      _requestNotificationPermission(onCompleted: _checkNotificationPermission);
       _checkVersionUpdate();
     });
-  }
-
-  @override
-  void dispose() {
-    _showcaseView.unregister();
-    super.dispose();
   }
 
   void _onItemTap(int index) {
@@ -176,18 +111,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           automaticallyImplyLeading: false,
           actions: [
             if (_selectedIndex != 2)
-              buildProfileRefreshShowcase(
-                key: _showcaseProfileRefreshKey,
-                child: ProfileRefreshButton(isHome: _selectedIndex == 0),
-              ),
-            buildNotificationBellShowcase(
-              key: _showcaseNotificationBellKey,
-              child: IconButton(
-                icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
-                onPressed: () {
-                  context.push(const NotiScreen());
-                },
-              ),
+              ProfileRefreshButton(isHome: _selectedIndex == 0),
+            IconButton(
+              icon: const Icon(Bootstrap.bell, color: Colors.white, size: 20),
+              onPressed: () {
+                context.push(const NotiScreen());
+              },
             ),
           ],
         ),
@@ -223,14 +152,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           label: "ကျွန်ုပ်",
         ),
       ],
-      iconWrapper: (index, icon) => switch (index) {
-        2 => buildSummaryTabShowcase(key: _showcaseTabSummaryKey, child: icon),
-        3 => buildSettingsTabShowcase(
-          key: _showcaseTabSettingsKey,
-          child: icon,
-        ),
-        _ => icon,
-      },
     );
   }
 }
