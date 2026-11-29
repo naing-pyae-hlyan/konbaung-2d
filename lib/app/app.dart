@@ -46,25 +46,7 @@ class _MainAppState extends State<MainApp> {
               navigatorKey: navigatorKey,
               debugShowCheckedModeBanner: false,
               color: scaffoldBackgroundColor,
-              theme: ThemeData(
-                useMaterial3: true,
-                fontFamily: 'Pyidaungsu',
-                colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
-                primaryColor: primaryColor,
-                scaffoldBackgroundColor: scaffoldBackgroundColor,
-                appBarTheme: AppBarTheme(
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                ),
-                floatingActionButtonTheme: FloatingActionButtonThemeData(
-                  backgroundColor: primaryColor,
-                ),
-                elevatedButtonTheme: ElevatedButtonThemeData(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryColor,
-                  ),
-                ),
-              ),
+              theme: AppTheme.light,
               home: const SplashScreen(),
             ),
           ),

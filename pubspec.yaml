@@ -35,7 +35,6 @@ dependencies:
   url_launcher: ^6.3.2
   dotted_border: ^3.1.0
   avatar_plus: ^0.0.5
-  convex_bottom_bar: ^3.2.0
   image_picker: ^1.2.1
   cached_network_image: ^3.4.1
   # onboarding_overlay: ^3.2.3

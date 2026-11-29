@@ -5,6 +5,8 @@ Dart    | (3.10.4)
 1. NEW: Konbaung 2D App clone (com.konbaung.app2d) on v2-clone branch.
 2. NEW: Commission (cor) and net payable shown in 2D/3D/BetGame screens.
 3. UPDATE: AGENT.md and docs/v2-clone added.
+4. UPDATE: Adopt the Material 3 theme with #80391E as the primary color.
+5. UPDATE: Replace the convex bottom bar with the native Material 3 NavigationBar.
 
 25/07/2026 (2.0.2+25)
 1. UPDATE: SplashScreen boostraping is checked.

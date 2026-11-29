@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
 
-const Color primaryColor = Color(0xffFF3253);
+const Color primaryColor = Color(0xff80391e);
 const Color lighterPrimaryColor = Color(0xffFF5A79);
 const Color darkerPrimaryColor = Color(0xffD41438);
-const Color scaffoldBackgroundColor = Color(0xfff0f0f0);
+// Material 3 surfaces (see app_theme.dart).
+const Color surfaceColor = Color(0xFFFAF7F5); // warm off-white background
+const Color cardColor = Color(0xFFFFFFFF);
+const Color cardBorderColor = Color(0xFFE8DED8); // subtle warm card outline
+const Color primaryTonalColor = Color(0xFFF6E7E0); // soft #80391E container
+const Color infoSurfaceColor = Color(0xFFF3EBE6); // calm non-interactive info
+const Color onInfoSurfaceColor = Color(0xFF4A2A1C);
+
+// Legacy name kept for existing screens; mapped to the M3 surface
+// (previously 0xfff0f0f0).
+const Color scaffoldBackgroundColor = surfaceColor;
 const Color pendingColor = Color(0xfff59e0b);
 const Color currencyRed = Color(0xffdf2023);
 const Color currencyGreen = Color(0xff009841);

@@ -1,4 +1,3 @@
-import "package:convex_bottom_bar/convex_bottom_bar.dart";
 import "package:showcaseview/showcaseview.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/presentation/widgets/profile_refresh_button.dart";
@@ -199,79 +198,39 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   Widget _buildBottomNavigationBar() {
-    return StyleProvider(
-      style: BottomNavBarStyle(),
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          ConvexAppBar(
-            style: TabStyle.react,
-            top: -18,
-            height: 54,
-            curveSize: 100,
-            backgroundColor: primaryColor,
-            items: const [
-              TabItem(
-                icon: Icon(Bootstrap.house, size: 18),
-                activeIcon: Icon(Bootstrap.house_fill),
-                title: "ပင်မ",
-              ),
-              TabItem(
-                icon: Icon(Icons.account_balance_wallet_outlined, size: 18),
-                activeIcon: Icon(Icons.account_balance_wallet),
-                title: "ပိုက်ဆံအိတ်",
-              ),
-              TabItem(
-                icon: Icon(Bootstrap.file_earmark_text, size: 18),
-                activeIcon: Icon(Bootstrap.file_earmark_text_fill),
-                title: "စာရင်းချုပ်",
-              ),
-              TabItem(
-                icon: Icon(Bootstrap.gear, size: 18),
-                activeIcon: Icon(Bootstrap.gear_fill),
-                title: "ကျွန်ုပ်",
-              ),
-            ],
-            onTap: _onItemTap,
-          ),
-          IgnorePointer(
-            child: SafeArea(
-              child: SizedBox(
-                height: 50,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Expanded(child: SizedBox(height: 50)),
-                    const Expanded(child: SizedBox(height: 50)),
-                    Expanded(
-                      child: Center(
-                        child: buildSummaryTabShowcase(
-                          key: _showcaseTabSummaryKey,
-                          child: IconButton(
-                            onPressed: () {},
-                            icon: Icon(Icons.circle, color: Colors.transparent),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: buildSettingsTabShowcase(
-                          key: _showcaseTabSettingsKey,
-                          child: IconButton(
-                            onPressed: () {},
-                            icon: Icon(Icons.circle, color: Colors.transparent),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return AppBottomNavBar(
+      selectedIndex: _selectedIndex,
+      onDestinationSelected: _onItemTap,
+      items: const [
+        AppNavItem(
+          icon: Bootstrap.house,
+          selectedIcon: Bootstrap.house_fill,
+          label: "ပင်မ",
+        ),
+        AppNavItem(
+          icon: Icons.account_balance_wallet_outlined,
+          selectedIcon: Icons.account_balance_wallet,
+          label: "ပိုက်ဆံအိတ်",
+        ),
+        AppNavItem(
+          icon: Bootstrap.file_earmark_text,
+          selectedIcon: Bootstrap.file_earmark_text_fill,
+          label: "စာရင်းချုပ်",
+        ),
+        AppNavItem(
+          icon: Bootstrap.gear,
+          selectedIcon: Bootstrap.gear_fill,
+          label: "ကျွန်ုပ်",
+        ),
+      ],
+      iconWrapper: (index, icon) => switch (index) {
+        2 => buildSummaryTabShowcase(key: _showcaseTabSummaryKey, child: icon),
+        3 => buildSettingsTabShowcase(
+          key: _showcaseTabSettingsKey,
+          child: icon,
+        ),
+        _ => icon,
+      },
     );
   }
 }
