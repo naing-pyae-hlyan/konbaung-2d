@@ -11,6 +11,8 @@ Dart    | (3.10.4)
 7. UPDATE: Migrate the Wallet transaction history and details to Material 3.
 8. UPDATE: Migrate the top-up flow to Material 3 and set the minimum to 5,000 kyat.
 9. UPDATE: Migrate bet history and details, show recorded commission, and separate weekly sessions.
+10. UPDATE: Align Settings profile, password, and support screens with Material 3.
+11. UPDATE: Migrate notification cards and add empty and retry states.
 
 29/11/2026 (1.0.0+1)
 1. NEW: Konbaung 2D App clone (com.konbaung.app2d) on v2-clone branch.

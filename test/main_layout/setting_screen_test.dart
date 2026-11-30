@@ -1,12 +1,15 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/proxy_betting_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/setting_screen.dart';
+import 'package:shwebo2d_v2/features/information/presentation/screens/contact_screen.dart';
+import 'package:shwebo2d_v2/features/auth/presentation/screens/change_pwd_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,10 +78,67 @@ void main() {
       await tester.pumpAndSettle();
       final details = find.byType(AccountInfoScreen);
       expect(details, findsOneWidget);
-      expect(find.text('လက်ရှိငွေ:'), findsOneWidget);
+      expect(find.text('2,900 ကျပ်'), findsOneWidget);
+
+      final photo = find.widgetWithText(
+        OutlinedButton,
+        'ပရိုဖိုင်ပုံ ပြောင်းမည်',
+      );
+      await tester.ensureVisible(photo);
+      expect(tester.getSize(photo).height, greaterThanOrEqualTo(48));
+      await tester.tap(photo);
+      await tester.pumpAndSettle();
+      expect(find.text('ဓာတ်ပုံ ရိုက်မည်'), findsOneWidget);
+      expect(find.text('ဓာတ်ပုံ ရွေးမည်'), findsOneWidget);
+      await tester.tap(find.text('ပိတ်မည်'));
+      await tester.pumpAndSettle();
+
+      final submit = find.widgetWithText(FilledButton, 'အမည်ပြောင်းမည်');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(find.text('အမည်အသစ် ထည့်ပါ။'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Settings destinations fit at 280 dp and 300% text', (
+    tester,
+  ) async {
+    for (final screen in [
+      const AccountInfoScreen(),
+      const ChangePwdScreen(),
+      const ContactScreen(),
+    ]) {
+      await _pumpSettings(tester, role: 'user', home: screen);
+      if (screen is ContactScreen) {
+        final phone = find.widgetWithText(ListTile, 'ဖုန်းခေါ်မည်');
+        expect(tester.getSize(phone).height, greaterThanOrEqualTo(56));
+        expect(find.byType(ListTile), findsNWidgets(4));
+      }
+      final scroll = find.byType(Scrollable).first;
+      await tester.drag(scroll, const Offset(0, -4000));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('Password form retains validation', (tester) async {
+    await _pumpSettings(
+      tester,
+      role: 'user',
+      home: const ChangePwdScreen(),
+      width: 390,
+      scale: 1,
+    );
+    SharedPreferences.setMockInitialValues({});
+    final submit = find.byType(FilledButton);
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(find.text('လက်ရှိ လျှို့ဝှက်နံပါတ်ထည့်ပါ'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('Admin can choose a client and open the game picker', (
     tester,
@@ -152,7 +212,16 @@ class _SettingsAuthCubit extends AuthCubit {
   _SettingsAuthCubit(String role, String name)
     : profileData = ProfileData(name: name, phone: '09123456789', gem: '2900'),
       super(authRepository: AuthRepository(dioClient: DioClient())) {
-    loginData = LoginData(role: role, version: '1.0.0');
+    loginData = LoginData(
+      role: role,
+      version: '1.0.0',
+      contact: Contact(
+        phone: '09123456789',
+        telegram: 'example',
+        viber: '09123456789',
+        messenger: 'example',
+      ),
+    );
   }
 
   @override

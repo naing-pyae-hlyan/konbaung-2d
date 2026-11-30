@@ -40,4 +40,6 @@ See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for complete
 - [x] Wallet transaction history — Migrate transaction cards, empty and retry states, and details to Material 3.
 - [x] Wallet top-up — Migrate the amount form, bank selector, and transfer confirmation to Material 3.
 - [ ] Wallet dialogs — Migrate the withdrawal account add/edit dialog and the shared password and alert dialogs used by Wallet.
-- [ ] Remaining screens — Start with screens opened from Settings and Home, then continue with the remaining auth, gaming, information, ranking, and lottery flows.
+- [x] Settings destinations — Migrate account details, password change, and contact support.
+- [x] Notifications — Migrate the message list and its loading, empty, and retry states.
+- [ ] Remaining screens — Start with results history, then continue with the remaining auth, gaming, information, ranking, and lottery flows.

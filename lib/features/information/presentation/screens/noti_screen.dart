@@ -11,87 +11,178 @@ class NotiScreen extends StatefulWidget {
 }
 
 class _NotiScreenState extends State<NotiScreen> {
-  late InfoCubit infoCubit;
+  late final InfoCubit infoCubit;
 
   @override
   void initState() {
     super.initState();
     infoCubit = context.read<InfoCubit>();
     doAfterBuild(() {
-      infoCubit.fetchNoti();
+      if (mounted) infoCubit.fetchNoti();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: "အသိပေးချက်များ",
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-      ),
-      body: BlocBuilder<InfoCubit, InfoState>(
-        buildWhen: (previous, current) => current is InfoNotiState,
-        builder: (_, state) {
-          if (state is InfoNotiLoading) {
-            return MyLinearProgressBar();
-          }
-          final List<NotiData> notiList = [];
-
-          if (state is InfoNotiLoaded) {
-            notiList.addAll(state.notiList ?? []);
-
-            if (notiList.isEmpty) {
-              return Center(child: normalText("အချက်အလက်များမရှိသေးပါ။"));
-            }
-            return ListView.builder(
-              itemCount: notiList.length,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemBuilder: (_, index) {
-                return Container(
-                  margin: index == 0 ? const EdgeInsets.only(top: 8) : null,
-                  child: _buildNotiItem(notiList[index], index),
-                );
-              },
-            );
-          }
-
-          return emptyUI;
-        },
+    return Theme(
+      data: AppTheme.mainTab,
+      child: Scaffold(
+        appBar: appPageBar(context, title: 'အသိပေးချက်များ'),
+        body: SafeArea(
+          top: false,
+          child: BlocBuilder<InfoCubit, InfoState>(
+            buildWhen: (_, state) => state is InfoNotiState,
+            builder: _buildNotifications,
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildNotiItem(NotiData data, int index) => Container(
-    padding: const EdgeInsets.all(16),
-    margin: const EdgeInsets.symmetric(vertical: 4),
-    decoration: BoxDecoration(
-      border: Border.all(color: blueBackgroundColor),
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(defaultRadius),
-    ),
-    // color: index.isOdd ? blueBackgroundColor : scaffoldBackgroundColor,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        headerText(data.title, maxLine: 4, fontFamily: "Pyidaungsu"),
-        verticalHeight4,
-        normalText(data.body, maxLine: 100, fontFamily: "Pyidaungsu"),
+  Widget _buildNotifications(BuildContext context, InfoState state) {
+    if (state is! InfoNotiState || state is InfoNotiLoading) {
+      return const Padding(
+        padding: appPagePadding,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: LinearProgressIndicator(
+            semanticsLabel: 'အသိပေးချက်များ ရယူနေပါသည်',
+          ),
+        ),
+      );
+    }
 
-        if (data.createdAt != null) ...[
-          verticalHeight4,
-          Align(
-            alignment: Alignment.centerRight,
-            child: normalText(
-              data.createdAt.ddMMMyyyyHHmm,
-              textAlign: TextAlign.end,
-              textColor: descriptionColor,
+    final notifications = state is InfoNotiLoaded
+        ? state.notiList ?? const <NotiData>[]
+        : const <NotiData>[];
+    if (notifications.isEmpty) {
+      return _buildStatus(context, failed: state is InfoNotiFailed);
+    }
+
+    return ListView.separated(
+      padding: appPagePadding,
+      itemCount: notifications.length,
+      separatorBuilder: (_, _) => verticalHeight12,
+      itemBuilder: (_, index) => _NotificationCard(data: notifications[index]),
+    );
+  }
+
+  Widget _buildStatus(BuildContext context, {required bool failed}) {
+    final scheme = Theme.of(context).colorScheme;
+    return ListView(
+      padding: appPagePadding,
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                headerText(
+                  failed ? 'အသိပေးချက်များ ရယူ၍မရပါ။' : 'အသိပေးချက် မရှိသေးပါ။',
+                  fontSize: AppFontSize.heading,
+                  textColor: scheme.onSurface,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                if (failed) ...[
+                  verticalHeight12,
+                  OutlinedButton.icon(
+                    onPressed: infoCubit.fetchNoti,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: headerText(
+                      'ပြန်စမ်းမည်',
+                      fontSize: AppFontSize.label,
+                      textColor: scheme.primary,
+                      fontFamily: AppTheme.fontFamily,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
-        ],
+        ),
       ],
-    ),
-  );
+    );
+  }
+}
+
+class _NotificationCard extends StatelessWidget {
+  const _NotificationCard({required this.data});
+
+  final NotiData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final title = data.title?.trim();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 8,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: primaryTonalColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: SizedBox.square(
+                    dimension: 48,
+                    child: Icon(
+                      Icons.notifications_none_rounded,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: headerText(
+                      title?.isNotEmpty == true ? title : 'အသိပေးချက်',
+                      fontSize: AppFontSize.heading,
+                      textColor: scheme.onSurface,
+                      fontFamily: AppTheme.fontFamily,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (data.body?.trim().isNotEmpty == true)
+              normalText(
+                data.body,
+                fontSize: AppFontSize.body,
+                textColor: scheme.onSurface,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+            if (data.createdAt != null)
+              normalText(
+                data.createdAt.ddMMMyyyyHHmm,
+                fontSize: AppFontSize.caption,
+                textColor: scheme.onSurfaceVariant,
+                textAlign: TextAlign.end,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

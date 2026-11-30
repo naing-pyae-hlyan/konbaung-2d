@@ -8,7 +8,7 @@ class ContactScreen extends StatefulWidget {
 }
 
 class _ContactScreenState extends State<ContactScreen> {
-  Contact? contact;
+  late final Contact? contact;
 
   @override
   void initState() {
@@ -18,190 +18,128 @@ class _ContactScreenState extends State<ContactScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
-      appBar: MyAppBar(
-        title: appName,
-        centerTitle: false,
-        automaticallyImplyLeading: true,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            headerText("အကူအညီနှင့်ပံ့ပိုးမှု"),
-            verticalHeight8,
-            normalText(
-              "Admin များနှင့် တိုက်ရိုက်ဆက်သွယ်ရန်\nအောက်ပါ "
-              "${contact?.getLabel()}များမှ တစ်ဆင့်\nဆက်သွယ်နိုင်ပါသည်။",
-              maxLine: 4,
-              fontSize: 14,
-              textAlign: TextAlign.center,
-            ),
-            verticalHeight16,
-            MyCard(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  children: [
-                    if ((contact?.phone?.length ?? 0) > 6) ...[
-                      _buildContactListTile(
-                        label: "ဖုန်းဖြင့် တိုက်ရိုက်ခေါ်ဆိုရန်",
-                        subtitle: contact?.phone,
-                        icon: Bootstrap.telephone,
-                        iconColor: darkBlue,
-                        tileColor: successBackgroundColor,
-                        onTap: () {
-                          UiUxUtils.openPhone(context, phone: contact?.phone);
-                        },
-                      ),
-                    ],
-                    if (contact?.telegram?.isNotEmpty == true) ...[
-                      verticalHeight16,
-                      _buildContactListTile(
-                        label: "Telegram မှ ဆက်သွယ်ရန်",
-                        subtitle: contact?.telegram,
-                        icon: Bootstrap.telegram,
-                        iconColor: telegramColor,
-                        tileColor: lightBlueBackgroundColor,
-                        onTap: () {
-                          UiUxUtils.openTelegram(
-                            context,
-                            telegram: contact?.telegram,
-                          );
-                        },
-                      ),
-                    ],
-                    if ((contact?.viber?.length ?? 0) > 6) ...[
-                      verticalHeight16,
-                      _buildContactListTile(
-                        label: "Viber မှ ဆက်သွယ်ရန်",
-                        subtitle: "ချက်ချင်းအကြောင်းပြန်ပေးပါမည်",
-                        // icon: Bootstrap.chat,
-                        icon: null,
-                        assetPath: "assets/icons/viber.png",
-                        iconColor: viberColor,
-                        tileColor: purpleBackgroundColor,
-                        onTap: () {
-                          UiUxUtils.openViber(context, viber: contact?.viber);
-                        },
-                      ),
-                    ],
-                    if (contact?.messenger?.isNotEmpty == true) ...[
-                      verticalHeight16,
-                      _buildContactListTile(
-                        label: "Messenger မှ ဆက်သွယ်ရန်",
-                        subtitle: "Facebook မှတစ်ဆင့် မေးမြန်းရန်",
-                        icon: Bootstrap.messenger,
-                        iconColor: messengerColor,
-                        tileColor: blueBackgroundColor,
-                        onTap: () {
-                          UiUxUtils.openMessenger(
-                            context,
-                            messenger: contact?.messenger,
-                          );
-                        },
-                      ),
-                    ],
-                  ],
+    final theme = AppTheme.mainTab;
+    final scheme = theme.colorScheme;
+    final phone = contact?.phone;
+    final telegram = contact?.telegram;
+    final viber = contact?.viber;
+    final messenger = contact?.messenger;
+    final rows = [
+      if (phone != null && phone.length > 6)
+        _contactRow(
+          title: 'ဖုန်းခေါ်မည်',
+          subtitle: phone,
+          icon: Icon(Icons.phone_outlined, color: scheme.primary),
+          scheme: scheme,
+          onTap: () => UiUxUtils.openPhone(context, phone: phone),
+        ),
+      if (telegram != null && telegram.isNotEmpty)
+        _contactRow(
+          title: 'Telegram ဖြင့် ဆက်သွယ်မည်',
+          icon: Icon(Bootstrap.telegram, color: scheme.primary),
+          scheme: scheme,
+          onTap: () => UiUxUtils.openTelegram(context, telegram: telegram),
+        ),
+      if (viber != null && viber.length > 6)
+        _contactRow(
+          title: 'Viber ဖြင့် ဆက်သွယ်မည်',
+          icon: leadingAssetImage(
+            'assets/icons/viber.png',
+            size: const Size.square(20),
+            color: scheme.primary,
+          ),
+          scheme: scheme,
+          onTap: () => UiUxUtils.openViber(context, viber: viber),
+        ),
+      if (messenger != null && messenger.isNotEmpty)
+        _contactRow(
+          title: 'Messenger ဖြင့် ဆက်သွယ်မည်',
+          icon: Icon(Bootstrap.messenger, color: scheme.primary),
+          scheme: scheme,
+          onTap: () => UiUxUtils.openMessenger(context, messenger: messenger),
+        ),
+    ];
+
+    return Theme(
+      data: theme,
+      child: Scaffold(
+        appBar: appPageBar(context, title: 'အကူအညီနှင့် ပံ့ပိုးမှု'),
+        body: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            padding: appPagePadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                normalText(
+                  rows.isEmpty
+                      ? 'ဆက်သွယ်ရန် အချက်အလက် မရှိသေးပါ။'
+                      : 'Admin ထံ ဆက်သွယ်လိုသည့် နည်းလမ်းကို ရွေးပါ။',
+                  fontSize: AppFontSize.body,
+                  textColor: scheme.onSurfaceVariant,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
                 ),
-              ),
+                if (rows.isNotEmpty)
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < rows.length; i++) ...[
+                          if (i > 0)
+                            Divider(height: 1, color: scheme.outlineVariant),
+                          rows[i],
+                        ],
+                      ],
+                    ),
+                  ),
+              ],
             ),
-
-            verticalHeight16,
-            _buildHelpLitTile(
-              label: "ဘာတွေ မေးမြန်းနိုင်သလဲ?",
-              subtitle:
-                  "ငွေသွင်း/ငွေထုတ် ပြဿနာများ၊ အကောင့်အသုံးပြုနည်း အခက်အခဲများနှင့် အခြားသိလိုသမျှကို အသေးစိတ် မေးမြန်းနိုင်ပါသည်။",
-              icon: Bootstrap.question_circle,
-              iconColor: Colors.deepOrange,
-            ),
-            verticalHeight16,
-            _buildHelpLitTile(
-              label: "ဝန်ဆောင်မှု အာမခံချက်",
-              subtitle:
-                  "သင်၏ အချက်အလက်များကို လုံခြုံစွာ ထိန်းသိမ်းပေးထားပြီး အမြန်ဆုံး ဖြေရှင်းပေးရန် အမြဲအသင့်ရှိနေပါသည်။",
-              icon: Bootstrap.shield_check,
-              iconColor: Colors.green,
-            ),
-
-            verticalHeight32,
-            normalText(
-              "ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုကို အသုံးပြုသည့်အတွက် ကျေးဇူးတင်ပါသည်",
-              fontSize: 10,
-              // textColor: descriptionColor,
-              textAlign: TextAlign.center,
-              maxLine: 4,
-            ),
-            verticalHeight24,
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildContactListTile({
-    required String label,
-    required String? subtitle,
-    required IconData? icon,
-    String? assetPath,
-    Color? tileColor,
-    Color? iconColor,
-    required Function()? onTap,
+  Widget _contactRow({
+    required String title,
+    String? subtitle,
+    required Widget icon,
+    required ColorScheme scheme,
+    required VoidCallback onTap,
   }) => ListTile(
-    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-    tileColor: tileColor,
-    onTap: onTap,
-    title: normalText(label, fontWeight: FontWeight.bold, fontSize: 14),
-    subtitle: normalText(subtitle, fontSize: 12, textColor: descriptionColor),
-    dense: true,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(defaultRadius),
-    ),
-    trailing: Container(
+    minTileHeight: 56,
+    contentPadding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+    minVerticalPadding: 12,
+    leading: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(defaultRadius),
-        color: Colors.white,
+        color: primaryTonalColor,
+        borderRadius: BorderRadius.circular(16),
       ),
-      padding: const EdgeInsets.all(8),
-      child: icon == null
-          ? leadingAssetImage(assetPath!, size: Size(20, 20), color: iconColor)
-          : Icon(icon, size: 20, color: iconColor),
+      child: SizedBox.square(dimension: 48, child: Center(child: icon)),
     ),
-  );
-
-  Widget _buildHelpLitTile({
-    required String label,
-    required String? subtitle,
-    required IconData icon,
-    required Color iconColor,
-  }) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisAlignment: MainAxisAlignment.start,
-    children: [
-      Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(defaultRadius),
-          color: iconColor.withValues(alpha: 0.3),
-        ),
-        padding: const EdgeInsets.all(8),
-        child: Icon(icon, size: 20, color: iconColor),
-      ),
-      horizontalWidth16,
-      Flexible(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            normalText(label, fontWeight: FontWeight.bold, fontSize: 14),
-            normalText(
-              subtitle,
-              fontSize: 12,
-              textColor: descriptionColor,
-              maxLine: 4,
-            ),
-          ],
-        ),
-      ),
-    ],
+    title: headerText(
+      title,
+      fontSize: AppFontSize.heading,
+      textColor: scheme.onSurface,
+      fontFamily: AppTheme.fontFamily,
+      maxLine: null,
+      textScaler: null,
+    ),
+    subtitle: subtitle == null
+        ? null
+        : normalText(
+            subtitle,
+            fontSize: AppFontSize.body,
+            textColor: scheme.onSurfaceVariant,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+    trailing: Icon(Icons.chevron_right, color: scheme.primary),
+    onTap: onTap,
   );
 }
