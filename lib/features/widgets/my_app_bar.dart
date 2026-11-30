@@ -1,5 +1,15 @@
 import "package:shwebo2d_v2/core_exp.dart";
 
+final appPageActionStyle = IconButton.styleFrom(
+  backgroundColor: Colors.white.withValues(alpha: 0.19),
+  foregroundColor: Colors.white,
+  overlayColor: Colors.white,
+  fixedSize: const Size.square(48),
+  visualDensity: VisualDensity.standard,
+  tapTargetSize: MaterialTapTargetSize.padded,
+  shape: const CircleBorder(),
+);
+
 /// Material 3 app bar for the main tabs and migrated pages.
 AppBar appPageBar(
   BuildContext context, {

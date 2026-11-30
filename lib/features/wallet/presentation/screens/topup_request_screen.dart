@@ -5,6 +5,7 @@ import 'package:shwebo2d_v2/features/wallet/data/models/topup_request.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/topup_example_payment_slider.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/wallet_payment_account.dart';
 
 class TopupRequestScreen extends StatefulWidget {
   final String amount;
@@ -20,8 +21,7 @@ class TopupRequestScreen extends StatefulWidget {
 }
 
 class _TopupRequestScreenState extends State<TopupRequestScreen> {
-  late AuthCubit authCubit;
-  late WalletCubit walletCubit;
+  late final WalletCubit walletCubit;
   final _lastTxtCtrl = TextEditingController();
   final _lastFn = FocusNode();
 
@@ -88,168 +88,145 @@ class _TopupRequestScreenState extends State<TopupRequestScreen> {
   @override
   void initState() {
     super.initState();
-    authCubit = context.read<AuthCubit>();
     walletCubit = context.read<WalletCubit>();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
-      appBar: MyBalanceAppBar(title: "ငွေလွှဲအတည်ပြုရန်"),
-      body: BlocConsumer<WalletCubit, WalletState>(
-        listener: _walletStateListener,
-        buildWhen: (previous, current) => current is WalletTopupState,
-        listenWhen: (previous, current) => current is WalletTopupState,
-        builder: (_, state) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                normalText(
-                  "ဖော်ပြပါ အကောင့်ကိုသာ ငွေလွှဲပေးပါ။ အခြားအကောင့်များသည် မိမိ၏ငွေဖြည့်သွင်းခြင်းကို နှောင့်နှေးစေနိုင်ပါသည်။",
-                  textAlign: TextAlign.start,
-                  fontWeight: FontWeight.bold,
-                  maxLine: 4,
-                  fontSize: 16,
-                  fontFamily: "Pyidaungsu",
+    return Theme(
+      data: AppTheme.mainTab,
+      child: Scaffold(
+        appBar: appPageBar(context, title: 'ငွေလွှဲအတည်ပြုရန်'),
+        body: SafeArea(
+          top: false,
+          child: BlocConsumer<WalletCubit, WalletState>(
+            listener: _walletStateListener,
+            buildWhen: (_, current) => current is WalletTopupState,
+            listenWhen: (_, current) => current is WalletTopupState,
+            builder: (context, state) {
+              final scheme = Theme.of(context).colorScheme;
+              return SingleChildScrollView(
+                padding: appPagePadding,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    _buildTransferCard(context, scheme),
+                    _buildConfirmationCard(state, scheme),
+                  ],
                 ),
-                verticalHeight24,
-                _buildCopyToClipboardNumber(),
-                verticalHeight24,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: CommonInputWidget(
-                    title: 'လုပ်ငန်းစဥ်နံပါတ် (နောက်ဆုံး ၄လုံး)',
-                    controller: _lastTxtCtrl,
-                    focusNode: _lastFn,
-                    hintText: 'နောက်ဆုံး ၄လုံး',
-                    textInputType: TextInputType.number,
-                    textInputAction: TextInputAction.done,
-                    description: (state is WalletTopupFail)
-                        ? state.err.code == -11
-                              ? state.err.message
-                              : null
-                        : null,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
-                      LengthLimitingTextInputFormatter(4),
-                    ],
-                  ),
-                ),
-                verticalHeight16,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: normalText(
-                    "အထက်ဖော်ပြပါ ${widget.payment.bankName} နံပါတ်သို့ငွေလွှဲထားသော\n"
-                    "လုပ်ငန်းစဥ်နံပါတ် နောက်ဆုံး၄လုံးကိုထည့်ပါ။",
-                    fontFamily: "Pyidaungsu",
-                  ),
-                ),
-                verticalHeight24,
-                TopupExamplePaymentSlider(paymentType: widget.payment.bankName),
-                verticalHeight32,
-                if (state is WalletTopupLoading)
-                  Center(child: MyCircularProgress())
-                else
-                  ActionButton(
-                    onPressed: _onConfirm,
-                    label: "အတည်ပြုမည်",
-                    isMMText: true,
-                  ),
-              ],
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildCopyToClipboardNumber() => MyCard(
-    margin: EdgeInsets.zero,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      child: Row(
-        children: [
-          networkImage(
-            context,
-            size: const Size(42, 42),
-            imageUrl: widget.payment.logoUrl,
-            errWidget: const Icon(
-              Bootstrap.cash_coin,
-              size: 42,
-              color: darkBlue,
+  Widget _buildTransferCard(BuildContext context, ColorScheme scheme) {
+    final payment = widget.payment;
+    final accountNumber = payment.accountPh;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            normalText(
+              'လွှဲရမည့် ပမာဏ',
+              fontSize: AppFontSize.label,
+              textColor: scheme.onSurfaceVariant,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
             ),
-          ),
-          horizontalWidth8,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                normalText(
-                  widget.payment.accountName,
-                  // "လွှဲရမည့် အကောင့်",
-                  fontWeight: FontWeight.w600,
+            verticalHeight4,
+            headerText(
+              '${widget.amount.toCurrencyFormat()} ကျပ်',
+              fontSize: AppFontSize.balanceAmount,
+              textColor: scheme.onSurface,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
+            ),
+            verticalHeight16,
+            Divider(height: 1, color: scheme.outlineVariant),
+            verticalHeight16,
+            WalletPaymentAccount(payment: payment),
+            if (accountNumber != null && accountNumber.isNotEmpty) ...[
+              verticalHeight12,
+              OutlinedButton.icon(
+                onPressed: () => copyToClipBoard(context, accountNumber),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
                 ),
-                headerText(widget.payment.accountPh, fontSize: 16),
-              ],
-            ),
-          ),
-          ActionIconButton(
-            label: "Copy",
-            width: 96,
-            backgroundColor: blueBackgroundColor,
-            labelColor: Colors.black87,
-            icon: Icon(Bootstrap.copy, color: Colors.black87),
-            iconAlignment: IconAlignment.start,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            onPressed: () {
-              copyToClipBoard(context, widget.payment.accountPh);
-            },
-          ),
-        ],
-      ),
-    ),
-  );
-
-  Widget _buildWarningCard() => Container(
-    decoration: BoxDecoration(
-      border: Border.all(width: 1, color: const Color(0xffffdddd)),
-      color: const Color(0xfffef1f1),
-      borderRadius: BorderRadius.circular(defaultRadius),
-    ),
-    padding: const EdgeInsets.all(16),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(Bootstrap.info_circle, color: Color(0xffdf2023)),
-        horizontalWidth8,
-
-        Flexible(
-          child: RichText(
-            text: TextSpan(
-              style: const TextStyle(
-                fontSize: 14,
-                fontFamily: "Pyidaungsu",
-                color: Color(0xff94181a),
-                height: 1.5,
+                icon: const Icon(Icons.content_copy_outlined),
+                label: headerText(
+                  'အကောင့်နံပါတ် ကူးယူမည်',
+                  fontSize: AppFontSize.label,
+                  textColor: scheme.primary,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
               ),
-              children: [
-                TextSpan(text: "ငွေလွှဲပြီးပါက ရရှိလာသော Transaction ID ၏ "),
-                TextSpan(
-                  text: "နောက်ဆုံးဂဏန်း ၄ လုံး ",
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-                TextSpan(text: " ကိုသာ တိကျစွာ ရိုက်ထည့်ပေးပါ။"),
+            ],
+            verticalHeight12,
+            normalText(
+              'ဖော်ပြထားသော အကောင့်သို့သာ ငွေလွှဲပါ။ အခြားအကောင့်သို့ လွှဲပါက ငွေဖြည့်သွင်းမှု နှောင့်နှေးနိုင်ပါသည်။',
+              fontSize: AppFontSize.body,
+              textColor: scheme.onSurfaceVariant,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildConfirmationCard(WalletState state, ColorScheme scheme) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CommonInputWidget(
+              title: 'လုပ်ငန်းစဉ်နံပါတ် (နောက်ဆုံး ၄ လုံး)',
+              controller: _lastTxtCtrl,
+              focusNode: _lastFn,
+              hintText: 'နောက်ဆုံး ၄ လုံး',
+              textInputType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              description: state is WalletTopupFail && state.err.code == -11
+                  ? state.err.message
+                  : null,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
+                LengthLimitingTextInputFormatter(4),
               ],
             ),
-          ),
+            verticalHeight8,
+            normalText(
+              'ငွေလွှဲပြီးရင် ပြေစာမှာပါတဲ့ လုပ်ငန်းစဉ်နံပါတ်ရဲ့ နောက်ဆုံး ၄ လုံးကို ထည့်ပါ။',
+              fontSize: AppFontSize.body,
+              textColor: scheme.onSurfaceVariant,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
+            ),
+            TopupExamplePaymentSlider(payment: widget.payment),
+            verticalHeight16,
+            AppFormSubmitButton(
+              label: 'အတည်ပြုမည်',
+              onPressed: _onConfirm,
+              loading: state is WalletTopupLoading,
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }

@@ -34,4 +34,7 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 - [ ] Admin proxy betting — After the UI updates, verify 2D and 3D on the test backend with an authorized admin and a test client. Check client selection, balance and commission, bet attribution, and that the admin session stays active. Widget and request-payload tests use mocks.
 - [x] Summary tab — Reuse the shared balance card and Wallet history action styling for 2D, 3D, and weekly log entries.
 - [x] Wallet withdrawal — Migrate account selection and the withdrawal request form to Material 3 with shared balance and input widgets.
-- [ ] Remaining screens — Other Wallet flow screens and the auth, gaming, information, ranking, and lottery screens await screen-level migration.
+- [x] Wallet transaction history — Migrate transaction cards, empty and retry states, and details to Material 3.
+- [x] Wallet top-up — Migrate the amount form, bank selector, and transfer confirmation to Material 3.
+- [ ] Wallet dialogs — Migrate the withdrawal account add/edit dialog and the shared password and alert dialogs used by Wallet.
+- [ ] Remaining screens — The auth, gaming, information, ranking, and lottery screens await screen-level migration.

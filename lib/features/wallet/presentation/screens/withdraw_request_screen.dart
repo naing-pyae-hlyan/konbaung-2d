@@ -199,25 +199,11 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
               textScaler: null,
             ),
             verticalHeight16,
-            FilledButton(
-              onPressed: loading ? null : _onConfirm,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: defaultPadding,
-                  vertical: 12,
-                ),
-              ),
-              child: headerText(
-                'ငွေထုတ်မည်',
-                fontSize: AppFontSize.label,
-                textColor: loading ? scheme.onSurface : scheme.onPrimary,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
+            AppFormSubmitButton(
+              label: 'ငွေထုတ်မည်',
+              onPressed: _onConfirm,
+              loading: loading,
             ),
-            if (loading) ...[verticalHeight12, const LinearProgressIndicator()],
           ],
         ),
       ),

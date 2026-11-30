@@ -1,80 +1,113 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/transaction_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/transaction_status_badge.dart';
 
 class TransDetailDialog {
   static void show(BuildContext context, {required TransactionData data}) {
-    final isSuccess = data.done == 1 || data.done == 2;
-
-    BaseDialog.show(
-      context,
-      addCloseButton: true,
-      child: Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(left: 8, top: 8, right: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: Colors.white,
-        ),
-        child: Column(
-          children: [
-            isSuccess
-                ? Icon(Bootstrap.check2_circle, size: 64, color: successColor)
-                : Icon(Bootstrap.clock_history, size: 64, color: pendingColor),
-            verticalHeight8,
-            normalText(
-              isSuccess ? "အောင်မြင်ပါသည်" : "လုပ်ဆောင်နေပါသည်",
-              textColor: isSuccess ? successColor : pendingColor,
-              fontSize: 12,
+    final isCompensation = data.done == 2;
+    final isTopup = data.status == '+';
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final theme = AppTheme.mainTab;
+        final scheme = theme.colorScheme;
+        return Theme(
+          data: theme,
+          child: AlertDialog(
+            scrollable: true,
+            insetPadding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding,
+              vertical: 24,
             ),
-            verticalHeight4,
-            headerText(
-              "${data.status}${data.amount.toCurrencyFormat()}",
-              fontSize: 24,
-              textColor: Colors.black87,
-            ).withDia(color: Colors.black87),
-            verticalHeight8,
-            const MyDivider(),
-            verticalHeight16,
-            _buildDescText(key: "လွှဲခဲ့သည်ရက်စွဲ", value: data.date.ddMMMyyyy),
-            verticalHeight4,
-            _buildDescText(
-              key: "လွှဲခဲ့သည့်အချိန်",
-              value: data.date.formatHHmmAAA,
+            title: headerText(
+              'ငွေလွှဲ အသေးစိတ်',
+              fontSize: AppFontSize.heading,
+              textColor: scheme.onSurface,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
             ),
-            verticalHeight4,
-            _buildDescText(
-              key: data.done == 2 ? "ပေါက်ဂဏန်း" : "လုပ်ဆောင်မှုအမှတ်စဥ်",
-              value: data.last6DigitLog,
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                headerText(
+                  '${data.status ?? ''}${data.amount.toCurrencyFormat()} ကျပ်',
+                  fontSize: AppFontSize.balanceAmount,
+                  textColor: scheme.onSurface,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                verticalHeight8,
+                TransactionStatusBadge(
+                  isSuccess: data.done == 1 || isCompensation,
+                ),
+                verticalHeight16,
+                Divider(height: 1, color: scheme.outlineVariant),
+                verticalHeight16,
+                _detail(
+                  'လုပ်ဆောင်မှုအမျိုးအစား',
+                  isCompensation
+                      ? 'လျော်ကြေး'
+                      : (isTopup ? 'ငွေဖြည့်' : 'ငွေထုတ်'),
+                  scheme,
+                ),
+                _detail('လွှဲခဲ့သည့်ရက်စွဲ', data.date.ddMMMyyyy, scheme),
+                _detail('လွှဲခဲ့သည့်အချိန်', data.date.formatHHmmAAA, scheme),
+                _detail(
+                  isCompensation ? 'ပေါက်ဂဏန်း' : 'လုပ်ဆောင်မှုအမှတ်စဉ်',
+                  data.last6DigitLog,
+                  scheme,
+                ),
+                _detail('ဘဏ်', data.paymentType, scheme),
+              ],
             ),
-            verticalHeight4,
-            _buildDescText(
-              key: "လုပ်ဆောင်မှုအမျိုးအစား",
-              value: data.done == 2
-                  ? "လျော်ကြေး"
-                  : data.status == "+"
-                  ? "ငွေဖြည့်"
-                  : "ငွေထုတ်",
-              fontFamily: "Pyidaungsu",
-            ),
-            verticalHeight4,
-            _buildDescText(key: "ဘဏ်", value: data.paymentType),
-            verticalHeight8,
-          ],
-        ),
-      ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                child: headerText(
+                  'ပိတ်မည်',
+                  fontSize: AppFontSize.label,
+                  textColor: scheme.primary,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  static Widget _buildDescText({
-    required String key,
-    required String? value,
-    String? fontFamily,
-  }) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      normalText(key, fontFamily: "Pyidaungsu", textColor: descriptionColor),
-      normalText(value, fontFamily: fontFamily ?? "Roboto"),
-    ],
-  );
+  static Widget _detail(String label, String? value, ColorScheme scheme) {
+    if (value == null || value.isEmpty) return emptyUI;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 4,
+        children: [
+          normalText(
+            label,
+            fontSize: AppFontSize.caption,
+            textColor: scheme.onSurfaceVariant,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+          headerText(
+            value,
+            fontSize: AppFontSize.body,
+            textColor: scheme.onSurface,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+        ],
+      ),
+    );
+  }
 }

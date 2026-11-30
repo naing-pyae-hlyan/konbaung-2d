@@ -76,12 +76,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
             IconButton(
               onPressed: _refreshPayments,
               tooltip: 'ငွေလက်ခံအကောင့်များ ပြန်စစ်ရန်',
-              style: IconButton.styleFrom(
-                backgroundColor: Colors.white.withValues(alpha: 0.19),
-                foregroundColor: Colors.white,
-                fixedSize: const Size.square(48),
-                shape: const CircleBorder(),
-              ),
+              style: appPageActionStyle,
               icon: const Icon(Icons.refresh_rounded),
             ),
           ],

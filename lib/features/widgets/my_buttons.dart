@@ -1,5 +1,48 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
+/// Full-width action and loading feedback for migrated forms.
+class AppFormSubmitButton extends StatelessWidget {
+  const AppFormSubmitButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.loading = false,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton(
+          onPressed: loading ? null : onPressed,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+            padding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding,
+              vertical: 12,
+            ),
+          ),
+          child: headerText(
+            label,
+            fontSize: AppFontSize.label,
+            textColor: loading ? scheme.onSurface : scheme.onPrimary,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+        ),
+        if (loading) ...[verticalHeight12, const LinearProgressIndicator()],
+      ],
+    );
+  }
+}
+
 class ActionButton extends StatelessWidget {
   final Function() onPressed;
   final String? label;

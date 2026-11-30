@@ -133,17 +133,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           preferredSize: appBar.preferredSize,
           child: Theme(
             data: AppTheme.light.copyWith(
-              iconButtonTheme: IconButtonThemeData(
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.white.withValues(alpha: 0.19),
-                  foregroundColor: Colors.white,
-                  overlayColor: Colors.white,
-                  fixedSize: const Size.square(48),
-                  visualDensity: VisualDensity.standard,
-                  tapTargetSize: MaterialTapTargetSize.padded,
-                  shape: const CircleBorder(),
-                ),
-              ),
+              iconButtonTheme: IconButtonThemeData(style: appPageActionStyle),
             ),
             child: appBar,
           ),
