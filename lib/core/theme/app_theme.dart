@@ -2,6 +2,18 @@ import 'package:flutter/material.dart';
 
 import 'sbo_theme.dart';
 
+/// Font sizes for the Material 3 tab layouts, before system text scaling.
+abstract final class AppFontSize {
+  static const double appBarTitle = 20;
+  static const double heading = 18;
+  static const double body = 14;
+  static const double label = 14;
+  static const double caption = 13;
+  static const double badgeNumber = 24;
+  static const double balanceAmount = 28;
+  static const double resultNumber = 48;
+}
+
 /// Material 3 theme foundation for Konbaung 2D App.
 ///
 /// Designed for non-tech-savvy users: warm high-contrast palette, obvious card

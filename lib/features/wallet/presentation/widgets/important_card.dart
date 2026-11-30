@@ -25,6 +25,7 @@ class ImportantCard extends StatelessWidget {
                 Expanded(
                   child: headerText(
                     'အရေးကြီးသောအချက်များ',
+                    fontSize: AppFontSize.heading,
                     textColor: scheme.primary,
                     fontFamily: null,
                     maxLine: null,
@@ -36,7 +37,7 @@ class ImportantCard extends StatelessWidget {
             richText(
               TextSpan(
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppFontSize.body,
                   color: scheme.onSurface,
                   height: 1.5,
                 ),
@@ -72,6 +73,7 @@ class ImportantCard extends StatelessWidget {
       Expanded(
         child: normalText(
           label,
+          fontSize: AppFontSize.body,
           textColor: scheme.onSurface,
           fontFamily: null,
           height: 1.5,

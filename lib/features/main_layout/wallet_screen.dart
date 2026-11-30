@@ -70,6 +70,7 @@ class MainWalletScreen extends StatelessWidget {
                   Expanded(
                     child: headerText(
                       'ငွေလွှဲလုပ်ဆောင်ချက်များ',
+                      fontSize: AppFontSize.heading,
                       textColor: AppTheme.mainTabTextColor,
                       fontFamily: AppTheme.fontFamily,
                       maxLine: null,
@@ -83,7 +84,11 @@ class MainWalletScreen extends StatelessWidget {
                 builder: (context, constraints) {
                   const gap = 12.0;
                   final minTileWidth =
-                      32 + 5 * MediaQuery.textScalerOf(context).scale(14);
+                      32 +
+                      5 *
+                          MediaQuery.textScalerOf(
+                            context,
+                          ).scale(AppFontSize.body);
                   if (constraints.maxWidth < 2 * minTileWidth + gap) {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -170,7 +175,7 @@ class _WalletAction extends StatelessWidget {
                   headerText(
                     label,
                     textColor: foreground,
-                    fontSize: 18,
+                    fontSize: AppFontSize.heading,
                     fontFamily: null,
                     maxLine: null,
                     textScaler: null,
@@ -180,6 +185,7 @@ class _WalletAction extends StatelessWidget {
                       Flexible(
                         child: normalText(
                           cue,
+                          fontSize: AppFontSize.body,
                           textColor: emphasized
                               ? scheme.onPrimary
                               : scheme.onSurfaceVariant,
@@ -229,6 +235,7 @@ class _HistoryAction extends StatelessWidget {
             children: [
               headerText(
                 'ငွေဖြည့် / ငွေထုတ် မှတ်တမ်း',
+                fontSize: AppFontSize.heading,
                 textColor: scheme.onSurface,
                 fontFamily: null,
                 maxLine: null,
@@ -236,6 +243,7 @@ class _HistoryAction extends StatelessWidget {
               ),
               normalText(
                 'ငွေသွင်း၊ ငွေထုတ် အခြေအနေများ ကြည့်ရန်',
+                fontSize: AppFontSize.body,
                 textColor: scheme.onSurfaceVariant,
                 fontFamily: null,
                 maxLine: null,
@@ -261,7 +269,7 @@ class _HistoryAction extends StatelessWidget {
                 child: headerText(
                   'ကြည့်ရန်',
                   textColor: scheme.primary,
-                  fontSize: 14,
+                  fontSize: AppFontSize.label,
                   fontFamily: null,
                   maxLine: null,
                   textScaler: null,
@@ -285,7 +293,11 @@ class _HistoryAction extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final minRowWidth =
-                    64 + 14 * MediaQuery.textScalerOf(context).scale(14);
+                    64 +
+                    14 *
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppFontSize.body);
                 if (constraints.maxWidth < minRowWidth) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

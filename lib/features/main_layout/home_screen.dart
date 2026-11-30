@@ -107,7 +107,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   Expanded(
                     child: headerText(
                       'ဂဏန်းထိုးရန် နှိပ်ပါ',
-                      fontSize: 19,
+                      fontSize: AppFontSize.heading,
                       textColor: AppTheme.mainTabTextColor,
                       fontFamily: null,
                       maxLine: null,
@@ -203,7 +203,7 @@ class _BettingAction extends StatelessWidget {
                                 child: headerText(
                                   badge,
                                   textColor: scheme.primary,
-                                  fontSize: 24,
+                                  fontSize: AppFontSize.badgeNumber,
                                   fontWeight: FontWeight.w800,
                                   fontFamily: null,
                                   maxLine: null,
@@ -225,13 +225,14 @@ class _BettingAction extends StatelessWidget {
                               textColor: prominent
                                   ? scheme.onPrimary
                                   : scheme.onSurface,
-                              fontSize: 20,
+                              fontSize: AppFontSize.heading,
                               fontFamily: null,
                               maxLine: null,
                               textScaler: null,
                             ),
                             normalText(
                               cue,
+                              fontSize: AppFontSize.body,
                               textColor: prominent
                                   ? scheme.onPrimary
                                   : scheme.onSurfaceVariant,
@@ -267,7 +268,7 @@ class _BettingAction extends StatelessWidget {
                               child: headerText(
                                 'ထိုးမည်',
                                 textColor: pillForeground,
-                                fontSize: 14,
+                                fontSize: AppFontSize.label,
                                 fontFamily: null,
                                 maxLine: null,
                                 textScaler: null,

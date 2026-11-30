@@ -92,7 +92,7 @@ class AnnouncementMarqueeText extends StatelessWidget {
               text: limit!,
               style: TextStyle(
                 color: textColor ?? errorColor,
-                fontSize: 14,
+                fontSize: AppFontSize.body,
                 fontFamily: fontFamily,
               ),
               scrollAxis: Axis.horizontal,

@@ -64,7 +64,7 @@ class _Result23dState extends State<Result23d> {
               children: [
                 headerText(
                   'ပေါက်စဉ်များ',
-                  fontSize: 19,
+                  fontSize: AppFontSize.heading,
                   textColor: scheme.onSurface,
                   fontFamily: null,
                   maxLine: null,
@@ -82,6 +82,7 @@ class _Result23dState extends State<Result23d> {
                     icon: const Icon(Icons.chevron_right),
                     label: normalText(
                       'မှတ်တမ်းကြည့်ရန်',
+                      fontSize: AppFontSize.label,
                       textAlign: TextAlign.center,
                       textColor: scheme.primary,
                       fontFamily: null,
@@ -96,7 +97,11 @@ class _Result23dState extends State<Result23d> {
               builder: (context, constraints) {
                 const gap = 12.0;
                 final minCardWidth =
-                    24 + 1.8 * MediaQuery.textScalerOf(context).scale(42);
+                    24 +
+                    1.8 *
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppFontSize.resultNumber);
                 if (constraints.maxWidth < 2 * minCardWidth + gap) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -160,7 +165,7 @@ class _WinningResult extends StatelessWidget {
                   label,
                   textAlign: TextAlign.center,
                   textColor: scheme.primary,
-                  fontSize: 13,
+                  fontSize: AppFontSize.label,
                   fontFamily: null,
                   maxLine: null,
                   textScaler: null,
@@ -171,7 +176,7 @@ class _WinningResult extends StatelessWidget {
               value,
               textAlign: TextAlign.center,
               textColor: scheme.primary,
-              fontSize: 42,
+              fontSize: AppFontSize.resultNumber,
               fontWeight: FontWeight.w800,
               height: 1.15,
               fontFamily: null,
@@ -182,7 +187,7 @@ class _WinningResult extends StatelessWidget {
               date,
               textAlign: TextAlign.center,
               textColor: scheme.onSurface,
-              fontSize: 13,
+              fontSize: AppFontSize.caption,
               fontFamily: null,
               maxLine: null,
               textScaler: null,
@@ -191,7 +196,7 @@ class _WinningResult extends StatelessWidget {
               time,
               textAlign: TextAlign.center,
               textColor: scheme.onSurfaceVariant,
-              fontSize: 13,
+              fontSize: AppFontSize.caption,
               fontFamily: null,
               maxLine: null,
               textScaler: null,

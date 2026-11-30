@@ -36,7 +36,7 @@ class AccountInfo extends StatelessWidget {
         verticalHeight16,
         headerText(
           'ကြိုဆိုပါတယ်!',
-          fontSize: 18,
+          fontSize: AppFontSize.heading,
           textColor: scheme.onSurface,
           textAlign: TextAlign.center,
           fontFamily: null,
@@ -59,6 +59,7 @@ class AccountInfo extends StatelessWidget {
           icon: const Icon(Icons.chevron_right),
           label: normalText(
             loginLabel,
+            fontSize: AppFontSize.label,
             textColor: scheme.primary,
             textAlign: TextAlign.center,
             fontFamily: null,

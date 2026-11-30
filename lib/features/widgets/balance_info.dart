@@ -19,6 +19,7 @@ class _BalanceInfoState extends State<BalanceInfo> {
     final showBalance = !widget.canToggle || _showBalance;
     final label = normalText(
       'လက်ကျန်ငွေ',
+      fontSize: AppFontSize.label,
       textColor: scheme.onSurfaceVariant,
       fontFamily: null,
       maxLine: null,
@@ -31,12 +32,18 @@ class _BalanceInfoState extends State<BalanceInfo> {
           if (showBalance)
             TextSpan(
               text: ' ကျပ်',
-              style: TextStyle(fontSize: 16, color: scheme.onSurfaceVariant),
+              style: TextStyle(
+                fontSize: AppFontSize.label,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
         ],
       ),
       semanticsLabel: showBalance ? null : 'လက်ကျန်ငွေ ဖျောက်ထားသည်',
-      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+      style: const TextStyle(
+        fontSize: AppFontSize.balanceAmount,
+        fontWeight: FontWeight.w800,
+      ),
     );
     if (!widget.canToggle) {
       return Column(
@@ -63,6 +70,7 @@ class _BalanceInfoState extends State<BalanceInfo> {
       ),
       label: normalText(
         _showBalance ? 'ဖျောက်မည်' : 'ပြမည်',
+        fontSize: AppFontSize.label,
         textColor: scheme.primary,
         fontFamily: null,
         maxLine: null,
@@ -73,7 +81,7 @@ class _BalanceInfoState extends State<BalanceInfo> {
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth >=
-            16 * MediaQuery.textScalerOf(context).scale(14)) {
+            16 * MediaQuery.textScalerOf(context).scale(AppFontSize.label)) {
           return Row(
             spacing: 12,
             children: [

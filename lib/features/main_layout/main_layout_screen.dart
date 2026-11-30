@@ -158,7 +158,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       appName,
       textColor: Colors.white,
       fontFamily: AppTheme.fontFamily,
-      fontSize: 20,
+      fontSize: AppFontSize.appBarTitle,
       height: 1.2,
       maxLine: null,
       textScaler: null,
