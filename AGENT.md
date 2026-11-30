@@ -13,7 +13,7 @@ This document is the primary architectural and operational guide for AI agents a
 | **Android Package / Namespace** | `com.konbaung.app2d` | `android/app/build.gradle.kts`, `MainActivity.kt` |
 | **App Version** | `1.0.0+1` | `pubspec.yaml` |
 | **Internal Dart Package Name** | `shwebo2d_v2` *(keep unchanged)* | `pubspec.yaml` (`import 'package:shwebo2d_v2/...'` used across codebase) |
-| **Reference Legacy Project** | `../Shwebo-2D-New/` (`ethical_twod`) | Used as functional reference for `cor` commission & upcoming Admin/Agent features |
+| **Reference Legacy Project** | `../Shwebo-2D-New/` (`ethical_twod`) | Used as the functional reference for commission and admin proxy betting |
 
 > **Important Rule:** Do **not** rename `name: shwebo2d_v2` in `pubspec.yaml` unless explicitly requested, as all internal Dart imports use `package:shwebo2d_v2/...`. Only platform-facing identifiers (`applicationId`, `namespace`, `AndroidManifest`, Play Store link, web metadata) use `com.konbaung.app2d` / `Konbaung 2D App`.
 
@@ -54,9 +54,9 @@ This document is the primary architectural and operational guide for AI agents a
    - Balance check in `BetGameScreen` (`balance >= totalAmt`) compares against the **raw `totalAmount`** (before commission), matching `Shwebo-2D-New`.
    - Bet submission (`GameRepository.place2DBet` / `place3DBet`) sends `'total_amount': totalAmount` as the **raw `totalAmount`**. The backend deducts commission server-side and records `commession` / `charge`.
 
-### Planned Next Phases (Do Not Mix Without Explicit Request)
-- **Phase 2 — Admin / Agent On-Behalf Betting:** Port `AgentData` (`/agent-list`), agent balance validation, `'agent': agentId` request parameter, and `agentCor` override (`BetTotalItem.agentCor` is already wired for this). See `docs/v2-clone/commission-and-roadmap.md`.
-- **Phase 3 — Bet Log / Summary Details Audit:** Review `totalBetAmount` vs `totalAmount` and commission display in `game_log_2d_details_screen.dart` and `game_log_2d_3d_weekly_details_screen.dart`.
+### Proxy Betting and Historical Commission
+- **Phase 2 — Admin proxy betting.** The Settings picker and submission are implemented. Authorized backend verification for both game types is pending. Per-client history is a separate follow-up.
+- **Phase 3 — Summary history.** Use the archived `commession` and charged amount from the log response. Calculate profit or loss from the charge. See the [commission roadmap](docs/v2-clone/commission-and-roadmap.md).
 
 ---
 
@@ -76,7 +76,8 @@ This document is the primary architectural and operational guide for AI agents a
      2. UPDATE: ...
      ```
 3. **Assets Rule:** Flutter does **not** recursively bundle subdirectories. Any new asset subfolder under `assets/` must be explicitly listed in `pubspec.yaml`.
-4. **Myanmar Typography:** Keep `TextScaler.noScaling` via `normalText` / `headerText` (`lib/features/widgets/texts.dart`) to avoid Myanmar glyph clipping.
+4. **Myanmar typography.** Keep the legacy defaults in `normalText` and `headerText`. In migrated screens, use Pyidaungsu and pass `textScaler: null` with `maxLine: null` so text follows the system setting and can wrap.
 5. **Companion Docs:**
    - Clone setup & external credentials checklist: `docs/v2-clone/setup-and-branding.md`
-   - Commission spec & Phase 2/3 roadmap: `docs/v2-clone/commission-and-roadmap.md`
+   - [Commission rules and roadmap](docs/v2-clone/commission-and-roadmap.md)
+   - [Material 3 UI migration handoff](docs/v2-clone/ui-migration-handoff.md)

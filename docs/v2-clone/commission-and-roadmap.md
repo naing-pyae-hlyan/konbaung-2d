@@ -1,6 +1,6 @@
 # Commission (`cor`) Specification & Multi-Phase Roadmap
 
-This document details how commission (`cor`) works in `Shwebo-2D-New` vs `Konbaung 2D App` (`v2-clone`), what is implemented in **Phase 1**, and what is planned for **Phase 2** and **Phase 3**.
+This document records the commission and proxy-betting behavior for Konbaung 2D App on `v2-clone` and the remaining verification.
 
 ---
 
@@ -47,35 +47,21 @@ Matches `Shwebo-2D-New` (`bet_confirm_page.dart` & `bet_service.dart`):
 
 ---
 
-## Phase 2: Admin / Agent On-Behalf Betting (Planned Next)
+## Phase 2 — Admin proxy betting
 
-Reference implementation in `../Shwebo-2D-New/`:
-- `lib/data/model/2d_agent_list_resp.dart` (`AgentData`: `agentId`, `agentName`, `gem`, `commession2D`, `commession3D`)
-- `lib/ui/pages/nav_me/bet_log_list_for_admin_page.dart`
-- `lib/ui/pages/nav_home/2d/2d_home_bet_page.dart`, `3d_home_bet_page.dart`, `bet_confirm_page.dart`
-- `lib/data/network/bet_service.dart`
-
-### Implementation Checklist for Phase 2
-1. **Role Check:** Add user role helper on `AuthCubit` (e.g., admin role check from `loginData`).
-2. **Agent List API (`/agent-list`):**
-   - Endpoint constant `ApiConstants.agentList` already exists in `lib/core/network/api_constants.dart`.
-   - Create `AgentData` model and repository/cubit method to fetch agents.
-3. **Agent Context in Betting Screens:**
-   - Pass optional `AgentData? agentData` through `GameScreen2D`, `GameScreen3D`, `CopyPasteScreen2D`, and `BetGameScreen`.
-   - Display agent name & `agentBalance: agentData?.gem` in `MyBalanceAppBar` (already partially supported in `lib/features/widgets/my_app_bar.dart`).
-   - Pass `agentCor: is2D ? agentData?.commession2D : agentData?.commession3D` to `BetTotalItem` (`BetTotalItem.agentCor` is already implemented and tested).
-4. **Bet Submission & Balance Check for Agent:**
-   - Validate `parseInt(agentData.gem) >= totalAmount` on `BetGameScreen` (disable confirm button rather than redirecting to user Top-up when insufficient).
-   - Include `'agent': agentData.agentId` in `GameRepository.place2DBet` and `place3DBet` request body when `agentData != null`.
-5. **Admin Agent Bet Logs:**
-   - Pass optional `agentId` query parameter (`?agent=<id>`) in `GameRepository.placeGameLog`.
+- Settings limits the client picker to admins with `AuthCubit.isAdmin`. `ProxyBettingScreen` loads clients from `/agent-list` through `GameRepository.fetchAgents()`.
+- The selected `BetAgent` provides the balance and commission for the 2D or 3D bet. The confirmation validates the client’s balance against the gross stake and includes the client ID in the `agent` field of the submission.
+- Mock tests cover client selection, role gating, and request payloads. Verify 2D and 3D on an authorized test backend, including attribution and the active admin session.
+- Per-client history remains a follow-up. The legacy reference is `../Shwebo-2D-New/lib/ui/pages/nav_me/bet_log_list_for_admin_page.dart`. Confirm the backend query contract before changing `GameRepository.placeGameLog`.
 
 ---
 
-## Phase 3: Bet Log / Summary Details Audit (Optional Follow-up)
+## Phase 3: Bet Log and Summary Details (Implemented)
 
-During inspection, two differences were noted between `Shwebo-2D-New` (`bet_details_page.dart`) and current `v2`:
-1. `lib/features/gaming/presentation/screens/game_log_2d_details_screen.dart` computes `သင့်ငွေ` as `yawkyay - data.totalBetAmount!` (pre-commission bet amount) rather than `data.totalAmount` (post-commission charged amount).
-2. `lib/features/gaming/presentation/screens/game_log_2d_3d_weekly_details_screen.dart` does not currently display `log.commession` and also uses `log.totalBetAmount`.
+Summary lists and details use commission amounts recorded by the log endpoints. Individual records use `total_bet_amount`, `commession`, and `total_amount`. Group totals use the corresponding morning and evening fields when provided.
 
-Confirm desired formula with backend/product owner before changing Summary/Details screens.
+- Show the recorded commission when it is greater than zero. Display the charged amount as `ကျသင့်ငွေ`.
+- Calculate `အမြတ် / အရှုံး` as payout minus charged amount. Preserve the existing 2D, 3D, and reverse payout rules.
+- For an older receipt without `total_amount`, use gross stake minus recorded commission. Historical records use their own commission values.
+- Weekly 2D shows morning and evening sections, sorted newest to oldest within each. The combined totals follow both sections.
+- Runtime requests use `/api/log-2` and `/api/log-3`. Weekly 2D supplies `status=weekly`. Fixtures are under `test/gaming/fixtures/`.

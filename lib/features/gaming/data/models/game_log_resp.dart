@@ -60,15 +60,15 @@ class GameData {
             : List<GameLogDataModel>.from(
                 json['morning'].map((x) => GameLogDataModel.fromJson(x)),
               ),
-        eBetAmount: json['evening_bet_amount'] ?? 0,
-        eCommession: json['evening_commession'] ?? 0,
-        eCharge: json['evening_charge'] ?? 0,
-        mBetAmount: json['morning_bet_amount'] ?? 0,
-        mCommession: json['morning_commession'] ?? 0,
-        mCharge: json['morning_charge'] ?? 0,
-        eWin: json['evening_win'] ?? 0,
-        mWin: json['morning_win'] ?? 0,
-        mWinR: json['morning_win_r'] ?? 0,
+        eBetAmount: json['evening_bet_amount'],
+        eCommession: json['evening_commession'],
+        eCharge: json['evening_charge'],
+        mBetAmount: json['morning_bet_amount'],
+        mCommession: json['morning_commession'],
+        mCharge: json['morning_charge'],
+        eWin: json['evening_win'],
+        mWin: json['morning_win'],
+        mWinR: json['morning_win_r'],
       );
 
   /// တစ်ရက်ချင်းစီအလိုက် Morning/Evening ခွဲထုတ်ပေးသော Logic
@@ -134,8 +134,8 @@ class GameLogDataModel {
 
   factory GameLogDataModel.fromJson(Map<String, dynamic> json) =>
       GameLogDataModel(
-        totalBetAmount: json['total_bet_amount'] ?? 0,
-        totalAmount: json['total_amount'] ?? 0,
+        totalBetAmount: json['total_bet_amount'],
+        totalAmount: json['total_amount'],
         date: DateTime.tryParse(json['date'] ?? '') == null
             ? null
             : DateTime.parse(json['date']).toLocal(),

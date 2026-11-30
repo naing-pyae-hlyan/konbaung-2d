@@ -2,6 +2,8 @@
 
 See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, version `1.0.0+1`, Dart package `shwebo2d_v2`), commission rules, the roadmap, and Git conventions.
 
+See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for completed work, verification, and suggested next screens.
+
 ## Architecture
 
 - `lib/main.dart` installs the repositories and Cubits from `lib/app/app_providers.dart`. `MainApp` configures the theme and starts at `SplashScreen`. `AppBootstrap` handles deferred startup services.
@@ -33,8 +35,9 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 - [x] Settings tab — Migrate account details, shared balance visibility, account actions, version feedback, and logout confirmation to Material 3. Admins can select a client for 2D or 3D betting.
 - [ ] Admin proxy betting — After the UI updates, verify 2D and 3D on the test backend with an authorized admin and a test client. Check client selection, balance and commission, bet attribution, and that the admin session stays active. Widget and request-payload tests use mocks.
 - [x] Summary tab — Reuse the shared balance card and Wallet history action styling for 2D, 3D, and weekly log entries.
+- [x] Summary history — Migrate 2D, 3D, and weekly lists and details to Material 3. Show recorded commission and calculate net results from the charged amount. Separate weekly morning and evening sessions and localize result badges.
 - [x] Wallet withdrawal — Migrate account selection and the withdrawal request form to Material 3 with shared balance and input widgets.
 - [x] Wallet transaction history — Migrate transaction cards, empty and retry states, and details to Material 3.
 - [x] Wallet top-up — Migrate the amount form, bank selector, and transfer confirmation to Material 3.
 - [ ] Wallet dialogs — Migrate the withdrawal account add/edit dialog and the shared password and alert dialogs used by Wallet.
-- [ ] Remaining screens — The auth, gaming, information, ranking, and lottery screens await screen-level migration.
+- [ ] Remaining screens — Start with screens opened from Settings and Home, then continue with the remaining auth, gaming, information, ranking, and lottery flows.
