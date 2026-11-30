@@ -18,7 +18,7 @@ class _BalanceInfoState extends State<BalanceInfo> {
     final scheme = Theme.of(context).colorScheme;
     final showBalance = !widget.canToggle || _showBalance;
     final label = normalText(
-      'လက်ကျန်ငွေ',
+      'လက်ရှိငွေ',
       fontSize: AppFontSize.label,
       textColor: scheme.onSurfaceVariant,
       fontFamily: null,
@@ -39,7 +39,7 @@ class _BalanceInfoState extends State<BalanceInfo> {
             ),
         ],
       ),
-      semanticsLabel: showBalance ? null : 'လက်ကျန်ငွေ ဖျောက်ထားသည်',
+      semanticsLabel: showBalance ? null : 'လက်ရှိငွေ ဖျောက်ထားသည်',
       style: const TextStyle(
         fontSize: AppFontSize.balanceAmount,
         fontWeight: FontWeight.w800,

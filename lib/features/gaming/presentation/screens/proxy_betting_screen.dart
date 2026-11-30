@@ -163,7 +163,7 @@ class _ProxyBettingScreenState extends State<ProxyBettingScreen> {
                                         if (agent.phone?.isNotEmpty == true)
                                           _details(agent.phone!),
                                         _details(
-                                          'လက်ကျန်ငွေ ${agent.balance.toCurrencyFormat()} ကျပ်',
+                                          'လက်ရှိငွေ ${agent.balance.toCurrencyFormat()} ကျပ်',
                                         ),
                                       ],
                                     ),

@@ -53,6 +53,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'Account edit opens the profile independently of balance visibility',
+    (tester) async {
+      await _pumpSettings(
+        tester,
+        role: 'user',
+        width: 390,
+        scale: 1,
+        name: 'Mg Mg',
+      );
+
+      await tester.tap(find.text('ဖျောက်မည်'));
+      await tester.pumpAndSettle();
+      expect(find.text('ပြမည်'), findsOneWidget);
+      expect(find.byType(AccountInfoScreen), findsNothing);
+
+      final edit = find.byTooltip('အကောင့်အချက်အလက် ပြင်ရန်');
+      expect(tester.getSize(edit).shortestSide, greaterThanOrEqualTo(48));
+      await tester.tap(edit);
+      await tester.pumpAndSettle();
+      final details = find.byType(AccountInfoScreen);
+      expect(details, findsOneWidget);
+      expect(find.text('လက်ရှိငွေ:'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Admin can choose a client and open the game picker', (
     tester,
   ) async {
@@ -95,19 +122,22 @@ Future<void> _pumpSettings(
   required String role,
   _SettingsGameRepository? repository,
   Widget home = const MainSettingScreen(),
+  double width = 280,
+  double scale = 3,
+  String name = 'မောင်မောင် အလွန်ရှည်သော အကောင့်အမည်',
 }) async {
-  await tester.binding.setSurfaceSize(const Size(280, 640));
+  await tester.binding.setSurfaceSize(Size(width, 640));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     RepositoryProvider<GameRepository>(
       create: (_) => repository ?? _SettingsGameRepository(),
       child: BlocProvider<AuthCubit>(
-        create: (_) => _SettingsAuthCubit(role),
+        create: (_) => _SettingsAuthCubit(role, name),
         child: MaterialApp(
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
-            ).copyWith(textScaler: const TextScaler.linear(3)),
+            ).copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: home,
@@ -119,17 +149,14 @@ Future<void> _pumpSettings(
 }
 
 class _SettingsAuthCubit extends AuthCubit {
-  _SettingsAuthCubit(String role)
-    : super(authRepository: AuthRepository(dioClient: DioClient())) {
+  _SettingsAuthCubit(String role, String name)
+    : profileData = ProfileData(name: name, phone: '09123456789', gem: '2900'),
+      super(authRepository: AuthRepository(dioClient: DioClient())) {
     loginData = LoginData(role: role, version: '1.0.0');
   }
 
   @override
-  final ProfileData profileData = ProfileData(
-    name: 'မောင်မောင် အလွန်ရှည်သော အကောင့်အမည်',
-    phone: '09123456789',
-    gem: '2900',
-  );
+  final ProfileData profileData;
 }
 
 class _SettingsGameRepository extends GameRepository {

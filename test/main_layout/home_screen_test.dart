@@ -131,7 +131,7 @@ void main() {
     final appBar = find.byType(AppBar);
     expect(tester.widget<AppBar>(appBar).backgroundColor, primaryColor);
     expect(tester.getRect(appBar).contains(tester.getCenter(title)), isTrue);
-    for (final tooltip in ['လက်ကျန်ငွေ ပြန်စစ်ရန်', 'အသိပေးချက်များ']) {
+    for (final tooltip in ['လက်ရှိငွေ ပြန်စစ်ရန်', 'အသိပေးချက်များ']) {
       final button = find.byTooltip(tooltip);
       final style = IconButtonTheme.of(tester.element(button)).style;
       expect(

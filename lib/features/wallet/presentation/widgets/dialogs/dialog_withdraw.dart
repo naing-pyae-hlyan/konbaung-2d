@@ -89,7 +89,7 @@ class WithdrawDialog {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               normalText(
-                "လက်ကျန်ငွေ ${totalGems.toCurrencyFormat()}",
+                "လက်ရှိငွေ ${totalGems.toCurrencyFormat()}",
                 fontSize: 12,
                 fontFamily: "Pyidaungsu",
               ),

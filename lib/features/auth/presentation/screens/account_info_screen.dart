@@ -126,34 +126,63 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: 8,
                             children: [
-                              normalText("Balance:"),
-                              headerText(
-                                authCubit.gem.toCurrencyFormat(),
-                                textColor: currencyGreen,
-                                fontSize: 20,
-                              ).withDia(size: 18),
+                              normalText(
+                                "လက်ရှိငွေ:",
+                                fontFamily: AppTheme.fontFamily,
+                              ),
+                              Flexible(
+                                child: headerText(
+                                  authCubit.gem.toCurrencyFormat(),
+                                  fontSize: AppFontSize.balanceAmount,
+                                  fontWeight: FontWeight.w800,
+                                  textAlign: TextAlign.right,
+                                  maxLine: null,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-
+                        verticalHeight8,
                         SizedBox(
                           width: itemWidth,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: 8,
                             children: [
-                              normalText("Name:"),
-                              headerText(authCubit.profileData?.name),
+                              normalText(
+                                "အမည်:",
+                                fontFamily: AppTheme.fontFamily,
+                              ),
+                              Flexible(
+                                child: headerText(
+                                  authCubit.profileData?.name,
+                                  textAlign: TextAlign.right,
+                                  maxLine: null,
+                                ),
+                              ),
                             ],
                           ),
                         ),
+                        verticalHeight8,
                         SizedBox(
                           width: itemWidth,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: 8,
                             children: [
-                              normalText("Phone:"),
-                              headerText(authCubit.profileData?.phone),
+                              normalText(
+                                "ဖုန်းနံပါတ်:",
+                                fontFamily: AppTheme.fontFamily,
+                              ),
+                              Flexible(
+                                child: headerText(
+                                  authCubit.profileData?.phone,
+                                  textAlign: TextAlign.right,
+                                  maxLine: null,
+                                ),
+                              ),
                             ],
                           ),
                         ),

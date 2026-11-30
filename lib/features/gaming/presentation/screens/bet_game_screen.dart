@@ -277,10 +277,10 @@ class _BetGameScreenState extends State<BetGameScreen> {
                         verticalHeight8,
                         normalText(
                           agent == null
-                              ? "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။"
+                              ? "လက်ရှိငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။"
                               : !_authCubit.isAdmin
                               ? "ကိုယ်စား ထိုးပေးခွင့် မရှိပါ။"
-                              : "${agent.name} ၏ လက်ကျန်ငွေ မလုံလောက်ပါ။",
+                              : "${agent.name} ၏ လက်ရှိငွေ မလုံလောက်ပါ။",
                           textColor: errorColor,
                           textAlign: TextAlign.center,
                         ),

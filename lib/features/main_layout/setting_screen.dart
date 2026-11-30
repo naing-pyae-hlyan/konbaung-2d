@@ -194,13 +194,19 @@ class _SettingsAccountCard extends StatelessWidget {
         .map((word) => word.characters.first.toUpperCase())
         .join();
 
+    void openAccountInfo() {
+      if (auth.alreadyLogin) context.push(const AccountInfoScreen());
+    }
+
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 12,
               children: [
                 ExcludeSemantics(
@@ -256,6 +262,16 @@ class _SettingsAccountCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                ),
+                IconButton.filledTonal(
+                  onPressed: openAccountInfo,
+                  tooltip: 'အကောင့်အချက်အလက် ပြင်ရန်',
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size.square(48),
+                    backgroundColor: primaryTonalColor,
+                    foregroundColor: scheme.primary,
+                  ),
+                  icon: const Icon(Icons.edit_outlined),
                 ),
               ],
             ),
