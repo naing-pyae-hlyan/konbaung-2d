@@ -1,10 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 
-OutlineInputBorder _outlineInputBorder(Color? color) => OutlineInputBorder(
-  borderSide: BorderSide(color: color ?? darkBlue),
-  borderRadius: BorderRadius.circular(defaultRadius),
-);
+OutlineInputBorder _outlineInputBorder(Color color, {double width = 1}) =>
+    OutlineInputBorder(
+      borderSide: BorderSide(color: color, width: width),
+      borderRadius: const BorderRadius.all(Radius.circular(12)),
+    );
 
 class CommonInputWidget extends StatelessWidget {
   const CommonInputWidget({
@@ -19,16 +20,16 @@ class CommonInputWidget extends StatelessWidget {
     this.suffixCallback,
     this.suffixIcon,
     this.suffixIconWidget,
-    this.suffixIconColor = Colors.black87,
+    this.suffixIconColor = primaryColor,
     this.description,
     this.inputFormatters,
     this.descriptionTextColor,
     this.focusNode,
-    this.textSize = 14.0,
+    this.textSize = AppFontSize.body,
     this.textWeight,
     this.textAlign,
     this.textColor,
-    this.titleColor = Colors.black87,
+    this.titleColor = AppTheme.mainTabTextColor,
     this.underLineInputColor,
     this.prefixText,
     this.onChanged,
@@ -64,78 +65,89 @@ class CommonInputWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final borderColor = underLineInputColor ?? cardBorderColor;
+    final inputStyle = TextStyle(
+      color: textColor ?? AppTheme.mainTabTextColor,
+      fontFamily: AppTheme.fontFamily,
+      fontSize: textSize ?? AppFontSize.body,
+      fontWeight: textWeight,
+    );
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         if (title?.isNotEmpty == true) ...[
           headerText(
             title,
-            fontSize: textSize!,
-            textColor: titleColor ?? descriptionColor,
+            fontSize: AppFontSize.label,
+            textColor: titleColor ?? AppTheme.mainTabTextColor,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
           ),
           verticalHeight8,
         ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextFormField(
-                readOnly: readOnly,
-                autofocus: autoFocus,
-                onChanged: onChanged,
-                onFieldSubmitted: onFieldSubmitted,
-                maxLines: maxLines,
-                controller: controller,
-                focusNode: focusNode,
-                obscureText: obscureText,
-                keyboardType: textInputType,
-                inputFormatters: inputFormatters,
-                textInputAction: textInputAction,
-                style: TextStyle(
-                  color: textColor,
-                  fontSize: textSize,
-                  fontWeight: textWeight,
-                ),
-                textAlign: textAlign ?? TextAlign.start,
-                decoration: InputDecoration(
-                  errorText: description,
-                  errorMaxLines: 3,
-                  errorStyle: TextStyle(
-                    color: descriptionTextColor ?? errorColor,
-                    fontSize: 12,
-                  ),
-                  isDense: true,
-                  border: _outlineInputBorder(underLineInputColor),
-                  focusedBorder: _outlineInputBorder(underLineInputColor),
-                  errorBorder: _outlineInputBorder(errorColor),
-                  enabledBorder: _outlineInputBorder(underLineInputColor),
-                  disabledBorder: _outlineInputBorder(underLineInputColor),
-                  focusedErrorBorder: _outlineInputBorder(underLineInputColor),
-                  hintText: hintText,
-                  hintStyle: TextStyle(
-                    fontSize: textSize,
-                    color: descriptionColor,
-                  ),
-                  prefixText: prefixText,
-                  prefixStyle: const TextStyle(color: Colors.black87),
-                  suffixIcon:
-                      suffixIconWidget ??
-                      (suffixIcon != null
-                          ? IconButton(
-                              onPressed: suffixCallback,
-                              icon: ImageIcon(
-                                AssetImage(suffixIcon!),
-                                color: suffixIconColor,
-                              ),
-                            )
-                          : null),
-                  suffixIconConstraints: BoxConstraints.loose(
-                    Size.fromHeight(32),
-                  ),
-                ),
-              ),
+        TextFormField(
+          readOnly: readOnly,
+          autofocus: autoFocus,
+          onChanged: onChanged,
+          onFieldSubmitted: onFieldSubmitted,
+          maxLines: maxLines,
+          controller: controller,
+          focusNode: focusNode,
+          obscureText: obscureText,
+          keyboardType: textInputType,
+          inputFormatters: inputFormatters,
+          textInputAction: textInputAction,
+          cursorColor: primaryColor,
+          style: inputStyle,
+          textAlign: textAlign ?? TextAlign.start,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: cardColor,
+            isDense: true,
+            constraints: const BoxConstraints(minHeight: 48),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 12,
             ),
-          ],
+            border: _outlineInputBorder(borderColor),
+            enabledBorder: _outlineInputBorder(borderColor),
+            disabledBorder: _outlineInputBorder(borderColor),
+            focusedBorder: _outlineInputBorder(primaryColor, width: 2),
+            errorBorder: _outlineInputBorder(scheme.error),
+            focusedErrorBorder: _outlineInputBorder(scheme.error, width: 2),
+            error: description == null
+                ? null
+                : normalText(
+                    description,
+                    fontSize: AppFontSize.caption,
+                    textColor: descriptionTextColor ?? scheme.error,
+                    fontFamily: AppTheme.fontFamily,
+                    maxLine: null,
+                    textScaler: null,
+                  ),
+            hintText: hintText,
+            hintMaxLines: maxLines,
+            hintStyle: inputStyle.copyWith(color: scheme.onSurfaceVariant),
+            prefixText: prefixText,
+            prefixStyle: inputStyle,
+            suffixIcon:
+                suffixIconWidget ??
+                (suffixIcon == null
+                    ? null
+                    : IconButton(
+                        onPressed: suffixCallback,
+                        icon: ImageIcon(
+                          AssetImage(suffixIcon!),
+                          color: suffixIconColor,
+                        ),
+                      )),
+            suffixIconConstraints: const BoxConstraints(
+              minWidth: 48,
+              minHeight: 48,
+            ),
+          ),
         ),
       ],
     );
@@ -150,7 +162,7 @@ class CommonPasswordInputWidget extends StatefulWidget {
     required this.controller,
     this.description,
     this.descriptionTextColor,
-    this.titleColor = Colors.black87,
+    this.titleColor = AppTheme.mainTabTextColor,
     this.underlineInputColor,
     this.textColor,
     this.hintText,
@@ -190,7 +202,7 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
     return CommonInputWidget(
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,
-      title: widget.title!,
+      title: widget.title,
       titleColor: widget.titleColor,
       autoFocus: widget.autoFocus,
       textColor: widget.textColor,
@@ -202,9 +214,18 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
       descriptionTextColor: widget.descriptionTextColor,
       underLineInputColor: widget.underlineInputColor,
       suffixIconWidget: IconButton(
+        tooltip: _obscureText
+            ? 'လျှို့ဝှက်နံပါတ် ပြမည်'
+            : 'လျှို့ဝှက်နံပါတ် ဖျောက်မည်',
+        style: IconButton.styleFrom(
+          foregroundColor: widget.suffixIconColor ?? primaryColor,
+          minimumSize: const Size.square(48),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
         icon: Icon(
-          _obscureText ? Icons.visibility_off : Icons.visibility,
-          color: widget.suffixIconColor ?? Colors.black87,
+          _obscureText
+              ? Icons.visibility_off_outlined
+              : Icons.visibility_outlined,
         ),
         onPressed: () {
           setState(() {
@@ -212,14 +233,6 @@ class _CommonPasswordInputWidgetState extends State<CommonPasswordInputWidget> {
           });
         },
       ),
-      // suffixIcon:
-      //     'assets/icons/' + (_obscureText ? 'eye_close.png' : 'eye_open.png'),
-      suffixIconColor: widget.suffixIconColor ?? Colors.black87,
-      suffixCallback: () {
-        setState(() {
-          _obscureText = !_obscureText;
-        });
-      },
       hintText: widget.hintText ?? 'Password',
       maxLines: 1,
     );

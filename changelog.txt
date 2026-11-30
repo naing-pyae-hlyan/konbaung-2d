@@ -6,6 +6,7 @@ Dart    | (3.10.4)
 2. UPDATE: Migrate the Settings tab to Material 3 and add admin client selection for proxy betting.
 3. UPDATE: Standardize balance wording and add a Settings shortcut to account details.
 4. UPDATE: Migrate Summary to Material 3 and simplify the shared balance toggle.
+5. UPDATE: Restyle shared form inputs and withdrawal account selection, with approval icons beside account names.
 
 29/11/2026 (1.0.0+1)
 1. NEW: Konbaung 2D App clone (com.konbaung.app2d) on v2-clone branch.

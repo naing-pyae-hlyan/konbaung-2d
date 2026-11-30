@@ -4,6 +4,7 @@ import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.da
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/withdraw_request_screen.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_payment.dart';
 
 class WithdrawScreen extends StatefulWidget {
@@ -16,6 +17,7 @@ class WithdrawScreen extends StatefulWidget {
 class _WithdrawScreenState extends State<WithdrawScreen> {
   late AuthCubit authCubit;
   late WalletCubit walletCubit;
+  bool _retriedPaymentList = false;
 
   void onDeletePayment(int? id) {
     PasswordDialog.show(
@@ -38,7 +40,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
               title: "Success",
               description: success.message,
               onTapActionButton: () {
-                walletCubit.fetchWithdrawPayments();
+                _refreshPayments();
               },
             );
           },
@@ -53,252 +55,338 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
     authCubit = context.read<AuthCubit>();
     walletCubit = context.read<WalletCubit>();
     doAfterBuild(() {
-      walletCubit.fetchWithdrawPayments();
+      if (mounted) _refreshPayments();
     });
+  }
+
+  void _refreshPayments() {
+    _retriedPaymentList = false;
+    walletCubit.fetchWithdrawPayments();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MyBalanceAppBar(
-        title: "ငွေထုတ်ရန်",
-        actions: [
-          IconButton(
-            icon: const Icon(Bootstrap.arrow_repeat, color: Colors.white),
-            onPressed: () {
-              walletCubit.fetchWithdrawPayments();
-            },
+    final titleSize = MediaQuery.textScalerOf(
+      context,
+    ).scale(AppFontSize.appBarTitle);
+    return Theme(
+      data: AppTheme.mainTab,
+      child: Scaffold(
+        appBar: AppBar(
+          foregroundColor: Colors.white,
+          toolbarHeight: titleSize <= AppFontSize.appBarTitle
+              ? kToolbarHeight
+              : (titleSize * 2.4 + 12).clamp(kToolbarHeight, double.infinity),
+          title: headerText(
+            'ငွေထုတ်ရန်',
+            fontSize: AppFontSize.appBarTitle,
+            textColor: Colors.white,
+            fontFamily: AppTheme.fontFamily,
+            height: 1.2,
+            textScaler: null,
           ),
-        ],
-      ),
-      body: BlocBuilder<WalletCubit, WalletState>(
-        buildWhen: (previous, current) =>
-            current is WalletWithdrawPaymentsState,
-        builder: (_, state) {
-          if (state is WalletWithdrawPaymentsLoading) {
-            return MyLinearProgressBar();
-          }
-          if (state is WalletWithdrawPaymentsFail) {
-            if (state.err.code == -1) {
-              walletCubit.fetchWithdrawPayments();
-            } else {
+          actionsPadding: const EdgeInsets.only(right: 8),
+          actions: [
+            IconButton(
+              onPressed: _refreshPayments,
+              tooltip: 'ငွေလက်ခံအကောင့်များ ပြန်စစ်ရန်',
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white.withValues(alpha: 0.19),
+                foregroundColor: Colors.white,
+                fixedSize: const Size.square(48),
+                shape: const CircleBorder(),
+              ),
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ],
+        ),
+        body: BlocConsumer<WalletCubit, WalletState>(
+          buildWhen: (_, state) => state is WalletWithdrawPaymentsState,
+          listenWhen: (_, state) => state is WalletWithdrawPaymentsFail,
+          listener: (context, state) {
+            if (state is! WalletWithdrawPaymentsFail) return;
+            if (state.err.code != -1) {
               MyAlertDialog.showErrorDialog(context, err: state.err);
+            } else if (!_retriedPaymentList) {
+              _retriedPaymentList = true;
+              walletCubit.fetchWithdrawPayments();
             }
-            return emptyUI;
-          }
-
-          if (state is WalletWithdrawPaymentsSuccess) {
-            return _buildWidgetBody(state.resp);
-          }
-
-          return emptyUI;
-        },
+          },
+          builder: (context, state) {
+            final scheme = Theme.of(context).colorScheme;
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const BankCard(),
+                  verticalHeight16,
+                  if (state is WalletWithdrawPaymentsSuccess)
+                    _buildPaymentList(state.resp, scheme)
+                  else if (state is WalletWithdrawPaymentsFail)
+                    _buildLoadError(state.err, scheme)
+                  else
+                    const LinearProgressIndicator(),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildWidgetBody(WithdrawPaymentListResp data) {
-    final List<PaymentMethod> paymentList = data.paymentList ?? [];
-    final int limit = data.limit;
-    final remainingPayments = authCubit.loginData?.clonePayments ?? [];
+  Widget _buildPaymentList(WithdrawPaymentListResp data, ColorScheme scheme) {
+    final paymentList = data.paymentList ?? [];
+    final canAdd = paymentList.isEmpty || data.limit > paymentList.length;
+    final availableBanks = (authCubit.loginData?.clonePayments ?? [])
+        .where(
+          (bank) => !paymentList.any((method) => bank.bankName == method.type),
+        )
+        .toList();
 
-    if (paymentList.isEmpty) {
-      return Container(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.max,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            headerText("ငွေလက်ခံမည့် အကောင့်များမရှိသေးပါ။"),
-            verticalHeight16,
-            AddDotBorder(
-              label: "အကောင့်သစ်ထည့်မည်",
-              onTap: () {
-                PaymentDialog.addNewPayment(
-                  context,
-                  payments: remainingPayments,
-                );
-              },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        headerText(
+          'ငွေလက်ခံမည့် အကောင့်များ',
+          fontSize: AppFontSize.heading,
+          textColor: scheme.onSurface,
+          fontFamily: AppTheme.fontFamily,
+          maxLine: null,
+          textScaler: null,
+        ),
+        verticalHeight4,
+        _message('ငွေထုတ်ယူမည့် အကောင့်ကို ရွေးပါ။', scheme.onSurfaceVariant),
+        verticalHeight12,
+        if (paymentList.isEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: _message(
+                'ငွေလက်ခံမည့် အကောင့် မရှိသေးပါ။',
+                scheme.onSurfaceVariant,
+              ),
+            ),
+          )
+        else
+          for (final method in paymentList) ...[
+            _buildPaymentCard(method, scheme, data),
+            if (method != paymentList.last) verticalHeight12,
+          ],
+        if (canAdd) ...[
+          verticalHeight16,
+          OutlinedButton.icon(
+            onPressed: () =>
+                PaymentDialog.addNewPayment(context, payments: availableBanks),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              foregroundColor: scheme.primary,
+              side: BorderSide(color: scheme.primary),
+            ),
+            icon: const Icon(Icons.add_rounded),
+            label: _message('အကောင့်သစ် ထည့်မည်', scheme.primary),
+          ),
+        ],
+        if (paymentList.isNotEmpty && !data.updateAccess) ...[
+          verticalHeight16,
+          Card(
+            color: const Color(0xFFFCF7F3),
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  Icon(Icons.info_outline_rounded, color: scheme.primary),
+                  Expanded(
+                    child: _message(
+                      'ငွေလက်ခံအကောင့် ပြောင်းလိုပါက အကောင့်ဖွင့်ထားသော ဖုန်းနံပါတ်ဖြင့် Admin ထံ ဆက်သွယ်ပါ။',
+                      scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildPaymentCard(
+    PaymentMethod method,
+    ColorScheme scheme,
+    WithdrawPaymentListResp permissions,
+  ) {
+    final approved = method.approved == true;
+    final paymentUrl = authCubit.parsedLogoUrlFromPaymentType(method.type);
+    final canEdit = approved && permissions.updateAccess;
+    final canDelete = approved && permissions.deleteAccess;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            onTap: () {
+              if (approved) {
+                context.push(WithdrawRequestScreen(paymentMethod: method));
+                return;
+              }
+              MyAlertDialog.show(
+                context,
+                type: AlertType.warning,
+                title: 'အတည်ပြုချက် စောင့်ဆိုင်းနေသည်',
+                description:
+                    'သင်၏ ငွေလက်ခံမည့် အကောင့်ကို Admin မှ အတည်ပြုပြီးမှသာ ငွေထုတ်နိုင်ပါမည်။',
+                onTapActionButton: () {},
+              );
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                spacing: 12,
+                children: [
+                  networkImage(
+                    context,
+                    imageUrl: paymentUrl,
+                    size: const Size.square(48),
+                    radius: 12,
+                    errWidget: CircleAvatar(
+                      radius: 24,
+                      backgroundColor: primaryTonalColor,
+                      foregroundColor: scheme.primary,
+                      child: const Icon(Icons.account_balance_wallet_outlined),
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 4,
+                      children: [
+                        richText(
+                          TextSpan(
+                            text: method.username,
+                            children: [
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: 6,
+                                    bottom: 6,
+                                  ),
+                                  child: Tooltip(
+                                    message: approved
+                                        ? 'အတည်ပြုပြီး'
+                                        : 'အတည်ပြုချက် စောင့်ဆိုင်းနေသည်',
+                                    child: Icon(
+                                      approved
+                                          ? Icons.check_circle_rounded
+                                          : Icons.schedule_rounded,
+                                      color: approved
+                                          ? currencyGreen
+                                          : scheme.primary,
+                                      size: 14,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          style: TextStyle(
+                            color: scheme.onSurface,
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: AppFontSize.heading,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        _message(
+                          [method.type, method.phone]
+                              .whereType<String>()
+                              .where((text) => text.isNotEmpty)
+                              .join(' · '),
+                          scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: scheme.primary),
+                ],
+              ),
+            ),
+          ),
+          if (canEdit || canDelete) ...[
+            Divider(height: 1, color: scheme.outlineVariant),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  if (canEdit)
+                    TextButton.icon(
+                      onPressed: () => PaymentDialog.updatePayment(
+                        context,
+                        method: method,
+                        paymentUrl: paymentUrl,
+                      ),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      icon: const Icon(Icons.edit_outlined),
+                      label: _message('ပြင်မည်', scheme.primary),
+                    ),
+                  if (canDelete)
+                    TextButton.icon(
+                      onPressed: () => onDeletePayment(method.id),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        foregroundColor: scheme.error,
+                      ),
+                      icon: const Icon(Icons.delete_outline),
+                      label: _message('ဖြုတ်မည်', scheme.error),
+                    ),
+                ],
+              ),
             ),
           ],
-        ),
-      );
-    }
+        ],
+      ),
+    );
+  }
 
-    final newPaymentBtnCanAdd = limit > paymentList.length;
-    if (newPaymentBtnCanAdd) {
-      remainingPayments.removeWhere(
-        (p) => paymentList.any((q) => p.bankName == q.type),
-      );
-    }
-
-    return SingleChildScrollView(
+  Widget _buildLoadError(ErrorResp error, ColorScheme scheme) => Card(
+    child: Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
-        mainAxisSize: MainAxisSize.max,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 4),
-              child: normalText(
-                'ငွေထုတ်မည့်အကောင့်ရွေးချယ်ပါ',
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+          _message(
+            error.message ?? 'ငွေလက်ခံမည့် အကောင့်စာရင်းကို ရယူ၍မရပါ။',
+            scheme.onSurface,
           ),
-          verticalHeight8,
-          ListView.separated(
-            itemCount: paymentList.length,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            separatorBuilder: (_, _) => verticalHeight8,
-            itemBuilder: (_, index) => _buildPaymentTile(
-              paymentList[index],
-              canEdit: data.updateAccess,
-              canDelete: data.deleteAccess,
+          OutlinedButton.icon(
+            onPressed: _refreshPayments,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
             ),
+            icon: const Icon(Icons.refresh_rounded),
+            label: _message('ထပ်မံ စမ်းသပ်မည်', scheme.primary),
           ),
-
-          if (newPaymentBtnCanAdd) ...[
-            verticalHeight32,
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: AddDotBorder(
-                label: "အကောင့်သစ်ထည့်မည်",
-                onTap: () {
-                  PaymentDialog.addNewPayment(
-                    context,
-                    payments: remainingPayments,
-                  );
-                },
-              ),
-            ),
-          ],
-          verticalHeight32,
-          if (!data.updateAccess)
-            Container(
-              decoration: BoxDecoration(
-                border: Border.all(width: 1, color: const Color(0xffffdddd)),
-                color: const Color(0xfffef1f1),
-                borderRadius: BorderRadius.circular(defaultRadius),
-              ),
-              padding: const EdgeInsets.all(16),
-              child: normalText(
-                "ငွေလက်ခံအကောင့်ပြောင်းလဲလိုလျှင်\nအကောင့်ဖွင့်ထားသောဖုန်းနံပါတ်ဖြင့် Adminများထံ ဆက်သွယ်ပါ။",
-                maxLine: 4,
-                fontWeight: FontWeight.w700,
-                textAlign: TextAlign.center,
-                textColor: importantColor,
-              ),
-            ),
         ],
       ),
-    );
-  }
+    ),
+  );
 
-  Widget _buildPaymentTile(
-    PaymentMethod method, {
-    required bool canEdit,
-    required bool canDelete,
-  }) {
-    final paymentUrl = authCubit.parsedLogoUrlFromPaymentType(method.type);
-    return Card(
-      shadowColor: purpleBackgroundColor,
-      elevation: 4,
-      child: ListTile(
-        onTap: () {
-          if (method.approved == true) {
-            // WithdrawDialog.show(
-            //   context,
-            //   payment: method,
-            //   paymentUrl: paymentUrl,
-            // );
-            context.push(WithdrawRequestScreen(paymentMethod: method));
-            return;
-          } else {
-            MyAlertDialog.show(
-              context,
-              type: AlertType.warning,
-              title: "Pending!",
-              description:
-                  "သင်၏ ငွေလက်ခံမည့်အကောင့်ကို Admin မှ အတည်ပြုပြီးမှသာ ငွေထုတ်နိုင်ပါမည်။",
-              onTapActionButton: () {},
-            );
-          }
-        },
-        tileColor: Colors.white,
-        dense: true,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultRadius),
-        ),
-        contentPadding: const EdgeInsets.only(left: 12),
-        leading: networkImage(
-          context,
-          imageUrl: paymentUrl,
-          size: const Size(42, 42),
-          errWidget: const Icon(
-            Bootstrap.cash_stack,
-            size: 42,
-            color: darkBlue,
-          ),
-        ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            headerText(method.username, fontSize: 14),
-            horizontalWidth8,
-            if (method.approved == true)
-              Icon(Bootstrap.patch_check_fill, color: currencyGreen, size: 12)
-            else
-              normalText(
-                "(Pending)",
-                fontWeight: FontWeight.bold,
-                textColor: pendingColor,
-              ),
-          ],
-        ),
-        subtitle: normalText(method.phone, fontSize: 14),
-        trailing: method.approved == true
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (canEdit) ...[
-                    IconButton(
-                      onPressed: () {
-                        PaymentDialog.updatePayment(
-                          context,
-                          method: method,
-                          paymentUrl: paymentUrl,
-                        );
-                      },
-                      icon: Icon(
-                        Bootstrap.pencil_square,
-                        size: 20,
-                        color: kPayColor,
-                      ),
-                    ),
-                  ],
-
-                  if (canDelete) ...[
-                    IconButton(
-                      onPressed: () {
-                        onDeletePayment(method.id);
-                      },
-                      icon: Icon(
-                        Bootstrap.trash_fill,
-                        size: 20,
-                        color: primaryColor,
-                      ),
-                    ),
-                  ],
-                ],
-              )
-            : null,
-      ),
-    );
-  }
+  Widget _message(String text, Color color) => normalText(
+    text,
+    fontSize: AppFontSize.body,
+    textColor: color,
+    fontFamily: AppTheme.fontFamily,
+    maxLine: null,
+    textScaler: null,
+  );
 }
