@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
-import 'package:marquee/marquee.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
 
 class WithdrawRequestScreen extends StatefulWidget {
   final PaymentMethod paymentMethod;
@@ -100,72 +100,124 @@ class _WithdrawRequestScreenState extends State<WithdrawRequestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: scaffoldBackgroundColor,
-      appBar: MyBalanceAppBar(title: "ငွေထုတ်ရန်"),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
-          children: [
-            SizedBox(
-              height: 32,
-              child: Marquee(
-                text:
-                    "အနည်းဆုံး ပမာဏ ၁ကျပ်မှ စ၍ မိမိအကောင့်ထဲတွင်ရှိသော ငွေပမာဏအားလုံး ထုတ်ယူနိုင်ပါသည်။",
-                blankSpace: 20,
-                startAfter: const Duration(seconds: 1),
-                scrollAxis: Axis.horizontal,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: "Pyidaungsu",
+    return Theme(
+      data: AppTheme.mainTab,
+      child: Scaffold(
+        appBar: appPageBar(context, title: 'ငွေထုတ်ရန်'),
+        body: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            padding: appPagePadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const BankCard(),
+                verticalHeight16,
+                BlocConsumer<WalletCubit, WalletState>(
+                  listener: _withdrawListener,
+                  buildWhen: (_, state) => state is WalletWithdrawState,
+                  listenWhen: (_, state) => state is WalletWithdrawState,
+                  builder: _buildRequestCard,
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRequestCard(BuildContext context, WalletState state) {
+    final method = widget.paymentMethod;
+    final accountDetails = [
+      method.type,
+      method.phone,
+    ].whereType<String>().where((value) => value.isNotEmpty).join(' · ');
+    final scheme = Theme.of(context).colorScheme;
+    final loading = state is WalletWithdrawLoading;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            headerText(
+              'ငွေလက်ခံမည့် အကောင့်',
+              fontSize: AppFontSize.heading,
+              textColor: scheme.onSurface,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
+            ),
+            if (method.username?.isNotEmpty == true) ...[
+              verticalHeight8,
+              headerText(
+                method.username,
+                fontSize: AppFontSize.label,
+                textColor: scheme.onSurface,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
               ),
+            ],
+            if (accountDetails.isNotEmpty) ...[
+              verticalHeight4,
+              normalText(
+                accountDetails,
+                fontSize: AppFontSize.body,
+                textColor: scheme.onSurfaceVariant,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+            ],
+            verticalHeight16,
+            Divider(height: 1, color: scheme.outlineVariant),
+            verticalHeight16,
+            CommonInputWidget(
+              title: 'ငွေထုတ်မည့် ပမာဏ',
+              controller: amtTxtCtrl,
+              focusNode: amtFn,
+              hintText: '1000',
+              textInputType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              description: state is WalletWithdrawFail && state.err.code == -12
+                  ? state.err.message
+                  : null,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
+                LengthLimitingTextInputFormatter(10),
+              ],
             ),
             verticalHeight8,
-            BlocConsumer<WalletCubit, WalletState>(
-              listener: _withdrawListener,
-              buildWhen: (previous, current) => current is WalletWithdrawState,
-              listenWhen: (previous, current) => current is WalletWithdrawState,
-              builder: (_, state) {
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CommonInputWidget(
-                        title: 'ငွေထုတ်မည့် ပမာဏထည့်ပါ',
-                        controller: amtTxtCtrl,
-                        focusNode: amtFn,
-                        hintText: '1000',
-                        textInputType: TextInputType.number,
-                        textInputAction: TextInputAction.done,
-                        description: (state is WalletWithdrawFail)
-                            ? state.err.code == -12
-                                  ? state.err.message
-                                  : null
-                            : null,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExpUtils.allowPhone,
-                          ),
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                      ),
-                      verticalHeight32,
-                      if (state is WalletWithdrawLoading)
-                        Center(child: MyCircularProgress())
-                      else
-                        ActionButton(
-                          onPressed: _onConfirm,
-                          label: "ငွေထုတ်မည်",
-                          isMMText: true,
-                        ),
-                    ],
-                  ),
-                );
-              },
+            normalText(
+              'အနည်းဆုံး ၁ ကျပ်မှ လက်ရှိငွေ ပမာဏအထိ ထုတ်ယူနိုင်ပါသည်။',
+              fontSize: AppFontSize.body,
+              textColor: scheme.onSurfaceVariant,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
             ),
+            verticalHeight16,
+            FilledButton(
+              onPressed: loading ? null : _onConfirm,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding,
+                  vertical: 12,
+                ),
+              ),
+              child: headerText(
+                'ငွေထုတ်မည်',
+                fontSize: AppFontSize.label,
+                textColor: loading ? scheme.onSurface : scheme.onPrimary,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+            ),
+            if (loading) ...[verticalHeight12, const LinearProgressIndicator()],
           ],
         ),
       ),

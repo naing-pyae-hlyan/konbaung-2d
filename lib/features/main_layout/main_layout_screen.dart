@@ -118,7 +118,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         },
       ),
     ];
-    final appBar = _buildAppBar(context, actions);
+    final appBar = appPageBar(
+      context,
+      title: appName,
+      actions: actions,
+      automaticallyImplyLeading: false,
+    );
 
     return Theme(
       data: shellTheme,
@@ -146,56 +151,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         body: _tabs()[_selectedIndex],
         bottomNavigationBar: _buildBottomNavigationBar(),
       ),
-    );
-  }
-
-  AppBar _buildAppBar(BuildContext context, List<Widget> actions) {
-    const titleSpacing = 16.0;
-    const actionPadding = 8.0;
-    const actionSpacing = 4.0;
-    const actionTouchWidth = 48.0;
-    final title = headerText(
-      appName,
-      textColor: Colors.white,
-      fontFamily: AppTheme.fontFamily,
-      fontSize: AppFontSize.appBarTitle,
-      height: 1.2,
-      maxLine: null,
-      textScaler: null,
-    );
-    final titleWidth =
-        context.width -
-        2 * titleSpacing -
-        actions.length * actionTouchWidth -
-        (actions.length - 1) * actionSpacing -
-        actionPadding;
-    final titlePainter = TextPainter(
-      text: TextSpan(text: title.data, style: title.style),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: titleWidth.clamp(0.0, double.infinity));
-    final toolbarHeight = (titlePainter.height + 16)
-        .clamp(kToolbarHeight, double.infinity)
-        .ceilToDouble();
-    titlePainter.dispose();
-
-    return AppBar(
-      automaticallyImplyLeading: false,
-      centerTitle: false,
-      backgroundColor: primaryColor,
-      foregroundColor: Colors.white,
-      surfaceTintColor: Colors.transparent,
-      titleSpacing: titleSpacing,
-      toolbarHeight: toolbarHeight,
-      title: title,
-      actionsPadding: const EdgeInsets.only(right: actionPadding),
-      actions: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: actionSpacing,
-          children: actions,
-        ),
-      ],
     );
   }
 

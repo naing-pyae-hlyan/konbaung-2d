@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_payment_list_resp.dart';
+import 'package:shwebo2d_v2/features/wallet/data/models/withdraw_request.dart';
 import 'package:shwebo2d_v2/features/wallet/data/repository/wallet_repository.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
@@ -86,12 +88,84 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'Withdrawal request fits at 300% text and confirms the original request',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({PASSWORD: 'test-password'});
+      final wallet = await _pumpWithdraw(
+        tester,
+        scale: 3,
+        balance: '2900',
+        data: WithdrawPaymentListResp(
+          paymentList: [
+            PaymentMethod(
+              id: 7,
+              username: 'Selected withdrawal recipient',
+              type: 'KBZPay',
+              phone: '09123456789',
+              approved: true,
+            ),
+          ],
+        ),
+      );
+
+      final account = find.textContaining('Selected withdrawal recipient');
+      await tester.ensureVisible(account);
+      await tester.tap(account);
+      await tester.pumpAndSettle();
+      expect(find.text('လက်ရှိငွေ'), findsOneWidget);
+      expect(find.text('KBZPay · 09123456789'), findsOneWidget);
+
+      final amount = find.byType(TextFormField);
+      final submit = find.widgetWithText(FilledButton, 'ငွေထုတ်မည်');
+      await tester.ensureVisible(submit);
+      expect(tester.getSize(submit).height, greaterThanOrEqualTo(48));
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(find.text('၁ကျပ် အနည်းဆုံး'), findsOneWidget);
+
+      await tester.ensureVisible(amount);
+      await tester.enterText(amount, '3000');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(find.text('ကျော်လွန်နေပါသည်။'), findsOneWidget);
+      expect(wallet.request, isNull);
+
+      await tester.ensureVisible(amount);
+      await tester.enterText(amount, '1200');
+      await tester.ensureVisible(submit);
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(wallet.request, isNull);
+      final password = find.descendant(
+        of: find.byType(CommonPasswordInputWidget),
+        matching: find.byType(TextFormField),
+      );
+      await tester.ensureVisible(password);
+      await tester.enterText(password, 'test-password');
+      final confirm = find.text('ဆက်လုပ်မည်');
+      await tester.ensureVisible(confirm);
+      await tester.tap(confirm);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(wallet.request?.id, 7);
+      expect(wallet.request?.amount, '1200');
+      expect(wallet.request?.password, 'test-password');
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 Future<_WithdrawWalletCubit> _pumpWithdraw(
   WidgetTester tester, {
   required WithdrawPaymentListResp data,
   double scale = 1,
+  String balance = '0',
   NavigatorObserver? observer,
 }) async {
   final wallet = _WithdrawWalletCubit(data);
@@ -101,9 +175,7 @@ Future<_WithdrawWalletCubit> _pumpWithdraw(
     MultiBlocProvider(
       providers: [
         BlocProvider<AuthCubit>(
-          create: (_) =>
-              AuthCubit(authRepository: AuthRepository(dioClient: DioClient()))
-                ..loginData = LoginData(),
+          create: (_) => _WithdrawAuthCubit(balance)..loginData = LoginData(),
         ),
         BlocProvider<WalletCubit>(create: (_) => wallet),
       ],
@@ -123,12 +195,27 @@ Future<_WithdrawWalletCubit> _pumpWithdraw(
   return wallet;
 }
 
+class _WithdrawAuthCubit extends AuthCubit {
+  _WithdrawAuthCubit(this.gem)
+    : super(authRepository: AuthRepository(dioClient: DioClient()));
+
+  @override
+  final String gem;
+}
+
 class _WithdrawWalletCubit extends WalletCubit {
   _WithdrawWalletCubit(this.data)
     : super(walletRepository: WalletRepository(dioClient: DioClient()));
 
   final WithdrawPaymentListResp data;
   int fetchCount = 0;
+  WithdrawRequest? request;
+
+  @override
+  Future<void> withdraw(WithdrawRequest request) async {
+    this.request = request;
+    emit(WalletWithdrawLoading());
+  }
 
   @override
   Future<void> fetchWithdrawPayments() async {

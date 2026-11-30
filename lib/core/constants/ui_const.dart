@@ -3,6 +3,12 @@ import 'package:flutter/material.dart';
 const emptyUI = SizedBox.shrink();
 
 const double defaultPadding = 16.0;
+const appPagePadding = EdgeInsets.fromLTRB(
+  defaultPadding,
+  defaultPadding,
+  defaultPadding,
+  24,
+);
 const double defaultMaxWidth = 600.0;
 const double defaultRadius = 8.0;
 const double defaultHeaderIconSize = 64;

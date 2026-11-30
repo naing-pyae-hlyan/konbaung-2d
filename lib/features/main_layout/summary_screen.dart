@@ -14,7 +14,7 @@ class MainSummaryScreen extends StatelessWidget {
       data: theme,
       child: Scaffold(
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          padding: appPagePadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

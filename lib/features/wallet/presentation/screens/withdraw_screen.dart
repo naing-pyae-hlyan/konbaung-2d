@@ -66,26 +66,12 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final titleSize = MediaQuery.textScalerOf(
-      context,
-    ).scale(AppFontSize.appBarTitle);
     return Theme(
       data: AppTheme.mainTab,
       child: Scaffold(
-        appBar: AppBar(
-          foregroundColor: Colors.white,
-          toolbarHeight: titleSize <= AppFontSize.appBarTitle
-              ? kToolbarHeight
-              : (titleSize * 2.4 + 12).clamp(kToolbarHeight, double.infinity),
-          title: headerText(
-            'ငွေထုတ်ရန်',
-            fontSize: AppFontSize.appBarTitle,
-            textColor: Colors.white,
-            fontFamily: AppTheme.fontFamily,
-            height: 1.2,
-            textScaler: null,
-          ),
-          actionsPadding: const EdgeInsets.only(right: 8),
+        appBar: appPageBar(
+          context,
+          title: 'ငွေထုတ်ရန်',
           actions: [
             IconButton(
               onPressed: _refreshPayments,
@@ -115,7 +101,7 @@ class _WithdrawScreenState extends State<WithdrawScreen> {
           builder: (context, state) {
             final scheme = Theme.of(context).colorScheme;
             return SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              padding: appPagePadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

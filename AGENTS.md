@@ -17,7 +17,9 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 
 ## Material 3 and Myanmar UX
 
-- Use `AppTheme.light` in `lib/core/theme/app_theme.dart` and the palette in `sbo_theme.dart`. Use primary `#80391E` with white text for main actions, warm off-white `#FAF7F5` for page backgrounds, and white cards with a subtle `#E8DED8` outline.
+- For every Flutter UI update, match the migrated Home, Wallet, Summary, and Settings screens. Reuse existing widgets and text helpers, `AppTheme.mainTab`, `AppFontSize`, `appPageBar`, `appPagePadding`, `defaultPadding`, and the shared spacing constants. Keep colors, typography, card margins, corner radii, padding, and gaps consistent. Add a missing reusable style to its shared source and check narrow layouts at large system text sizes.
+
+- `AppTheme.mainTab` builds on `AppTheme.light` in `lib/core/theme/app_theme.dart`. Use primary `#80391E` with white text for main actions, warm off-white `#FAF7F5` for page backgrounds, and white cards with the theme’s subtle outline.
 - Give actions a visible Myanmar label, a recognizable button shape, tap feedback, and a target of at least 48 × 48 logical pixels. Use quiet surfaces for balances, dates, and scores. Show a link affordance only when the user can follow it.
 - Use the bundled Pyidaungsu font for Myanmar. Pass it explicitly to `normalText` and `headerText`, which default to Roboto. Keep the existing `TextScaler.noScaling` default for legacy screens. Home uses `textScaler: null` and `maxLine: null` so text follows the system setting and can wrap. Allow enough height for stacked glyphs on narrow phones.
 
@@ -31,4 +33,5 @@ See [AGENT.md](./AGENT.md) for clone configuration (`com.konbaung.app2d`, versio
 - [x] Settings tab — Migrate account details, shared balance visibility, account actions, version feedback, and logout confirmation to Material 3. Admins can select a client for 2D or 3D betting.
 - [ ] Admin proxy betting — After the UI updates, verify 2D and 3D on the test backend with an authorized admin and a test client. Check client selection, balance and commission, bet attribution, and that the admin session stays active. Widget and request-payload tests use mocks.
 - [x] Summary tab — Reuse the shared balance card and Wallet history action styling for 2D, 3D, and weekly log entries.
-- [ ] Remaining screens — Wallet flow screens and the auth, gaming, information, ranking, and lottery screens await screen-level migration.
+- [x] Wallet withdrawal — Migrate account selection and the withdrawal request form to Material 3 with shared balance and input widgets.
+- [ ] Remaining screens — Other Wallet flow screens and the auth, gaming, information, ranking, and lottery screens await screen-level migration.

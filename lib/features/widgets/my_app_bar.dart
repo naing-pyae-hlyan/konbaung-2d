@@ -1,5 +1,69 @@
 import "package:shwebo2d_v2/core_exp.dart";
 
+/// Material 3 app bar for the main tabs and migrated pages.
+AppBar appPageBar(
+  BuildContext context, {
+  required String title,
+  List<Widget> actions = const [],
+  bool automaticallyImplyLeading = true,
+}) {
+  const titleSpacing = 16.0;
+  const actionPadding = 8.0;
+  const actionSpacing = 4.0;
+  const actionTouchWidth = 48.0;
+  final titleWidget = headerText(
+    title,
+    textColor: Colors.white,
+    fontFamily: AppTheme.fontFamily,
+    fontSize: AppFontSize.appBarTitle,
+    height: 1.2,
+    maxLine: null,
+    textScaler: null,
+  );
+  final hasLeading =
+      automaticallyImplyLeading &&
+      (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+  final actionsWidth = actions.isEmpty
+      ? 0.0
+      : actions.length * actionTouchWidth +
+            (actions.length - 1) * actionSpacing +
+            actionPadding;
+  final titleWidth =
+      context.width -
+      2 * titleSpacing -
+      (hasLeading ? kToolbarHeight : 0) -
+      actionsWidth;
+  final titlePainter = TextPainter(
+    text: TextSpan(text: title, style: titleWidget.style),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout(maxWidth: titleWidth.clamp(0.0, double.infinity));
+  final toolbarHeight = (titlePainter.height + 16)
+      .clamp(kToolbarHeight, double.infinity)
+      .ceilToDouble();
+  titlePainter.dispose();
+
+  return AppBar(
+    automaticallyImplyLeading: automaticallyImplyLeading,
+    centerTitle: false,
+    backgroundColor: primaryColor,
+    foregroundColor: Colors.white,
+    surfaceTintColor: Colors.transparent,
+    titleSpacing: titleSpacing,
+    toolbarHeight: toolbarHeight,
+    title: titleWidget,
+    actionsPadding: const EdgeInsets.only(right: actionPadding),
+    actions: [
+      if (actions.isNotEmpty)
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: actionSpacing,
+          children: actions,
+        ),
+    ],
+  );
+}
+
 class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final String? title;
