@@ -33,11 +33,11 @@ void main() {
     final balance = find.text('2,900 ကျပ်');
     expect(balance, findsOneWidget);
     expect(find.text('ပိုင်ရှင်အမည်'), findsNothing);
-    await tester.tap(find.text('ဖျောက်မည်'));
+    await tester.tap(find.byTooltip('ဖျောက်မည်'));
     await tester.pump();
     expect(find.text('••••••'), findsOneWidget);
     expect(balance, findsNothing);
-    await tester.tap(find.text('ပြမည်'));
+    await tester.tap(find.byTooltip('ပြမည်'));
     await tester.pump();
     expect(balance, findsOneWidget);
     expect(tester.takeException(), isNull);

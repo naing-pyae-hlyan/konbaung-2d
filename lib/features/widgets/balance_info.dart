@@ -53,29 +53,24 @@ class _BalanceInfoState extends State<BalanceInfo> {
       );
     }
 
-    final toggle = FilledButton.tonalIcon(
+    final toggle = IconButton(
       onPressed: () => setState(() => _showBalance = !_showBalance),
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        foregroundColor: scheme.primary,
-        backgroundColor: primaryTonalColor,
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
       icon: Icon(
         _showBalance
             ? Icons.visibility_off_outlined
             : Icons.visibility_outlined,
         size: 20,
+        color: scheme.primary,
       ),
-      label: normalText(
-        _showBalance ? 'ဖျောက်မည်' : 'ပြမည်',
-        fontSize: AppFontSize.label,
-        textColor: scheme.primary,
-        fontFamily: null,
-        maxLine: null,
-        textScaler: null,
+      style: IconButton.styleFrom(
+        backgroundColor: primaryTonalColor,
+        foregroundColor: scheme.primary,
+        fixedSize: const Size.square(48),
+        visualDensity: VisualDensity.standard,
+        tapTargetSize: MaterialTapTargetSize.padded,
+        shape: const CircleBorder(),
       ),
+      tooltip: _showBalance ? 'ဖျောက်မည်' : 'ပြမည်',
     );
 
     return LayoutBuilder(

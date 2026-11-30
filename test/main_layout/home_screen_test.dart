@@ -85,17 +85,14 @@ void main() {
     expect(find.byType(HomeAccouncement), findsOneWidget);
     final amount = find.text('123,456,789 ကျပ်');
     expect(amount, findsOneWidget);
-    final hide = find.ancestor(
-      of: find.text('ဖျောက်မည်'),
-      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
-    );
+    final hide = find.byTooltip('ဖျောက်မည်');
     expect(tester.getSize(hide).height, greaterThanOrEqualTo(48));
     await tester.ensureVisible(hide);
     await tester.tap(hide);
     await tester.pump();
     expect(amount, findsNothing);
     expect(find.text('••••••'), findsOneWidget);
-    await tester.tap(find.text('ပြမည်'));
+    await tester.tap(find.byTooltip('ပြမည်'));
     await tester.pump();
     expect(amount, findsOneWidget);
 

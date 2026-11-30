@@ -64,9 +64,9 @@ void main() {
         name: 'Mg Mg',
       );
 
-      await tester.tap(find.text('ဖျောက်မည်'));
+      await tester.tap(find.byTooltip('ဖျောက်မည်'));
       await tester.pumpAndSettle();
-      expect(find.text('ပြမည်'), findsOneWidget);
+      expect(find.byTooltip('ပြမည်'), findsOneWidget);
       expect(find.byType(AccountInfoScreen), findsNothing);
 
       final edit = find.byTooltip('အကောင့်အချက်အလက် ပြင်ရန်');
