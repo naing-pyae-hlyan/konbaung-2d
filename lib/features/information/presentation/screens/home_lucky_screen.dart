@@ -1,6 +1,7 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_winner_screen.dart';
+import 'package:shwebo2d_v2/features/widgets/history_action_card.dart';
 
 class HomeLuckyScreen extends StatefulWidget {
   const HomeLuckyScreen({super.key});
@@ -12,7 +13,10 @@ class HomeLuckyScreen extends StatefulWidget {
 class _HomeLuckyScreenState extends State<HomeLuckyScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<Widget> _tabBarViews = [LuckyWinnerScreen(), LuckyResultScreen()];
+  final List<Widget> _tabBarViews = const [
+    LuckyWinnerScreen(),
+    _ResultHistoryLinks(),
+  ];
 
   @override
   void initState() {
@@ -62,7 +66,7 @@ class _HomeLuckyScreenState extends State<HomeLuckyScreen>
                   ),
                   tabs: const [
                     Tab(text: "ကံထူးရှင်များ"),
-                    Tab(text: "ပေါက်စဥ်များ"),
+                    Tab(text: "ပေါက်စဉ်များ"),
                   ],
                 ),
               ),
@@ -79,6 +83,41 @@ class _HomeLuckyScreenState extends State<HomeLuckyScreen>
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ResultHistoryLinks extends StatelessWidget {
+  const _ResultHistoryLinks();
+
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: AppTheme.mainTab,
+      child: ListView(
+        padding: appPagePadding,
+        children: [
+          HistoryActionCard(
+            title: '2D ပေါက်စဉ်',
+            subtitle: 'မနက်ပိုင်းနှင့် ညနေပိုင်း ထွက်ဂဏန်းများ',
+            leading: const Icon(
+              Icons.calendar_today_outlined,
+              color: primaryColor,
+            ),
+            onTap: () => context.push(const LuckyResultScreen.twoD()),
+          ),
+          verticalHeight12,
+          HistoryActionCard(
+            title: '3D ပေါက်စဉ်',
+            subtitle: 'ရက်စွဲအလိုက် 3D ထွက်ဂဏန်းများ',
+            leading: const Icon(
+              Icons.calendar_today_outlined,
+              color: primaryColor,
+            ),
+            onTap: () => context.push(const LuckyResultScreen.threeD()),
+          ),
+        ],
       ),
     );
   }

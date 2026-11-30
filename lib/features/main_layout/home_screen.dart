@@ -29,12 +29,6 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     }
   }
 
-  void _openHistory() {
-    if (_authCubit.alreadyLogin) {
-      context.push(const LuckyResultScreen());
-    }
-  }
-
   Future<void> _open2D() async {
     if (!_authCubit.alreadyLogin) {
       MyAlertDialog.showRquireLoginDialog(context);
@@ -91,7 +85,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
             children: [
               const AccountInfo(),
               verticalHeight24,
-              Result23d(onTap: _authCubit.alreadyLogin ? _openHistory : null),
+              Result23d(
+                onTap2D: _authCubit.alreadyLogin
+                    ? () => context.push(const LuckyResultScreen.twoD())
+                    : null,
+                onTap3D: _authCubit.alreadyLogin
+                    ? () => context.push(const LuckyResultScreen.threeD())
+                    : null,
+              ),
 
               if (_authCubit.profileData?.announcement?.isNotEmpty == true) ...[
                 verticalHeight24,

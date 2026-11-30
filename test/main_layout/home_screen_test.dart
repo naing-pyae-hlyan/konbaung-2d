@@ -7,8 +7,10 @@ import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
+import 'package:shwebo2d_v2/features/information/data/models/results_resp.dart';
 import 'package:shwebo2d_v2/features/information/data/repository/info_repository.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
+import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/home_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
@@ -31,6 +33,12 @@ void main() {
   ) async {
     await _pumpHome(tester, scale: 2);
     expect(find.text('မှတ်တမ်းကြည့်ရန်'), findsNothing);
+    for (final label in ['2D ပေါက်စဉ်', '3D ပေါက်စဉ်']) {
+      expect(
+        find.ancestor(of: find.text(label), matching: find.byType(InkWell)),
+        findsNothing,
+      );
+    }
     expect(find.text('2D တိုက်ရိုက်'), findsNothing);
     expect(find.text('ကံထူးရှင်များ'), findsNothing);
     expect(find.byType(HomeAccouncement), findsNothing);
@@ -100,18 +108,44 @@ void main() {
     final result3D = tester.getTopLeft(find.text('3D ပေါက်စဉ်'));
     expect(result2D.dy, lessThan(result3D.dy));
 
-    final history = find.ancestor(
-      of: find.text('မှတ်တမ်းကြည့်ရန်'),
-      matching: find.byWidgetPredicate((widget) => widget is FilledButton),
-    );
-    expect(tester.getSize(history).height, greaterThanOrEqualTo(48));
-    await tester.ensureVisible(history);
-    await tester.tap(history);
-    await tester.pump();
-    // Advance the route transition without waiting for the scrolling notice.
-    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('မှတ်တမ်းကြည့်ရန်'), findsNothing);
+    for (final (label, is2D) in [
+      ('2D ပေါက်စဉ်', true),
+      ('3D ပေါက်စဉ်', false),
+    ]) {
+      final card = find.ancestor(
+        of: find.text(label),
+        matching: find.byType(InkWell),
+      );
+      expect(tester.getSize(card).shortestSide, greaterThanOrEqualTo(48));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pump();
+      // Advance the transition without waiting for the scrolling notice.
+      await tester.pump(const Duration(seconds: 1));
 
-    expect(find.byType(LuckyResultScreen), findsOneWidget);
+      final screen = find.byType(LuckyResultScreen);
+      expect(tester.widget<LuckyResultScreen>(screen).is2D, is2D);
+      expect(find.byType(TabBar), findsNothing);
+      expect(
+        find.descendant(of: screen, matching: find.text('27 Nov 2026 Fri')),
+        findsOneWidget,
+      );
+      for (final text in ['မနက်ပိုင်း', 'ညနေပိုင်း', '07', '81']) {
+        expect(
+          find.descendant(of: screen, matching: find.text(text)),
+          is2D ? findsOneWidget : findsNothing,
+        );
+      }
+      expect(
+        find.descendant(of: screen, matching: find.text('064')),
+        is2D ? findsNothing : findsOneWidget,
+      );
+
+      Navigator.of(tester.element(screen)).pop();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
     expect(tester.takeException(), isNull);
   });
 
@@ -197,5 +231,18 @@ class _HomeInfoCubit extends InfoCubit {
     : super(infoRepository: InfoRepository(dioClient: DioClient()));
 
   @override
-  Future<void> fetchResults() async {}
+  Future<void> fetchResults() async {
+    final date = DateTime(2026, 11, 27);
+    emit(InfoResultsLoading());
+    emit(
+      InfoResultsLoaded(
+        resp: ResultsResp(
+          data: ResultsData(
+            results2D: [Result2D(date: date, morning: '07', evening: '81')],
+            results3D: [Result3D(date: date, number: '064')],
+          ),
+        ),
+      ),
+    );
+  }
 }

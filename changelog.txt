@@ -13,6 +13,8 @@ Dart    | (3.10.4)
 9. UPDATE: Migrate bet history and details, show recorded commission, and separate weekly sessions.
 10. UPDATE: Align Settings profile, password, and support screens with Material 3.
 11. UPDATE: Migrate notification cards and add empty and retry states.
+12. UPDATE: Open separate Material 3 result history pages from the Home 2D and 3D cards.
+13. UPDATE: Migrate the 2D Copy/Paste screen to Material 3 and show inline input feedback.
 
 29/11/2026 (1.0.0+1)
 1. NEW: Konbaung 2D App clone (com.konbaung.app2d) on v2-clone branch.

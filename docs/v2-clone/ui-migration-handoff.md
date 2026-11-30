@@ -11,10 +11,11 @@ Work in the standalone `konbaung2d` repository on `v2-clone`. Start with the [pr
 - **Settings.** Account card and edit entry, balance, security and help actions, version check, logout confirmation, and admin client selection and bet submission wiring.
 - **Settings destinations.** Account details use the shared balance display and a separate name form. The photo chooser has Burmese camera and gallery actions. Password change uses one form card. Help groups available contact methods into tappable rows.
 - **Notifications.** The shared AppBar opens a Material 3 list with readable messages, timestamps, and a retry action when loading fails.
+- **Results history.** Signed-in users open separate 2D and 3D result pages by tapping the matching Home cards. The 2D list shows morning and evening results for each date. The 3D list shows the draw date and winning number. The existing result endpoint supplies both.
 
 ## Next UI work
 
-1. Continue with the screens opened from Home and the shared AppBar. Start with `LuckyResultScreen`, then migrate the 2D and 3D bet-entry flows and confirmation. Keep the existing stake validation, commission semantics, and route arguments.
+1. Migrate the 2D and 3D bet-entry flows and confirmation opened from Home. Keep the existing stake validation, commission semantics, and route arguments.
 2. Finish Wallet’s add/edit withdrawal account dialog and the shared password and alert dialogs used by Wallet. Check their other callers before changing shared defaults.
 3. Review the remaining login, registration, recovery, ranking, and lottery screens as separate flows.
 
@@ -24,6 +25,7 @@ Treat the order as a suggested starting point. For each screen, trace its curren
 
 - Settings widget tests cover the three destinations at 280 dp with 300% text scaling, photo chooser entry, unchanged-name and empty-password validation, and contact row size. Native image picking, profile updates, and launches into external contact apps still require device or backend verification.
 - `flutter analyze --no-pub` passed. The full test run had 45 passes and one existing Viber URI failure in [contact_link_utils_test.dart](../../test/core/contact_link_utils_test.dart). The test expects three URIs while the implementation returns one HTTPS URI.
+- Home widget tests cover guest result cards, both signed-in history routes, and the 2D and 3D results at 280 dp with 300% text scaling.
 - Notification widget tests cover loading, dates, long text, empty results, and retry at 280 dp with 300% text scaling.
 - Summary widget coverage exercises the three log routes, weekly section order, commission amounts, and result badges at 280 dp with 300% text scaling. The repository test uses a fake Dio client to verify the two endpoint paths and the weekly query.
 - Admin client selection and request payloads have mock coverage. Test both 2D and 3D on an authorized test backend before release. Confirm the client’s balance and commission, attribution, and that the admin session stays active.

@@ -42,4 +42,5 @@ See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for complete
 - [ ] Wallet dialogs — Migrate the withdrawal account add/edit dialog and the shared password and alert dialogs used by Wallet.
 - [x] Settings destinations — Migrate account details, password change, and contact support.
 - [x] Notifications — Migrate the message list and its loading, empty, and retry states.
-- [ ] Remaining screens — Start with results history, then continue with the remaining auth, gaming, information, ranking, and lottery flows.
+- [x] Results history — Home opens separate Material 3 2D and 3D result pages from their matching result cards.
+- [ ] Remaining screens — Continue with the remaining auth, gaming, information, ranking, and lottery flows.
