@@ -14,6 +14,7 @@ class GameCubit extends Cubit<GameState> {
     required List<BetModel> list2D,
     required String note,
     required bool isMorning,
+    int? agentId,
   }) async {
     emit(BetGameLoading());
     await tryCatchApiCall(
@@ -22,6 +23,7 @@ class GameCubit extends Cubit<GameState> {
           totalAmount: totalAmount,
           list2D: list2D,
           note: note,
+          agentId: agentId,
           isMorning: isMorning,
         );
 
@@ -45,6 +47,7 @@ class GameCubit extends Cubit<GameState> {
     required int totalAmount,
     required List<BetModel> list3D,
     required String note,
+    int? agentId,
   }) async {
     emit(BetGameLoading());
 
@@ -54,6 +57,7 @@ class GameCubit extends Cubit<GameState> {
           totalAmount: totalAmount,
           list3D: list3D,
           note: note,
+          agentId: agentId,
         );
 
         if (resp.code != 201) {

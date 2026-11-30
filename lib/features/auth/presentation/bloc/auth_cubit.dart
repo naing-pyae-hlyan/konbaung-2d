@@ -24,6 +24,7 @@ class AuthCubit extends Cubit<AuthState> {
   int get za3D => loginData?.betLimits?.compensation3D ?? defaultZa3D;
 
   bool get alreadyLogin => loginData != null;
+  bool get isAdmin => loginData?.role?.trim().toUpperCase() == 'ADMIN';
   bool get can0Bet => loginData?.zeroBet == 1;
   bool get canBet2D => _profileData?.status2D ?? true;
   bool get canBet3D => _profileData?.status3D ?? true;

@@ -44,7 +44,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
         BlocBuilder<AuthCubit, AuthState>(
           buildWhen: (previous, current) => (current is ProfileDataState),
           builder: (_, state) {
-            if (authCubit.can0Bet) return emptyUI;
+            if (agentBalance == null && authCubit.can0Bet) return emptyUI;
             return Row(
               children: [
                 normalText(
@@ -53,7 +53,7 @@ class MyBalanceAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 horizontalWidth4,
                 normalText(
-                  authCubit.gem.toCurrencyFormat(),
+                  (agentBalance ?? authCubit.gem).toCurrencyFormat(),
                   textColor: Colors.white,
                 ).withDia(color: Colors.white),
               ],
@@ -96,7 +96,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       elevation: elevation,
-      backgroundColor: appBarColor?? primaryColor,
+      backgroundColor: appBarColor ?? primaryColor,
       title: headerText(
         title,
         fontSize: 16,

@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
@@ -13,7 +14,8 @@ import '../widgets/bet_total_item.dart';
 
 class BetGameScreen extends StatefulWidget {
   final bool is2D;
-  const BetGameScreen({super.key, required this.is2D});
+  final BetAgent? agent;
+  const BetGameScreen({super.key, required this.is2D, this.agent});
 
   @override
   State<BetGameScreen> createState() => _BetGameScreenState();
@@ -28,21 +30,38 @@ class _BetGameScreenState extends State<BetGameScreen> {
   final ValueNotifier<bool> _showNoteField = ValueNotifier(false);
   StreamSubscription<GameState>? _betStreamSub;
 
+  bool _submittingProxyBet = false;
+
   Future<void> _doBet(int totalAmount) async {
-    if (widget.is2D) {
-      final isMorning = MyDateUtils.isFrom00To12AM();
-      await _betCubit.place2DBet(
-        totalAmount: totalAmount,
-        list2D: _betUICubit.allBets,
-        note: _showNoteField.value ? _noteTxtCtrl.text : "",
-        isMorning: isMorning,
-      );
-    } else {
-      await _betCubit.place3DBet(
-        totalAmount: totalAmount,
-        list3D: _betUICubit.allBets,
-        note: _showNoteField.value ? _noteTxtCtrl.text : "",
-      );
+    final agent = widget.agent;
+    if (agent != null &&
+        (_submittingProxyBet ||
+            !_authCubit.isAdmin ||
+            !agent.canCover(totalAmount))) {
+      return;
+    }
+
+    _submittingProxyBet = agent != null;
+    try {
+      if (widget.is2D) {
+        final isMorning = MyDateUtils.isFrom00To12AM();
+        await _betCubit.place2DBet(
+          totalAmount: totalAmount,
+          list2D: _betUICubit.allBets,
+          note: _showNoteField.value ? _noteTxtCtrl.text : "",
+          isMorning: isMorning,
+          agentId: agent?.id,
+        );
+      } else {
+        await _betCubit.place3DBet(
+          totalAmount: totalAmount,
+          list3D: _betUICubit.allBets,
+          note: _showNoteField.value ? _noteTxtCtrl.text : "",
+          agentId: agent?.id,
+        );
+      }
+    } finally {
+      _submittingProxyBet = false;
     }
   }
 
@@ -112,7 +131,10 @@ class _BetGameScreenState extends State<BetGameScreen> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: const MyBalanceAppBar(),
+      appBar: MyBalanceAppBar(
+        title: widget.agent?.name,
+        agentBalance: widget.agent?.balance,
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -140,6 +162,9 @@ class _BetGameScreenState extends State<BetGameScreen> {
                         totalBets: _betUICubit.totalBets(),
                         totalAmount: _betUICubit.totalAmount(),
                         is2D: widget.is2D,
+                        agentCor: widget.is2D
+                            ? widget.agent?.commission2D
+                            : widget.agent?.commission3D,
                       ),
 
                       ValueListenableBuilder(
@@ -196,7 +221,10 @@ class _BetGameScreenState extends State<BetGameScreen> {
                   final balance = parseInt(_authCubit.gem);
                   final totalAmt = _betUICubit.totalAmount();
                   final hasEnoughBalance = balance >= totalAmt;
-                  final canProceed = _authCubit.can0Bet || hasEnoughBalance;
+                  final agent = widget.agent;
+                  final canProceed = agent == null
+                      ? _authCubit.can0Bet || hasEnoughBalance
+                      : _authCubit.isAdmin && agent.canCover(totalAmt);
 
                   return Column(
                     children: [
@@ -214,24 +242,45 @@ class _BetGameScreenState extends State<BetGameScreen> {
                             width: screenWidth * 0.45,
                           ),
 
-                          ActionButton(
-                            onPressed: () {
-                              if (canProceed) {
-                                _doBet(totalAmt);
-                              } else {
-                                context.push(const TopupScreen());
-                              }
-                            },
-                            isMMText: true,
-                            label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
-                            width: screenWidth * 0.45,
-                          ),
+                          if (agent != null)
+                            SizedBox(
+                              width: screenWidth * 0.45,
+                              child: FilledButton(
+                                onPressed: canProceed
+                                    ? () => _doBet(totalAmt)
+                                    : null,
+                                child: normalText(
+                                  'အတည်ပြုမည်',
+                                  fontFamily: AppTheme.fontFamily,
+                                  textColor: canProceed
+                                      ? Colors.white
+                                      : descriptionColor,
+                                ),
+                              ),
+                            )
+                          else
+                            ActionButton(
+                              onPressed: () {
+                                if (canProceed) {
+                                  _doBet(totalAmt);
+                                } else {
+                                  context.push(const TopupScreen());
+                                }
+                              },
+                              isMMText: true,
+                              label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
+                              width: screenWidth * 0.45,
+                            ),
                         ],
                       ),
                       if (!canProceed) ...[
                         verticalHeight8,
                         normalText(
-                          "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။",
+                          agent == null
+                              ? "လက်ကျန်ငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။"
+                              : !_authCubit.isAdmin
+                              ? "ကိုယ်စား ထိုးပေးခွင့် မရှိပါ။"
+                              : "${agent.name} ၏ လက်ကျန်ငွေ မလုံလောက်ပါ။",
                           textColor: errorColor,
                           textAlign: TextAlign.center,
                         ),

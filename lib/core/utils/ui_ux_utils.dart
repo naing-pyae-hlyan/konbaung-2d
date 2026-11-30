@@ -172,21 +172,99 @@ class UiUxUtils {
     BuildContext context, {
     required String? latestVersion,
     bool showToast = true,
+    bool showResultDialog = false,
   }) async {
-    if (!CommonUtils.isNativeAndroid) return;
+    if (!CommonUtils.isNativeAndroid) {
+      if (showResultDialog) {
+        _showVersionResult(
+          context,
+          'App ဗားရှင်း စစ်ဆေးခြင်း',
+          'ဗားရှင်းအသစ်ကို Android ဖုန်းတွင် စစ်ဆေးနိုင်ပါသည်။',
+        );
+      }
+      return;
+    }
 
-    String v = await PackageInfoUtils.appVersion;
-    if (v.isEmpty) v = "10.0.0";
-    Version current = Version.parse(v);
-    Version latest = Version.parse(latestVersion ?? ("0.0.0"));
-    if (context.mounted && latest > current) {
+    final installed = await PackageInfoUtils.appVersion;
+    if (!context.mounted) return;
+    Version current;
+    Version latest;
+    try {
+      if (showResultDialog &&
+          (installed.isEmpty || latestVersion?.trim().isNotEmpty != true)) {
+        throw const FormatException();
+      }
+      current = Version.parse(installed.isEmpty ? '10.0.0' : installed);
+      latest = Version.parse(latestVersion ?? '0.0.0');
+    } on FormatException {
+      if (showResultDialog) {
+        _showVersionResult(
+          context,
+          'ဗားရှင်း စစ်ဆေး၍မရပါ',
+          'ဗားရှင်းအချက်အလက် မရရှိသေးပါ။ နောက်မှ ပြန်စမ်းကြည့်ပါ။',
+        );
+      }
+      return;
+    }
+
+    if (!context.mounted) return;
+    if (latest > current) {
       VersionUpdateDialog.show(context, version: latestVersion);
+    } else if (showResultDialog) {
+      _showVersionResult(
+        context,
+        'နောက်ဆုံးဗားရှင်း သုံးနေပါသည်',
+        'လက်ရှိ ဗားရှင်း v$installed ကို အသုံးပြုနေပါသည်။',
+      );
     } else if (showToast) {
       ToastServices.show(
         "No need to update, you are using latest version $current",
         backgroundColor: blueBackgroundColor,
-        textColor: Colors.black87,
+        textColor: Colors.white,
       );
     }
+  }
+
+  static void _showVersionResult(
+    BuildContext context,
+    String title,
+    String message,
+  ) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => Theme(
+        data: AppTheme.mainTab,
+        child: AlertDialog(
+          scrollable: true,
+          title: headerText(
+            title,
+            fontSize: AppFontSize.heading,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+          content: normalText(
+            message,
+            fontSize: AppFontSize.body,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: normalText(
+                'ပိတ်မည်',
+                fontSize: AppFontSize.label,
+                textColor: primaryColor,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

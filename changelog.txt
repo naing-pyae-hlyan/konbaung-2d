@@ -3,6 +3,7 @@ Dart    | (3.10.4)
 
 30/11/2026 (1.0.0+1)
 1. UPDATE: Standardize Home and Wallet font sizes through shared typography.
+2. UPDATE: Migrate the Settings tab to Material 3 and add admin client selection for proxy betting.
 
 29/11/2026 (1.0.0+1)
 1. NEW: Konbaung 2D App clone (com.konbaung.app2d) on v2-clone branch.

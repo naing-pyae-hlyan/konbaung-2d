@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:quiver/collection.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_success_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
@@ -17,6 +18,7 @@ class GameRepository {
     required List<BetModel> list2D,
     required String note,
     required bool isMorning,
+    int? agentId,
   }) async {
     final Map<String, int> betMap = {};
     var multiMap = Multimap<String, int>();
@@ -37,6 +39,7 @@ class GameRepository {
       'bet': betMap,
       'total_amount': totalAmount,
       'note': note,
+      if (agentId != null) 'agent': agentId,
     };
     try {
       final response = await dioClient.post(
@@ -54,6 +57,7 @@ class GameRepository {
     required int totalAmount,
     required List<BetModel> list3D,
     required String note,
+    int? agentId,
   }) async {
     final Map<String, int> betMap = {};
     var multiMap = Multimap<String, int>();
@@ -72,6 +76,7 @@ class GameRepository {
       'bet': betMap,
       'total_amount': totalAmount,
       'note': note,
+      if (agentId != null) 'agent': agentId,
     };
     try {
       final response = await dioClient.post(
@@ -82,6 +87,28 @@ class GameRepository {
     } catch (e) {
       rethrow;
     }
+  }
+
+  Future<List<BetAgent>> fetchAgents() async {
+    final response = await dioClient.get(ApiConstants.agentList);
+    final payload = response.data;
+    if (payload is! Map) {
+      throw ErrorResp(message: 'Client စာရင်းကို ရယူ၍မရပါ။');
+    }
+    final code = int.tryParse('${payload['code']}') ?? response.statusCode;
+    if (code != 200) {
+      throw ErrorResp(code: code, message: payload['message']?.toString());
+    }
+    final records = payload['data'];
+    if (records == null) return [];
+    if (records is! List) {
+      throw ErrorResp(message: 'Client စာရင်းကို ရယူ၍မရပါ။');
+    }
+    return records
+        .whereType<Map>()
+        .map(BetAgent.fromJson)
+        .whereType<BetAgent>()
+        .toList();
   }
 
   Future<dynamic> placeGameLog({required bool is2D, bool? isWeekly}) async {

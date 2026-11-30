@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
@@ -8,7 +9,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_kywa
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
-void showKeyboard3D(BuildContext context) {
+void showKeyboard3D(BuildContext context, {BetAgent? agent}) {
   showModalBottomSheet(
     context: context,
     barrierColor: Colors.black54,
@@ -18,13 +19,17 @@ void showKeyboard3D(BuildContext context) {
     backgroundColor: Colors.white,
 
     builder: (ctx) {
-      return SafeArea(child: Wrap(children: [const Keyboard3D()]));
+      return SafeArea(
+        child: Wrap(children: [Keyboard3D(agent: agent)]),
+      );
     },
   );
 }
 
 class Keyboard3D extends StatefulWidget {
-  const Keyboard3D({super.key});
+  const Keyboard3D({super.key, this.agent});
+
+  final BetAgent? agent;
 
   @override
   State<Keyboard3D> createState() => _Keyboard3DState();
@@ -205,7 +210,9 @@ class _Keyboard3DState extends State<Keyboard3D> {
                       } else {
                         // close current menuBottonSheet
                         context.pop(rootNavigator: true);
-                        context.push(const BetGameScreen(is2D: false));
+                        context.push(
+                          BetGameScreen(is2D: false, agent: widget.agent),
+                        );
                       }
                     },
                   );

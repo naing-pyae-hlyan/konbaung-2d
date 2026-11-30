@@ -1,4 +1,5 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
@@ -10,7 +11,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_limi
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
 
-void showKeyboard2D(BuildContext context) {
+void showKeyboard2D(BuildContext context, {BetAgent? agent}) {
   showModalBottomSheet(
     context: context,
     barrierColor: Colors.black54,
@@ -21,13 +22,17 @@ void showKeyboard2D(BuildContext context) {
 
     builder: (ctx) {
       // BlocProvider will close the cubit automatically when the sheet is dismissed.
-      return SafeArea(child: Wrap(children: [const Keyboard2D()]));
+      return SafeArea(
+        child: Wrap(children: [Keyboard2D(agent: agent)]),
+      );
     },
   );
 }
 
 class Keyboard2D extends StatefulWidget {
-  const Keyboard2D({super.key});
+  const Keyboard2D({super.key, this.agent});
+
+  final BetAgent? agent;
 
   @override
   State<Keyboard2D> createState() => _Keyboard2DState();
@@ -234,7 +239,9 @@ class _Keyboard2DState extends State<Keyboard2D> {
                       } else {
                         // close current menuBottonSheet
                         context.pop(rootNavigator: true);
-                        context.push(const BetGameScreen(is2D: true));
+                        context.push(
+                          BetGameScreen(is2D: true, agent: widget.agent),
+                        );
                       }
                     },
                   );

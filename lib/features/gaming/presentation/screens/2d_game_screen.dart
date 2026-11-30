@@ -1,5 +1,6 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
+import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
@@ -10,7 +11,9 @@ import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_2d.dart';
 
 class GameScreen2D extends StatefulWidget {
-  const GameScreen2D({super.key});
+  const GameScreen2D({super.key, this.agent});
+
+  final BetAgent? agent;
 
   @override
   State<GameScreen2D> createState() => _GameScreen2DState();
@@ -28,7 +31,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
       _betUICubit.reset();
       await Future.delayed(const Duration(milliseconds: 200), () {
         if (mounted) {
-          showKeyboard2D(context);
+          showKeyboard2D(context, agent: widget.agent);
         }
       });
     });
@@ -38,7 +41,10 @@ class _GameScreen2DState extends State<GameScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: const MyBalanceAppBar(),
+      appBar: MyBalanceAppBar(
+        title: widget.agent?.name,
+        agentBalance: widget.agent?.balance,
+      ),
       body: Column(
         children: [
           // 1. MarqueeText limitted message for 2d
@@ -87,6 +93,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
                       totalBets: _betUICubit.totalBets(),
                       totalAmount: _betUICubit.totalAmount(),
                       is2D: true,
+                      agentCor: widget.agent?.commission2D,
                     ),
                   ],
                 ),
@@ -99,7 +106,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
             child: CircularIconButton(
               icon: const Icon(Bootstrap.keyboard, color: Colors.white),
               onPressed: () {
-                showKeyboard2D(context);
+                showKeyboard2D(context, agent: widget.agent);
               },
             ),
           ),
