@@ -6,6 +6,7 @@ class BetTotalItem extends StatelessWidget {
   final int totalAmount;
   final bool is2D;
   final int? agentCor;
+  final bool compact;
 
   const BetTotalItem({
     super.key,
@@ -13,6 +14,7 @@ class BetTotalItem extends StatelessWidget {
     required this.totalAmount,
     required this.is2D,
     this.agentCor,
+    this.compact = false,
   });
 
   @override
@@ -34,6 +36,37 @@ class BetTotalItem extends StatelessWidget {
       totalAmount: totalAmount,
       cor: cor,
     );
+
+    if (compact) {
+      final scheme = Theme.of(context).colorScheme;
+      return Column(
+        spacing: 4,
+        children: [
+          _compactRow(
+            'စုစုပေါင်း $totalBets ကွက်',
+            totalAmount,
+            labelColor: scheme.onSurfaceVariant,
+            amountColor: scheme.primary,
+            amountSize: AppFontSize.heading,
+          ),
+          if (hasCommission) ...[
+            const Divider(height: 1),
+            _compactRow(
+              'ကော်မရှင် $cor %',
+              commission,
+              labelColor: scheme.onSurfaceVariant,
+              amountColor: currencyGreen,
+            ),
+            _compactRow(
+              'ကျသင့်ငွေ',
+              netPayable,
+              labelColor: scheme.onSurfaceVariant,
+              amountColor: scheme.primary,
+            ),
+          ],
+        ],
+      );
+    }
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -110,6 +143,40 @@ class BetTotalItem extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+
+  Widget _compactRow(
+    String label,
+    int amount, {
+    required Color labelColor,
+    required Color amountColor,
+    double amountSize = AppFontSize.body,
+  }) {
+    return Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: normalText(
+            label,
+            fontFamily: AppTheme.fontFamily,
+            textColor: labelColor,
+            maxLine: null,
+            textScaler: null,
+          ),
+        ),
+        Expanded(
+          child: headerText(
+            '${amount.toCurrencyFormat()} ကျပ်',
+            fontFamily: AppTheme.fontFamily,
+            fontSize: amountSize,
+            textColor: amountColor,
+            textAlign: TextAlign.end,
+            maxLine: null,
+            textScaler: null,
+          ),
+        ),
+      ],
     );
   }
 }

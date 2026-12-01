@@ -2,6 +2,38 @@ import 'package:intl/intl.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 
+class BetHeader2D extends StatelessWidget {
+  const BetHeader2D({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    return ColoredBox(
+      color: infoSurfaceColor,
+      child: Semantics(
+        header: true,
+        child: _BetTableRow(
+          minHeight: 36,
+          index: _betText('စဥ်', bold: true, color: color),
+          number: _betText('ဂဏန်း', bold: true, color: color),
+          amount: _betText(
+            'ထိုးကြေး',
+            bold: true,
+            color: color,
+            align: TextAlign.end,
+          ),
+          actions: _betText(
+            'ပြင်/ဖျက်',
+            bold: true,
+            color: color,
+            align: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class BetItem2D extends StatefulWidget {
   const BetItem2D({
     super.key,
@@ -24,10 +56,6 @@ class BetItem2D extends StatefulWidget {
 
 class _BetItem2DState extends State<BetItem2D> {
   static final _countFormat = NumberFormat.decimalPattern('my');
-  static const _actionStyle = ButtonStyle(
-    minimumSize: WidgetStatePropertyAll(Size.square(kMinInteractiveDimension)),
-  );
-
   final _expansion = ExpansibleController();
 
   @override
@@ -43,216 +71,381 @@ class _BetItem2DState extends State<BetItem2D> {
     final bets = group.betList ?? const <BetModel>[];
     final single = bets.length == 1 ? bets.single : null;
     final number = single?.bet ?? group.name ?? '-';
-    final amount = single == null
-        ? (group.gAmount ?? '')
-              .split('/')
-              .map((amount) => amount.trim().toCurrencyFormat())
-              .join(' / ')
-        : single.amount.toCurrencyFormat();
-    final hasDetails = bets.length > 1;
-    final canRemoveNumber = !(group.name?.contains('R') ?? false);
-    final values = _BetValues(
-      number: number,
-      amount: amount,
-      indicator: hasDetails ? _expansionIndicator(bets.length) : null,
+    final total = bets.fold(0, (total, bet) => total + (bet.amount ?? 0));
+    final stakes = bets.map((bet) => bet.amount ?? 0).toSet();
+    final stakeDescription = stakes.length == 1
+        ? '၁ ကွက် ${stakes.single.toCurrencyFormat()} ကျပ်'
+        : '${stakes.map((stake) => stake.toCurrencyFormat()).join(' / ')} ကျပ်';
+
+    Widget row([Animation<double>? animation]) => Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: _BetTableRow(
+        index: _betText('${widget.index + 1}.', color: scheme.onSurfaceVariant),
+        number: _betText(number, bold: true),
+        amount: _betText(
+          '${total.toCurrencyFormat()} ကျပ်',
+          bold: single == null,
+          align: TextAlign.end,
+        ),
+        amountCaption: bets.length < 2
+            ? null
+            : _betText(
+                stakeDescription,
+                color: stakes.length == 1
+                    ? scheme.onSurfaceVariant
+                    : scheme.primary,
+                align: TextAlign.end,
+                fontSize: AppFontSize.caption,
+              ),
+        indicator: animation == null
+            ? null
+            : _expansionIndicator(bets.length, animation),
+        onToggle: animation == null
+            ? null
+            : () {
+                if (_expansion.isExpanded) {
+                  _expansion.collapse();
+                } else {
+                  _expansion.expand();
+                }
+              },
+        expanded: _expansion.isExpanded,
+        actions: Row(
+          children: [
+            _action(
+              icon: Icons.edit_outlined,
+              label: '$number ထိုးကြေးပြင်ရန်',
+              foreground: scheme.primary,
+              background: primaryTonalColor,
+              onPressed: widget.onEdit,
+            ),
+            _action(
+              icon: Icons.delete_outline,
+              label: '$number ဖျက်ရန်',
+              foreground: scheme.error,
+              background: scheme.errorContainer.withValues(alpha: 0.4),
+              onPressed: widget.onRemove,
+            ),
+          ],
+        ),
+      ),
     );
 
-    return Material(
-      color: cardColor,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: cardBorderColor)),
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: bets.length < 2
+          ? row()
+          : Expansible(
+              key: PageStorageKey<BetModelGroup>(group),
+              controller: _expansion,
+              maintainState: false,
+              headerBuilder: (_, animation) => row(animation),
+              bodyBuilder: (context, _) => _buildDetails(context, bets),
+            ),
+    );
+  }
+
+  Widget _buildDetails(BuildContext context, List<BetModel> bets) {
+    final scheme = Theme.of(context).colorScheme;
+    final name = widget.group.name ?? '';
+    final reverse = name.contains('R');
+    final radius = BorderRadius.circular(defaultRadius * 1.5);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 5),
+      child: Material(
+        color: surfaceColor,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: const BorderSide(color: cardBorderColor),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Expanded(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: kMinInteractiveDimension,
-                  ),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    heightFactor: 1,
-                    child: normalText(
-                      '${widget.index + 1}.',
-                      fontSize: AppFontSize.caption,
-                      fontFamily: AppTheme.fontFamily,
-                      textColor: scheme.onSurfaceVariant,
-                      maxLine: null,
-                      textScaler: null,
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                flex: 3,
-                child: hasDetails
-                    ? ExpansionTile(
-                        key: PageStorageKey<BetModelGroup>(group),
-                        controller: _expansion,
-                        showTrailingIcon: false,
-                        minTileHeight: kMinInteractiveDimension,
-                        tilePadding: const EdgeInsets.symmetric(vertical: 4),
-                        shape: const Border(),
-                        collapsedShape: const Border(),
-                        title: values,
-                        children: [
-                          for (final bet in bets)
-                            _buildDetail(
-                              bet,
-                              deleteColor: scheme.error,
-                              canRemove: canRemoveNumber,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final twoColumns =
+                name.contains('*') &&
+                constraints.maxWidth >=
+                    23 *
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppFontSize.body);
+            if (twoColumns) {
+              return Padding(
+                padding: const EdgeInsets.all(8),
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    for (final bet in bets)
+                      SizedBox(
+                        width: (constraints.maxWidth - 22) / 2,
+                        child: Material(
+                          color: cardColor,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(defaultRadius),
                             ),
-                        ],
-                      )
-                    : ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minHeight: kMinInteractiveDimension,
-                        ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          heightFactor: 1,
+                            side: BorderSide(color: cardBorderColor),
+                          ),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: values,
+                            padding: const EdgeInsets.only(left: 8),
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                _betText(
+                                  bet.bet ?? '-',
+                                  bold: true,
+                                  color: scheme.primary,
+                                ),
+                                Expanded(
+                                  child: _detailAmount(
+                                    bet,
+                                    scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                _removeNumber(bet, scheme.error),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-              ),
-              IconButton(
-                style: _actionStyle,
-                onPressed: widget.onEdit,
-                tooltip: '$number ထိုးကြေးပြင်ရန်',
-                color: scheme.primary,
-                icon: const Icon(Icons.edit_outlined),
-              ),
-              IconButton(
-                style: _actionStyle,
-                onPressed: widget.onRemove,
-                tooltip: '$number ဖျက်ရန်',
-                color: scheme.error,
-                icon: const Icon(Icons.delete_outline),
-              ),
-            ],
-          ),
+                  ],
+                ),
+              );
+            }
+            return Column(
+              children: [
+                for (final (index, bet) in bets.indexed) ...[
+                  if (index > 0) const Divider(height: 1),
+                  _BetTableRow(
+                    inset: 0,
+                    minHeight: reverse ? 40 : kMinInteractiveDimension,
+                    number: Wrap(
+                      spacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        _betText(bet.bet ?? '-', bold: true),
+                        if (reverse)
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: primaryTonalColor,
+                              borderRadius: BorderRadius.circular(
+                                defaultRadius,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: _betText(
+                                index == 0 ? 'ဒဲ့' : 'R',
+                                fontSize: AppFontSize.caption,
+                                color: scheme.primary,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    amount: _detailAmount(bet, scheme.primary),
+                    actions: reverse
+                        ? null
+                        : Align(
+                            alignment: Alignment.centerRight,
+                            child: _removeNumber(bet, scheme.error),
+                          ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildDetail(
-    BetModel bet, {
-    required Color deleteColor,
-    required bool canRemove,
-  }) => Ink(
-    decoration: const BoxDecoration(
-      color: surfaceColor,
-      border: Border(top: BorderSide(color: cardBorderColor)),
+  Widget _detailAmount(BetModel bet, Color color) => _betText(
+    '${bet.amount.toCurrencyFormat()} ကျပ်',
+    color: color,
+    align: TextAlign.end,
+  );
+
+  Widget _removeNumber(BetModel bet, Color color) => _action(
+    icon: Icons.remove_circle_outline,
+    label: '${bet.bet} ဖျက်ရန်',
+    foreground: color,
+    onPressed: () => widget.onRemoveNumber(bet.bet),
+  );
+
+  Widget _action({
+    required IconData icon,
+    required String label,
+    required Color foreground,
+    Color? background,
+    required VoidCallback onPressed,
+  }) => IconButton(
+    style: IconButton.styleFrom(
+      fixedSize: const Size.square(kMinInteractiveDimension),
+      foregroundColor: foreground,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(defaultRadius * 1.5),
+      ),
     ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Row(
-        children: [
-          Expanded(
+    onPressed: onPressed,
+    tooltip: label,
+    icon: Ink(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(defaultRadius * 1.5),
+      ),
+      child: Icon(icon, size: 20),
+    ),
+    padding: const EdgeInsets.all(6),
+  );
+
+  Widget _expansionIndicator(int count, Animation<double> animation) =>
+      DecoratedBox(
+        decoration: const ShapeDecoration(
+          color: primaryTonalColor,
+          shape: StadiumBorder(),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 2,
+            children: [
+              Flexible(
+                child: _betText(
+                  '${_countFormat.format(count)} ကွက်',
+                  bold: true,
+                  color: primaryColor,
+                  fontSize: AppFontSize.caption,
+                ),
+              ),
+              RotationTransition(
+                turns: animation.drive(Tween(begin: 0.0, end: 0.5)),
+                child: const Icon(
+                  Icons.expand_more,
+                  size: 16,
+                  color: primaryColor,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+/// The heading, amounts, and single-column details share the same column widths.
+class _BetTableRow extends StatelessWidget {
+  const _BetTableRow({
+    this.index,
+    required this.number,
+    required this.amount,
+    this.amountCaption,
+    this.actions,
+    this.indicator,
+    this.onToggle,
+    this.expanded = false,
+    this.inset = 8,
+    this.minHeight = kMinInteractiveDimension,
+  });
+
+  final Widget? index;
+  final Widget number;
+  final Widget amount;
+  final Widget? amountCaption;
+  final Widget? actions;
+  final Widget? indicator;
+  final VoidCallback? onToggle;
+  final bool expanded;
+  final double inset;
+  final double minHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final amountColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [amount, ?amountCaption],
+    );
+    final columns = LayoutBuilder(
+      builder: (context, constraints) {
+        final scaledBody = MediaQuery.textScalerOf(
+          context,
+        ).scale(AppFontSize.body);
+        final stack = constraints.maxWidth < 13 * scaledBody;
+        final numberColumn = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [number, ?indicator],
+        );
+        return ConstrainedBox(
+          constraints: BoxConstraints(minHeight: minHeight),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            heightFactor: 1,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: _BetValues(
-                number: bet.bet ?? '-',
-                amount: bet.amount.toCurrencyFormat(),
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 4,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
+                    children: [
+                      SizedBox(
+                        width: (1.5 * scaledBody).clamp(20.0, 40.0),
+                        child: index,
+                      ),
+                      Expanded(flex: 2, child: numberColumn),
+                      if (!stack) Expanded(flex: 3, child: amountColumn),
+                    ],
+                  ),
+                  if (stack) amountColumn,
+                ],
               ),
             ),
           ),
-          if (canRemove)
-            IconButton(
-              style: _actionStyle,
-              onPressed: () => widget.onRemoveNumber(bet.bet),
-              tooltip: '${bet.bet} ဖျက်ရန်',
-              color: deleteColor,
-              icon: const Icon(Icons.remove_circle_outline),
-            ),
-        ],
-      ),
-    ),
-  );
-
-  Widget _expansionIndicator(int count) => DecoratedBox(
-    decoration: const ShapeDecoration(
-      color: primaryTonalColor,
-      shape: StadiumBorder(),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        );
+      },
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: inset, vertical: 4),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         spacing: 4,
         children: [
-          Flexible(
-            child: headerText(
-              '${_countFormat.format(count)} ကွက်',
-              fontSize: AppFontSize.caption,
-              fontFamily: AppTheme.fontFamily,
-              textColor: primaryColor,
-              maxLine: null,
-              textScaler: null,
-            ),
+          Expanded(
+            child: onToggle == null
+                ? columns
+                : Semantics(
+                    button: true,
+                    expanded: expanded,
+                    child: InkWell(onTap: onToggle, child: columns),
+                  ),
           ),
-          ListenableBuilder(
-            listenable: _expansion,
-            builder: (context, child) => AnimatedRotation(
-              turns: _expansion.isExpanded ? 0.5 : 0,
-              duration: const Duration(milliseconds: 180),
-              child: child,
-            ),
-            child: const Icon(Icons.expand_more, size: 18, color: primaryColor),
-          ),
+          SizedBox(width: 2 * kMinInteractiveDimension, child: actions),
         ],
       ),
-    ),
-  );
+    );
+  }
 }
 
-class _BetValues extends StatelessWidget {
-  const _BetValues({
-    required this.number,
-    required this.amount,
-    this.indicator,
-  });
-
-  final String number;
-  final String amount;
-  final Widget? indicator;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 8,
-      runSpacing: 4,
-      children: [
-        headerText(
-          number,
-          fontSize: AppFontSize.heading,
-          fontFamily: AppTheme.fontFamily,
-          textColor: AppTheme.mainTabTextColor,
-          maxLine: null,
-          textScaler: null,
-        ),
-        normalText(
-          '$amount ကျပ်',
-          fontSize: AppFontSize.body,
-          fontFamily: AppTheme.fontFamily,
-          textColor: AppTheme.mainTabTextColor,
-          maxLine: null,
-          textScaler: null,
-        ),
-        ?indicator,
-      ],
-    ),
-  );
-}
+Widget _betText(
+  String text, {
+  bool bold = false,
+  Color color = AppTheme.mainTabTextColor,
+  TextAlign align = TextAlign.start,
+  double fontSize = AppFontSize.body,
+}) => normalText(
+  text,
+  fontSize: fontSize,
+  fontWeight: bold ? FontWeight.w700 : null,
+  fontFamily: AppTheme.fontFamily,
+  textAlign: align,
+  textColor: color,
+  maxLine: null,
+  textScaler: null,
+);

@@ -27,8 +27,15 @@ void main() {
     );
 
     expect(find.text('07'), findsOneWidget);
-    expect(find.text('700 ကျပ်'), findsOneWidget);
-    expect(find.byType(ExpansionTile), findsNothing);
+    final amount = find.text('700 ကျပ်');
+    expect(amount, findsOneWidget);
+    expect(find.text('ထိုးကြေး'), findsOneWidget);
+    expect(
+      tester.getTopRight(find.text('07')).dx,
+      lessThanOrEqualTo(tester.getTopLeft(amount).dx),
+    );
+    expect(tester.widget<Text>(amount).textAlign, TextAlign.end);
+    expect(find.byType(Expansible), findsNothing);
     final edit = find.byTooltip('07 ထိုးကြေးပြင်ရန်');
     final remove = find.byTooltip('07 ဖျက်ရန်');
     expect(tester.getSize(edit).shortestSide, greaterThanOrEqualTo(48));
@@ -88,9 +95,43 @@ void main() {
     );
     await tester.tap(find.text('အပူး'));
     await tester.pumpAndSettle();
+    final detailAmounts = find.text('500 ကျပ်');
+    expect(detailAmounts, findsNWidgets(2));
+    expect(
+      tester.getTopRight(detailAmounts.first).dx,
+      tester.getTopRight(detailAmounts.last).dx,
+    );
     await tester.tap(find.byTooltip('22 ဖျက်ရန်'));
     expect(removed, '22');
     expect(find.text('11'), findsOneWidget);
+  });
+
+  testWidgets('wildcard shows the group total and two columns of stakes', (
+    tester,
+  ) async {
+    String? removed;
+    await _pumpRow(
+      tester,
+      _group('5*', '500', [('50', 500), ('51', 500), ('52', 500)]),
+      onRemoveNumber: (number) => removed = number,
+    );
+    expect(find.text('1,500 ကျပ်'), findsOneWidget);
+    expect(find.text('၁ ကွက် 500 ကျပ်'), findsOneWidget);
+    expect(find.text('50'), findsNothing);
+
+    await tester.tap(find.text('၃ ကွက်'));
+    await tester.pumpAndSettle();
+    final first = tester.getTopLeft(find.text('50'));
+    final second = tester.getTopLeft(find.text('51'));
+    expect(first.dy, second.dy);
+    expect(first.dx, lessThan(second.dx));
+    expect(tester.getTopLeft(find.text('52')).dy, greaterThan(first.dy));
+
+    final remove = find.byTooltip('51 ဖျက်ရန်');
+    expect(tester.getSize(remove).shortestSide, greaterThanOrEqualTo(48));
+    await tester.tap(remove);
+    expect(removed, '51');
+    expect(tester.takeException(), isNull);
   });
 }
 
@@ -125,12 +166,16 @@ Future<void> _pumpRow(
       home: Scaffold(
         body: ListView(
           children: [
-            BetItem2D(
-              index: 0,
-              group: group,
-              onEdit: onEdit ?? () {},
-              onRemove: onRemove ?? () {},
-              onRemoveNumber: onRemoveNumber ?? (_) {},
+            const BetHeader2D(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+              child: BetItem2D(
+                index: 0,
+                group: group,
+                onEdit: onEdit ?? () {},
+                onRemove: onRemove ?? () {},
+                onRemoveNumber: onRemoveNumber ?? (_) {},
+              ),
             ),
           ],
         ),
