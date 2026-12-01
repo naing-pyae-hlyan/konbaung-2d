@@ -7,6 +7,7 @@ Dart    | (3.10.4)
 3. UPDATE: Migrate bet confirmation to Material 3 with shared cards and a commission breakdown.
 4. UPDATE: Share the Material 3 bet entry and Quick Select layouts across 2D and 3D.
 5. UPDATE: Show readable labels for 2D wildcard bets.
+6. BUGFIX: Apply the edited 3D reverse stake to every permutation.
 
 30/11/2026 (1.0.0+1)
 1. UPDATE: Standardize Home and Wallet font sizes through shared typography.

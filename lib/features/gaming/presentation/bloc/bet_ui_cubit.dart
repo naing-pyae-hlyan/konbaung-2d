@@ -122,9 +122,21 @@ class BetUICubit extends Cubit<BetUIState> {
     currentGroup.gAmount = amount;
     if (amount.contains('/')) {
       final splitAmounts = amount.split('/');
-      for (int i = 0, l = splitAmounts.length; i < l; i++) {
-        if (i < betItems.length) {
-          betItems[i].amount = parseInt(splitAmounts[i]);
+      if (splitAmounts.length == 2 &&
+          currentGroup.name?.contains('R') == true) {
+        // Keyboard entry puts the direct number first, then its permutations.
+        final directAmount = parseInt(splitAmounts.first);
+        final reverseAmount = parseInt(splitAmounts.last);
+        for (final (index, bet) in betItems.indexed) {
+          bet.amount = index == 0 ? directAmount : reverseAmount;
+        }
+      } else {
+        for (
+          var index = 0;
+          index < splitAmounts.length && index < betItems.length;
+          index++
+        ) {
+          betItems[index].amount = parseInt(splitAmounts[index]);
         }
       }
     } else {
