@@ -44,6 +44,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
         appBar: appBalancePageBar(
           context,
           fallbackTitle: '2D ထိုးမည်',
+          pageTitle: '2D ထိုးမည်',
           accountName: widget.agent?.name,
           accountBalance: widget.agent?.balance,
         ),
@@ -81,7 +82,12 @@ class _GameScreen2DState extends State<GameScreen2D> {
           child: ColoredBox(
             color: surfaceColor,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 4, 4, 4),
+              padding: appPagePadding.copyWith(
+                left: AppSpacing.small,
+                top: AppSpacing.xSmall,
+                right: AppSpacing.small,
+                bottom: AppSpacing.xSmall,
+              ),
               child: MediaQuery.withNoTextScaling(
                 child: const AnnouncementMarqueeText(
                   type: ProfileNotifyType.notify2,
@@ -95,7 +101,12 @@ class _GameScreen2DState extends State<GameScreen2D> {
         ),
         const PinnedHeaderSliver(child: BetHeader2D()),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: appPagePadding.copyWith(
+            left: AppSpacing.small,
+            top: AppSpacing.small,
+            right: AppSpacing.small,
+            bottom: AppSpacing.small,
+          ),
           sliver: SliverList.builder(
             itemCount: groups.length,
             findChildIndexCallback: (key) {
@@ -120,7 +131,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
     final group = groups[index];
     return Padding(
       key: ObjectKey(group),
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.only(bottom: AppSpacing.small),
       child: BetItem2D(
         index: index,
         group: group,
@@ -147,9 +158,6 @@ class _GameScreen2DState extends State<GameScreen2D> {
   Widget _buildFooter(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final totalBets = _betUICubit.totalBets();
-    final buttonShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(defaultRadius * 2),
-    );
     Text label(String text, Color color) => headerText(
       text,
       textColor: color,
@@ -168,15 +176,13 @@ class _GameScreen2DState extends State<GameScreen2D> {
         ),
         child: SingleChildScrollView(
           primary: false,
-          padding: const EdgeInsets.fromLTRB(
-            defaultPadding,
-            8,
-            defaultPadding,
-            12,
+          padding: appPagePadding.copyWith(
+            top: AppSpacing.small,
+            bottom: AppSpacing.medium,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 8,
+            spacing: AppSpacing.small,
             children: [
               BetTotalItem(
                 totalBets: totalBets,
@@ -194,12 +200,13 @@ class _GameScreen2DState extends State<GameScreen2D> {
                             context,
                           ).scale(AppFontSize.label);
                   final keyboard = OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      shape: buttonShape,
-                      backgroundColor: primaryTonalColor,
-                      side: BorderSide(color: scheme.outline),
-                      padding: const EdgeInsets.all(8),
+                    style: appActionButtonStyle.copyWith(
+                      backgroundColor: const WidgetStatePropertyAll(
+                        primaryTonalColor,
+                      ),
+                      side: WidgetStatePropertyAll(
+                        BorderSide(color: scheme.outline),
+                      ),
                     ),
                     onPressed: () =>
                         showKeyboard2D(context, agent: widget.agent),
@@ -209,11 +216,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
                     ),
                   );
                   final review = FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      shape: buttonShape,
-                      padding: const EdgeInsets.all(8),
-                    ),
+                    style: appActionButtonStyle,
                     onPressed: totalBets == 0
                         ? null
                         : () => context.push(
@@ -235,7 +238,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
                     crossAxisAlignment: stack
                         ? CrossAxisAlignment.stretch
                         : CrossAxisAlignment.center,
-                    spacing: 8,
+                    spacing: AppSpacing.small,
                     children: stack
                         ? [keyboard, review]
                         : [Expanded(child: keyboard), Expanded(child: review)],
@@ -257,7 +260,7 @@ class _GameScreen2DState extends State<GameScreen2D> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 4,
+      spacing: AppSpacing.xSmall,
       children: [
         if (!iconAfterLabel) Icon(icon, size: 18),
         Flexible(child: label),

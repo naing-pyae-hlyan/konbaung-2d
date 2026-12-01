@@ -16,12 +16,12 @@ AppBar appPageBar(
   required String title,
   String? subtitle,
   List<Widget> actions = const [],
+  double actionWidth = 48,
   bool automaticallyImplyLeading = true,
 }) {
   const titleSpacing = 16.0;
   const actionPadding = 8.0;
   const actionSpacing = 4.0;
-  const actionTouchWidth = 48.0;
   final titleWidget = headerText(
     title,
     textColor: Colors.white,
@@ -47,7 +47,7 @@ AppBar appPageBar(
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
   final actionsWidth = actions.isEmpty
       ? 0.0
-      : actions.length * actionTouchWidth +
+      : actions.length * actionWidth +
             (actions.length - 1) * actionSpacing +
             actionPadding;
   final titleWidth =
@@ -108,6 +108,7 @@ AppBar appPageBar(
 AppBar appBalancePageBar(
   BuildContext context, {
   required String fallbackTitle,
+  String? pageTitle,
   String? accountName,
   String? accountBalance,
 }) {
@@ -117,12 +118,71 @@ AppBar appBalancePageBar(
       accountBalance ?? (auth.can0Bet ? null : auth.gem),
     ),
   );
+  final visibleName = name?.trim().isNotEmpty == true ? name : null;
+  final formattedBalance = balance?.toCurrencyFormat();
+  final balanceLabel = formattedBalance == null
+      ? null
+      : 'လက်ရှိငွေ $formattedBalance ကျပ်';
+
+  if (pageTitle == null) {
+    return appPageBar(
+      context,
+      title: visibleName ?? fallbackTitle,
+      subtitle: balanceLabel,
+    );
+  }
+
+  const badgeWidth = 112.0;
+  final useBadge =
+      formattedBalance != null &&
+      formattedBalance.length <= 9 &&
+      context.width >= 360 &&
+      MediaQuery.textScalerOf(context).scale(AppFontSize.caption) <= 16;
+  final subtitle = [
+    visibleName,
+    if (!useBadge && formattedBalance != null) '$formattedBalance ကျပ်',
+  ].nonNulls.join('\n');
   return appPageBar(
     context,
-    title: name == null || name.trim().isEmpty ? fallbackTitle : name,
-    subtitle: balance == null
-        ? null
-        : 'လက်ရှိငွေ ${balance.toCurrencyFormat()} ကျပ်',
+    title: pageTitle,
+    subtitle: subtitle.isEmpty ? null : subtitle,
+    actionWidth: badgeWidth,
+    actions: [
+      if (useBadge)
+        SizedBox(
+          width: badgeWidth,
+          child: AppPill(
+            color: Colors.white.withValues(alpha: 0.16),
+            side: BorderSide(color: Colors.white.withValues(alpha: 0.32)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 4,
+              children: [
+                const Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 14,
+                  color: Colors.white,
+                ),
+                Flexible(
+                  child: Semantics(
+                    label: balanceLabel,
+                    excludeSemantics: true,
+                    child: headerText(
+                      '$formattedBalance ကျပ်',
+                      fontSize: AppFontSize.caption,
+                      fontFamily: AppTheme.fontFamily,
+                      textColor: Colors.white,
+                      textAlign: TextAlign.center,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+    ],
   );
 }
 

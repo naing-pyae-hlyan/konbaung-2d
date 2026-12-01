@@ -1,5 +1,17 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
+const appActionButtonStyle = ButtonStyle(
+  minimumSize: WidgetStatePropertyAll(
+    Size.fromHeight(kMinInteractiveDimension),
+  ),
+  padding: WidgetStatePropertyAll(
+    EdgeInsets.symmetric(
+      horizontal: defaultPadding,
+      vertical: AppSpacing.medium,
+    ),
+  ),
+);
+
 /// Full-width action and loading feedback for migrated forms.
 class AppFormSubmitButton extends StatelessWidget {
   const AppFormSubmitButton({
@@ -21,13 +33,7 @@ class AppFormSubmitButton extends StatelessWidget {
       children: [
         FilledButton(
           onPressed: loading ? null : onPressed,
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(48),
-            padding: const EdgeInsets.symmetric(
-              horizontal: defaultPadding,
-              vertical: 12,
-            ),
-          ),
+          style: appActionButtonStyle,
           child: headerText(
             label,
             fontSize: AppFontSize.label,

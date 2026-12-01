@@ -10,23 +10,26 @@ class BetHeader2D extends StatelessWidget {
     final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return ColoredBox(
       color: infoSurfaceColor,
-      child: Semantics(
-        header: true,
-        child: _BetTableRow(
-          minHeight: 36,
-          index: _betText('စဥ်', bold: true, color: color),
-          number: _betText('ဂဏန်း', bold: true, color: color),
-          amount: _betText(
-            'ထိုးကြေး',
-            bold: true,
-            color: color,
-            align: TextAlign.end,
-          ),
-          actions: _betText(
-            'ပြင်/ဖျက်',
-            bold: true,
-            color: color,
-            align: TextAlign.center,
+      child: Padding(
+        padding: appPagePadding.copyWith(left: 4, top: 0, right: 4, bottom: 4),
+        child: Semantics(
+          header: true,
+          child: _BetTableRow(
+            minHeight: 36,
+            index: _betText('စဥ်', bold: true, color: color),
+            number: _betText('ဂဏန်း', bold: true, color: color),
+            amount: _betText(
+              'ထိုးကြေး',
+              bold: true,
+              color: color,
+              align: TextAlign.end,
+            ),
+            actions: _betText(
+              'ပြင်/ဖျက်',
+              bold: true,
+              color: color,
+              align: TextAlign.center,
+            ),
           ),
         ),
       ),
@@ -78,7 +81,7 @@ class _BetItem2DState extends State<BetItem2D> {
         : '${stakes.map((stake) => stake.toCurrencyFormat()).join(' / ')} ကျပ်';
 
     Widget row([Animation<double>? animation]) => Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(AppSpacing.small),
       child: _BetTableRow(
         index: _betText('${widget.index + 1}.', color: scheme.onSurfaceVariant),
         number: _betText(number, bold: true),
@@ -150,20 +153,18 @@ class _BetItem2DState extends State<BetItem2D> {
     final scheme = Theme.of(context).colorScheme;
     final name = widget.group.name ?? '';
     final reverse = name.contains('R');
-    final radius = BorderRadius.circular(defaultRadius * 1.5);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 5),
-      child: Material(
-        color: surfaceColor,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: const BorderSide(color: cardBorderColor),
-        ),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xSmall,
+        0,
+        AppSpacing.xSmall,
+        AppSpacing.xSmall,
+      ),
+      child: MyCard.inset(
         child: LayoutBuilder(
           builder: (context, constraints) {
             final twoColumns =
-                name.contains('*') &&
+                bets.length > 2 &&
                 constraints.maxWidth >=
                     23 *
                         MediaQuery.textScalerOf(
@@ -171,26 +172,24 @@ class _BetItem2DState extends State<BetItem2D> {
                         ).scale(AppFontSize.body);
             if (twoColumns) {
               return Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppSpacing.small),
                 child: Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
+                  spacing: AppSpacing.small,
+                  runSpacing: AppSpacing.xSmall,
                   children: [
                     for (final bet in bets)
                       SizedBox(
-                        width: (constraints.maxWidth - 22) / 2,
-                        child: Material(
-                          color: cardColor,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(defaultRadius),
-                            ),
-                            side: BorderSide(color: cardBorderColor),
-                          ),
+                        width:
+                            (constraints.maxWidth - 3 * AppSpacing.small) / 2,
+                        child: Card(
+                          margin: EdgeInsets.zero,
+                          elevation: 0,
                           child: Padding(
-                            padding: const EdgeInsets.only(left: 8),
+                            padding: const EdgeInsets.only(
+                              left: AppSpacing.small,
+                            ),
                             child: Row(
-                              spacing: 4,
+                              spacing: AppSpacing.xSmall,
                               children: [
                                 _betText(
                                   bet.bet ?? '-',
@@ -217,42 +216,41 @@ class _BetItem2DState extends State<BetItem2D> {
               children: [
                 for (final (index, bet) in bets.indexed) ...[
                   if (index > 0) const Divider(height: 1),
-                  _BetTableRow(
-                    inset: 0,
-                    minHeight: reverse ? 40 : kMinInteractiveDimension,
-                    number: Wrap(
-                      spacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        _betText(bet.bet ?? '-', bold: true),
-                        if (reverse)
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: primaryTonalColor,
-                              borderRadius: BorderRadius.circular(
-                                defaultRadius,
-                              ),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
-                              ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.medium,
+                    ),
+                    child: _BetTableRow(
+                      inset: 0,
+                      minHeight: reverse ? 40 : kMinInteractiveDimension,
+                      number: Wrap(
+                        spacing: AppSpacing.xSmall,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.subdirectory_arrow_right,
+                            size: 14,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                          _betText(bet.bet ?? '-', bold: true),
+                          if (reverse)
+                            AppPill(
                               child: _betText(
                                 index == 0 ? 'ဒဲ့' : 'R',
                                 fontSize: AppFontSize.caption,
                                 color: scheme.primary,
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
+                      amount: _detailAmount(bet, scheme.primary),
+                      actions: reverse
+                          ? null
+                          : Align(
+                              alignment: Alignment.centerRight,
+                              child: _removeNumber(bet, scheme.error),
+                            ),
                     ),
-                    amount: _detailAmount(bet, scheme.primary),
-                    actions: reverse
-                        ? null
-                        : Align(
-                            alignment: Alignment.centerRight,
-                            child: _removeNumber(bet, scheme.error),
-                          ),
                   ),
                 ],
               ],
@@ -286,56 +284,33 @@ class _BetItem2DState extends State<BetItem2D> {
     style: IconButton.styleFrom(
       fixedSize: const Size.square(kMinInteractiveDimension),
       foregroundColor: foreground,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultRadius * 1.5),
-      ),
+      backgroundColor: background,
     ),
     onPressed: onPressed,
     tooltip: label,
-    icon: Ink(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(defaultRadius * 1.5),
-      ),
-      child: Icon(icon, size: 20),
-    ),
-    padding: const EdgeInsets.all(6),
+    icon: Icon(icon, size: 20),
   );
 
-  Widget _expansionIndicator(int count, Animation<double> animation) =>
-      DecoratedBox(
-        decoration: const ShapeDecoration(
-          color: primaryTonalColor,
-          shape: StadiumBorder(),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 2,
-            children: [
-              Flexible(
-                child: _betText(
-                  '${_countFormat.format(count)} ကွက်',
-                  bold: true,
-                  color: primaryColor,
-                  fontSize: AppFontSize.caption,
-                ),
-              ),
-              RotationTransition(
-                turns: animation.drive(Tween(begin: 0.0, end: 0.5)),
-                child: const Icon(
-                  Icons.expand_more,
-                  size: 16,
-                  color: primaryColor,
-                ),
-              ),
-            ],
+  Widget _expansionIndicator(int count, Animation<double> animation) => AppPill(
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.xSmall,
+      children: [
+        Flexible(
+          child: _betText(
+            '${_countFormat.format(count)} ကွက်',
+            bold: true,
+            color: primaryColor,
+            fontSize: AppFontSize.caption,
           ),
         ),
-      );
+        RotationTransition(
+          turns: animation.drive(Tween(begin: 0.0, end: 0.5)),
+          child: const Icon(Icons.expand_more, size: 16, color: primaryColor),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The heading, amounts, and single-column details share the same column widths.
@@ -349,7 +324,7 @@ class _BetTableRow extends StatelessWidget {
     this.indicator,
     this.onToggle,
     this.expanded = false,
-    this.inset = 8,
+    this.inset = AppSpacing.small,
     this.minHeight = kMinInteractiveDimension,
   });
 
@@ -386,14 +361,14 @@ class _BetTableRow extends StatelessWidget {
             alignment: Alignment.centerLeft,
             heightFactor: 1,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xSmall),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 4,
+                spacing: AppSpacing.xSmall,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
+                    spacing: AppSpacing.xSmall,
                     children: [
                       SizedBox(
                         width: (1.5 * scaledBody).clamp(20.0, 40.0),
@@ -412,10 +387,13 @@ class _BetTableRow extends StatelessWidget {
       },
     );
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: inset, vertical: 4),
+      padding: EdgeInsets.symmetric(
+        horizontal: inset,
+        vertical: AppSpacing.xSmall,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: 4,
+        spacing: AppSpacing.xSmall,
         children: [
           Expanded(
             child: onToggle == null

@@ -1,16 +1,14 @@
+import 'dart:async';
+
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
-import 'dart:async';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
-
-import '../widgets/bet_total_item.dart';
 
 class BetGameScreen extends StatefulWidget {
   final bool is2D;
@@ -25,7 +23,6 @@ class _BetGameScreenState extends State<BetGameScreen> {
   late BetUICubit _betUICubit;
   late AuthCubit _authCubit;
   late GameCubit _betCubit;
-  double screenWidth = 0;
   final _noteTxtCtrl = TextEditingController();
   final ValueNotifier<bool> _showNoteField = ValueNotifier(false);
   StreamSubscription<GameState>? _betStreamSub;
@@ -115,7 +112,9 @@ class _BetGameScreenState extends State<BetGameScreen> {
     _authCubit = context.read<AuthCubit>();
     _betCubit = context.read<GameCubit>();
     doAfterBuild(() {
-      _betStreamSub = _betCubit.stream.listen(_betCubitListener);
+      if (mounted) {
+        _betStreamSub = _betCubit.stream.listen(_betCubitListener);
+      }
     });
   }
 
@@ -129,215 +128,560 @@ class _BetGameScreenState extends State<BetGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    screenWidth = context.width;
-    return Scaffold(
-      appBar: appBalancePageBar(
-        context,
-        fallbackTitle: widget.is2D ? '2D အတည်ပြုရန်' : '3D အတည်ပြုရန်',
-        accountName: widget.agent?.name,
-        accountBalance: widget.agent?.balance,
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // 1. Header
-            BetHeader(screenWidth: screenWidth, addActionButtons: false),
-            verticalHeight8,
-            // 2. BetListView
-            BlocBuilder<BetUICubit, BetUIState>(
-              buildWhen: (previous, current) => false,
-              builder: (context, state) {
-                final List<BetModelGroup> groups = _betUICubit.betList;
-                return Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: groups.length,
-                          itemBuilder: (context, index) {
-                            return BetItem(index, groups[index]);
-                          },
-                        ),
-                      ),
-                      BetTotalItem(
-                        totalBets: _betUICubit.totalBets(),
-                        totalAmount: _betUICubit.totalAmount(),
-                        is2D: widget.is2D,
-                        agentCor: widget.is2D
-                            ? widget.agent?.commission2D
-                            : widget.agent?.commission3D,
-                      ),
+    final auth = context.watch<AuthCubit>();
+    final agent = widget.agent;
+    final totalAmount = _betUICubit.totalAmount();
+    final totalBets = _betUICubit.totalBets();
+    final balance = parseInt(agent?.balance ?? auth.gem);
+    final canProceed = agent == null
+        ? auth.can0Bet || balance >= totalAmount
+        : auth.isAdmin && agent.canCover(totalAmount);
+    final game = widget.is2D ? '2D' : '3D';
+    final scaledTitle = MediaQuery.textScalerOf(
+      context,
+    ).scale(AppFontSize.appBarTitle);
+    final compactTitle = context.width < 8 * scaledTitle;
 
-                      ValueListenableBuilder(
-                        valueListenable: _showNoteField,
-                        builder: (context, bool show, _) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              if (show) ...[
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                  child: CommonInputWidget(
-                                    controller: _noteTxtCtrl,
-                                    hintText: "မှတ်ချက်",
-                                    title: null,
-                                    underLineInputColor: descriptionColor,
-                                    maxLines: 3,
-                                  ),
-                                ),
-                              ],
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                ),
-                                child: LabeledCheckbox(
-                                  label: "မှတ်ချက်ထည့်မည်",
-                                  value: show,
-                                  onChanged: (val) {
-                                    _showNoteField.value = val;
-                                  },
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-            verticalHeight8,
-            // 3. Action Buttons
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Builder(
-                // child: BlocConsumer<BetCubit, BetState>(
-                // listener: _betCubitListener,
-                // listenWhen: (previous, current) => current is Bet2D,
-                // buildWhen: (previous, current) => current is Bet2D,
-                builder: (context) {
-                  final balance = parseInt(_authCubit.gem);
-                  final totalAmt = _betUICubit.totalAmount();
-                  final hasEnoughBalance = balance >= totalAmt;
-                  final agent = widget.agent;
-                  final canProceed = agent == null
-                      ? _authCubit.can0Bet || hasEnoughBalance
-                      : _authCubit.isAdmin && agent.canCover(totalAmt);
-
-                  return Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          ActionButton(
-                            backgroundColor: hintColor,
-                            labelColor: primaryColor,
-                            onPressed: () {
-                              context.pop();
-                            },
-                            isMMText: true,
-                            label: "ပြန်ရွေးမည်",
-                            width: screenWidth * 0.45,
+    return Theme(
+      data: AppTheme.mainTab,
+      child: Scaffold(
+        appBar: appBalancePageBar(
+          context,
+          fallbackTitle: '$game အတည်ပြုရန်',
+          pageTitle: compactTitle
+              ? '$game စစ်ဆေးရန်'
+              : 'ထိုးမည့်စာရင်း စစ်ဆေးရန်',
+          accountName: agent?.name,
+          accountBalance: agent?.balance,
+        ),
+        body: SafeArea(
+          top: false,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              // On short viewports, let the receipt and footer share one
+              // scroll view so the note has room above the system keyboard.
+              final inlineFooter = constraints.maxHeight < 300;
+              final footer = _buildFooter(
+                context,
+                canProceed: canProceed,
+                balance: balance,
+                totalAmount: totalAmount,
+                totalBets: totalBets,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: CustomScrollView(
+                      slivers: [
+                        SliverPadding(
+                          padding: appPagePadding.copyWith(
+                            left: AppSpacing.small,
+                            top: AppSpacing.small,
+                            right: AppSpacing.small,
+                            bottom: AppSpacing.xSmall,
                           ),
-
-                          if (agent != null)
-                            SizedBox(
-                              width: screenWidth * 0.45,
-                              child: FilledButton(
-                                onPressed: canProceed
-                                    ? () => _doBet(totalAmt)
-                                    : null,
-                                child: normalText(
-                                  'အတည်ပြုမည်',
-                                  fontFamily: AppTheme.fontFamily,
-                                  textColor: canProceed
-                                      ? Colors.white
-                                      : descriptionColor,
-                                ),
+                          sliver: SliverToBoxAdapter(
+                            child: _BetReceipt(
+                              game: game,
+                              groups: _betUICubit.betList,
+                              totalBets: totalBets,
+                              totals: BetTotalItem(
+                                totalBets: totalBets,
+                                totalAmount: totalAmount,
+                                is2D: widget.is2D,
+                                agentCor: widget.is2D
+                                    ? agent?.commission2D
+                                    : agent?.commission3D,
+                                compact: true,
+                                totalLabel: 'စုစုပေါင်း ထိုးကြေး',
                               ),
-                            )
-                          else
-                            ActionButton(
-                              onPressed: () {
-                                if (canProceed) {
-                                  _doBet(totalAmt);
-                                } else {
-                                  context.push(const TopupScreen());
-                                }
-                              },
-                              isMMText: true,
-                              label: canProceed ? "အတည်ပြုမည်" : "ငွေဖြည့်မည်",
-                              width: screenWidth * 0.45,
                             ),
-                        ],
-                      ),
-                      if (!canProceed) ...[
-                        verticalHeight8,
-                        normalText(
-                          agent == null
-                              ? "လက်ရှိငွေမလုံလောက်ပါသဖြင့် ငွေဖြည့်သွင်းပါ။"
-                              : !_authCubit.isAdmin
-                              ? "ကိုယ်စား ထိုးပေးခွင့် မရှိပါ။"
-                              : "${agent.name} ၏ လက်ရှိငွေ မလုံလောက်ပါ။",
-                          textColor: errorColor,
-                          textAlign: TextAlign.center,
+                          ),
                         ),
-                        verticalHeight8,
+                        SliverPadding(
+                          padding: appPagePadding.copyWith(
+                            left: AppSpacing.small,
+                            top: AppSpacing.large,
+                            right: AppSpacing.small,
+                            bottom: AppSpacing.xSmall,
+                          ),
+                          sliver: SliverToBoxAdapter(child: _buildNote()),
+                        ),
+                        if (inlineFooter) SliverToBoxAdapter(child: footer),
                       ],
-                    ],
-                  );
-                },
+                    ),
+                  ),
+                  if (!inlineFooter)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: constraints.maxHeight * 0.48,
+                      ),
+                      child: SingleChildScrollView(
+                        primary: false,
+                        child: footer,
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNote() => Card(
+    clipBehavior: Clip.antiAlias,
+    child: ValueListenableBuilder(
+      valueListenable: _showNoteField,
+      builder: (context, show, _) => Column(
+        children: [
+          CheckboxListTile(
+            value: show,
+            onChanged: (checked) => _showNoteField.value = checked ?? false,
+            controlAffinity: ListTileControlAffinity.leading,
+            titleAlignment: ListTileTitleAlignment.top,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding,
+            ),
+            title: Wrap(
+              spacing: AppSpacing.small,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _reviewText('မှတ်ချက်ထည့်မည်', bold: true),
+                _reviewText(
+                  '(မထည့်လည်းရသည်)',
+                  size: AppFontSize.caption,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+          if (show)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                defaultPadding,
+                0,
+                defaultPadding,
+                defaultPadding,
+              ),
+              child: CommonInputWidget(
+                controller: _noteTxtCtrl,
+                title: null,
+                hintText: 'မှတ်ချက်',
+                minLines: 1,
+                maxLines: 3,
               ),
             ),
-            verticalHeight8,
+        ],
+      ),
+    ),
+  );
+
+  Widget _buildFooter(
+    BuildContext context, {
+    required bool canProceed,
+    required int balance,
+    required int totalAmount,
+    required int totalBets,
+  }) {
+    final agent = widget.agent;
+    final scheme = Theme.of(context).colorScheme;
+    final topUp = agent == null && !canProceed;
+    final canProxyBet = agent == null || _authCubit.isAdmin;
+    return Material(
+      color: cardColor,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: cardBorderColor)),
+        ),
+        child: Padding(
+          padding: appPagePadding.copyWith(
+            top: AppSpacing.medium,
+            bottom: AppSpacing.medium,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.small,
+            children: [
+              if (!canProceed)
+                _BalanceWarning(
+                  title: canProxyBet
+                      ? 'လက်ရှိငွေ မလုံလောက်ပါ'
+                      : 'ကိုယ်စား ထိုးပေးခွင့် မရှိပါ။',
+                  message: switch (agent) {
+                    null =>
+                      'လက်ရှိငွေ ${balance.toCurrencyFormat()} ကျပ်သာ ရှိသဖြင့် ${(totalAmount - balance).toCurrencyFormat()} ကျပ် ထပ်ဖြည့်ရန် လိုအပ်ပါသည်။',
+                    _ when !canProxyBet => null,
+                    _ => '${agent.name} ၏ လက်ရှိငွေ မလုံလောက်ပါ။',
+                  },
+                ),
+              BetTotalItem(
+                totalBets: totalBets,
+                totalAmount: totalAmount,
+                is2D: widget.is2D,
+                compact: true,
+                showCommission: false,
+              ),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final stack =
+                      constraints.maxWidth <
+                      18 *
+                          MediaQuery.textScalerOf(
+                            context,
+                          ).scale(AppFontSize.label);
+                  final back = OutlinedButton(
+                    style: appActionButtonStyle,
+                    onPressed: () => context.pop(),
+                    child: _actionLabel(
+                      'ပြန်ရွေးမည်',
+                      scheme.primary,
+                      back: true,
+                    ),
+                  );
+                  final primary = FilledButton(
+                    style: appActionButtonStyle,
+                    onPressed: canProceed
+                        ? () => _doBet(totalAmount)
+                        : topUp
+                        ? () => context.push(const TopupScreen())
+                        : null,
+                    child: _actionLabel(
+                      topUp ? 'ငွေဖြည့်မည်' : 'အတည်ပြုမည်',
+                      canProceed || topUp
+                          ? scheme.onPrimary
+                          : scheme.onSurfaceVariant,
+                    ),
+                  );
+                  return stack
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: AppSpacing.small,
+                          children: [back, primary],
+                        )
+                      : Row(
+                          spacing: AppSpacing.small,
+                          children: [
+                            Expanded(flex: 3, child: back),
+                            Expanded(flex: 4, child: primary),
+                          ],
+                        );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _actionLabel(String label, Color color, {bool back = false}) => Row(
+    mainAxisSize: MainAxisSize.min,
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: AppSpacing.xSmall,
+    children: [
+      if (back) const Icon(Icons.chevron_left, size: 18),
+      Flexible(
+        child: _reviewText(
+          label,
+          bold: true,
+          color: color,
+          align: TextAlign.center,
+        ),
+      ),
+      if (!back) const Icon(Icons.chevron_right, size: 18),
+    ],
+  );
+}
+
+class _BalanceWarning extends StatelessWidget {
+  const _BalanceWarning({required this.title, this.message});
+
+  final String title;
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: Card(
+        color: scheme.errorContainer.withValues(alpha: 0.42),
+        elevation: 0,
+        child: Padding(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.small,
+            children: [
+              Icon(Icons.warning_rounded, color: scheme.error, size: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: AppSpacing.xSmall,
+                  children: [
+                    _reviewText(title, bold: true, color: scheme.error),
+                    if (message != null)
+                      _reviewText(message!, color: scheme.onErrorContainer),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BetReceipt extends StatelessWidget {
+  const _BetReceipt({
+    required this.game,
+    required this.groups,
+    required this.totalBets,
+    required this.totals,
+  });
+
+  final String game;
+  final List<BetModelGroup> groups;
+  final int totalBets;
+  final Widget totals;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Card(
+      color: surfaceColor,
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: theme.cardTheme.shape?.dimensions ?? EdgeInsets.zero,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _summaryBand(
+              top: true,
+              child: Semantics(
+                header: true,
+                child: Row(
+                  spacing: AppSpacing.small,
+                  children: [
+                    Icon(
+                      Icons.receipt_long_outlined,
+                      size: 18,
+                      color: scheme.primary,
+                    ),
+                    Expanded(
+                      child: _reviewText(
+                        '$game ထိုးမည့် စာရင်းအသေးစိတ်',
+                        bold: true,
+                      ),
+                    ),
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: _pill('$totalBets ကွက်'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            for (final (index, group) in groups.indexed)
+              _ReceiptRow(group: group, index: index),
+            _summaryBand(top: false, child: totals),
           ],
         ),
       ),
     );
   }
 
-  Widget BetItem(int index, BetModelGroup group) => Container(
-    decoration: BoxDecoration(
-      border: Border(bottom: BorderSide(color: hintColor, width: 1)),
-    ),
-    padding: const EdgeInsets.only(top: 4, right: 16, bottom: 4),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        _buildItemCell(
-          "${index + 1}.",
-          width: screenWidth * 0.1,
-          alignment: Alignment.center,
-          textColor: descriptionColor,
+  Widget _summaryBand({required bool top, required Widget child}) =>
+      DecoratedBox(
+        decoration: BoxDecoration(
+          border: top
+              ? const Border(bottom: BorderSide(color: cardBorderColor))
+              : null,
         ),
-        _buildItemCell(group.name ?? '-', width: screenWidth * 0.3, flex: 2),
-        _buildItemCell(
-          group.gAmount.toCurrencyFormat(),
-          width: screenWidth * 0.3,
-          alignment: Alignment.centerRight,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: defaultPadding,
+            vertical: AppSpacing.medium,
+          ),
+          child: child,
         ),
-      ],
-    ),
-  );
+      );
+}
 
-  Widget _buildItemCell(
-    String text, {
-    required double width,
-    Alignment alignment = Alignment.centerLeft,
-    Color? textColor,
-    int flex = 1,
-  }) {
-    return Flexible(
-      flex: flex,
-      child: Container(
-        width: width,
-        alignment: alignment,
-        child: normalText(text, textColor: textColor),
+class _ReceiptRow extends StatelessWidget {
+  const _ReceiptRow({required this.group, required this.index});
+
+  final BetModelGroup group;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final bets = group.betList ?? const <BetModel>[];
+    final name = (bets.length == 1 ? bets.single.bet : group.name) ?? '-';
+    final stakes = bets.map((bet) => bet.amount ?? 0).toSet();
+    final total = bets.fold(0, (sum, bet) => sum + (bet.amount ?? 0));
+    final mixedStakes = stakes.length > 1;
+    final reverse = group.name?.contains('R') ?? false;
+    final indexWidth = MediaQuery.textScalerOf(
+      context,
+    ).scale(AppFontSize.caption).clamp(20.0, 40.0);
+
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: cardColor,
+        border: Border(bottom: BorderSide(color: cardBorderColor)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: defaultPadding,
+          vertical: AppSpacing.medium,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.small,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.small,
+              children: [
+                SizedBox(
+                  width: indexWidth,
+                  child: _reviewText(
+                    '${index + 1}.',
+                    color: scheme.onSurfaceVariant,
+                    size: AppFontSize.caption,
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.xSmall,
+                    children: [
+                      Wrap(
+                        spacing: AppSpacing.small,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          _reviewText(name, bold: true),
+                          if (mixedStakes && reverse && stakes.length == 2)
+                            _pill(
+                              stakes
+                                  .map((stake) => stake.toCurrencyFormat())
+                                  .join(' / '),
+                            ),
+                        ],
+                      ),
+                      if (bets.length > 1 && stakes.length == 1)
+                        _reviewText(
+                          '${bets.length} ကွက် × ${stakes.single.toCurrencyFormat()} ကျပ်',
+                          color: scheme.onSurfaceVariant,
+                          size: AppFontSize.caption,
+                        ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: _reviewText(
+                    '${total.toCurrencyFormat()} ကျပ်',
+                    align: TextAlign.end,
+                    bold: true,
+                  ),
+                ),
+              ],
+            ),
+            if (mixedStakes)
+              Padding(
+                padding: EdgeInsetsDirectional.only(
+                  start: indexWidth + AppSpacing.xSmall,
+                ),
+                child: MyCard.inset(
+                  child: Column(
+                    children: [
+                      for (final (index, bet) in bets.indexed) ...[
+                        if (index > 0) const Divider(height: 1),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.medium,
+                            vertical: AppSpacing.xSmall,
+                          ),
+                          child: Row(
+                            spacing: AppSpacing.small,
+                            children: [
+                              Expanded(
+                                child: Wrap(
+                                  spacing: AppSpacing.small,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.subdirectory_arrow_right,
+                                      size: 14,
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                    _reviewText(bet.bet ?? '-', bold: true),
+                                    if (reverse)
+                                      _reviewText(
+                                        index == 0 ? '(ဒဲ့)' : '(R)',
+                                        color: scheme.onSurfaceVariant,
+                                        size: AppFontSize.caption,
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: _reviewText(
+                                  '${bet.amount.toCurrencyFormat()} ကျပ်',
+                                  color: scheme.primary,
+                                  size: AppFontSize.caption,
+                                  align: TextAlign.end,
+                                  bold: true,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
+
+Widget _pill(String text) => AppPill(
+  child: _reviewText(
+    text,
+    size: AppFontSize.caption,
+    color: primaryColor,
+    bold: true,
+  ),
+);
+
+Text _reviewText(
+  String text, {
+  Color color = AppTheme.mainTabTextColor,
+  double size = AppFontSize.body,
+  bool bold = false,
+  TextAlign align = TextAlign.start,
+}) => normalText(
+  text,
+  fontFamily: AppTheme.fontFamily,
+  fontSize: size,
+  fontWeight: bold ? FontWeight.bold : null,
+  textColor: color,
+  textAlign: align,
+  maxLine: null,
+  textScaler: null,
+);

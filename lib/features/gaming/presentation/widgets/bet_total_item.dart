@@ -7,6 +7,8 @@ class BetTotalItem extends StatelessWidget {
   final bool is2D;
   final int? agentCor;
   final bool compact;
+  final String? totalLabel;
+  final bool showCommission;
 
   const BetTotalItem({
     super.key,
@@ -15,18 +17,22 @@ class BetTotalItem extends StatelessWidget {
     required this.is2D,
     this.agentCor,
     this.compact = false,
+    this.totalLabel,
+    this.showCommission = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final int cor = context.select<AuthCubit, int>(
-      (auth) => CommissionUtils.resolveCor(
-        is2D: is2D,
-        cor2D: auth.cor2D,
-        cor3D: auth.cor3D,
-        agentCor: agentCor,
-      ),
-    );
+    final cor = showCommission
+        ? context.select<AuthCubit, int>(
+            (auth) => CommissionUtils.resolveCor(
+              is2D: is2D,
+              cor2D: auth.cor2D,
+              cor3D: auth.cor3D,
+              agentCor: agentCor,
+            ),
+          )
+        : 0;
     final bool hasCommission = cor > 0;
     final int commission = CommissionUtils.calculateCommission(
       totalAmount: totalAmount,
@@ -40,14 +46,15 @@ class BetTotalItem extends StatelessWidget {
     if (compact) {
       final scheme = Theme.of(context).colorScheme;
       return Column(
-        spacing: 4,
+        spacing: AppSpacing.xSmall,
         children: [
           _compactRow(
-            'စုစုပေါင်း $totalBets ကွက်',
+            totalLabel ?? 'စုစုပေါင်း $totalBets ကွက်',
             totalAmount,
             labelColor: scheme.onSurfaceVariant,
             amountColor: scheme.primary,
             amountSize: AppFontSize.heading,
+            labelWeight: totalLabel == null ? null : FontWeight.bold,
           ),
           if (hasCommission) ...[
             const Divider(height: 1),
@@ -70,8 +77,8 @@ class BetTotalItem extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: hasCommission ? 12 : 16,
+        horizontal: defaultPadding,
+        vertical: hasCommission ? AppSpacing.medium : defaultPadding,
       ),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: descriptionColor, width: 1)),
@@ -152,15 +159,17 @@ class BetTotalItem extends StatelessWidget {
     required Color labelColor,
     required Color amountColor,
     double amountSize = AppFontSize.body,
+    FontWeight? labelWeight,
   }) {
     return Row(
-      spacing: 8,
+      spacing: AppSpacing.small,
       children: [
         Expanded(
           child: normalText(
             label,
             fontFamily: AppTheme.fontFamily,
             textColor: labelColor,
+            fontWeight: labelWeight,
             maxLine: null,
             textScaler: null,
           ),

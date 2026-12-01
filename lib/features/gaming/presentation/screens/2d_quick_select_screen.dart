@@ -175,7 +175,7 @@ class _QuickSelectScreen2DState extends State<_QuickSelectScreen2D> {
         padding: const EdgeInsets.all(defaultPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8,
+          spacing: AppSpacing.small,
           children: [
             Semantics(
               liveRegion: true,
@@ -237,7 +237,7 @@ class _QuickSelectSection extends StatelessWidget {
         padding: const EdgeInsets.all(defaultPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: AppSpacing.small,
           children: [
             Semantics(
               header: true,
@@ -251,8 +251,8 @@ class _QuickSelectSection extends StatelessWidget {
               ),
             ),
             Wrap(
-              spacing: 8,
-              runSpacing: 4,
+              spacing: AppSpacing.small,
+              runSpacing: AppSpacing.xSmall,
               children: [
                 for (final (index, group) in groups.indexed)
                   _buildChoice(scheme, group, () => onSelected(index)),
@@ -284,7 +284,10 @@ class _QuickSelectSection extends StatelessWidget {
       checkmarkColor: scheme.primary,
       selectedColor: primaryTonalColor,
       side: BorderSide(color: selected ? scheme.primary : scheme.outline),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.small,
+        vertical: AppSpacing.medium,
+      ),
       materialTapTargetSize: MaterialTapTargetSize.padded,
     );
   }

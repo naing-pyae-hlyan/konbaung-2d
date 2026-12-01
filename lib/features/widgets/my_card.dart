@@ -25,6 +25,16 @@ class MyCard extends StatelessWidget {
     this.shadowColor,
   });
 
+  /// A flat, outlined detail surface inside a Material 3 card.
+  const MyCard.inset({super.key, required this.child})
+    : margin = EdgeInsets.zero,
+      color = surfaceColor,
+      radius = null,
+      elevation = 0,
+      side = const BorderSide(color: cardBorderColor),
+      clipBehavior = Clip.antiAlias,
+      shadowColor = null;
+
   @override
   Widget build(BuildContext context) {
     return Card(

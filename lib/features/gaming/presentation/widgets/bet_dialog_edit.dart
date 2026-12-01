@@ -21,33 +21,47 @@ class BetEditDialog {
     BaseInputDialog.show(
       context,
       title: "($title)",
-      description: "ငွေပမာဏ ပြင်ဆင်ရန်",
+      description: "ထိုးကြေး ပြင်ဆင်ရန်",
       onTapActionButtonNeedPop: false,
       actionButtonLabel: "ကောင်းပြီ",
       onTapActionButton: () {
         final newAmt = controller.text;
-        if (parseInt(newAmt) < atLeaseBetAmt) {
-          context.read<KeyboardCubit>().customEmit(
-            KeyboardFail(
-              err: simpleError(
-                -100,
-                "ငွေပမာဏ အနည်းဆုံး $atLeaseBetAmtBurmese ဖြစ်ရပါမည်။",
-              ),
-            ),
-          );
+
+        if ('$title'.contains("R") && newAmt.contains("/")) {
+          final amounts = newAmt.split("/");
+          if (amounts.length != 2) {
+            context.read<KeyboardCubit>().customEmit(_submitErrorState());
+            return;
+          }
+          if (parseInt(amounts[0]) < atLeaseBetAmt ||
+              parseInt(amounts[1]) < atLeaseBetAmt) {
+            context.read<KeyboardCubit>().customEmit(_submitErrorState());
+            return;
+          }
+        } else if (parseInt(newAmt) < atLeaseBetAmt) {
+          context.read<KeyboardCubit>().customEmit(_submitErrorState());
           return;
         }
-        onUpdated(controller.text);
+        onUpdated(newAmt);
         context.pop();
       },
       child: KeyboardInputField(
         controller: controller,
         fn: fn,
         errorCode: -100,
-        hintText: "ငွေပမာဏ",
+        hintText: "ထိုးကြေး",
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9/]'))],
         textInputAction: TextInputAction.done,
         readOnly: false,
+      ),
+    );
+  }
+
+  static KeyboardState _submitErrorState() {
+    return KeyboardFail(
+      err: simpleError(
+        -100,
+        "ထိုးကြေး အနည်းဆုံး $atLeaseBetAmtBurmese ဖြစ်ရပါမည်။",
       ),
     );
   }

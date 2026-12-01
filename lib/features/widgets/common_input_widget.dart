@@ -17,6 +17,7 @@ class CommonInputWidget extends StatelessWidget {
     required this.hintText,
     required this.title,
     this.maxLines = 1,
+    this.minLines,
     this.suffixCallback,
     this.suffixIcon,
     this.suffixIconWidget,
@@ -43,6 +44,7 @@ class CommonInputWidget extends StatelessWidget {
   final TextInputAction? textInputAction;
   final String hintText;
   final int maxLines;
+  final int? minLines;
   final String? suffixIcon;
   final Widget? suffixIconWidget;
   final Color suffixIconColor;
@@ -93,6 +95,7 @@ class CommonInputWidget extends StatelessWidget {
           onChanged: onChanged,
           onFieldSubmitted: onFieldSubmitted,
           maxLines: maxLines,
+          minLines: minLines,
           controller: controller,
           focusNode: focusNode,
           obscureText: obscureText,

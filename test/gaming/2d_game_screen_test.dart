@@ -102,9 +102,6 @@ void main() {
     expect(tester.takeException(), isNull);
 
     tester.view.resetViewInsets();
-    // The legacy confirmation layout is covered here for routing only.
-    tester.view.physicalSize = const Size(600, 720);
-    tester.platformDispatcher.textScaleFactorTestValue = 1;
     await tester.pumpAndSettle();
     await tester.ensureVisible(review);
     await tester.tap(review);

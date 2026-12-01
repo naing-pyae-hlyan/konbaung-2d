@@ -21,30 +21,24 @@ class TransactionStatusBadge extends StatelessWidget {
         : 'လုပ်ဆောင်နေပါသည်';
     final foreground = isSuccess ? scheme.onSurface : onInfoSurfaceColor;
 
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: isSuccess ? successBackgroundColor : infoSurfaceColor,
-        shape: const StadiumBorder(),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 4,
-          children: [
-            Icon(icon, size: 16, color: foreground),
-            Flexible(
-              child: normalText(
-                label,
-                fontSize: AppFontSize.caption,
-                textColor: foreground,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
+    return AppPill(
+      color: isSuccess ? successBackgroundColor : infoSurfaceColor,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.xSmall,
+        children: [
+          Icon(icon, size: 16, color: foreground),
+          Flexible(
+            child: normalText(
+              label,
+              fontSize: AppFontSize.caption,
+              textColor: foreground,
+              fontFamily: AppTheme.fontFamily,
+              maxLine: null,
+              textScaler: null,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
