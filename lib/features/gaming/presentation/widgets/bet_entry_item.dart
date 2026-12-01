@@ -40,6 +40,7 @@ class BetEntryHeader extends StatelessWidget {
 class BetEntryItem extends StatefulWidget {
   const BetEntryItem({
     super.key,
+    required this.is2D,
     required this.index,
     required this.group,
     required this.onEdit,
@@ -48,6 +49,7 @@ class BetEntryItem extends StatefulWidget {
   });
 
   final int index;
+  final bool is2D;
   final BetModelGroup group;
   final VoidCallback onEdit;
   final VoidCallback onRemove;
@@ -67,6 +69,20 @@ class _BetEntryItemState extends State<BetEntryItem> {
     super.dispose();
   }
 
+  String _betNumberLabel(String number) {
+    if (!widget.is2D || number.length != 2) return number;
+
+    final wildcardIndex = number.indexOf('*');
+    if (wildcardIndex == -1) return number;
+
+    final digitIndex = 1 - wildcardIndex;
+    final digit = number.codeUnitAt(digitIndex);
+    if (digit < 0x30 || digit > 0x39) return number;
+
+    final position = wildcardIndex == 0 ? 'နောက်' : 'ထိပ်';
+    return '${number[digitIndex]}$position';
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -74,6 +90,7 @@ class _BetEntryItemState extends State<BetEntryItem> {
     final bets = group.betList ?? const <BetModel>[];
     final single = bets.length == 1 ? bets.single : null;
     final number = single?.bet ?? group.name ?? '-';
+
     final total = bets.fold(0, (total, bet) => total + (bet.amount ?? 0));
     final stakes = bets.map((bet) => bet.amount ?? 0).toSet();
     final stakeDescription = stakes.length == 1
@@ -84,7 +101,7 @@ class _BetEntryItemState extends State<BetEntryItem> {
       padding: const EdgeInsets.all(AppSpacing.small),
       child: _BetTableRow(
         index: _betText('${widget.index + 1}.', color: scheme.onSurfaceVariant),
-        number: _betText(number, bold: true),
+        number: _betText(_betNumberLabel(number), bold: true),
         amount: _betText(
           '${total.toCurrencyFormat()} ကျပ်',
           bold: single == null,

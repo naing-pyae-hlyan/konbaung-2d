@@ -115,6 +115,7 @@ void main() {
       _group('5*', '500', [('50', 500), ('51', 500), ('52', 500)]),
       onRemoveNumber: (number) => removed = number,
     );
+    expect(find.text('5ထိပ်'), findsOneWidget);
     expect(find.text('1,500 ကျပ်'), findsOneWidget);
     expect(find.text('၁ ကွက် 500 ကျပ်'), findsOneWidget);
     expect(find.text('50'), findsNothing);
@@ -132,6 +133,15 @@ void main() {
     await tester.tap(remove);
     expect(removed, '51');
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('leading wildcard displays the fixed digit as နောက်', (
+    tester,
+  ) async {
+    await _pumpRow(tester, _group('*8', '500', [('08', 500), ('18', 500)]));
+
+    expect(find.text('8နောက်'), findsOneWidget);
+    expect(find.text('*8'), findsNothing);
   });
 }
 
@@ -170,6 +180,7 @@ Future<void> _pumpRow(
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: BetItem2D(
+                is2D: true,
                 index: 0,
                 group: group,
                 onEdit: onEdit ?? () {},

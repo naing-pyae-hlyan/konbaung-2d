@@ -6,6 +6,7 @@ Dart    | (3.10.4)
 2. UPDATE: Refresh the 2D bet entry cards, totals, and Quick Select in Material 3.
 3. UPDATE: Migrate bet confirmation to Material 3 with shared cards and a commission breakdown.
 4. UPDATE: Share the Material 3 bet entry and Quick Select layouts across 2D and 3D.
+5. UPDATE: Show readable labels for 2D wildcard bets.
 
 30/11/2026 (1.0.0+1)
 1. UPDATE: Standardize Home and Wallet font sizes through shared typography.

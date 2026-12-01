@@ -140,6 +140,7 @@ class BetEntryPage extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.small),
       child: BetEntryItem(
         index: index,
+        is2D: is2D,
         group: group,
         onRemoveNumber: (number) {
           bets.removeByBetAt(number, group.name);

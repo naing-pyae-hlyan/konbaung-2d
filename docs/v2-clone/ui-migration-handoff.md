@@ -12,13 +12,14 @@ Work in the standalone `konbaung2d` repository on `v2-clone`. Start with the [pr
 - **Settings destinations.** Account details use the shared balance display and a separate name form. The photo chooser has Burmese camera and gallery actions. Password change uses one form card. Help groups available contact methods into tappable rows.
 - **Notifications.** The shared AppBar opens a Material 3 list with readable messages, timestamps, and a retry action when loading fails.
 - **Results history.** Signed-in users open separate 2D and 3D result pages by tapping the matching Home cards. The 2D list shows morning and evening results for each date. The 3D list shows the draw date and winning number. The existing result endpoint supplies both.
-- **2D bet entry and confirmation.** The entry list shows a single number and its actual stake directly. Groups start collapsed with an inline count and chevron. The expanded rows show each number and stake. Edit and delete have separate tap targets. The shared Material 3 balance AppBar shows the account name and applicable balance on both screens. Confirmation keeps the approved group list, totals, note, and actions.
+- **2D and 3D bet entry.** Both screens share the Material 3 list, balance AppBar, totals, and footer actions. Single numbers show their actual stakes. Groups start collapsed and show each number and stake when expanded. For 2D wildcard groups, `8*` displays as `8ထိပ်` and `*8` as `8နောက်`. The original group name still drives edits and removal.
+- **2D and 3D Quick Select.** Both screens share the Material 3 selection cards, amount field, and submit action. Each keeps its own options, validation, and selection output.
+- **Bet confirmation.** The receipt uses the shared Card theme and shows gross stake, commission, and net payable when applicable. The balance check and submission continue to use gross stake.
 
 ## Next UI work
 
-1. Update the 2D and 3D quick-select screens and apply the approved 2D list pattern to the 3D bet-entry screen. Show single numbers directly and expand only groups. Keep the 3D stake validation, commission, route arguments, and keyboard behavior.
-2. Finish Wallet’s add/edit withdrawal account dialog and the shared password and alert dialogs used by Wallet. Check their other callers before changing shared defaults.
-3. Review the remaining login, registration, recovery, ranking, and lottery screens as separate flows.
+1. Finish Wallet’s add/edit withdrawal account dialog and the shared password and alert dialogs used by Wallet. Check their other callers before changing shared defaults.
+2. Review the remaining login, registration, recovery, ranking, and lottery screens as separate flows.
 
 Treat the order as a suggested starting point. For each screen, trace its current route, Cubit, and callbacks. Reuse `AppTheme.mainTab`, `appPageBar`, `appPagePadding`, `AppFontSize`, and the existing cards, text and input helpers. Keep shared actions at least 48 × 48 dp and allow Pyidaungsu text to wrap at large system font sizes.
 

@@ -99,6 +99,7 @@ void main() {
           body: ListView(
             children: [
               BetEntryItem(
+                is2D: false,
                 index: 0,
                 group: BetModelGroup(
                   name: '123 R',
