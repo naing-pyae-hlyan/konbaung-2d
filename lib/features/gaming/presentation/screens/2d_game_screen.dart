@@ -4,9 +4,9 @@ import 'package:shwebo2d_v2/features/gaming/data/models/bet_agent.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_state.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_bet_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_dialog_edit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_header.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_2d.dart';
 
@@ -41,9 +41,11 @@ class _GameScreen2DState extends State<GameScreen2D> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(
-        title: widget.agent?.name,
-        agentBalance: widget.agent?.balance,
+      appBar: appBalancePageBar(
+        context,
+        fallbackTitle: '2D ထိုးစာရင်း',
+        accountName: widget.agent?.name,
+        accountBalance: widget.agent?.balance,
       ),
       body: Column(
         children: [
@@ -63,25 +65,39 @@ class _GameScreen2DState extends State<GameScreen2D> {
                     Expanded(
                       child: ListView.builder(
                         itemCount: groups.length,
+                        findChildIndexCallback: (key) {
+                          if (key case ObjectKey(
+                            value: final BetModelGroup group,
+                          )) {
+                            final index = groups.indexOf(group);
+                            return index < 0 ? null : index;
+                          }
+                          return null;
+                        },
                         itemBuilder: (context, index) {
-                          return BetItem(
+                          final group = groups[index];
+                          return BetItem2D(
+                            key: ObjectKey(group),
                             index: index,
-                            group: groups[index],
-                            screenWidth: screenWidth,
-                            removeByBetAt: (bet, groupName) {
-                              _betUICubit.removeByBetAt(bet, groupName);
+                            group: group,
+                            onRemoveNumber: (number) {
+                              _betUICubit.removeByBetAt(number, group.name);
                             },
-                            removeByGroupAt: () {
-                              _betUICubit.removeByGroupAt(index);
+                            onRemove: () {
+                              _betUICubit.removeByGroupAt(
+                                groups.indexOf(group),
+                              );
                             },
-
-                            editAmountAt: () {
+                            onEdit: () {
                               BetEditDialog.show(
                                 context,
-                                title: groups[index].name,
-                                amount: groups[index].gAmount,
+                                title: group.name,
+                                amount: group.gAmount,
                                 onUpdated: (newAmount) {
-                                  _betUICubit.updateDataAt(index, newAmount);
+                                  _betUICubit.updateDataAt(
+                                    groups.indexOf(group),
+                                    newAmount,
+                                  );
                                 },
                               );
                             },

@@ -131,9 +131,11 @@ class _BetGameScreenState extends State<BetGameScreen> {
   Widget build(BuildContext context) {
     screenWidth = context.width;
     return Scaffold(
-      appBar: MyBalanceAppBar(
-        title: widget.agent?.name,
-        agentBalance: widget.agent?.balance,
+      appBar: appBalancePageBar(
+        context,
+        fallbackTitle: widget.is2D ? '2D အတည်ပြုရန်' : '3D အတည်ပြုရန်',
+        accountName: widget.agent?.name,
+        accountBalance: widget.agent?.balance,
       ),
       body: SafeArea(
         child: Column(

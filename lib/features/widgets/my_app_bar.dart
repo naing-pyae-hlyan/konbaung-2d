@@ -14,6 +14,7 @@ final appPageActionStyle = IconButton.styleFrom(
 AppBar appPageBar(
   BuildContext context, {
   required String title,
+  String? subtitle,
   List<Widget> actions = const [],
   bool automaticallyImplyLeading = true,
 }) {
@@ -30,6 +31,17 @@ AppBar appPageBar(
     maxLine: null,
     textScaler: null,
   );
+  final subtitleWidget = subtitle == null
+      ? null
+      : normalText(
+          subtitle,
+          textColor: Colors.white,
+          fontFamily: AppTheme.fontFamily,
+          fontSize: AppFontSize.body,
+          height: 1.3,
+          maxLine: null,
+          textScaler: null,
+        );
   final hasLeading =
       automaticallyImplyLeading &&
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
@@ -43,15 +55,26 @@ AppBar appPageBar(
       2 * titleSpacing -
       (hasLeading ? kToolbarHeight : 0) -
       actionsWidth;
-  final titlePainter = TextPainter(
-    text: TextSpan(text: title, style: titleWidget.style),
-    textDirection: Directionality.of(context),
-    textScaler: MediaQuery.textScalerOf(context),
-  )..layout(maxWidth: titleWidth.clamp(0.0, double.infinity));
-  final toolbarHeight = (titlePainter.height + 16)
+  const subtitleSpacing = 2.0;
+  double textHeight(Text widget) {
+    final painter = TextPainter(
+      text: TextSpan(text: widget.data, style: widget.style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: titleWidth.clamp(0.0, double.infinity));
+    final height = painter.height;
+    painter.dispose();
+    return height;
+  }
+
+  final contentHeight =
+      textHeight(titleWidget) +
+      (subtitleWidget == null
+          ? 0
+          : subtitleSpacing + textHeight(subtitleWidget));
+  final toolbarHeight = (contentHeight + 16)
       .clamp(kToolbarHeight, double.infinity)
       .ceilToDouble();
-  titlePainter.dispose();
 
   return AppBar(
     automaticallyImplyLeading: automaticallyImplyLeading,
@@ -61,7 +84,14 @@ AppBar appPageBar(
     surfaceTintColor: Colors.transparent,
     titleSpacing: titleSpacing,
     toolbarHeight: toolbarHeight,
-    title: titleWidget,
+    title: subtitleWidget == null
+        ? titleWidget
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: subtitleSpacing,
+            children: [titleWidget, subtitleWidget],
+          ),
     actionsPadding: const EdgeInsets.only(right: actionPadding),
     actions: [
       if (actions.isNotEmpty)
@@ -71,6 +101,28 @@ AppBar appPageBar(
           children: actions,
         ),
     ],
+  );
+}
+
+/// Material 3 app bar for betting pages that show an account and its balance.
+AppBar appBalancePageBar(
+  BuildContext context, {
+  required String fallbackTitle,
+  String? accountName,
+  String? accountBalance,
+}) {
+  final (name, balance) = context.select<AuthCubit, (String?, String?)>(
+    (auth) => (
+      accountName ?? auth.profileData?.name,
+      accountBalance ?? (auth.can0Bet ? null : auth.gem),
+    ),
+  );
+  return appPageBar(
+    context,
+    title: name == null || name.trim().isEmpty ? fallbackTitle : name,
+    subtitle: balance == null
+        ? null
+        : 'လက်ရှိငွေ ${balance.toCurrencyFormat()} ကျပ်',
   );
 }
 
