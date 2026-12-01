@@ -1,222 +1,130 @@
-import 'package:flutter/services.dart';
+import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/2d_3d_quick_select_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/3d_quick_select_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/keyboard_state.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keyboard_input.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/keypad.dart';
-
-import '../../../../core_exp.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/quick_select_layout.dart';
 
 class QuickSelectScreen3D extends StatelessWidget {
-  final Function(List<BetModel>) onQuickSelected;
   const QuickSelectScreen3D({super.key, required this.onQuickSelected});
 
+  final ValueChanged<List<BetModel>> onQuickSelected;
+
   @override
-  Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => QuickSelectCubit3D()..startInit()),
-      ],
-      child: _QuickSelectScreen3D(key: key, onQuickSelected: onQuickSelected),
-    );
-  }
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => QuickSelectCubit3D()..startInit(),
+    child: _QuickSelectScreen3D(onQuickSelected: onQuickSelected),
+  );
 }
 
 class _QuickSelectScreen3D extends StatefulWidget {
-  final Function(List<BetModel>) onQuickSelected;
-  const _QuickSelectScreen3D({super.key, required this.onQuickSelected});
+  const _QuickSelectScreen3D({required this.onQuickSelected});
+
+  final ValueChanged<List<BetModel>> onQuickSelected;
 
   @override
-  State<_QuickSelectScreen3D> createState() => __QuickSelectScreen3DState();
+  State<_QuickSelectScreen3D> createState() => _QuickSelectScreen3DState();
 }
 
-class __QuickSelectScreen3DState extends State<_QuickSelectScreen3D> {
-  late QuickSelectCubit3D _quickSelectCubit;
-  late KeyboardCubit _errorCubit;
-  final controller = TextEditingController();
-  final fn = FocusNode();
-  double screenWidth = 0;
+class _QuickSelectScreen3DState extends State<_QuickSelectScreen3D> {
+  static const _inputErrorCode = -300;
+  final _controller = TextEditingController();
+  final _amountFocus = FocusNode();
 
-  Future<void> _onPressedBet() async {
-    _errorCubit.resetErrorMessage();
-    if (!_quickSelectCubit.selectedLotayaBetsHasData) {
-      _setInputError(error: "ထိုးမည့်ဂဏန်းရွေးပါ");
+  @override
+  void initState() {
+    super.initState();
+    doAfterBuild(() {
+      if (mounted) context.read<KeyboardCubit>().resetErrorMessage();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _amountFocus.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final quickSelect = context.read<QuickSelectCubit3D>();
+    final keyboard = context.read<KeyboardCubit>();
+    keyboard.resetErrorMessage();
+    if (!quickSelect.selectedLotayaBetsHasData) {
+      _setError('ထိုးမည့် ဂဏန်းရွေးပါ။');
       return;
     }
-    final amount = controller.text.trim();
 
+    final amount = _controller.text.trim();
     if (parseInt(amount) < atLeaseBetAmt) {
-      _setInputError(error: " အနည်းဆုံး $atLeaseBetAmtBurmese");
-      fn.requestFocus();
+      _setError('အနည်းဆုံး $atLeaseBetAmtBurmese ထည့်ပါ။');
+      _amountFocus.requestFocus();
       return;
     }
 
-    _quickSelectCubit.quickBets(
+    quickSelect.quickBets(
       amount,
-      onCompleted: (List<BetModel> bets) {
+      onCompleted: (bets) {
         widget.onQuickSelected(bets);
         context.pop(rootNavigator: true);
       },
     );
   }
 
-  void _setInputError({required String error}) {
-    _errorCubit.customEmit(KeyboardFail(err: simpleError(-300, error)));
+  void _setError(String message) => context.read<KeyboardCubit>().customEmit(
+    KeyboardFail(err: simpleError(_inputErrorCode, message)),
+  );
+
+  void _clearError() {
+    final keyboard = context.read<KeyboardCubit>();
+    if (_quickSelectError(keyboard) != null) keyboard.resetErrorMessage();
   }
 
-  @override
-  void dispose() {
-    if (mounted) {
-      controller.dispose();
-      fn.dispose();
-    }
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _errorCubit = context.read<KeyboardCubit>();
-    _quickSelectCubit = context.read<QuickSelectCubit3D>();
-    doAfterBuild(() {
-      _errorCubit.resetErrorMessage();
-    });
+  String? _quickSelectError(KeyboardCubit keyboard) {
+    final state = keyboard.state;
+    return state is KeyboardFail && state.err?.code == _inputErrorCode
+        ? state.err?.message
+        : null;
   }
 
   @override
   Widget build(BuildContext context) {
-    screenWidth = context.width;
-    return Scaffold(
-      appBar: const MyBalanceAppBar(),
-      body: SafeArea(
-        child: Column(
-          children: [
-            BlocBuilder<QuickSelectCubit3D, QuickSelectState>(
-              builder: (context, state) {
-                return Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        headerText("အပူးဂဏန်းများ"),
-                        _builderLotayaGroup(
-                          lotayaBets: _quickSelectCubit.aPuuQuickBets,
-                          onTap: (index) {
-                            _quickSelectCubit.setSelectedBet(
-                              index,
-                              QuickSelectEnum3D.APUU,
-                            );
-                          },
-                        ),
-                        const MyDivider(),
-                        verticalHeight4,
-                        headerText("ရာဂဏန်းများ"),
-                        _builderLotayaGroup(
-                          lotayaBets: _quickSelectCubit.hundredQuickBets,
-                          onTap: (index) {
-                            _quickSelectCubit.setSelectedBet(
-                              index,
-                              QuickSelectEnum3D.HUNDRED,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-            Container(
-              padding: const EdgeInsets.fromLTRB(8, 24, 8, 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(defaultRadius),
-                  topRight: Radius.circular(defaultRadius),
-                ),
-                color: Colors.white,
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  KeyboardInputField(
-                    controller: controller,
-                    fn: fn,
-                    errorCode: -300,
-                    width: screenWidth * 0.5 - 16,
-                    hintText: "ငွေပမာဏ",
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[0-9/]')),
-                    ],
-                    readOnly: false,
-                  ),
+    final quickSelect = context.watch<QuickSelectCubit3D>();
+    final error = context.select<KeyboardCubit, String?>(_quickSelectError);
+    final sections = [
+      ('အပူးဂဏန်းများ', QuickSelectEnum3D.APUU, quickSelect.aPuuQuickBets),
+      ('ရာဂဏန်းများ', QuickSelectEnum3D.HUNDRED, quickSelect.hundredQuickBets),
+    ];
+    final selectedCount = sections
+        .expand((section) => section.$3)
+        .where((group) => group.isSelected == true)
+        .length;
 
-                  Keypad(
-                    text: "ထိုးမည်",
-                    width: screenWidth * 0.5 - 16,
-                    onTap: _onPressedBet,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    return QuickSelectLayout(
+      pageTitle: '3D အမြန်ရွေးရန်',
+      heading: 'ထိုးမည့် ဂဏန်း ရွေးပါ',
+      sections: [
+        for (final (title, type, groups) in sections)
+          QuickSelectSection(
+            title: title,
+            choices: [
+              for (final group in groups)
+                (label: group.bet, selected: group.isSelected == true),
+            ],
+            onSelected: (index) {
+              quickSelect.setSelectedBet(index, type);
+              _clearError();
+            },
+          ),
+      ],
+      controller: _controller,
+      amountFocus: _amountFocus,
+      selectedCount: selectedCount,
+      selectionLabel: 'ရွေးထားသော ဂဏန်း $selectedCount ကွက်',
+      emptySelectionLabel: 'ဂဏန်း မရွေးရသေးပါ',
+      error: error,
+      onAmountChanged: (_) => _clearError(),
+      onSubmit: _submit,
     );
   }
-
-  Widget _builderLotayaGroup({
-    required List<BetModel> lotayaBets,
-    required Function(int) onTap,
-  }) {
-    return Container(
-      margin: const EdgeInsets.only(top: 8, bottom: 16),
-      padding: const EdgeInsets.all(8.0),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(defaultRadius),
-        color: Colors.white,
-      ),
-      child: Wrap(
-        children: lotayaBets.asMap().entries.map((entry) {
-          final index = entry.key;
-          final betModel = entry.value;
-          return _builderLotayaItem(
-            name: betModel.bet,
-            isSelected: betModel.isSelected ?? false,
-            onTap: () => onTap(index),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _builderLotayaItem({
-    required String? name,
-    required bool isSelected,
-    required Function() onTap,
-  }) => InkWell(
-    onTap: onTap,
-    borderRadius: BorderRadius.circular(defaultRadius),
-    child: Container(
-      width: 64,
-      height: 64,
-      margin: const EdgeInsets.all(4.0),
-      decoration: BoxDecoration(
-        color: isSelected ? primaryColor : Colors.white,
-        borderRadius: BorderRadius.circular(defaultRadius),
-        border: Border.all(
-          color: !isSelected ? primaryColor : Colors.white,
-          width: 0.5,
-        ),
-      ),
-      child: Center(
-        child: normalText(
-          name,
-          textColor: isSelected ? Colors.white : primaryColor,
-        ),
-      ),
-    ),
-  );
 }

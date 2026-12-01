@@ -5,6 +5,7 @@ Dart    | (3.10.4)
 1. UPDATE: Clarify 2D bet rows and share the Material 3 balance app bar with confirmation.
 2. UPDATE: Refresh the 2D bet entry cards, totals, and Quick Select in Material 3.
 3. UPDATE: Migrate bet confirmation to Material 3 with shared cards and a commission breakdown.
+4. UPDATE: Share the Material 3 bet entry and Quick Select layouts across 2D and 3D.
 
 30/11/2026 (1.0.0+1)
 1. UPDATE: Standardize Home and Wallet font sizes through shared typography.
