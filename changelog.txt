@@ -1,6 +1,10 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+02/12/2026 (1.0.0+1)
+1. UPDATE: Align bet entry and confirmation tables and standardize their Material 3 styles.
+2. UPDATE: Refresh the 2D keyboard with live totals, shortcuts, and larger keys.
+
 01/12/2026 (1.0.0+1)
 1. UPDATE: Clarify 2D bet rows and share the Material 3 balance app bar with confirmation.
 2. UPDATE: Refresh the 2D bet entry cards, totals, and Quick Select in Material 3.

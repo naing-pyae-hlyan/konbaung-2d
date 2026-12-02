@@ -29,9 +29,9 @@ class MyCard extends StatelessWidget {
   const MyCard.inset({super.key, required this.child})
     : margin = EdgeInsets.zero,
       color = surfaceColor,
-      radius = null,
+      radius = AppTheme.insetCardRadius,
       elevation = 0,
-      side = const BorderSide(color: cardBorderColor),
+      side = const BorderSide(color: AppTheme.mainTabOutlineColor),
       clipBehavior = Clip.antiAlias,
       shadowColor = null;
 

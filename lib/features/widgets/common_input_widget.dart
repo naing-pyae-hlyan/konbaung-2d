@@ -16,6 +16,8 @@ class CommonInputWidget extends StatelessWidget {
     this.textInputAction,
     required this.hintText,
     required this.title,
+    this.labelInField = false,
+    this.fillColor = cardColor,
     this.maxLines = 1,
     this.minLines,
     this.suffixCallback,
@@ -57,6 +59,8 @@ class CommonInputWidget extends StatelessWidget {
   final FontWeight? textWeight;
   final TextAlign? textAlign;
   final String? title;
+  final bool labelInField;
+  final Color fillColor;
   final Color? underLineInputColor;
   final FocusNode? focusNode;
   final String? prefixText;
@@ -78,7 +82,7 @@ class CommonInputWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (title?.isNotEmpty == true) ...[
+        if (!labelInField && title?.isNotEmpty == true) ...[
           headerText(
             title,
             fontSize: AppFontSize.label,
@@ -107,7 +111,18 @@ class CommonInputWidget extends StatelessWidget {
           textAlign: textAlign ?? TextAlign.start,
           decoration: InputDecoration(
             filled: true,
-            fillColor: cardColor,
+            fillColor: fillColor,
+            labelText: labelInField ? title : null,
+            floatingLabelBehavior: labelInField
+                ? FloatingLabelBehavior.always
+                : FloatingLabelBehavior.auto,
+            labelStyle: labelInField
+                ? const TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: AppFontSize.label,
+                    fontWeight: FontWeight.w600,
+                  )
+                : null,
             isDense: true,
             constraints: const BoxConstraints(minHeight: 48),
             contentPadding: const EdgeInsets.symmetric(

@@ -6,6 +6,7 @@ import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/game_state.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_entry_item.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_total_item.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_screen.dart';
@@ -166,7 +167,6 @@ class _BetGameScreenState extends State<BetGameScreen> {
                 canProceed: canProceed,
                 balance: balance,
                 totalAmount: totalAmount,
-                totalBets: totalBets,
               );
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,35 +176,29 @@ class _BetGameScreenState extends State<BetGameScreen> {
                       slivers: [
                         SliverPadding(
                           padding: appPagePadding.copyWith(
-                            left: AppSpacing.small,
                             top: AppSpacing.small,
-                            right: AppSpacing.small,
                             bottom: AppSpacing.xSmall,
                           ),
-                          sliver: SliverToBoxAdapter(
-                            child: _BetReceipt(
-                              game: game,
-                              groups: _betUICubit.betList,
+                          sliver: _BetReceipt(
+                            is2D: widget.is2D,
+                            groups: _betUICubit.betList,
+                            totalBets: totalBets,
+                            totals: BetTotalItem(
                               totalBets: totalBets,
-                              totals: BetTotalItem(
-                                totalBets: totalBets,
-                                totalAmount: totalAmount,
-                                is2D: widget.is2D,
-                                agentCor: widget.is2D
-                                    ? agent?.commission2D
-                                    : agent?.commission3D,
-                                compact: true,
-                                totalLabel: 'စုစုပေါင်း ထိုးကြေး',
-                              ),
+                              totalAmount: totalAmount,
+                              is2D: widget.is2D,
+                              agentCor: widget.is2D
+                                  ? agent?.commission2D
+                                  : agent?.commission3D,
+                              compact: true,
+                              totalLabel: 'စုစုပေါင်း ထိုးကြေး',
                             ),
                           ),
                         ),
                         SliverPadding(
                           padding: appPagePadding.copyWith(
-                            left: AppSpacing.small,
-                            top: AppSpacing.large,
-                            right: AppSpacing.small,
-                            bottom: AppSpacing.xSmall,
+                            top: AppSpacing.medium,
+                            bottom: AppSpacing.small,
                           ),
                           sliver: SliverToBoxAdapter(child: _buildNote()),
                         ),
@@ -284,7 +278,6 @@ class _BetGameScreenState extends State<BetGameScreen> {
     required bool canProceed,
     required int balance,
     required int totalAmount,
-    required int totalBets,
   }) {
     final agent = widget.agent;
     final scheme = Theme.of(context).colorScheme;
@@ -317,13 +310,6 @@ class _BetGameScreenState extends State<BetGameScreen> {
                     _ => '${agent.name} ၏ လက်ရှိငွေ မလုံလောက်ပါ။',
                   },
                 ),
-              BetTotalItem(
-                totalBets: totalBets,
-                totalAmount: totalAmount,
-                is2D: widget.is2D,
-                compact: true,
-                showCommission: false,
-              ),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final stack =
@@ -438,13 +424,13 @@ class _BalanceWarning extends StatelessWidget {
 
 class _BetReceipt extends StatelessWidget {
   const _BetReceipt({
-    required this.game,
+    required this.is2D,
     required this.groups,
     required this.totalBets,
     required this.totals,
   });
 
-  final String game;
+  final bool is2D;
   final List<BetModelGroup> groups;
   final int totalBets;
   final Widget totals;
@@ -452,74 +438,87 @@ class _BetReceipt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Card(
-      color: surfaceColor,
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: theme.cardTheme.shape?.dimensions ?? EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _summaryBand(
-              top: true,
-              child: Semantics(
-                header: true,
-                child: Row(
-                  spacing: AppSpacing.small,
-                  children: [
-                    Icon(
-                      Icons.receipt_long_outlined,
-                      size: 18,
-                      color: scheme.primary,
-                    ),
-                    Expanded(
-                      child: _reviewText(
-                        '$game ထိုးမည့် စာရင်းအသေးစိတ်',
-                        bold: true,
+    final cardTheme = theme.cardTheme;
+    final shape = cardTheme.shape ?? const RoundedRectangleBorder();
+    return DecoratedSliver(
+      decoration: ShapeDecoration(
+        color: cardTheme.color ?? theme.cardColor,
+        shape: shape,
+      ),
+      sliver: SliverPadding(
+        padding: shape.dimensions,
+        sliver: SliverMainAxisGroup(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.medium),
+                child: Semantics(
+                  header: true,
+                  child: Row(
+                    spacing: AppSpacing.small,
+                    children: [
+                      Icon(
+                        Icons.receipt_long_outlined,
+                        size: 18,
+                        color: theme.colorScheme.primary,
                       ),
-                    ),
-                    Flexible(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: _pill('$totalBets ကွက်'),
+                      Expanded(
+                        child: _reviewText(
+                          '${is2D ? '2D' : '3D'} ထိုးမည့် စာရင်းအသေးစိတ်',
+                          bold: true,
+                        ),
                       ),
-                    ),
-                  ],
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: _pill('$totalBets ကွက်'),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            for (final (index, group) in groups.indexed)
-              _ReceiptRow(group: group, index: index),
-            _summaryBand(top: false, child: totals),
+            const SliverToBoxAdapter(
+              child: Column(
+                children: [BetEntryHeader(editable: false), Divider(height: 1)],
+              ),
+            ),
+            SliverList.separated(
+              itemCount: groups.length,
+              itemBuilder: (context, index) =>
+                  _ReceiptRow(group: groups[index], index: index, is2D: is2D),
+              separatorBuilder: (context, index) => const Divider(height: 1),
+            ),
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (groups.isNotEmpty) const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.all(defaultPadding),
+                    child: totals,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
-
-  Widget _summaryBand({required bool top, required Widget child}) =>
-      DecoratedBox(
-        decoration: BoxDecoration(
-          border: top
-              ? const Border(bottom: BorderSide(color: cardBorderColor))
-              : null,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: defaultPadding,
-            vertical: AppSpacing.medium,
-          ),
-          child: child,
-        ),
-      );
 }
 
 class _ReceiptRow extends StatelessWidget {
-  const _ReceiptRow({required this.group, required this.index});
+  const _ReceiptRow({
+    required this.group,
+    required this.index,
+    required this.is2D,
+  });
 
   final BetModelGroup group;
   final int index;
+  final bool is2D;
 
   @override
   Widget build(BuildContext context) {
@@ -530,132 +529,64 @@ class _ReceiptRow extends StatelessWidget {
     final total = bets.fold(0, (sum, bet) => sum + (bet.amount ?? 0));
     final mixedStakes = stakes.length > 1;
     final reverse = group.name?.contains('R') ?? false;
-    final indexWidth = MediaQuery.textScalerOf(
-      context,
-    ).scale(AppFontSize.caption).clamp(20.0, 40.0);
 
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: cardColor,
-        border: Border(bottom: BorderSide(color: cardBorderColor)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: defaultPadding,
-          vertical: AppSpacing.medium,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BetTableRow(
+          editable: false,
+          minHeight: 36,
+          index: _reviewText('${index + 1}.', color: scheme.onSurfaceVariant),
+          number: _reviewText(betNumberLabel(name, is2D: is2D), bold: true),
+          amount: _reviewText(
+            '${total.toCurrencyFormat()} ကျပ်',
+            align: TextAlign.end,
+            bold: true,
+          ),
+          amountCaption: bets.length > 1 && stakes.length == 1
+              ? _reviewText(
+                  '${bets.length} ကွက် × ${stakes.single.toCurrencyFormat()} ကျပ်',
+                  color: scheme.onSurfaceVariant,
+                  size: AppFontSize.caption,
+                  align: TextAlign.end,
+                )
+              : null,
+          indicator: mixedStakes && reverse && stakes.length == 2
+              ? _pill(
+                  stakes.map((stake) => stake.toCurrencyFormat()).join(' / '),
+                )
+              : null,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.small,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: AppSpacing.small,
-              children: [
-                SizedBox(
-                  width: indexWidth,
-                  child: _reviewText(
-                    '${index + 1}.',
-                    color: scheme.onSurfaceVariant,
-                    size: AppFontSize.caption,
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        if (mixedStakes)
+          BetTableDetails(
+            rows: [
+              for (final (index, bet) in bets.indexed)
+                BetTableRow(
+                  editable: false,
+                  inset: BetTableDetails.rowInset,
+                  minHeight: 36,
+                  number: Wrap(
                     spacing: AppSpacing.xSmall,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Wrap(
-                        spacing: AppSpacing.small,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          _reviewText(name, bold: true),
-                          if (mixedStakes && reverse && stakes.length == 2)
-                            _pill(
-                              stakes
-                                  .map((stake) => stake.toCurrencyFormat())
-                                  .join(' / '),
-                            ),
-                        ],
-                      ),
-                      if (bets.length > 1 && stakes.length == 1)
+                      _reviewText(bet.bet ?? '-', bold: true),
+                      if (reverse)
                         _reviewText(
-                          '${bets.length} ကွက် × ${stakes.single.toCurrencyFormat()} ကျပ်',
+                          index == 0 ? '(ဒဲ့)' : '(R)',
                           color: scheme.onSurfaceVariant,
                           size: AppFontSize.caption,
                         ),
                     ],
                   ),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: _reviewText(
-                    '${total.toCurrencyFormat()} ကျပ်',
+                  amount: _reviewText(
+                    '${bet.amount.toCurrencyFormat()} ကျပ်',
+                    color: scheme.primary,
                     align: TextAlign.end,
-                    bold: true,
                   ),
                 ),
-              ],
-            ),
-            if (mixedStakes)
-              Padding(
-                padding: EdgeInsetsDirectional.only(
-                  start: indexWidth + AppSpacing.xSmall,
-                ),
-                child: MyCard.inset(
-                  child: Column(
-                    children: [
-                      for (final (index, bet) in bets.indexed) ...[
-                        if (index > 0) const Divider(height: 1),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.medium,
-                            vertical: AppSpacing.xSmall,
-                          ),
-                          child: Row(
-                            spacing: AppSpacing.small,
-                            children: [
-                              Expanded(
-                                child: Wrap(
-                                  spacing: AppSpacing.small,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.subdirectory_arrow_right,
-                                      size: 14,
-                                      color: scheme.onSurfaceVariant,
-                                    ),
-                                    _reviewText(bet.bet ?? '-', bold: true),
-                                    if (reverse)
-                                      _reviewText(
-                                        index == 0 ? '(ဒဲ့)' : '(R)',
-                                        color: scheme.onSurfaceVariant,
-                                        size: AppFontSize.caption,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              Expanded(
-                                child: _reviewText(
-                                  '${bet.amount.toCurrencyFormat()} ကျပ်',
-                                  color: scheme.primary,
-                                  size: AppFontSize.caption,
-                                  align: TextAlign.end,
-                                  bold: true,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+            ],
+          ),
+      ],
     );
   }
 }

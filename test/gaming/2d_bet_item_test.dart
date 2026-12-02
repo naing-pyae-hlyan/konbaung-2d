@@ -2,7 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_bet_item.dart';
+import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_entry_page.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -31,6 +33,14 @@ void main() {
     expect(amount, findsOneWidget);
     expect(find.text('ထိုးကြေး'), findsOneWidget);
     expect(
+      tester.getTopLeft(find.text('07')).dx,
+      tester.getTopLeft(find.text('ဂဏန်း')).dx,
+    );
+    expect(
+      tester.getTopRight(amount).dx,
+      tester.getTopRight(find.text('ထိုးကြေး')).dx,
+    );
+    expect(
       tester.getTopRight(find.text('07')).dx,
       lessThanOrEqualTo(tester.getTopLeft(amount).dx),
     );
@@ -44,6 +54,46 @@ void main() {
     await tester.tap(remove);
     expect(edits, 1);
     expect(removals, 1);
+  });
+
+  testWidgets('heading and data row stack together at 320dp', (tester) async {
+    _setViewport(tester, width: 320, scale: 1);
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => AuthCubit(
+              authRepository: AuthRepository(dioClient: DioClient()),
+            ),
+          ),
+          BlocProvider(
+            create: (_) =>
+                BetUICubit()..insert(_group('07', '700', [('07', 700)])),
+          ),
+        ],
+        child: MaterialApp(
+          home: BetEntryPage(
+            is2D: true,
+            onOpenKeyboard: () {},
+            onReview: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final numberHeading = tester.getTopLeft(find.text('ဂဏန်း'));
+    final amountHeading = tester.getTopRight(find.text('ထိုးကြေး'));
+    final number = tester.getTopLeft(find.text('07'));
+    final amount = tester.getTopRight(
+      find.descendant(
+        of: find.byType(BetItem2D),
+        matching: find.text('700 ကျပ်'),
+      ),
+    );
+    expect(number.dx, numberHeading.dx);
+    expect(amount.dx, amountHeading.dx);
+    expect(amountHeading.dy, greaterThan(numberHeading.dy));
+    expect(amount.dy, greaterThan(number.dy));
   });
 
   testWidgets('group opens its own numbers and stakes at 280dp and 300%', (
@@ -106,7 +156,7 @@ void main() {
     expect(find.text('11'), findsOneWidget);
   });
 
-  testWidgets('wildcard shows the group total and two columns of stakes', (
+  testWidgets('wildcard details share the heading columns and inset radius', (
     tester,
   ) async {
     String? removed;
@@ -124,9 +174,23 @@ void main() {
     await tester.pumpAndSettle();
     final first = tester.getTopLeft(find.text('50'));
     final second = tester.getTopLeft(find.text('51'));
-    expect(first.dy, second.dy);
-    expect(first.dx, lessThan(second.dx));
-    expect(tester.getTopLeft(find.text('52')).dy, greaterThan(first.dy));
+    expect(second.dy, greaterThan(first.dy));
+    final columnStart = tester.getTopLeft(find.text('ဂဏန်း')).dx;
+    expect(first.dx, columnStart);
+    expect(second.dx, columnStart);
+    expect(tester.getTopLeft(find.text('52')).dy, greaterThan(second.dy));
+    final amountEdge = tester.getTopRight(find.text('ထိုးကြေး')).dx;
+    final detailAmounts = find.text('500 ကျပ်');
+    expect(detailAmounts, findsNWidgets(3));
+    for (var index = 0; index < 3; index++) {
+      expect(tester.getTopRight(detailAmounts.at(index)).dx, amountEdge);
+    }
+    final inset = tester.widget<Card>(
+      find.descendant(of: find.byType(MyCard), matching: find.byType(Card)),
+    );
+    final shape = inset.shape! as RoundedRectangleBorder;
+    expect(shape.borderRadius, BorderRadius.circular(AppTheme.insetCardRadius));
+    expect(shape.side.color, AppTheme.mainTab.colorScheme.outlineVariant);
 
     final remove = find.byTooltip('51 ဖျက်ရန်');
     expect(tester.getSize(remove).shortestSide, greaterThanOrEqualTo(48));
@@ -164,29 +228,22 @@ Future<void> _pumpRow(
   VoidCallback? onRemove,
   ValueChanged<String?>? onRemoveNumber,
 }) async {
-  tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = Size(width, 720);
-  tester.platformDispatcher.textScaleFactorTestValue = scale;
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  _setViewport(tester, width: width, scale: scale);
   await tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light,
+      theme: AppTheme.mainTab,
       home: Scaffold(
         body: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
             const BetHeader2D(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-              child: BetItem2D(
-                is2D: true,
-                index: 0,
-                group: group,
-                onEdit: onEdit ?? () {},
-                onRemove: onRemove ?? () {},
-                onRemoveNumber: onRemoveNumber ?? (_) {},
-              ),
+            BetItem2D(
+              is2D: true,
+              index: 0,
+              group: group,
+              onEdit: onEdit ?? () {},
+              onRemove: onRemove ?? () {},
+              onRemoveNumber: onRemoveNumber ?? (_) {},
             ),
           ],
         ),
@@ -194,4 +251,17 @@ Future<void> _pumpRow(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+void _setViewport(
+  WidgetTester tester, {
+  required double width,
+  required double scale,
+}) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = Size(width, 720);
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }

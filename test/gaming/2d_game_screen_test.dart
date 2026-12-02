@@ -21,7 +21,7 @@ void main() {
         .load();
   });
 
-  testWidgets('keyboard at 320dp and footer at 280dp work with 300% text', (
+  testWidgets('keyboard and footer work at 280dp with 300% text', (
     tester,
   ) async {
     const agent = BetAgent(
@@ -34,7 +34,7 @@ void main() {
     final bets = BetUICubit();
     final dio = DioClient();
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(320, 720);
+    tester.view.physicalSize = const Size(280, 720);
     tester.platformDispatcher.textScaleFactorTestValue = 3;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -62,6 +62,13 @@ void main() {
     await tester.pumpAndSettle();
     final keypad = find.byType(Keyboard2D);
     expect(keypad, findsOneWidget);
+    for (final label in ['7', '000', 'ထည့်မည်']) {
+      final key = find.widgetWithText(ElevatedButton, label);
+      await tester.ensureVisible(key);
+      await tester.pumpAndSettle();
+      expect(key.hitTestable(), findsOneWidget);
+      expect(tester.getSize(key).shortestSide, greaterThanOrEqualTo(48));
+    }
     expect(tester.takeException(), isNull);
 
     await tester.tapAt(const Offset(8, 8));
@@ -80,7 +87,6 @@ void main() {
     await tester.tapAt(const Offset(8, 8));
     await tester.pumpAndSettle();
 
-    tester.view.physicalSize = const Size(280, 720);
     bets.insert(
       BetModelGroup(
         name: '56',

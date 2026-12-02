@@ -8,7 +8,6 @@ class BetTotalItem extends StatelessWidget {
   final int? agentCor;
   final bool compact;
   final String? totalLabel;
-  final bool showCommission;
 
   const BetTotalItem({
     super.key,
@@ -18,21 +17,18 @@ class BetTotalItem extends StatelessWidget {
     this.agentCor,
     this.compact = false,
     this.totalLabel,
-    this.showCommission = true,
   });
 
   @override
   Widget build(BuildContext context) {
-    final cor = showCommission
-        ? context.select<AuthCubit, int>(
-            (auth) => CommissionUtils.resolveCor(
-              is2D: is2D,
-              cor2D: auth.cor2D,
-              cor3D: auth.cor3D,
-              agentCor: agentCor,
-            ),
-          )
-        : 0;
+    final cor = context.select<AuthCubit, int>(
+      (auth) => CommissionUtils.resolveCor(
+        is2D: is2D,
+        cor2D: auth.cor2D,
+        cor3D: auth.cor3D,
+        agentCor: agentCor,
+      ),
+    );
     final bool hasCommission = cor > 0;
     final int commission = CommissionUtils.calculateCommission(
       totalAmount: totalAmount,

@@ -4,7 +4,7 @@ import 'sbo_theme.dart';
 
 /// Font sizes for the Material 3 tab layouts, before system text scaling.
 abstract final class AppFontSize {
-  static const double appBarTitle = 18;
+  static const double appBarTitle = 20;
   static const double heading = 18;
   static const double body = 14;
   static const double label = 14;
@@ -23,8 +23,9 @@ class AppTheme {
   AppTheme._();
 
   static const String fontFamily = 'Pyidaungsu';
+  static const double insetCardRadius = 12;
   static const Color mainTabTextColor = Color(0xFF1F1916);
-  static const Color _mainTabOutline = Color(0xFFE8DFD8);
+  static const Color mainTabOutlineColor = Color(0xFFE8DFD8);
 
   static ThemeData get mainTab {
     final theme = light;
@@ -32,7 +33,7 @@ class AppTheme {
       colorScheme: theme.colorScheme.copyWith(
         onSurface: mainTabTextColor,
         onSurfaceVariant: const Color(0xFF6E625A),
-        outlineVariant: _mainTabOutline,
+        outlineVariant: mainTabOutlineColor,
       ),
       textTheme: theme.textTheme.apply(
         bodyColor: mainTabTextColor,
@@ -42,7 +43,7 @@ class AppTheme {
         margin: EdgeInsets.zero,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(20)),
-          side: BorderSide(color: _mainTabOutline),
+          side: BorderSide(color: mainTabOutlineColor),
         ),
       ),
     );

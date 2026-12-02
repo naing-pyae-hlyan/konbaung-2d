@@ -37,39 +37,39 @@ void main() {
       _group('နက္ခတ်', '500', [
         for (var digit = 0; digit < 10; digit++) ('${digit}1', 500),
       ]),
-      _group('0 ထိပ်', '500', [
+      _group('0*', '500', [
         for (var digit = 0; digit < 10; digit++) ('0$digit', 500),
       ]),
       _group('58 R', '500', [('58', 500), ('85', 500)]),
       _group('56 R', '1000/500', [('56', 1000), ('65', 500)]),
     ]);
 
-    final receiptTitle = find.text('2D ထိုးမည့် စာရင်းအသေးစိတ်');
     final receipt = find.ancestor(
-      of: receiptTitle,
-      matching: find.byType(Card),
+      of: find.text('2D ထိုးမည့် စာရင်းအသေးစိတ်'),
+      matching: find.byType(DecoratedSliver),
     );
     expect(receipt, findsOneWidget);
-    final receiptMaterial = tester.widget<Material>(
-      find.ancestor(
-        of: receiptTitle,
-        matching: find.byWidgetPredicate(
-          (widget) => widget is Material && widget.type == MaterialType.card,
-        ),
-      ),
-    );
     final cardTheme = Theme.of(tester.element(receipt)).cardTheme;
-    expect(receiptMaterial.shape, cardTheme.shape);
-    expect(receiptMaterial.elevation, cardTheme.elevation);
-    expect(receiptMaterial.shadowColor, cardTheme.shadowColor);
+    final decoration =
+        tester.widget<DecoratedSliver>(receipt).decoration as ShapeDecoration;
+    expect(decoration.shape, cardTheme.shape);
+    expect(decoration.color, cardTheme.color);
+    expect(
+      tester.getTopLeft(find.text('78')).dx,
+      tester.getTopLeft(find.text('ဂဏန်း')).dx,
+    );
 
     expect(find.text('2,900 ကျပ်'), findsOneWidget);
     expect(find.text('25 ကွက်'), findsOneWidget);
+    expect(find.text('0ထိပ်'), findsOneWidget);
+    expect(find.text('0*'), findsNothing);
     expect(find.text('10 ကွက် × 500 ကျပ်'), findsNWidgets(2));
     expect(find.text('1,000 / 500'), findsOneWidget);
     expect(find.text('(ဒဲ့)'), findsOneWidget);
     expect(find.text('(R)'), findsOneWidget);
-    expect(find.text('13,000 ကျပ်'), findsNWidgets(2));
+    await tester.ensureVisible(find.text('စုစုပေါင်း ထိုးကြေး'));
+    await tester.pumpAndSettle();
+    expect(find.text('13,000 ကျပ်'), findsOneWidget);
     expect(find.textContaining('10,100 ကျပ်'), findsOneWidget);
     expect(find.textContaining('ကော်မရှင်'), findsNothing);
     expect(find.text('ကျသင့်ငွေ'), findsNothing);
@@ -83,6 +83,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('confirmation only builds list rows near the viewport', (
+    tester,
+  ) async {
+    await _pumpReview(tester, [
+      for (var number = 100; number < 300; number++)
+        _group('$number', '50', [('$number', 50)]),
+    ], is2D: false);
+
+    final last = find.text('299');
+    expect(find.text('100'), findsOneWidget);
+    expect(last, findsNothing);
+    final receiptScroll = find.descendant(
+      of: find.byType(CustomScrollView),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(last, 500, scrollable: receiptScroll);
+    await tester.pumpAndSettle();
+    expect(last.hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('receipt shows personal commission from the login bet limit', (
     tester,
   ) async {
@@ -92,7 +113,7 @@ void main() {
 
     final receipt = find.ancestor(
       of: find.text('2D ထိုးမည့် စာရင်းအသေးစိတ်'),
-      matching: find.byType(Card),
+      matching: find.byType(DecoratedSliver),
     );
     for (final text in [
       'ကော်မရှင် 10 %',
@@ -128,19 +149,20 @@ void main() {
       personalCor: 25,
     );
 
-    expect(find.text('ကော်မရှင် 10 %'), findsOneWidget);
+    final receiptScroll = find.descendant(
+      of: find.byType(CustomScrollView),
+      matching: find.byType(Scrollable),
+    );
+    final commission = find.text('ကော်မရှင် 10 %');
+    await tester.scrollUntilVisible(commission, 80, scrollable: receiptScroll);
+    await tester.pumpAndSettle();
+    expect(commission.hitTestable(), findsOneWidget);
     final netPayable = find.text('1,350 ကျပ်');
     await tester.ensureVisible(netPayable);
     await tester.pumpAndSettle();
     expect(netPayable.hitTestable(), findsOneWidget);
 
     final noteToggle = find.byType(CheckboxListTile);
-    final receiptScroll = find
-        .descendant(
-          of: find.byType(CustomScrollView),
-          matching: find.byType(Scrollable),
-        )
-        .first;
     await tester.scrollUntilVisible(noteToggle, 80, scrollable: receiptScroll);
     await tester.pumpAndSettle();
     expect(tester.getSize(noteToggle).height, greaterThanOrEqualTo(48));
