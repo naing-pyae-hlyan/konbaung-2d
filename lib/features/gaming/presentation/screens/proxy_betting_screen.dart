@@ -25,36 +25,48 @@ class _ProxyBettingScreenState extends State<ProxyBettingScreen> {
   Future<void> _chooseGame(BetAgent agent) async {
     final auth = context.read<AuthCubit>();
     if (!auth.isAdmin) return;
-    final is2D = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: headerText(
-          agent.name,
-          fontSize: AppFontSize.heading,
-          fontFamily: AppTheme.fontFamily,
-          maxLine: null,
-          textScaler: null,
-        ),
-        content: normalText(
-          'ကိုယ်စား ထိုးပေးမည့် အမျိုးအစား ရွေးပါ။',
-          fontFamily: AppTheme.fontFamily,
-          maxLine: null,
-          textScaler: null,
-        ),
-        actions: [
-          for (final game in [true, false])
-            FilledButton.tonal(
-              onPressed: () => Navigator.of(context).pop(game),
-              child: normalText(
-                game ? '2D ထိုးမည်' : '3D ထိုးမည်',
-                textColor: primaryColor,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
+    final is2D = await AppDialog.show<bool>(
+      context,
+      builder: (context) => AppDialog(
+        title: 'ကိုယ်စား ထိုးပေးခြင်း',
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.medium,
+              children: [
+                headerText(
+                  agent.name,
+                  fontSize: AppFontSize.heading,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                normalText(
+                  'ကိုယ်စား ထိုးပေးမည့် အမျိုးအစား ရွေးပါ။',
+                  fontSize: AppFontSize.body,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                for (final game in [true, false])
+                  FilledButton.tonal(
+                    style: appActionButtonStyle,
+                    onPressed: () => Navigator.of(context).pop(game),
+                    child: headerText(
+                      game ? '2D ထိုးမည်' : '3D ထိုးမည်',
+                      fontSize: AppFontSize.label,
+                      textColor: primaryColor,
+                      fontFamily: AppTheme.fontFamily,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
     if (!mounted || is2D == null || !auth.isAdmin) return;

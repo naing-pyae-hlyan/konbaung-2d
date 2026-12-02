@@ -213,73 +213,50 @@ class _CopyPasteScreen2DState extends State<CopyPasteScreen2D> {
       );
 
   void _showCopyPasteExample() {
-    final theme = AppTheme.mainTab;
-    final scheme = theme.colorScheme;
-    showDialog<void>(
-      context: context,
-      builder: (context) => Theme(
-        data: theme,
-        child: AlertDialog(
-          scrollable: true,
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: defaultPadding,
-            vertical: 24,
-          ),
-          title: headerText(
-            'ထိုးစာရင်း နမူနာ',
-            fontSize: AppFontSize.heading,
-            textColor: scheme.onSurface,
-            fontFamily: AppTheme.fontFamily,
-            maxLine: null,
-            textScaler: null,
-          ),
-          content: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              normalText(
-                'ကူးထားသည့်စာကို ထည့်ပြီး စာရင်းကို စစ်ပါ။ ပြီးရင် ထိုးစာရင်းထဲ ထည့်မည် ကို နှိပ်ပါ။',
-                fontSize: AppFontSize.body,
-                textColor: scheme.onSurfaceVariant,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
-              verticalHeight12,
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: infoSurfaceColor,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: normalText(
-                    twoDCopyPasteExample,
+    AppDialog.show<void>(
+      context,
+      builder: (context) {
+        final scheme = Theme.of(context).colorScheme;
+        return AppDialog(
+          title: 'ထိုးစာရင်း နမူနာ',
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(defaultPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  normalText(
+                    'ကူးထားသည့်စာကို ထည့်ပြီး စာရင်းကို စစ်ပါ။ ပြီးရင် ထိုးစာရင်းထဲ ထည့်မည် ကို နှိပ်ပါ။',
                     fontSize: AppFontSize.body,
-                    textColor: onInfoSurfaceColor,
+                    textColor: scheme.onSurfaceVariant,
                     fontFamily: AppTheme.fontFamily,
                     maxLine: null,
                     textScaler: null,
                   ),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-              child: headerText(
-                'ပိတ်မည်',
-                fontSize: AppFontSize.label,
-                textColor: scheme.primary,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
+                  verticalHeight12,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: infoSurfaceColor,
+                      borderRadius: BorderRadius.circular(defaultRadius),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.medium),
+                      child: normalText(
+                        twoDCopyPasteExample,
+                        fontSize: AppFontSize.body,
+                        textColor: onInfoSurfaceColor,
+                        fontFamily: AppTheme.fontFamily,
+                        maxLine: null,
+                        textScaler: null,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

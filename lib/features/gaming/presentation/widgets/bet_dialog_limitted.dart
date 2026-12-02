@@ -4,8 +4,11 @@ import '../../data/models/limitted_numbers_model.dart';
 import '../bloc/live_cubit.dart';
 
 class BetLimittedDialog {
-  static void show(BuildContext context) =>
-      BaseDialog.show(context, child: const _BetLimittedDialog());
+  static void show(BuildContext context) => BaseDialog.show(
+    context,
+    title: 'ထိုးပိတ်ဂဏန်းများ',
+    child: const _BetLimittedDialog(),
+  );
 }
 
 class _BetLimittedDialog extends StatefulWidget {
@@ -43,55 +46,52 @@ class __BetLimittedDialogState extends State<_BetLimittedDialog> {
           data = state.limitted;
         }
 
-        return SingleChildScrollView(
-          padding: const EdgeInsets.only(top: 24, bottom: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              headerText(data.title, maxLine: 100),
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            headerText(data.title, maxLine: 100),
+            verticalHeight4,
+            normalText(
+              data.updated?.formatHHmmAAA,
+              maxLine: 2,
+              textColor: descriptionColor,
+            ),
+            verticalHeight8,
+            Wrap(
+              children: List.generate(
+                (data.limittedNumbers).length,
+                (index) => _numberTile(data.limittedNumbers[index]),
+              ),
+            ),
+            verticalHeight8,
+            if (data.colorDescriptions.isNotEmpty) ...[
+              const MyDivider(),
               verticalHeight4,
-              normalText(
-                data.updated?.formatHHmmAAA,
-                maxLine: 2,
-                textColor: descriptionColor,
-              ),
-              verticalHeight8,
-              Wrap(
-                children: List.generate(
-                  (data.limittedNumbers).length,
-                  (index) => _numberTile(data.limittedNumbers[index]),
+              SizedBox(
+                height: 28,
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: data.colorDescriptions.length,
+                  itemBuilder: (_, i) {
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.circle,
+                          size: 16,
+                          color: data.colorDescriptions[i].color,
+                        ),
+                        horizontalWidth2,
+                        normalText(data.colorDescriptions[i].description),
+                        horizontalWidth16,
+                      ],
+                    );
+                  },
                 ),
               ),
-              verticalHeight8,
-              if (data.colorDescriptions.isNotEmpty) ...[
-                const MyDivider(),
-                verticalHeight4,
-                SizedBox(
-                  height: 28,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: data.colorDescriptions.length,
-                    itemBuilder: (_, i) {
-                      return Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.circle,
-                            size: 16,
-                            color: data.colorDescriptions[i].color,
-                          ),
-                          horizontalWidth2,
-                          normalText(data.colorDescriptions[i].description),
-                          horizontalWidth16,
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
             ],
-          ),
+          ],
         );
       },
     );

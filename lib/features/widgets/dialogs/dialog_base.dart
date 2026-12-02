@@ -1,18 +1,118 @@
 import 'package:shwebo2d_v2/core_exp.dart';
 
-class BaseDialog extends StatelessWidget {
+/// A centered modal with scrollable content and a persistent close action.
+class AppDialog extends StatelessWidget {
+  const AppDialog({
+    super.key,
+    required this.title,
+    required this.child,
+    this.showCloseButton = true,
+    this.onClosed,
+  });
+
+  final String title;
   final Widget child;
-  final Function()? onTapCloseButton;
-  final Function()? onTapActionButton;
-  final String? actionButtonLabel;
-  final Function()? onTapActionButton2;
-  final String? actionButtonLabel2;
-  final bool? addCloseButton;
-  final bool onTapActionButtonNeedPop;
-  final Color? closeButtonColor;
-  final bool? barrierDismissible;
+  final bool showCloseButton;
+  final VoidCallback? onClosed;
+
+  static Future<T?> show<T>(
+    BuildContext context, {
+    required WidgetBuilder builder,
+    bool barrierDismissible = true,
+  }) => showDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    builder: (_) => Theme(
+      data: AppTheme.mainTab,
+      child: Builder(builder: builder),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Dialog(
+      shape: theme.cardTheme.shape,
+      clipBehavior: Clip.antiAlias,
+      // Resize before EditableText scrolls the caret above the keyboard.
+      insetAnimationDuration: Duration.zero,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: defaultPadding,
+        vertical: 24,
+      ),
+      constraints: const BoxConstraints(maxWidth: defaultMaxWidth),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.all(defaultPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.large,
+                  children: [
+                    Semantics(
+                      header: true,
+                      namesRoute: true,
+                      child: headerText(
+                        title,
+                        fontSize: AppFontSize.heading,
+                        fontFamily: AppTheme.fontFamily,
+                        textColor: scheme.onSurface,
+                        maxLine: null,
+                        textScaler: null,
+                      ),
+                    ),
+                    child,
+                  ],
+                ),
+              ),
+            ),
+            if (showCloseButton) ...[
+              Divider(height: 1, color: scheme.outlineVariant),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding,
+                  vertical: AppSpacing.xSmall,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    style: appActionButtonStyle,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      onClosed?.call();
+                    },
+                    child: headerText(
+                      'ပိတ်မည်',
+                      fontSize: AppFontSize.label,
+                      fontFamily: AppTheme.fontFamily,
+                      textColor: scheme.primary,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class BaseDialog extends StatelessWidget {
   const BaseDialog({
     super.key,
+    required this.title,
     required this.child,
     this.onTapCloseButton,
     this.onTapActionButton,
@@ -21,29 +121,38 @@ class BaseDialog extends StatelessWidget {
     this.actionButtonLabel2,
     this.addCloseButton,
     this.onTapActionButtonNeedPop = true,
-    this.closeButtonColor = Colors.black87,
-    this.barrierDismissible,
   });
+
+  final String title;
+  final Widget child;
+  final VoidCallback? onTapCloseButton;
+  final VoidCallback? onTapActionButton;
+  final String? actionButtonLabel;
+  final VoidCallback? onTapActionButton2;
+  final String? actionButtonLabel2;
+  final bool? addCloseButton;
+  final bool onTapActionButtonNeedPop;
 
   static void show(
     BuildContext context, {
+    required String title,
     required Widget child,
-    Function()? onTapCloseButton,
-    Function()? onTapActionButton,
+    VoidCallback? onTapCloseButton,
+    VoidCallback? onTapActionButton,
     String? actionButtonLabel = 'OK',
-    Function()? onTapActionButton2,
+    VoidCallback? onTapActionButton2,
     String? actionButtonLabel2,
     bool? addCloseButton = true,
     bool onTapActionButtonNeedPop = true,
-    Color? closeButtonColor,
     bool? barrierDismissible,
   }) {
-    showDialog(
+    AppDialog.show<void>(
+      context,
       barrierDismissible: barrierDismissible ?? true,
-      context: context,
-      builder: (context) => PopScope(
+      builder: (_) => PopScope(
         canPop: barrierDismissible ?? false,
         child: BaseDialog(
+          title: title,
           onTapCloseButton: onTapCloseButton,
           onTapActionButton: onTapActionButton,
           actionButtonLabel: actionButtonLabel,
@@ -51,168 +160,55 @@ class BaseDialog extends StatelessWidget {
           actionButtonLabel2: actionButtonLabel2,
           addCloseButton: addCloseButton,
           onTapActionButtonNeedPop: onTapActionButtonNeedPop,
-          closeButtonColor: closeButtonColor ?? Colors.black87,
           child: child,
         ),
       ),
     );
   }
 
+  void _runAction(BuildContext context, VoidCallback onAction) {
+    if (onTapActionButtonNeedPop) Navigator.of(context).pop();
+    onAction();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final showOkCancelBtns =
-        onTapActionButton2 != null &&
-        actionButtonLabel2 != null &&
-        onTapActionButton != null &&
-        actionButtonLabel != null;
-    final showOkBtnOnly =
-        onTapActionButton != null && onTapActionButton != null;
-    final width = context.width;
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(
-        horizontal: context.fivePercentOfWidth,
-      ),
-      child: Stack(
+    final primaryAction = onTapActionButton;
+    final secondaryAction = onTapActionButton2;
+    final secondaryLabel = actionButtonLabel2;
+    final primaryLabel = actionButtonLabel ?? 'OK';
+
+    return AppDialog(
+      title: title,
+      showCloseButton: addCloseButton == true,
+      onClosed: onTapCloseButton,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            width: context.width - (context.fivePercentOfWidth * 2),
-            child: MyCard(
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    child,
-                    if (showOkCancelBtns) ...[
-                      verticalHeight16,
-                      ActionButton(
-                        label: actionButtonLabel,
-                        width: width * 0.5,
-                        radius: 64,
-                        backgroundColor: primaryColor,
-                        onPressed: () {
-                          if (onTapActionButtonNeedPop) context.pop();
-                          onTapActionButton!();
-                        },
-                      ),
-                      verticalHeight12,
-                      ActionButton(
-                        label: actionButtonLabel2!,
-                        width: width * 0.5,
-                        radius: 64,
-                        backgroundColor: disableColor,
-                        labelColor: descriptionColor,
-                        onPressed: () {
-                          if (onTapActionButtonNeedPop) context.pop();
-                          onTapActionButton2!();
-                        },
-                      ),
-                      verticalHeight16,
-                    ] else if (showOkBtnOnly) ...[
-                      verticalHeight16,
-                      ActionButton(
-                        label: actionButtonLabel,
-                        width: width * 0.5,
-                        radius: 64,
-                        onPressed: () {
-                          if (onTapActionButtonNeedPop) context.pop();
-                          onTapActionButton!();
-                        },
-                      ),
-                      verticalHeight16,
-                    ],
-                  ],
+          child,
+          if (primaryAction != null) ...[
+            verticalHeight16,
+            AppFormSubmitButton(
+              label: primaryLabel,
+              onPressed: () => _runAction(context, primaryAction),
+            ),
+            if (secondaryAction != null && secondaryLabel != null) ...[
+              verticalHeight12,
+              OutlinedButton(
+                style: appActionButtonStyle,
+                onPressed: () => _runAction(context, secondaryAction),
+                child: headerText(
+                  secondaryLabel,
+                  fontSize: AppFontSize.label,
+                  fontFamily: AppTheme.fontFamily,
+                  textColor: Theme.of(context).colorScheme.primary,
+                  maxLine: null,
+                  textScaler: null,
                 ),
               ),
-            ),
-          ),
-          addCloseButton == true
-              ? _closeButton(context, closeButtonColor: closeButtonColor)
-              : SizedBox.shrink(),
+            ],
+          ],
         ],
-      ),
-    );
-  }
-
-  Widget _buttons(BuildContext context) {
-    if (onTapActionButton2 != null &&
-        actionButtonLabel2 != null &&
-        onTapActionButton != null &&
-        actionButtonLabel != null) {
-      return _okCancelButton(
-        context,
-        label1: actionButtonLabel ?? '',
-        label2: actionButtonLabel2 ?? '',
-        callback1: onTapActionButton!,
-        callback2: onTapActionButton2!,
-      );
-    } else if (onTapActionButton != null && onTapActionButton != null) {
-      return _actionButton(context, actionButtonLabel ?? "", () {
-        if (onTapActionButtonNeedPop) context.pop();
-
-        onTapActionButton!();
-      });
-    } else {
-      return emptyUI;
-    }
-  }
-
-  Widget _okCancelButton(
-    BuildContext context, {
-    required String label1,
-    required String label2,
-    required VoidCallback callback1,
-    required VoidCallback callback2,
-  }) => Container(
-    margin: EdgeInsets.symmetric(vertical: 12),
-    child: SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          ActionButton(
-            onPressed: callback2,
-            label: label2,
-            backgroundColor: kPayColor,
-            labelColor: Colors.white,
-            width: 120,
-          ),
-          horizontalWidth8,
-          ActionButton(onPressed: callback1, label: label1, width: 120),
-        ],
-      ),
-    ),
-  );
-
-  Widget _actionButton(
-    BuildContext context,
-    String label,
-    Function() callback,
-  ) => Container(
-    padding: EdgeInsets.symmetric(
-      vertical: 12,
-      horizontal: context.tenPercentOfWidth + 8,
-    ),
-    child: ActionButton(onPressed: callback, label: label),
-  );
-
-  Widget _closeButton(
-    BuildContext context, {
-    required Color? closeButtonColor,
-  }) {
-    return Positioned(
-      right: 0,
-      top: 0,
-      child: IconButton(
-        onPressed: () {
-          context.pop();
-
-          if (onTapCloseButton != null) {
-            onTapCloseButton!();
-          }
-        },
-        icon: Icon(Bootstrap.x_circle, color: closeButtonColor),
       ),
     );
   }
@@ -222,57 +218,58 @@ class BaseInputDialog {
   static void show(
     BuildContext context, {
     Key? key,
-    Function()? onTapCloseButton,
+    VoidCallback? onTapCloseButton,
     required String title,
     String? description,
     ValueNotifier<String?>? descriptionNotifier,
     bool onTapActionButtonNeedPop = true,
     required String? actionButtonLabel,
-    required Function()? onTapActionButton,
+    required VoidCallback? onTapActionButton,
     bool addCloseButton = true,
     Widget? headerLogo,
     required Widget child,
   }) {
     BaseDialog.show(
       context,
+      title: title,
       onTapCloseButton: onTapCloseButton,
       onTapActionButton: onTapActionButton,
       actionButtonLabel: actionButtonLabel,
       addCloseButton: onTapCloseButton != null || addCloseButton,
       onTapActionButtonNeedPop: onTapActionButtonNeedPop,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            verticalHeight8,
-            if (headerLogo != null) ...[headerLogo, verticalHeight16],
-            headerText(title, textAlign: TextAlign.center, fontSize: 15),
-            if (description?.isNotEmpty == true &&
-                descriptionNotifier == null) ...[
-              verticalHeight6,
-              normalText(
-                description,
-                textColor: descriptionColor,
-                textAlign: TextAlign.center,
-                maxLine: 10,
-              ),
-            ],
-            if (descriptionNotifier != null &&
-                descriptionNotifier.value?.isNotEmpty == true) ...[
-              verticalHeight6,
-              ValueListenableBuilder(
-                valueListenable: descriptionNotifier,
-                builder: (_, desc, _) =>
-                    normalText(desc, textAlign: TextAlign.center),
-              ),
-            ],
-
-            verticalHeight32,
-            child,
+      child: Column(
+        key: key,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (headerLogo != null) ...[
+            Center(child: headerLogo),
+            verticalHeight16,
           ],
-        ),
+          if (descriptionNotifier != null)
+            ValueListenableBuilder<String?>(
+              valueListenable: descriptionNotifier,
+              builder: (context, desc, _) =>
+                  _description(context, desc ?? description),
+            )
+          else
+            Builder(builder: (context) => _description(context, description)),
+          child,
+        ],
+      ),
+    );
+  }
+
+  static Widget _description(BuildContext context, String? description) {
+    if (description == null || description.isEmpty) return emptyUI;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.large),
+      child: normalText(
+        description,
+        fontSize: AppFontSize.body,
+        fontFamily: AppTheme.fontFamily,
+        textColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        maxLine: null,
+        textScaler: null,
       ),
     );
   }

@@ -5,22 +5,17 @@ class DialogCloseDay {
     BaseDialog.show(
       context,
       barrierDismissible: true,
-      child: Container(
-        width: double.maxFinite,
-        margin: const EdgeInsets.only(left: 4, top: 4, right: 4),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            headerText("ပိတ်ရက်/ကြေညာချက်", textColor: importantColor),
-            verticalHeight16,
-            normalText(
-              message,
-              textAlign: TextAlign.left,
-              maxLine: 20,
-              fontFamily: "Pyidaungsu",
-            ),
-            verticalHeight16,
-          ],
+      title: 'ပိတ်ရက်/ကြေညာချက်',
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: normalText(
+            message,
+            fontSize: AppFontSize.body,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
         ),
       ),
     );

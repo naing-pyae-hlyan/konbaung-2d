@@ -4,6 +4,7 @@ class VersionUpdateDialog {
   static void show(BuildContext context, {required String? version}) {
     BaseDialog.show(
       context,
+      title: 'App ဗားရှင်း',
       addCloseButton: false,
       onTapActionButtonNeedPop: true,
       actionButtonLabel2: "နောက်မှလုပ်မည်",
@@ -12,45 +13,38 @@ class VersionUpdateDialog {
       onTapActionButton: () {
         UiUxUtils.updatePlayStore(context);
       },
-      child: Container(
-        width: double.maxFinite,
-        margin: const EdgeInsets.only(left: 4, top: 4, right: 4),
-        padding: const EdgeInsets.all(32),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(defaultRadius - 3),
-            topRight: Radius.circular(defaultRadius - 3),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.small,
+            children: [
+              const Icon(Icons.system_update, color: primaryColor),
+              headerText(
+                'ဗားရှင်းအသစ် ရနိုင်ပါပြီ။',
+                fontSize: AppFontSize.heading,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+              normalText(
+                "ပိုမိုကောင်းမွန်စွာ အသုံးပြုရန် ခုပဲ ဗားရှင်းမြှင့်လိုက်ပါ။",
+                fontSize: AppFontSize.body,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
+              if (version?.isNotEmpty == true)
+                normalText(
+                  'Version $version (Latest)',
+                  fontSize: AppFontSize.caption,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+            ],
           ),
-          color: darkBlue,
-        ),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white,
-              ),
-              padding: const EdgeInsets.all(8),
-              child: const Icon(
-                Bootstrap.rocket_takeoff,
-                color: darkBlue,
-                size: defaultHeaderIconSize * 0.5,
-              ),
-            ),
-            verticalHeight16,
-            headerText("ဗားရှင်းအသစ် ရနိုင်ပါပြီ။", textColor: Colors.white),
-            verticalHeight8,
-            normalText(
-              "ပိုမိုကောင်းမွန်စွာ အသုံးပြုရန် ခုပဲ ဗားရှင်းမြှင့်လိုက်ပါ။",
-              textColor: Colors.white,
-              textAlign: TextAlign.center,
-            ),
-            normalText(
-              "Version $version (Latest)",
-              textColor: Colors.white,
-              fontSize: 10,
-            ),
-          ],
         ),
       ),
     );

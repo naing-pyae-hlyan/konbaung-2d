@@ -6,76 +6,51 @@ class TransDetailDialog {
   static void show(BuildContext context, {required TransactionData data}) {
     final isCompensation = data.done == 2;
     final isTopup = data.status == '+';
-    showDialog<void>(
-      context: context,
+    AppDialog.show<void>(
+      context,
       builder: (context) {
-        final theme = AppTheme.mainTab;
-        final scheme = theme.colorScheme;
-        return Theme(
-          data: theme,
-          child: AlertDialog(
-            scrollable: true,
-            insetPadding: const EdgeInsets.symmetric(
-              horizontal: defaultPadding,
-              vertical: 24,
-            ),
-            title: headerText(
-              'ငွေလွှဲ အသေးစိတ်',
-              fontSize: AppFontSize.heading,
-              textColor: scheme.onSurface,
-              fontFamily: AppTheme.fontFamily,
-              maxLine: null,
-              textScaler: null,
-            ),
-            content: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                headerText(
-                  '${data.status ?? ''}${data.amount.toCurrencyFormat()} ကျပ်',
-                  fontSize: AppFontSize.balanceAmount,
-                  textColor: scheme.onSurface,
-                  fontFamily: AppTheme.fontFamily,
-                  maxLine: null,
-                  textScaler: null,
-                ),
-                verticalHeight8,
-                TransactionStatusBadge(
-                  isSuccess: data.done == 1 || isCompensation,
-                ),
-                verticalHeight16,
-                Divider(height: 1, color: scheme.outlineVariant),
-                verticalHeight16,
-                _detail(
-                  'လုပ်ဆောင်မှုအမျိုးအစား',
-                  isCompensation
-                      ? 'လျော်ကြေး'
-                      : (isTopup ? 'ငွေဖြည့်' : 'ငွေထုတ်'),
-                  scheme,
-                ),
-                _detail('လွှဲခဲ့သည့်ရက်စွဲ', data.date.ddMMMyyyy, scheme),
-                _detail('လွှဲခဲ့သည့်အချိန်', data.date.formatHHmmAAA, scheme),
-                _detail(
-                  isCompensation ? 'ပေါက်ဂဏန်း' : 'လုပ်ဆောင်မှုအမှတ်စဉ်',
-                  data.last6DigitLog,
-                  scheme,
-                ),
-                _detail('ဘဏ်', data.paymentType, scheme),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                child: headerText(
-                  'ပိတ်မည်',
-                  fontSize: AppFontSize.label,
-                  textColor: scheme.primary,
-                  fontFamily: AppTheme.fontFamily,
-                  maxLine: null,
-                  textScaler: null,
-                ),
+        final scheme = Theme.of(context).colorScheme;
+        return AppDialog(
+          title: 'ငွေလွှဲ အသေးစိတ်',
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(defaultPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  headerText(
+                    '${data.status ?? ''}${data.amount.toCurrencyFormat()} ကျပ်',
+                    fontSize: AppFontSize.balanceAmount,
+                    textColor: scheme.onSurface,
+                    fontFamily: AppTheme.fontFamily,
+                    maxLine: null,
+                    textScaler: null,
+                  ),
+                  verticalHeight8,
+                  TransactionStatusBadge(
+                    isSuccess: data.done == 1 || isCompensation,
+                  ),
+                  verticalHeight16,
+                  Divider(height: 1, color: scheme.outlineVariant),
+                  verticalHeight16,
+                  _detail(
+                    'လုပ်ဆောင်မှုအမျိုးအစား',
+                    isCompensation
+                        ? 'လျော်ကြေး'
+                        : (isTopup ? 'ငွေဖြည့်' : 'ငွေထုတ်'),
+                    scheme,
+                  ),
+                  _detail('လွှဲခဲ့သည့်ရက်စွဲ', data.date.ddMMMyyyy, scheme),
+                  _detail('လွှဲခဲ့သည့်အချိန်', data.date.formatHHmmAAA, scheme),
+                  _detail(
+                    isCompensation ? 'ပေါက်ဂဏန်း' : 'လုပ်ဆောင်မှုအမှတ်စဉ်',
+                    data.last6DigitLog,
+                    scheme,
+                  ),
+                  _detail('ဘဏ်', data.paymentType, scheme),
+                ],
               ),
-            ],
+            ),
           ),
         );
       },
@@ -85,10 +60,10 @@ class TransDetailDialog {
   static Widget _detail(String label, String? value, ColorScheme scheme) {
     if (value == null || value.isEmpty) return emptyUI;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: AppSpacing.medium),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 4,
+        spacing: AppSpacing.xSmall,
         children: [
           normalText(
             label,

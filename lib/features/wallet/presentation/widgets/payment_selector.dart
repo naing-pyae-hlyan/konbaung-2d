@@ -1,105 +1,78 @@
 import 'package:shwebo2d_v2/core_exp.dart';
+import 'package:shwebo2d_v2/features/wallet/presentation/widgets/wallet_payment_account.dart';
 
 class PaymentSelector extends StatefulWidget {
-  final List<Payment>? initial;
-  final Function(Payment) onSelectedPayment;
   const PaymentSelector({
     super.key,
     this.initial,
+    this.selectedBank,
     required this.onSelectedPayment,
   });
+
+  final List<Payment>? initial;
+  final String? selectedBank;
+  final ValueChanged<Payment> onSelectedPayment;
 
   @override
   State<PaymentSelector> createState() => _PaymentSelectorState();
 }
 
 class _PaymentSelectorState extends State<PaymentSelector> {
-  List<Payment> payments = [];
-  List<Payment> parserPayment(List<Payment> payments) {
-    if (payments.length == 1) {
-      return [payments[0].copyWith(isSelected: true)];
-    }
-    return payments.map((p) => p.copyWith(isSelected: false)).toList();
-  }
+  late final List<Payment> _payments;
+  int? _selectedIndex;
 
   @override
   void initState() {
     super.initState();
-
-    payments = (widget.initial != null && widget.initial?.isNotEmpty == true)
-        ? parserPayment(widget.initial ?? [])
-        : parserPayment(context.read<AuthCubit>().loginData?.payments ?? []);
+    _payments = widget.initial?.isNotEmpty == true
+        ? widget.initial!
+        : (context.read<AuthCubit>().loginData?.payments ?? []);
+    final selectedBank = widget.selectedBank;
+    if (selectedBank != null) {
+      final index = _payments.indexWhere(
+        (bank) => bank.bankName == selectedBank,
+      );
+      if (index >= 0) _selectedIndex = index;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      children: List.generate(
-        payments.length,
-        (i) => _buildPayment(
-          payments[i],
-          onTap: () {
-            if (payments[i].isSelected) return;
-            setState(() {
-              for (final p in payments) {
-                p.isSelected = false;
-              }
-              payments[i].isSelected = true;
-            });
-            widget.onSelectedPayment(payments[i]);
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPayment(Payment payment, {required Function() onTap}) =>
-      Clickable(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(defaultRadius + 4),
-        child: Stack(
-          children: [
-            Container(
-              width: context.width * 0.25,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: payment.isSelected ? darkBlue : hintColor,
-                  width: 2,
-                ),
-                color: payment.isSelected ? blueBackgroundColor : Colors.white,
-                borderRadius: BorderRadius.circular(defaultRadius),
-              ),
-              margin: const EdgeInsets.all(4),
-              padding: const EdgeInsets.all(8),
-              child: Column(
-                children: [
-                  networkImage(
-                    context,
-                    imageUrl: payment.logoUrl,
-                    errWidget: const Icon(
-                      Bootstrap.cash_coin,
-                      size: 48,
-                      color: darkBlue,
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.small,
+      children: [
+        for (final (index, bank) in _payments.indexed)
+          Semantics(
+            selected: index == _selectedIndex,
+            child: Card.outlined(
+              color: index == _selectedIndex ? primaryTonalColor : null,
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () {
+                  setState(() => _selectedIndex = index);
+                  widget.onSelectedPayment(bank.copyWith(isSelected: true));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.medium),
+                  child: WalletPaymentAccount(
+                    payment: Payment(
+                      bankName: bank.bankName,
+                      logoUrl: bank.logoUrl,
+                    ),
+                    trailing: Icon(
+                      index == _selectedIndex
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      color: scheme.primary,
                     ),
                   ),
-                  verticalHeight8,
-                  headerText(payment.bankName, fontSize: 14),
-                ],
+                ),
               ),
             ),
-            payment.isSelected
-                ? Positioned(
-                    top: 8,
-                    right: 8,
-                    child: const Icon(
-                      Bootstrap.check_circle_fill,
-                      color: successColor,
-                      size: 16,
-                    ),
-                  )
-                : emptyUI,
-          ],
-        ),
-      );
+          ),
+      ],
+    );
+  }
 }

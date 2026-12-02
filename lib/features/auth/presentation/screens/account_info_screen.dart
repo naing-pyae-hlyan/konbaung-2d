@@ -54,73 +54,50 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   }
 
   Future<void> _chooseImage() async {
-    final theme = AppTheme.mainTab;
-    final scheme = theme.colorScheme;
-    final source = await showDialog<ImageSource>(
-      context: context,
-      builder: (context) => Theme(
-        data: theme,
-        child: AlertDialog(
-          scrollable: true,
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: defaultPadding,
-            vertical: 24,
-          ),
-          title: headerText(
-            'ပရိုဖိုင်ပုံ ပြောင်းရန်',
-            fontSize: AppFontSize.heading,
-            textColor: scheme.onSurface,
-            fontFamily: AppTheme.fontFamily,
-            maxLine: null,
-            textScaler: null,
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (source, icon, label) in const [
-                (
-                  ImageSource.camera,
-                  Icons.camera_alt_outlined,
-                  'ဓာတ်ပုံ ရိုက်မည်',
-                ),
-                (
-                  ImageSource.gallery,
-                  Icons.photo_library_outlined,
-                  'ဓာတ်ပုံ ရွေးမည်',
-                ),
-              ])
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  minTileHeight: 56,
-                  leading: Icon(icon, color: scheme.primary),
-                  title: normalText(
-                    label,
-                    fontSize: AppFontSize.label,
-                    textColor: scheme.onSurface,
-                    fontFamily: AppTheme.fontFamily,
-                    maxLine: null,
-                    textScaler: null,
+    final source = await AppDialog.show<ImageSource>(
+      context,
+      builder: (context) {
+        final scheme = Theme.of(context).colorScheme;
+        return AppDialog(
+          title: 'ပရိုဖိုင်ပုံ ပြောင်းရန်',
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final (source, icon, label) in const [
+                  (
+                    ImageSource.camera,
+                    Icons.camera_alt_outlined,
+                    'ဓာတ်ပုံ ရိုက်မည်',
                   ),
-                  onTap: () => Navigator.of(context).pop(source),
-                ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-              child: headerText(
-                'ပိတ်မည်',
-                fontSize: AppFontSize.label,
-                textColor: scheme.primary,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
+                  (
+                    ImageSource.gallery,
+                    Icons.photo_library_outlined,
+                    'ဓာတ်ပုံ ရွေးမည်',
+                  ),
+                ]) ...[
+                  if (source == ImageSource.gallery)
+                    Divider(height: 1, color: scheme.outlineVariant),
+                  ListTile(
+                    minTileHeight: 56,
+                    leading: Icon(icon, color: scheme.primary),
+                    title: normalText(
+                      label,
+                      fontSize: AppFontSize.label,
+                      textColor: scheme.onSurface,
+                      fontFamily: AppTheme.fontFamily,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).pop(source),
+                  ),
+                ],
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
     if (mounted && source != null) await _uploadProfilePhoto(source);
   }

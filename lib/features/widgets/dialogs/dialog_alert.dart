@@ -2,18 +2,18 @@ import 'package:shwebo2d_v2/core_exp.dart';
 
 enum AlertType { success, fail, warning, info, disable }
 
-Icon _getIcon(AlertType type) {
+IconData _getIcon(AlertType type) {
   switch (type) {
     case AlertType.success:
-      return Icon(Bootstrap.check2_circle, color: successColor, size: 80);
+      return Icons.check_circle_outline;
     case AlertType.fail:
-      return Icon(Bootstrap.x_circle, color: errorColor, size: 80);
+      return Icons.error_outline;
     case AlertType.warning:
-      return Icon(Bootstrap.exclamation_circle, color: warningColor, size: 80);
+      return Icons.warning_amber_rounded;
     case AlertType.info:
-      return Icon(Bootstrap.shield_exclamation, color: infoColor, size: 80);
+      return Icons.info_outline;
     case AlertType.disable:
-      return Icon(Bootstrap.ban, color: infoColor, size: 80);
+      return Icons.block;
   }
 }
 
@@ -53,7 +53,6 @@ class MyAlertDialog {
         type: AlertType.fail,
         title: 'Oops, Sorry!  ',
         description: msg,
-        descMaxLine: 200,
         onTapActionButton: () async {
           if (needToLogoutOn401 && statusCode == 401) {
             await UiUxUtils.logOut(context, savePhone: true);
@@ -93,64 +92,75 @@ class MyAlertDialog {
     String? actionButtonLabel2,
     bool? addCloseButton,
     TextAlign? descTextAlign,
-    int descMaxLine = 20,
     required VoidCallback onTapActionButton,
     bool onTapActionButtonNeedPop = true,
   }) {
     BaseDialog.show(
       context,
+      title: 'အသိပေးချက်',
       onTapActionButton: onTapActionButton,
       actionButtonLabel: actionButtonLabel,
       onTapActionButton2: onTapActionButton2,
       actionButtonLabel2: actionButtonLabel2,
       addCloseButton: addCloseButton,
       onTapActionButtonNeedPop: onTapActionButtonNeedPop,
-      child: Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(left: 8, top: 8, right: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: Colors.white,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _getIcon(type),
-            verticalHeight8,
-            headerText(
-              title,
-              fontSize: 14,
-              textAlign: TextAlign.center,
-              textColor: _getColor(type),
-            ),
-
-            verticalHeight16,
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: context.height - 300),
-              child: ListView(
-                shrinkWrap: true,
+      child: Builder(
+        builder: (context) {
+          final scheme = Theme.of(context).colorScheme;
+          final color = _getColor(type);
+          return Card(
+            key: key,
+            child: Padding(
+              padding: const EdgeInsets.all(defaultPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: CircleAvatar(
+                      radius: kMinInteractiveDimension / 2,
+                      backgroundColor: color.withValues(alpha: 0.10),
+                      foregroundColor: color,
+                      child: Icon(_getIcon(type)),
+                    ),
+                  ),
+                  verticalHeight12,
+                  headerText(
+                    title,
+                    fontSize: titleStyle?.fontSize ?? AppFontSize.heading,
+                    fontFamily: AppTheme.fontFamily,
+                    textColor: titleStyle?.color ?? scheme.onSurface,
+                    maxLine: null,
+                    textScaler: null,
+                  ),
                   if (subDescription?.isNotEmpty == true) ...[
+                    verticalHeight8,
                     normalText(
                       subDescription,
-                      textAlign: TextAlign.start,
-                      textColor: errorColor,
-                      maxLine: 20,
+                      fontSize: AppFontSize.body,
+                      fontFamily: AppTheme.fontFamily,
+                      textColor: scheme.error,
+                      maxLine: null,
+                      textScaler: null,
                     ),
-                    verticalHeight2,
                   ],
-                  normalText(
-                    description ?? '',
-                    textAlign: descTextAlign ?? TextAlign.center,
-                    textColor: infoColor,
-                    maxLine: descMaxLine,
-                  ),
+                  if (description?.isNotEmpty == true) ...[
+                    verticalHeight8,
+                    normalText(
+                      description,
+                      fontSize: AppFontSize.body,
+                      fontFamily: AppTheme.fontFamily,
+                      textAlign: descTextAlign ?? TextAlign.start,
+                      textColor: scheme.onSurfaceVariant,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ],
                 ],
               ),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

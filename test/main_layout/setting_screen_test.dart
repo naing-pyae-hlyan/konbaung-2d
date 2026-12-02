@@ -90,7 +90,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('ဓာတ်ပုံ ရိုက်မည်'), findsOneWidget);
       expect(find.text('ဓာတ်ပုံ ရွေးမည်'), findsOneWidget);
-      await tester.tap(find.text('ပိတ်မည်'));
+      await tester.tap(find.widgetWithText(TextButton, 'ပိတ်မည်'));
       await tester.pumpAndSettle();
 
       final submit = find.widgetWithText(FilledButton, 'အမည်ပြောင်းမည်');

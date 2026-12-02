@@ -39,7 +39,7 @@ See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for complete
 - [x] Wallet withdrawal — Migrate account selection and the withdrawal request form to Material 3 with shared balance and input widgets.
 - [x] Wallet transaction history — Migrate transaction cards, empty and retry states, and details to Material 3.
 - [x] Wallet top-up — Migrate the amount form, bank selector, and transfer confirmation to Material 3.
-- [ ] Wallet dialogs — Migrate the withdrawal account add/edit dialog and the shared password and alert dialogs used by Wallet.
+- [x] Wallet and shared dialogs — Use the centered `AppDialog` with a visible backdrop and scrollable body for account forms, bank selection, transaction details, notices, and help.
 - [x] Settings destinations — Migrate account details, password change, and contact support.
 - [x] Notifications — Migrate the message list and its loading, empty, and retry states.
 - [x] Results history — Home opens separate Material 3 2D and 3D result pages from their matching result cards.

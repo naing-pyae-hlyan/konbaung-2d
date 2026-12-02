@@ -47,7 +47,7 @@ void main() {
     await tester.tap(pending);
     await tester.pumpAndSettle();
 
-    final dialog = find.byType(AlertDialog);
+    final dialog = find.byType(AppDialog);
     expect(
       find.descendant(of: dialog, matching: find.text('-2,900 ကျပ်')),
       findsOneWidget,
@@ -58,7 +58,7 @@ void main() {
     expect(reference.hitTestable(), findsOneWidget);
     expect(find.text('KBZPay'), findsOneWidget);
 
-    await tester.tap(find.text('ပိတ်မည်'));
+    await tester.tap(find.widgetWithText(TextButton, 'ပိတ်မည်'));
     await tester.pumpAndSettle();
     expect(dialog, findsNothing);
 

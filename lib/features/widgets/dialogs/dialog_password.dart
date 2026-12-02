@@ -29,12 +29,14 @@ class PasswordDialog {
               if (value.isEmpty) return emptyUI;
               return Container(
                 alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.only(top: AppSpacing.small),
                 child: normalText(
                   value,
                   textColor: errorColor,
-                  fontSize: 12,
-                  maxLine: 4,
+                  fontSize: AppFontSize.caption,
+                  fontFamily: AppTheme.fontFamily,
+                  maxLine: null,
+                  textScaler: null,
                 ),
               );
             },
