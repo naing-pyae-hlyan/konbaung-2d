@@ -79,7 +79,12 @@ Text richText(
   textScaler: textScaler,
 );
 
-Widget versionText({Color? color, FontWeight? fontWeight}) {
+Widget versionText({
+  Color? color,
+  FontWeight? fontWeight,
+  int? maxLine = 2,
+  TextScaler? textScaler = TextScaler.noScaling,
+}) {
   return FutureBuilder(
     future: PackageInfoUtils.appVersion,
     builder: (_, snapshot) {
@@ -89,6 +94,8 @@ Widget versionText({Color? color, FontWeight? fontWeight}) {
             : "Version",
         textColor: color ?? Colors.black87,
         fontWeight: fontWeight,
+        maxLine: maxLine,
+        textScaler: textScaler,
       );
     },
   );

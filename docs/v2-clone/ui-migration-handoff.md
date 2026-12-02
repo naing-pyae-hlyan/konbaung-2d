@@ -10,6 +10,8 @@ Work in the standalone `konbaung2d` repository on `v2-clone`. Start with the [pr
 - **Summary commission.** Display the commission recorded by the API when positive. Display the charged amount as `ကျသင့်ငွေ` and calculate profit or loss as payout minus charge. The detail badges are `ပေါက်သီး (P)` for 2D, `ဒဲ့ (P)` for 3D, and `တွတ် (R)`. The log repository uses the live endpoints. Sample payloads live under `test/gaming/fixtures/`.
 - **Settings.** Account card and edit entry, balance, security and help actions, version check, logout confirmation, and admin client selection and bet submission wiring.
 - **Settings destinations.** Account details use the shared balance display and a separate name form. The photo chooser has Burmese camera and gallery actions. Password change uses one form card. Help groups available contact methods into tappable rows.
+- **Shared dialogs.** Wallet account forms, bank selection, transaction details, and shared forms and notices use a centered Material 3 modal. The active screen stays visible around it and long content scrolls.
+- **Authentication and Help.** Login, Register, and Forgot Password share the Material 3 form page, inputs, and loading action. Login retains both account links. Register and Forgot Password label the first action as requesting an OTP. Help groups the available contact methods and has an empty state. The splash screen accommodates large system text.
 - **Notifications.** The shared AppBar opens a Material 3 list with readable messages, timestamps, and a retry action when loading fails.
 - **Results history.** Signed-in users open separate 2D and 3D result pages by tapping the matching Home cards. The 2D list shows morning and evening results for each date. The 3D list shows the draw date and winning number. The existing result endpoint supplies both.
 - **2D and 3D bet entry.** Both screens share the Material 3 list, balance AppBar, totals, and footer actions. Single numbers show their actual stakes. Groups start collapsed. Expanded groups with more than two numbers use two columns where width and text size allow. The single-column details align with the shared heading. Entry and confirmation display 2D wildcard groups as `8ထိပ်` for `8*` and `8နောက်` for `*8`. The original group name still drives edits and removal.
@@ -19,13 +21,11 @@ Work in the standalone `konbaung2d` repository on `v2-clone`. Start with the [pr
 
 ## Next UI work
 
-1. Finish Wallet’s add/edit withdrawal account dialog and the shared password and alert dialogs used by Wallet. Check their other callers before changing shared defaults.
-2. Review the remaining login, registration, recovery, ranking, and lottery screens as separate flows.
-
-Treat the order as a suggested starting point. For each screen, trace its current route, Cubit, and callbacks. Reuse `AppTheme.mainTab`, `appPageBar`, `appPagePadding`, `AppFontSize`, and the existing cards, text and input helpers. Keep shared actions at least 48 × 48 dp and allow Pyidaungsu text to wrap at large system font sizes.
+Ranking and Lottery are deferred. The existing 2D and 3D results history pages are complete.
 
 ## Verification and follow-ups
 
+- Auth widget tests check Login, both form routes, keyboard insets, loading feedback, and the Help empty state at 280 dp and 300% text. Live login, registration, password recovery, and OTP submission still require device or backend verification.
 - Settings widget tests cover the three destinations at 280 dp with 300% text scaling, photo chooser entry, unchanged-name and empty-password validation, and contact row size. Native image picking, profile updates, and launches into external contact apps still require device or backend verification.
 - `flutter analyze --no-pub` passed. The full test run had 70 passes and one existing Viber URI failure in [contact_link_utils_test.dart](../../test/core/contact_link_utils_test.dart). The test expects three URIs while the implementation returns one HTTPS URI.
 - Betting widget tests cover table alignment at 320 dp, lazy confirmation rows, 3D reverse stake edits, and both keyboards at 280 dp with 300% text scaling.

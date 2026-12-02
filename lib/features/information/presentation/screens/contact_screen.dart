@@ -70,19 +70,45 @@ class _ContactScreenState extends State<ContactScreen> {
             padding: appPagePadding,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
+              spacing: AppSpacing.medium,
               children: [
-                normalText(
-                  rows.isEmpty
-                      ? 'ဆက်သွယ်ရန် အချက်အလက် မရှိသေးပါ။'
-                      : 'Admin ထံ ဆက်သွယ်လိုသည့် နည်းလမ်းကို ရွေးပါ။',
-                  fontSize: AppFontSize.body,
-                  textColor: scheme.onSurfaceVariant,
-                  fontFamily: AppTheme.fontFamily,
-                  maxLine: null,
-                  textScaler: null,
-                ),
-                if (rows.isNotEmpty)
+                if (rows.isEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(defaultPadding),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppSpacing.small,
+                        children: [
+                          CircleAvatar(
+                            backgroundColor: primaryTonalColor,
+                            foregroundColor: scheme.primary,
+                            child: const Icon(Icons.support_agent_rounded),
+                          ),
+                          normalText(
+                            'ဆက်သွယ်ရန် အချက်အလက် မရှိသေးပါ။',
+                            fontSize: AppFontSize.body,
+                            textColor: scheme.onSurfaceVariant,
+                            fontFamily: AppTheme.fontFamily,
+                            maxLine: null,
+                            textScaler: null,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else ...[
+                  Semantics(
+                    header: true,
+                    child: headerText(
+                      'ဆက်သွယ်ရန် နည်းလမ်းများ',
+                      fontSize: AppFontSize.heading,
+                      textColor: scheme.onSurface,
+                      fontFamily: AppTheme.fontFamily,
+                      maxLine: null,
+                      textScaler: null,
+                    ),
+                  ),
                   Card(
                     clipBehavior: Clip.antiAlias,
                     child: Column(
@@ -96,6 +122,7 @@ class _ContactScreenState extends State<ContactScreen> {
                       ],
                     ),
                   ),
+                ],
               ],
             ),
           ),
@@ -113,11 +140,11 @@ class _ContactScreenState extends State<ContactScreen> {
   }) => ListTile(
     minTileHeight: 56,
     contentPadding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-    minVerticalPadding: 12,
+    minVerticalPadding: AppSpacing.medium,
     leading: DecoratedBox(
       decoration: BoxDecoration(
         color: primaryTonalColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.insetCardRadius),
       ),
       child: SizedBox.square(dimension: 48, child: Center(child: icon)),
     ),

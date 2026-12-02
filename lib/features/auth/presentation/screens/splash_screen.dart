@@ -86,29 +86,36 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: primaryColor,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            AppLogo(size: 132),
-            verticalHeight24,
-            versionText(color: Colors.white),
-            verticalHeight24,
-            BlocConsumer<AuthCubit, AuthState>(
-              listener: _authStateListener,
-              buildWhen: (previous, current) =>
-                  (current is LoginState || current is ProfileDataState),
-              listenWhen: (previous, current) =>
-                  (current is LoginState || current is ProfileDataState),
-              builder: (_, state) {
-                if (_bootstrapping || state is LoginLoading) {
-                  return MyLinearProgressBar(width: 96, showLabel: false);
-                }
-                return emptyUI;
-              },
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: appPagePadding,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.large,
+              children: [
+                const AppLogo(size: defaultHeaderIconSize * 2),
+                versionText(
+                  color: Colors.white,
+                  maxLine: null,
+                  textScaler: null,
+                ),
+                BlocConsumer<AuthCubit, AuthState>(
+                  listener: _authStateListener,
+                  buildWhen: (previous, current) =>
+                      current is LoginState || current is ProfileDataState,
+                  listenWhen: (previous, current) =>
+                      current is LoginState || current is ProfileDataState,
+                  builder: (_, state) {
+                    if (_bootstrapping || state is LoginLoading) {
+                      return MyLinearProgressBar(width: 96, showLabel: false);
+                    }
+                    return emptyUI;
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

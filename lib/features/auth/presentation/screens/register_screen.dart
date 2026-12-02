@@ -3,6 +3,7 @@ import "dart:math";
 import "package:flutter/services.dart";
 import "package:shwebo2d_v2/core_exp.dart";
 import "package:shwebo2d_v2/features/auth/data/models/register_request.dart";
+import "package:shwebo2d_v2/features/auth/presentation/widgets/auth_form_page.dart";
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -132,97 +133,77 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MyAppBar(title: appName, automaticallyImplyLeading: true),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: BlocConsumer<AuthCubit, AuthState>(
-          listener: _registerListener,
-          buildWhen: (previous, current) => (current is RegisterState),
-          listenWhen: (previous, current) => (current is RegisterState),
-          builder: (context, state) {
-            return Column(
-              children: [
-                verticalHeight16,
-                Icon(Bootstrap.person_add, size: defaultHeaderIconSize),
-                verticalHeight16,
-                headerText("အကောင့်သစ်ဖွင့်မည်"),
-                verticalHeight24,
-                Form(
-                  child: Column(
-                    children: [
-                      CommonInputWidget(
-                        title: 'အမည်',
-                        controller: _nameCtrl,
-                        focusNode: _nameFN,
-                        hintText: 'သင့်အမည်ကိုထည့်ပါ',
-                        textInputType: TextInputType.name,
-                        textInputAction: TextInputAction.next,
-                        description: (state is RegisterFail)
-                            ? state.err?.code == -1
-                                  ? state.err?.message
-                                  : null
-                            : null,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'[ a-zA-Z0-9]'),
-                          ),
-                        ],
-                      ),
-                      verticalHeight16,
-                      CommonInputWidget(
-                        title: 'ဖုန်းနံပါတ်',
-                        controller: _phoneCtrl,
-                        focusNode: _phoneFN,
-                        hintText: '09123456789',
-                        textInputType: TextInputType.phone,
-                        textInputAction: TextInputAction.next,
-                        description: (state is RegisterFail)
-                            ? state.err?.code == -2
-                                  ? state.err?.message
-                                  : null
-                            : null,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExpUtils.allowPhone,
-                          ),
-                        ],
-                        prefixText: "+95 ",
-                      ),
-                      verticalHeight16,
-                      CommonPasswordInputWidget(
-                        title: 'လျှို့ဝှက်နံပါတ်',
-                        hintText: '******',
-                        controller: _pwdCtrl,
-                        focusNode: _pwdFn,
+    return AuthFormPage(
+      title: 'အကောင့်သစ် ဖွင့်ရန်',
+      introduction:
+          'အမည်ကို အင်္ဂလိပ်လို ထည့်ပါ။ အတည်ပြုရန် OTP ကုဒ် လိုအပ်ပါသည်။',
+      form: BlocConsumer<AuthCubit, AuthState>(
+        listener: _registerListener,
+        buildWhen: (_, state) => state is RegisterState,
+        listenWhen: (_, state) => state is RegisterState,
+        builder: (context, state) => Form(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.large,
+            children: [
+              CommonInputWidget(
+                title: 'အမည်',
+                controller: _nameCtrl,
+                focusNode: _nameFN,
+                hintText: 'သင့်အမည်ကိုထည့်ပါ',
+                textInputType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                description: (state is RegisterFail)
+                    ? state.err?.code == -1
+                          ? state.err?.message
+                          : null
+                    : null,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[ a-zA-Z0-9]')),
+                ],
+              ),
+              CommonInputWidget(
+                title: 'ဖုန်းနံပါတ်',
+                controller: _phoneCtrl,
+                focusNode: _phoneFN,
+                hintText: '09123456789',
+                textInputType: TextInputType.phone,
+                textInputAction: TextInputAction.next,
+                description: (state is RegisterFail)
+                    ? state.err?.code == -2
+                          ? state.err?.message
+                          : null
+                    : null,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
+                ],
+                prefixText: "+95 ",
+              ),
+              CommonPasswordInputWidget(
+                title: 'လျှို့ဝှက်နံပါတ်',
+                hintText: '******',
+                controller: _pwdCtrl,
+                focusNode: _pwdFn,
 
-                        textInputAction: TextInputAction.done,
-                        description: (state is RegisterFail)
-                            ? (state.err?.code != -1 &&
-                                      state.err?.code != -2 &&
-                                      state.err?.code != -4)
-                                  ? state.err?.message
-                                  : null
-                            : null,
-                      ),
-                      verticalHeight32,
-                      if (state is RegisterLoading)
-                        MyCircularProgress()
-                      else
-                        ActionButton(
-                          onPressed: () {
-                            _isShowingOtpDialog = false;
-                            _doRegisterRequestOtp(context);
-                          },
-                          isMMText: true,
-                          label: "အကောင့်သစ်ဖွင့်မည်",
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
+                textInputAction: TextInputAction.done,
+                description: (state is RegisterFail)
+                    ? (state.err?.code != -1 &&
+                              state.err?.code != -2 &&
+                              state.err?.code != -4)
+                          ? state.err?.message
+                          : null
+                    : null,
+              ),
+              AppFormSubmitButton(
+                label: 'OTP ကုဒ် ရယူမည်',
+                loading: state is RegisterLoading,
+                onPressed: () {
+                  _isShowingOtpDialog = false;
+                  _doRegisterRequestOtp(context);
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

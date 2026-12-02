@@ -41,6 +41,7 @@ See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for complete
 - [x] Wallet top-up — Migrate the amount form, bank selector, and transfer confirmation to Material 3.
 - [x] Wallet and shared dialogs — Use the centered `AppDialog` with a visible backdrop and scrollable body for account forms, bank selection, transaction details, notices, and help.
 - [x] Settings destinations — Migrate account details, password change, and contact support.
+- [x] Authentication — Use the shared Material 3 form layout for Login, Register, and Forgot Password. Keep the splash layout readable at large system text sizes.
 - [x] Notifications — Migrate the message list and its loading, empty, and retry states.
 - [x] Results history — Home opens separate Material 3 2D and 3D result pages from their matching result cards.
-- [ ] Remaining screens — Continue with the remaining auth, gaming, information, ranking, and lottery flows.
+- [ ] Ranking and Lottery — Deferred. Existing 2D and 3D results history is already migrated.

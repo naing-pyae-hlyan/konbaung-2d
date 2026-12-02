@@ -1,6 +1,6 @@
-import "package:flutter/gestures.dart";
 import "package:flutter/services.dart";
 import "package:shwebo2d_v2/core_exp.dart";
+import "package:shwebo2d_v2/features/auth/presentation/widgets/auth_form_page.dart";
 import "package:shwebo2d_v2/features/main_layout/main_layout_screen.dart";
 
 class LoginScreen extends StatefulWidget {
@@ -19,7 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _pwdFN = FocusNode();
   late AuthCubit _authCubit;
 
-  void _submit(BuildContext context) {
+  void _submit() {
     String phone = _phoneCtrl.text.trim();
     phone = CommonUtils.parsePhone(phone);
     final pwd = _pwdCtrl.text;
@@ -66,136 +66,116 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: primaryColor,
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
-          child: Column(
-            children: [
-              AppLogo(size: 128),
-              verticalHeight8,
-              versionText(color: Colors.white),
-              verticalHeight32,
-              BlocConsumer<AuthCubit, AuthState>(
-                listener: _loginListener,
-                buildWhen: (previous, current) =>
-                    (current is LoginState || current is ProfileDataState),
-                listenWhen: (previous, current) =>
-                    (current is LoginState || current is ProfileDataState),
-                builder: (context, state) {
-                  return MyCard(
-                    margin: EdgeInsets.zero,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 32,
-                        horizontal: 16,
-                      ),
-                      child: Form(
-                        child: Column(
-                          children: [
-                            CommonInputWidget(
-                              title: 'ဖုန်းနံပါတ်',
-                              controller: _phoneCtrl,
-                              focusNode: _phoneFN,
-                              hintText: '09123456789',
-                              textInputType: TextInputType.phone,
-                              textInputAction: TextInputAction.next,
-                              description: (state is LoginFail)
-                                  ? state.err?.code == -1
-                                        ? state.err?.message
-                                        : null
-                                  : null,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.allow(
-                                  RegExpUtils.allowPhone,
-                                ),
-                              ],
-                              prefixText: "+95 ",
-                            ),
-                            verticalHeight16,
-                            CommonPasswordInputWidget(
-                              title: 'လျှို့ဝှက်နံပါတ်',
-                              hintText: '******',
-                              controller: _pwdCtrl,
-                              focusNode: _pwdFN,
-                              textInputAction: TextInputAction.done,
-                              description:
-                                  (state is LoginFail ||
-                                      state is ProfileDataFail)
-                                  ? state.err?.code != -1
-                                        ? state.err?.message
-                                        : null
-                                  : null,
-
-                              onFieldSubmitted: (str) => _submit(context),
-                            ),
-                            verticalHeight32,
-                            if (state is LoginLoading ||
-                                state is ProfileDataLoading)
-                              MyCircularProgress()
-                            else
-                              ActionButton(
-                                onPressed: () {
-                                  _submit(context);
-                                },
-                                isMMText: true,
-                                label: "အကောင့်ဝင်မည်",
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-              verticalHeight24,
-              _richText(
-                title: 'လျှို့ဝှက်နံပါတ် မမှတ်မိဘူးလား?  ',
-                subjest: 'ဒီမှာနှိပ်ပါ။',
-                onTap: () => context.push(const ForgotPwdScreen()),
-              ),
-              verticalHeight16,
-              const MyDivider(),
-              verticalHeight16,
-              _richText(
-                title: 'အကောင့်သစ်ဖွင့်ရန် ',
-                subjest: 'ဒီမှာနှိပ်ပါ။',
-                onTap: () => context.push(const RegisterScreen()),
-              ),
-              verticalHeight24,
-            ],
+    final scheme = AppTheme.mainTab.colorScheme;
+    return AuthFormPage(
+      title: appName,
+      header: const Center(child: AppLogo()),
+      form: BlocConsumer<AuthCubit, AuthState>(
+        listener: _loginListener,
+        buildWhen: (_, state) =>
+            state is LoginState || state is ProfileDataState,
+        listenWhen: (_, state) =>
+            state is LoginState || state is ProfileDataState,
+        builder: (context, state) {
+          final error = switch (state) {
+            LoginFail(:final err) => err,
+            ProfileDataFail(:final err) => err,
+            _ => null,
+          };
+          final loading = state is LoginLoading || state is ProfileDataLoading;
+          return Form(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.large,
+              children: [
+                Semantics(
+                  header: true,
+                  child: headerText(
+                    'အကောင့်ဝင်ရန်',
+                    fontSize: AppFontSize.heading,
+                    fontFamily: AppTheme.fontFamily,
+                    textColor: scheme.onSurface,
+                    maxLine: null,
+                    textScaler: null,
+                  ),
+                ),
+                CommonInputWidget(
+                  title: 'ဖုန်းနံပါတ်',
+                  controller: _phoneCtrl,
+                  focusNode: _phoneFN,
+                  hintText: '09123456789',
+                  textInputType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  description: error?.code == -1 && state is LoginFail
+                      ? error?.message
+                      : null,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
+                  ],
+                  prefixText: '+95 ',
+                ),
+                CommonPasswordInputWidget(
+                  title: 'လျှို့ဝှက်နံပါတ်',
+                  hintText: '******',
+                  controller: _pwdCtrl,
+                  focusNode: _pwdFN,
+                  textInputAction: TextInputAction.done,
+                  description: error?.code != -1 ? error?.message : null,
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+                AppFormSubmitButton(
+                  label: 'အကောင့်ဝင်မည်',
+                  loading: loading,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.medium,
+        children: [
+          _accountAction(
+            'လျှို့ဝှက်နံပါတ် မေ့နေပါသလား',
+            onPressed: () => context.push(const ForgotPwdScreen()),
           ),
-        ),
+          _accountAction(
+            'အကောင့်သစ် ဖွင့်မည်',
+            onPressed: () => context.push(const RegisterScreen()),
+          ),
+          Center(
+            child: versionText(
+              color: scheme.onSurfaceVariant,
+              maxLine: null,
+              textScaler: null,
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _richText({
-    required String title,
-    required String subjest,
-    required Function() onTap,
-  }) => RichText(
-    text: TextSpan(
-      text: title,
-      style: TextStyle(
-        fontSize: 14,
-        fontFamily: 'Pyidaungsu',
-        color: Colors.white,
-      ),
-      recognizer: TapGestureRecognizer()..onTap = onTap,
-      children: [
-        TextSpan(
-          text: subjest,
-          style: const TextStyle(
-            fontSize: 14,
-            fontFamily: 'Pyidaungsu',
-            color: Colors.white,
-            decoration: TextDecoration.underline,
-          ),
-          recognizer: TapGestureRecognizer()..onTap = onTap,
+  Widget _accountAction(String label, {required VoidCallback onPressed}) =>
+      OutlinedButton(
+        style: appActionButtonStyle,
+        onPressed: onPressed,
+        child: Row(
+          spacing: AppSpacing.small,
+          children: [
+            Expanded(
+              child: headerText(
+                label,
+                fontSize: AppFontSize.label,
+                fontFamily: AppTheme.fontFamily,
+                textColor: primaryColor,
+                maxLine: null,
+                textScaler: null,
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 }
