@@ -152,38 +152,125 @@ class _BetEntryItemState extends State<BetEntryItem> {
     final scheme = Theme.of(context).colorScheme;
     final name = widget.group.name ?? '';
     final reverse = name.contains('R');
-    return BetTableDetails(
-      rows: [
-        for (final (index, bet) in bets.indexed)
-          BetTableRow(
-            inset: BetTableDetails.rowInset,
-            minHeight: reverse ? 40 : kMinInteractiveDimension,
-            number: Wrap(
-              spacing: AppSpacing.xSmall,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                _betText(bet.bet ?? '-', bold: true),
-                if (reverse)
-                  AppPill(
-                    child: _betText(
-                      index == 0 ? 'ဒဲ့' : 'R',
-                      fontSize: AppFontSize.caption,
-                      color: scheme.primary,
-                    ),
-                  ),
-              ],
-            ),
-            amount: _detailAmount(bet, scheme.primary),
-            actions: reverse
-                ? null
-                : Align(
-                    alignment: Alignment.centerRight,
-                    child: _removeNumber(bet, scheme.error),
-                  ),
-          ),
-      ],
+    return BetTableDetails._content(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final twoColumns =
+              bets.length > 2 &&
+              constraints.maxWidth >=
+                  23 * MediaQuery.textScalerOf(context).scale(AppFontSize.body);
+          if (twoColumns) {
+            return _buildDetailGrid(
+              bets,
+              scheme,
+              constraints.maxWidth,
+              reverse: reverse,
+            );
+          }
+          return BetTableDetails._rowList([
+            for (final (index, bet) in bets.indexed)
+              BetTableRow(
+                inset: BetTableDetails.rowInset,
+                minHeight: reverse ? 40 : kMinInteractiveDimension,
+                number: _detailNumber(
+                  bet,
+                  scheme,
+                  reverseLabel: reverse ? (index == 0 ? 'ဒဲ့' : 'R') : null,
+                ),
+                amount: _detailAmount(bet, scheme.primary),
+                actions: reverse
+                    ? null
+                    : Align(
+                        alignment: Alignment.centerRight,
+                        child: _removeNumber(bet, scheme.error),
+                      ),
+              ),
+          ]);
+        },
+      ),
     );
   }
+
+  Widget _buildDetailGrid(
+    List<BetModel> bets,
+    ColorScheme scheme,
+    double width, {
+    required bool reverse,
+  }) {
+    const gap = AppSpacing.small;
+    final cellWidth = (width - 3 * gap) / 2;
+    return Padding(
+      padding: const EdgeInsets.all(gap),
+      child: Wrap(
+        spacing: gap,
+        runSpacing: AppSpacing.xSmall,
+        children: [
+          for (final (index, bet) in bets.indexed)
+            SizedBox(
+              width: cellWidth,
+              child: Card(
+                margin: EdgeInsets.zero,
+                elevation: 0,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: kMinInteractiveDimension,
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: gap,
+                      right: reverse ? gap : 0,
+                    ),
+                    child: Row(
+                      spacing: AppSpacing.xSmall,
+                      children: [
+                        if (reverse)
+                          Expanded(
+                            child: _detailNumber(
+                              bet,
+                              scheme,
+                              reverseLabel: index == 0 ? 'ဒဲ့' : 'R',
+                            ),
+                          )
+                        else
+                          _betText(
+                            bet.bet ?? '-',
+                            bold: true,
+                            color: scheme.primary,
+                          ),
+                        Expanded(
+                          child: _detailAmount(bet, scheme.onSurfaceVariant),
+                        ),
+                        if (!reverse) _removeNumber(bet, scheme.error),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _detailNumber(
+    BetModel bet,
+    ColorScheme scheme, {
+    String? reverseLabel,
+  }) => Wrap(
+    spacing: AppSpacing.xSmall,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      _betText(bet.bet ?? '-', bold: true),
+      if (reverseLabel != null)
+        AppPill(
+          child: _betText(
+            reverseLabel,
+            fontSize: AppFontSize.caption,
+            color: scheme.primary,
+          ),
+        ),
+    ],
+  );
 
   Widget _detailAmount(BetModel bet, Color color) => _betText(
     '${bet.amount.toCurrencyFormat()} ကျပ်',
@@ -239,12 +326,24 @@ class _BetEntryItemState extends State<BetEntryItem> {
 
 /// Inset rows retain the same horizontal column edges as the parent table.
 class BetTableDetails extends StatelessWidget {
-  const BetTableDetails({super.key, required this.rows});
+  BetTableDetails({super.key, required List<Widget> rows})
+    : child = _rowList(rows);
+
+  const BetTableDetails._content({required this.child});
 
   static const _outerInset = AppSpacing.xSmall;
   static const rowInset = BetTableRow.horizontalInset - _outerInset;
 
-  final List<Widget> rows;
+  final Widget child;
+
+  static Widget _rowList(List<Widget> rows) => Column(
+    children: [
+      for (final (index, row) in rows.indexed) ...[
+        if (index > 0) const Divider(height: 1),
+        row,
+      ],
+    ],
+  );
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -254,16 +353,7 @@ class BetTableDetails extends StatelessWidget {
       _outerInset,
       _outerInset,
     ),
-    child: MyCard.inset(
-      child: Column(
-        children: [
-          for (final (index, row) in rows.indexed) ...[
-            if (index > 0) const Divider(height: 1),
-            row,
-          ],
-        ],
-      ),
-    ),
+    child: MyCard.inset(child: child),
   );
 }
 

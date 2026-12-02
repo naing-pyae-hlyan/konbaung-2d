@@ -156,7 +156,7 @@ void main() {
     expect(find.text('11'), findsOneWidget);
   });
 
-  testWidgets('wildcard details share the heading columns and inset radius', (
+  testWidgets('wildcard details use two columns at normal phone width', (
     tester,
   ) async {
     String? removed;
@@ -174,19 +174,16 @@ void main() {
     await tester.pumpAndSettle();
     final first = tester.getTopLeft(find.text('50'));
     final second = tester.getTopLeft(find.text('51'));
-    expect(second.dy, greaterThan(first.dy));
-    final columnStart = tester.getTopLeft(find.text('ဂဏန်း')).dx;
-    expect(first.dx, columnStart);
-    expect(second.dx, columnStart);
-    expect(tester.getTopLeft(find.text('52')).dy, greaterThan(second.dy));
-    final amountEdge = tester.getTopRight(find.text('ထိုးကြေး')).dx;
-    final detailAmounts = find.text('500 ကျပ်');
-    expect(detailAmounts, findsNWidgets(3));
-    for (var index = 0; index < 3; index++) {
-      expect(tester.getTopRight(detailAmounts.at(index)).dx, amountEdge);
-    }
+    final third = tester.getTopLeft(find.text('52'));
+    expect(second.dy, first.dy);
+    expect(second.dx, greaterThan(first.dx));
+    expect(third.dx, first.dx);
+    expect(third.dy, greaterThan(second.dy));
+    expect(find.text('500 ကျပ်'), findsNWidgets(3));
     final inset = tester.widget<Card>(
-      find.descendant(of: find.byType(MyCard), matching: find.byType(Card)),
+      find
+          .descendant(of: find.byType(MyCard), matching: find.byType(Card))
+          .first,
     );
     final shape = inset.shape! as RoundedRectangleBorder;
     expect(shape.borderRadius, BorderRadius.circular(AppTheme.insetCardRadius));
@@ -198,6 +195,33 @@ void main() {
     expect(removed, '51');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'wildcard details stay aligned in one column at large text sizes',
+    (tester) async {
+      await _pumpRow(
+        tester,
+        _group('5*', '500', [('50', 500), ('51', 500), ('52', 500)]),
+        width: 320,
+        scale: 2,
+      );
+      await tester.tap(find.text('၃ ကွက်'));
+      await tester.pumpAndSettle();
+
+      final first = tester.getTopLeft(find.text('50'));
+      final second = tester.getTopLeft(find.text('51'));
+      expect(second.dy, greaterThan(first.dy));
+      expect(first.dx, tester.getTopLeft(find.text('ဂဏန်း')).dx);
+      expect(second.dx, first.dx);
+      final amountEdge = tester.getTopRight(find.text('ထိုးကြေး')).dx;
+      final detailAmounts = find.text('500 ကျပ်');
+      expect(detailAmounts, findsNWidgets(3));
+      for (var index = 0; index < 3; index++) {
+        expect(tester.getTopRight(detailAmounts.at(index)).dx, amountEdge);
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('leading wildcard displays the fixed digit as နောက်', (
     tester,
