@@ -8,6 +8,7 @@ Dart    | (3.10.4)
 4. UPDATE: Refresh the 3D keyboard using the shared 2D keyboard layout.
 5. UPDATE: Present shared Material 3 dialogs over the active screen.
 6. UPDATE: Align authentication and help screens with Material 3.
+7. UPDATE: Refresh the 2D and 3D rankings and add a temporary Home entry.
 
 01/12/2026 (1.0.0+1)
 1. UPDATE: Clarify 2D bet rows and share the Material 3 balance app bar with confirmation.

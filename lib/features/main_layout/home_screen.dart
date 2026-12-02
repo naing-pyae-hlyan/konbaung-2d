@@ -6,6 +6,7 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
+import 'package:shwebo2d_v2/features/ranking/screens/home_ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -73,6 +74,14 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     context.push(const GameScreen3D());
   }
 
+  void _openRanking() {
+    if (!_authCubit.alreadyLogin) {
+      MyAlertDialog.showRquireLoginDialog(context);
+      return;
+    }
+    context.push(const HomeRankingScreen());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -131,6 +140,29 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                 badge: '3D',
                 cue: '၃ လုံးထီ ထိုးရန်',
                 onTap: _open3D,
+              ),
+              // TODO: Remove this preview entry after the Ranking UI review.
+              verticalHeight16,
+              OutlinedButton.icon(
+                style: appActionButtonStyle,
+                onPressed: _openRanking,
+                icon: const Icon(Icons.emoji_events_outlined),
+                label: Row(
+                  spacing: AppSpacing.small,
+                  children: [
+                    Expanded(
+                      child: headerText(
+                        'ကံထူးရှင်များ',
+                        fontSize: AppFontSize.label,
+                        fontFamily: AppTheme.fontFamily,
+                        textColor: primaryColor,
+                        maxLine: null,
+                        textScaler: null,
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
               ),
             ],
           ),
