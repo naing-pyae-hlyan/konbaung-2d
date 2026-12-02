@@ -13,6 +13,7 @@ import 'package:shwebo2d_v2/features/information/data/repository/info_repository
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
+import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/home_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
 import 'package:shwebo2d_v2/features/ranking/screens/home_ranking_screen.dart';
@@ -65,20 +66,79 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('The temporary Ranking button uses the guest login guard', (
+  testWidgets('The Home preview buttons use the guest login guard', (
     tester,
   ) async {
     final info = _HomeInfoCubit();
     await _pumpHome(tester, info: info);
-    final action = find.widgetWithText(OutlinedButton, 'ကံထူးရှင်များ');
+    for (final (label, destination) in [
+      ('ကံထူးရှင်များ', HomeRankingScreen),
+      ('မဲများ ကြည့်ရန်', LotteryHomeScreen),
+    ]) {
+      final action = find.widgetWithText(OutlinedButton, label);
+      await tester.ensureVisible(action);
+      expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Login သို့သွားရန်'), findsOneWidget);
+      expect(find.byType(destination), findsNothing);
+      await tester.tap(find.widgetWithText(TextButton, 'ပိတ်မည်'));
+      await tester.pumpAndSettle();
+    }
+    expect(info.winnerFetches, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home opens the Lottery empty state at 300% text', (
+    tester,
+  ) async {
+    await _pumpHome(
+      tester,
+      width: 280,
+      scale: 3,
+      profile: ProfileData(name: 'Mg Mg', gem: '123456789'),
+    );
+    final action = find.widgetWithText(OutlinedButton, 'မဲများ ကြည့်ရန်');
     await tester.ensureVisible(action);
     expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
     await tester.tap(action);
     await tester.pumpAndSettle();
 
-    expect(find.text('Login သို့သွားရန်'), findsOneWidget);
-    expect(find.byType(HomeRankingScreen), findsNothing);
-    expect(info.winnerFetches, 0);
+    final screen = find.byType(LotteryHomeScreen);
+    expect(screen, findsOneWidget);
+    expect(find.byType(BackButton), findsOneWidget);
+    expect(
+      tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
+      primaryColor,
+    );
+    final balance = find.descendant(
+      of: screen,
+      matching: find.text('123,456,789 ကျပ်', findRichText: true),
+    );
+    expect(balance, findsOneWidget);
+    final emptyState = find.text('မဲများ လက်တလော မရှိသေးပါ။');
+    await tester.ensureVisible(emptyState);
+    await tester.pumpAndSettle();
+    expect(emptyState.hitTestable(), findsOneWidget);
+    expect(
+      find.descendant(of: screen, matching: find.byType(FilledButton)),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Lottery hides the balance for accounts that bet at zero', (
+    tester,
+  ) async {
+    await _pumpHome(
+      tester,
+      screen: const LotteryHomeScreen(),
+      profile: ProfileData(gem: '12345'),
+      zeroBet: true,
+    );
+    expect(find.text('မဲများ လက်တလော မရှိသေးပါ။'), findsOneWidget);
+    expect(find.text('လက်ရှိငွေ'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -311,6 +371,7 @@ Future<void> _pumpHome(
   double scale = 1,
   double width = 320,
   bool shell = false,
+  bool zeroBet = false,
   _HomeInfoCubit? info,
   Widget? screen,
 }) async {
@@ -319,7 +380,9 @@ Future<void> _pumpHome(
   await tester.pumpWidget(
     MultiBlocProvider(
       providers: [
-        BlocProvider<AuthCubit>(create: (_) => _HomeAuthCubit(profile)),
+        BlocProvider<AuthCubit>(
+          create: (_) => _HomeAuthCubit(profile, zeroBet: zeroBet),
+        ),
         BlocProvider<LiveCubit>(create: (_) => _HomeLiveCubit()),
         BlocProvider<InfoCubit>(create: (_) => info ?? _HomeInfoCubit()),
       ],
@@ -340,13 +403,16 @@ Future<void> _pumpHome(
 }
 
 class _HomeAuthCubit extends AuthCubit {
-  _HomeAuthCubit(this.profileData)
+  _HomeAuthCubit(this.profileData, {required bool zeroBet})
     : super(authRepository: AuthRepository(dioClient: DioClient())) {
-    if (profileData != null) loginData = LoginData();
+    if (profileData != null) loginData = LoginData(zeroBet: zeroBet ? 1 : 0);
   }
 
   @override
   final ProfileData? profileData;
+
+  @override
+  String get gem => profileData?.gem ?? '0';
 }
 
 class _HomeLiveCubit extends LiveCubit {

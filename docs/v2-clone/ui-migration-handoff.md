@@ -18,15 +18,16 @@ Work in the standalone `konbaung2d` repository on `v2-clone`. Start with the [pr
 - **2D and 3D Quick Select.** Both screens share the Material 3 selection cards, amount field, and submit action. Each keeps its own options, validation, and selection output.
 - **2D and 3D keyboards.** Both use the shared Material 3 sheet with live bet count and gross stake, 48 dp keys, and labeled Quick Select and ခွေ shortcuts. The 2D keyboard also shows filled numbers and Copy/Paste. The 3D keyboard follows the owner’s reference.
 - **Bet confirmation.** The compact receipt uses the shared table layout and Material 3 card shape. Rows build as the user scrolls. A single totals section shows gross stake, commission, and net payable when applicable. The balance check and submission continue to use gross stake.
-
 - **Ranking.** The 2D and 3D winner lists use the shared app bar and cards. Ranks follow API order. First place has a primary-color card, second and third share a card, and the remaining ranks have a grouped list. Amounts use a kyat label. Home opens Ranking via a temporary entry below the 3D action and uses the existing login gate for guests.
+- **Lottery landing.** The shared page bar and balance display accompany an empty-state card. Home has a temporary entry that uses the existing login gate. The landing page currently displays the empty state in all builds.
 
 ## Next UI work
 
-Remove the temporary Home Ranking entry after the UI review. Lottery is deferred. The existing 2D and 3D results history pages are complete.
+Remove the temporary Home Ranking and Lottery entries after the UI review. The existing 2D and 3D results history pages are complete.
 
 ## Verification and follow-ups
 
+- Lottery widget tests cover the Home route, the guest login gate, the empty state at 280 dp and 300% text, and balance visibility.
 - Ranking widget tests use local winner data for the guest gate, 2D and 3D switching at 280 dp and 300% text, and the error and empty states.
 - Auth widget tests check Login, both form routes, keyboard insets, loading feedback, and the Help empty state at 280 dp and 300% text. Live login, registration, password recovery, and OTP submission still require device or backend verification.
 - Settings widget tests cover the three destinations at 280 dp with 300% text scaling, photo chooser entry, unchanged-name and empty-password validation, and contact row size. Native image picking, profile updates, and launches into external contact apps still require device or backend verification.
