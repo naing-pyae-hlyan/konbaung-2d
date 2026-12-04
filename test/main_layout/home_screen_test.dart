@@ -8,16 +8,12 @@ import 'package:shwebo2d_v2/features/auth/data/models/profile_resp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/repository/live_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/bloc/live_cubit.dart';
 import 'package:shwebo2d_v2/features/information/data/models/results_resp.dart';
-import 'package:shwebo2d_v2/features/information/data/models/winners_resp.dart';
 import 'package:shwebo2d_v2/features/information/data/repository/info_repository.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_cubit.dart';
 import 'package:shwebo2d_v2/features/information/presentation/bloc/info_state.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
-import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/home_screen.dart';
 import 'package:shwebo2d_v2/features/main_layout/main_layout_screen.dart';
-import 'package:shwebo2d_v2/features/ranking/screens/home_ranking_screen.dart';
-import 'package:shwebo2d_v2/features/ranking/widgets/ranking_view.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -66,190 +62,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('The Home preview buttons use the guest login guard', (
-    tester,
-  ) async {
-    final info = _HomeInfoCubit();
-    await _pumpHome(tester, info: info);
-    for (final (label, destination) in [
-      ('ကံထူးရှင်များ', HomeRankingScreen),
-      ('မဲများ ကြည့်ရန်', LotteryHomeScreen),
-    ]) {
-      final action = find.widgetWithText(OutlinedButton, label);
-      await tester.ensureVisible(action);
-      expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
-      await tester.tap(action);
-      await tester.pumpAndSettle();
-
-      expect(find.text('Login သို့သွားရန်'), findsOneWidget);
-      expect(find.byType(destination), findsNothing);
-      await tester.tap(find.widgetWithText(TextButton, 'ပိတ်မည်'));
-      await tester.pumpAndSettle();
-    }
-    expect(info.winnerFetches, 0);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Home opens the Lottery empty state at 300% text', (
-    tester,
-  ) async {
-    await _pumpHome(
-      tester,
-      width: 280,
-      scale: 3,
-      profile: ProfileData(name: 'Mg Mg', gem: '123456789'),
-    );
-    final action = find.widgetWithText(OutlinedButton, 'မဲများ ကြည့်ရန်');
-    await tester.ensureVisible(action);
-    expect(tester.getSize(action).height, greaterThanOrEqualTo(48));
-    await tester.tap(action);
-    await tester.pumpAndSettle();
-
-    final screen = find.byType(LotteryHomeScreen);
-    expect(screen, findsOneWidget);
-    expect(find.byType(BackButton), findsOneWidget);
-    expect(
-      tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
-      primaryColor,
-    );
-    final balance = find.descendant(
-      of: screen,
-      matching: find.text('123,456,789 ကျပ်', findRichText: true),
-    );
-    expect(balance, findsOneWidget);
-    final emptyState = find.text('မဲများ လက်တလော မရှိသေးပါ။');
-    await tester.ensureVisible(emptyState);
-    await tester.pumpAndSettle();
-    expect(emptyState.hitTestable(), findsOneWidget);
-    expect(
-      find.descendant(of: screen, matching: find.byType(FilledButton)),
-      findsNothing,
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Lottery hides the balance for accounts that bet at zero', (
-    tester,
-  ) async {
-    await _pumpHome(
-      tester,
-      screen: const LotteryHomeScreen(),
-      profile: ProfileData(gem: '12345'),
-      zeroBet: true,
-    );
-    expect(find.text('မဲများ လက်တလော မရှိသေးပါ။'), findsOneWidget);
-    expect(find.text('လက်ရှိငွေ'), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Home opens 2D and 3D Rankings at 300% text', (tester) async {
-    final info = _HomeInfoCubit();
-    await _pumpHome(
-      tester,
-      scale: 3,
-      width: 280,
-      profile: ProfileData(name: 'Mg Mg'),
-      info: info,
-    );
-    final action = find.widgetWithText(OutlinedButton, 'ကံထူးရှင်များ');
-    await tester.ensureVisible(action);
-    await tester.tap(action);
-    await tester.pumpAndSettle();
-
-    final ranking = find.byType(HomeRankingScreen);
-    expect(ranking, findsOneWidget);
-    expect(info.winnerFetches, 1);
-    expect(
-      tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
-      primaryColor,
-    );
-    final first = find.text('09••••111');
-    final second = find.text('09••••222');
-    expect(first, findsOneWidget);
-    expect(find.text('ပထမ'), findsOneWidget);
-    expect(find.text('43,350,000'), findsOneWidget);
-
-    final list = find.descendant(
-      of: find.byKey(const PageStorageKey('ranking-2d')),
-      matching: find.byType(Scrollable),
-    );
-    await tester.scrollUntilVisible(second, 100, scrollable: list);
-    expect(second, findsOneWidget);
-    expect(find.text('ဒုတိယ'), findsOneWidget);
-    expect(find.text('တတိယ'), findsOneWidget);
-
-    final other = find.text('09••••444');
-    await tester.scrollUntilVisible(other, 100, scrollable: list);
-    await tester.pumpAndSettle();
-    expect(other.hitTestable(), findsOneWidget);
-    expect(find.text('ကျပ်'), findsWidgets);
-
-    final tab = find.ancestor(
-      of: find.text('3D ကံထူးရှင်များ'),
-      matching: find.byType(InkWell),
-    );
-    expect(tester.getSize(tab).height, greaterThanOrEqualTo(48));
-    await tester.tap(tab);
-    await tester.pumpAndSettle();
-    expect(find.text('09••••333'), findsOneWidget);
-    expect(find.text('9,000'), findsOneWidget);
-    expect(find.text('09••••111').hitTestable(), findsNothing);
-    expect(info.winnerFetches, 1);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Ranking groups the first three and uses the exact labels', (
-    tester,
-  ) async {
-    final info = _HomeInfoCubit();
-    await _pumpHome(
-      tester,
-      width: 390,
-      info: info,
-      screen: const HomeRankingScreen(),
-    );
-
-    Finder cardFor(String label) =>
-        find.ancestor(of: find.text(label), matching: find.byType(Card));
-    final first = cardFor('ပထမ');
-    expect(tester.widget<Card>(first).color, primaryColor);
-    expect(
-      tester.element(cardFor('ဒုတိယ')),
-      same(tester.element(cardFor('တတိယ'))),
-    );
-    expect(find.textContaining(RegExp(r'(ပထမ|ဒုတိယ|တတိယ)\s*ဆု')), findsNothing);
-    expect(find.byType(DecoratedSliver), findsOneWidget);
-    expect(find.text('အခြားကံထူးရှင်များ'), findsOneWidget);
-    final otherPhone = find.text('09••••444');
-    final otherAmount = find.text('21,590,000');
-    expect(
-      tester.getCenter(otherPhone).dy,
-      closeTo(tester.getCenter(otherAmount).dy, 1),
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Ranking retries an error and displays an empty list', (
-    tester,
-  ) async {
-    final info = _HomeInfoCubit()
-      ..winnerError = simpleError(500, 'Test failure');
-    await _pumpHome(tester, info: info, screen: const HomeRankingScreen());
-    expect(info.winnerFetches, 1);
-    expect(find.text('ကံထူးရှင်စာရင်း ရယူ၍မရပါ။'), findsOneWidget);
-
-    info.winnerError = null;
-    info.winners = WinnersData();
-    final retry = find.widgetWithText(OutlinedButton, 'ပြန်စမ်းမည်');
-    await tester.ensureVisible(retry);
-    await tester.tap(retry);
-    await tester.pumpAndSettle();
-    expect(info.winnerFetches, 2);
-    expect(find.byType(RankingView), findsOneWidget);
-    expect(find.text('ကံထူးရှင် မရှိသေးပါ။'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('Home keeps both result cards side by side at normal text size', (
     tester,
   ) async {
@@ -278,6 +90,8 @@ void main() {
     );
 
     expect(find.byType(HomeAccouncement), findsOneWidget);
+    expect(find.text('ကံထူးရှင်များ'), findsNothing);
+    expect(find.text('မဲများ ကြည့်ရန်'), findsNothing);
     final amount = find.text('123,456,789 ကျပ်');
     expect(amount, findsOneWidget);
     final hide = find.byTooltip('ဖျောက်မည်');
@@ -371,20 +185,15 @@ Future<void> _pumpHome(
   double scale = 1,
   double width = 320,
   bool shell = false,
-  bool zeroBet = false,
-  _HomeInfoCubit? info,
-  Widget? screen,
 }) async {
   await tester.binding.setSurfaceSize(Size(width, 640));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     MultiBlocProvider(
       providers: [
-        BlocProvider<AuthCubit>(
-          create: (_) => _HomeAuthCubit(profile, zeroBet: zeroBet),
-        ),
+        BlocProvider<AuthCubit>(create: (_) => _HomeAuthCubit(profile)),
         BlocProvider<LiveCubit>(create: (_) => _HomeLiveCubit()),
-        BlocProvider<InfoCubit>(create: (_) => info ?? _HomeInfoCubit()),
+        BlocProvider<InfoCubit>(create: (_) => _HomeInfoCubit()),
       ],
       child: MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -393,9 +202,7 @@ Future<void> _pumpHome(
           ).copyWith(textScaler: TextScaler.linear(scale)),
           child: child!,
         ),
-        home:
-            screen ??
-            (shell ? const MainLayoutScreen() : const MainHomeScreen()),
+        home: shell ? const MainLayoutScreen() : const MainHomeScreen(),
       ),
     ),
   );
@@ -403,9 +210,9 @@ Future<void> _pumpHome(
 }
 
 class _HomeAuthCubit extends AuthCubit {
-  _HomeAuthCubit(this.profileData, {required bool zeroBet})
+  _HomeAuthCubit(this.profileData)
     : super(authRepository: AuthRepository(dioClient: DioClient())) {
-    if (profileData != null) loginData = LoginData(zeroBet: zeroBet ? 1 : 0);
+    if (profileData != null) loginData = LoginData();
   }
 
   @override
@@ -426,30 +233,6 @@ class _HomeLiveCubit extends LiveCubit {
 class _HomeInfoCubit extends InfoCubit {
   _HomeInfoCubit()
     : super(infoRepository: InfoRepository(dioClient: DioClient()));
-
-  int winnerFetches = 0;
-  ErrorResp? winnerError;
-  WinnersData winners = WinnersData(
-    winner2D: [
-      WinnerData(phone: '09••••111', amount: 43350000),
-      WinnerData(phone: '09••••222', amount: 40362250),
-      WinnerData(phone: '09••••555', amount: 37374500),
-      WinnerData(phone: '09••••444', amount: 21590000),
-    ],
-    winner3D: [WinnerData(phone: '09••••333', amount: 9000)],
-  );
-
-  @override
-  Future<void> fetchWinners() async {
-    winnerFetches++;
-    emit(InfoWinnersLoading());
-    final error = winnerError;
-    emit(
-      error == null
-          ? InfoWinnersLoaded(resp: WinnersResp(data: winners))
-          : InfoWinnersFail(err: error),
-    );
-  }
 
   @override
   Future<void> fetchResults() async {

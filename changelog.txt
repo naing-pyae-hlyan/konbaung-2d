@@ -1,6 +1,9 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+04/12/2026 (1.0.0+1)
+1. UPDATE: Remove the temporary Home entries and align the Viber link test with the HTTPS route.
+
 02/12/2026 (1.0.0+1)
 1. UPDATE: Align bet entry and confirmation tables and standardize their Material 3 styles.
 2. UPDATE: Refresh the 2D keyboard with live totals, shortcuts, and larger keys.

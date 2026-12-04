@@ -30,13 +30,12 @@ void main() {
     );
   });
 
-  test('viber uris encode international number for deep link', () {
-    final uris = ContactLinkUtils.viberUris(contact.viber);
+  test('Viber links use the HTTPS route with international digits', () {
+    final expected = Uri.parse('https://viber.me/959762364038');
 
-    expect(uris, hasLength(3));
-    expect(uris[0].toString(), 'viber://chat?number=%2B959762364038');
-    expect(uris[1].toString(), 'viber://contact?number=%2B959762364038');
-    expect(uris[2].toString(), 'https://vb.me/%2B959762364038');
+    expect(ContactLinkUtils.viberUris(contact.viber), [expected]);
+    expect(ContactLinkUtils.viberUris(contact.phone), [expected]);
+    expect(ContactLinkUtils.viberUris(null), isEmpty);
   });
 
   test('messenger uri keeps m.me link from API', () {
@@ -47,10 +46,7 @@ void main() {
   });
 
   test('telegram uris resolve username from API link', () {
-    expect(
-      ContactLinkUtils.telegramUsername(contact.telegram),
-      'shwebo2d',
-    );
+    expect(ContactLinkUtils.telegramUsername(contact.telegram), 'shwebo2d');
     expect(
       ContactLinkUtils.telegramWebUri(contact.telegram).toString(),
       'https://t.me/shwebo2d',

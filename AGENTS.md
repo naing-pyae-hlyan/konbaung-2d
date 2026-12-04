@@ -44,5 +44,5 @@ See the [Material 3 handoff](docs/v2-clone/ui-migration-handoff.md) for complete
 - [x] Authentication — Use the shared Material 3 form layout for Login, Register, and Forgot Password. Keep the splash layout readable at large system text sizes.
 - [x] Notifications — Migrate the message list and its loading, empty, and retry states.
 - [x] Results history — Home opens separate Material 3 2D and 3D result pages from their matching result cards.
-- [x] Ranking — Migrate the 2D and 3D winner lists to Material 3. Home has a temporary Ranking entry for review.
-- [x] Lottery landing — Migrate the balance and empty state to Material 3. Home has a temporary Lottery entry for review.
+- [x] Ranking — Migrate the 2D and 3D winner lists to Material 3. The temporary Home entry was removed after review.
+- [x] Lottery landing — Migrate the balance and empty state to Material 3. The temporary Home entry was removed after review.

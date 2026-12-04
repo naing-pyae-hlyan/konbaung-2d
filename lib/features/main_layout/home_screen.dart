@@ -6,8 +6,6 @@ import 'package:shwebo2d_v2/features/gaming/presentation/screens/2d_game_screen.
 import 'package:shwebo2d_v2/features/gaming/presentation/screens/3d_game_screen.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/result_23d.dart';
 import 'package:shwebo2d_v2/features/information/presentation/screens/lucky_result_screen.dart';
-import 'package:shwebo2d_v2/features/lottery/presentation/screens/lottery_home_screen.dart';
-import 'package:shwebo2d_v2/features/ranking/screens/home_ranking_screen.dart';
 
 class MainHomeScreen extends StatefulWidget {
   final bool refreshProfile;
@@ -75,14 +73,6 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     context.push(const GameScreen3D());
   }
 
-  void _openSignedInPage(Widget page) {
-    if (!_authCubit.alreadyLogin) {
-      MyAlertDialog.showRquireLoginDialog(context);
-      return;
-    }
-    context.push(page);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -142,60 +132,12 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                 cue: '၃ လုံးထီ ထိုးရန်',
                 onTap: _open3D,
               ),
-              // TODO: Remove these preview entries after the UI review.
-              verticalHeight16,
-              _HomePreviewButton(
-                label: 'ကံထူးရှင်များ',
-                icon: Icons.emoji_events_outlined,
-                onPressed: () => _openSignedInPage(const HomeRankingScreen()),
-              ),
-              verticalHeight12,
-              _HomePreviewButton(
-                label: 'မဲများ ကြည့်ရန်',
-                icon: Icons.confirmation_number_outlined,
-                onPressed: () => _openSignedInPage(const LotteryHomeScreen()),
-              ),
             ],
           ),
         ),
       ),
     );
   }
-}
-
-class _HomePreviewButton extends StatelessWidget {
-  const _HomePreviewButton({
-    required this.label,
-    required this.icon,
-    required this.onPressed,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    style: appActionButtonStyle,
-    onPressed: onPressed,
-    icon: Icon(icon),
-    label: Row(
-      spacing: AppSpacing.small,
-      children: [
-        Expanded(
-          child: headerText(
-            label,
-            fontSize: AppFontSize.label,
-            fontFamily: AppTheme.fontFamily,
-            textColor: Theme.of(context).colorScheme.primary,
-            maxLine: null,
-            textScaler: null,
-          ),
-        ),
-        const Icon(Icons.chevron_right),
-      ],
-    ),
-  );
 }
 
 class _BettingAction extends StatelessWidget {
