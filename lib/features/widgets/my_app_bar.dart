@@ -15,6 +15,7 @@ AppBar appPageBar(
   BuildContext context, {
   required String title,
   String? subtitle,
+  Widget? leading,
   List<Widget> actions = const [],
   double actionWidth = 48,
   bool automaticallyImplyLeading = true,
@@ -43,8 +44,9 @@ AppBar appPageBar(
           textScaler: null,
         );
   final hasLeading =
-      automaticallyImplyLeading &&
-      (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+      leading != null ||
+      (automaticallyImplyLeading &&
+          (ModalRoute.of(context)?.impliesAppBarDismissal ?? false));
   final actionsWidth = actions.isEmpty
       ? 0.0
       : actions.length * actionWidth +
@@ -77,6 +79,7 @@ AppBar appPageBar(
       .ceilToDouble();
 
   return AppBar(
+    leading: leading,
     automaticallyImplyLeading: automaticallyImplyLeading,
     centerTitle: false,
     backgroundColor: primaryColor,

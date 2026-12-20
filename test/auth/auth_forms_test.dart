@@ -95,6 +95,38 @@ void main() {
   );
 
   testWidgets(
+    'Prefilled root Login opens without a keyboard and has a visible exit',
+    (tester) async {
+      final exitCalls = _recordSystemExits(tester);
+      await _pumpPage(tester, const Scaffold());
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.pushAndRemoveUntil(
+        CustomPageRoute<void>(const LoginScreen(phone: '09123456789')),
+        (_) => false,
+      );
+      await tester.pumpAndSettle();
+
+      final phone = tester.widget<CommonInputWidget>(
+        find.widgetWithText(CommonInputWidget, 'ဖုန်းနံပါတ်'),
+      );
+      expect(phone.controller.text, '09123456789');
+      expect(tester.testTextInput.isVisible, isFalse);
+      await tester.binding.handlePopRoute();
+      expect(exitCalls, hasLength(1));
+
+      final exit = find.byTooltip('အက်ပ်မှ ထွက်မည်');
+      tester.view.viewInsets = const FakeViewPadding(bottom: 420);
+      await tester.pumpAndSettle();
+      expect(exit.hitTestable(), findsOneWidget);
+      expect(tester.getSize(exit).shortestSide, greaterThanOrEqualTo(48));
+      await tester.tap(exit);
+      expect(exitCalls, hasLength(2));
+      expect(tester.takeException(), isNull);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
+  testWidgets(
     'Android Back returns to the previous page when Login was pushed',
     (tester) async {
       final exitCalls = _recordSystemExits(tester);
@@ -106,6 +138,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byTooltip('အက်ပ်မှ ထွက်မည်'), findsNothing);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

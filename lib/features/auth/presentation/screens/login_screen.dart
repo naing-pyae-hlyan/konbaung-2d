@@ -54,21 +54,29 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     _authCubit = context.read<AuthCubit>();
-    if (widget.phone != null && widget.password != null) {
+    if (widget.phone != null) {
       _phoneCtrl.text = widget.phone!;
-      _pwdCtrl.text = widget.password!;
-    }
-    if (widget.phone != null && widget.password == null) {
-      _phoneCtrl.text = widget.phone!;
-      _pwdFN.requestFocus();
+      _pwdCtrl.text = widget.password ?? '';
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = AppTheme.mainTab.colorScheme;
+    final canExitApp =
+        !kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        ModalRoute.isFirstOf(context) == true;
     final page = AuthFormPage(
       title: appName,
+      leading: canExitApp
+          ? IconButton(
+              style: appPageActionStyle,
+              tooltip: 'အက်ပ်မှ ထွက်မည်',
+              icon: const Icon(Icons.arrow_back),
+              onPressed: SystemNavigator.pop,
+            )
+          : null,
       header: const Center(child: AppLogo()),
       form: BlocConsumer<AuthCubit, AuthState>(
         listener: _loginListener,
@@ -155,11 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
     );
-    if (kIsWeb ||
-        defaultTargetPlatform != TargetPlatform.android ||
-        ModalRoute.isFirstOf(context) != true) {
-      return page;
-    }
+    if (!canExitApp) return page;
 
     return PopScope<Object?>(
       canPop: false,

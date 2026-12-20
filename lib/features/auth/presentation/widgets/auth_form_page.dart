@@ -6,6 +6,7 @@ class AuthFormPage extends StatelessWidget {
     super.key,
     required this.title,
     required this.form,
+    this.leading,
     this.introduction,
     this.header,
     this.footer,
@@ -13,6 +14,7 @@ class AuthFormPage extends StatelessWidget {
 
   final String title;
   final Widget form;
+  final Widget? leading;
   final String? introduction;
   final Widget? header;
   final Widget? footer;
@@ -21,14 +23,16 @@ class AuthFormPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = AppTheme.mainTab;
     final scheme = theme.colorScheme;
-    final fullAppBar = appPageBar(context, title: title);
+    final fullAppBar = appPageBar(context, title: title, leading: leading);
     final media = MediaQuery.of(context);
     final visibleHeight =
         media.size.height - media.viewInsets.bottom - media.viewPadding.top;
     final scrollTitle = fullAppBar.preferredSize.height > visibleHeight / 3;
-    final hasBack = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+    final hasBack =
+        leading != null ||
+        (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
     final appBar = scrollTitle
-        ? (hasBack ? appPageBar(context, title: '') : null)
+        ? (hasBack ? appPageBar(context, title: '', leading: leading) : null)
         : fullAppBar;
 
     return Theme(
