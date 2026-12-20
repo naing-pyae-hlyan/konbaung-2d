@@ -67,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final scheme = AppTheme.mainTab.colorScheme;
-    return AuthFormPage(
+    final page = AuthFormPage(
       title: appName,
       header: const Center(child: AppLogo()),
       form: BlocConsumer<AuthCubit, AuthState>(
@@ -154,6 +154,19 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ],
       ),
+    );
+    if (kIsWeb ||
+        defaultTargetPlatform != TargetPlatform.android ||
+        ModalRoute.isFirstOf(context) != true) {
+      return page;
+    }
+
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) SystemNavigator.pop();
+      },
+      child: page,
     );
   }
 

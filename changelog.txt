@@ -1,6 +1,11 @@
 Flutter | (3.38.5) 
 Dart    | (3.10.4) 
 
+20/12/2026 (1.0.0+1)
+1. UPDATE: Add the Konbaung launcher artwork and use the demo API URL.
+2. BUGFIX: Exit the Android app from Login when it is the root page.
+3. BUGFIX: Reconcile theme, account details, bet rows, and top-up with the current widgets and tests.
+
 04/12/2026 (1.0.0+1)
 1. UPDATE: Remove the temporary Home entries and align the Viber link test with the HTTPS route.
 

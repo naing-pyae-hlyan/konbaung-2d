@@ -79,7 +79,7 @@ class _MainSettingScreenState extends State<MainSettingScreen> {
           final divider = Divider(height: 1, color: scheme.outlineVariant);
           return Scaffold(
             body: SingleChildScrollView(
-              padding: appPagePadding,
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

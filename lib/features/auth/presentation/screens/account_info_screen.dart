@@ -1,7 +1,6 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/auth/data/models/profile_request.dart';
-import 'package:shwebo2d_v2/features/widgets/balance_info.dart';
 
 class AccountInfoScreen extends StatefulWidget {
   const AccountInfoScreen({super.key});
@@ -13,19 +12,20 @@ class AccountInfoScreen extends StatefulWidget {
 class _AccountInfoScreenState extends State<AccountInfoScreen> {
   final nameTxtCtrl = TextEditingController();
   final nameFn = FocusNode();
-  late final AuthCubit authCubit;
+  late AuthCubit authCubit;
   String? _nameError;
 
-  String? get _accountName =>
+  String? get _currentName =>
       authCubit.profileData?.name ?? authCubit.loginData?.name;
 
   void _onChangeName() {
     final name = nameTxtCtrl.text.trim();
-    if (name == _accountName || name.length < 2) {
+    if (name == _currentName || name.length < 2) {
       setState(() => _nameError = 'အမည်အသစ် ထည့်ပါ။');
       nameFn.requestFocus();
       return;
     }
+    if (_nameError != null) setState(() => _nameError = null);
     nameFn.unfocus();
     PasswordDialog.show(
       context,
@@ -54,52 +54,29 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   }
 
   Future<void> _chooseImage() async {
-    final source = await AppDialog.show<ImageSource>(
+    final data = [
+      (Bootstrap.camera, 'ဓာတ်ပုံ ရိုက်မည်'),
+      (Bootstrap.image, 'ဓာတ်ပုံ ရွေးမည်'),
+    ];
+    ChooserDialog.show(
       context,
-      builder: (context) {
-        final scheme = Theme.of(context).colorScheme;
-        return AppDialog(
-          title: 'ပရိုဖိုင်ပုံ ပြောင်းရန်',
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (final (source, icon, label) in const [
-                  (
-                    ImageSource.camera,
-                    Icons.camera_alt_outlined,
-                    'ဓာတ်ပုံ ရိုက်မည်',
-                  ),
-                  (
-                    ImageSource.gallery,
-                    Icons.photo_library_outlined,
-                    'ဓာတ်ပုံ ရွေးမည်',
-                  ),
-                ]) ...[
-                  if (source == ImageSource.gallery)
-                    Divider(height: 1, color: scheme.outlineVariant),
-                  ListTile(
-                    minTileHeight: 56,
-                    leading: Icon(icon, color: scheme.primary),
-                    title: normalText(
-                      label,
-                      fontSize: AppFontSize.label,
-                      textColor: scheme.onSurface,
-                      fontFamily: AppTheme.fontFamily,
-                      maxLine: null,
-                      textScaler: null,
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).pop(source),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        );
-      },
+      title: 'ပရိုဖိုင်ပုံ ပြောင်းရန်',
+      itemCount: data.length,
+      itemBuilder: (ctx, index) => ListTile(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(defaultRadius),
+        ),
+        leading: Icon(data[index].$1, size: 36),
+        title: normalText(data[index].$2, fontSize: 14),
+        dense: true,
+        onTap: () {
+          ctx.pop(rootNavigator: true);
+          _uploadProfilePhoto(
+            index == 0 ? ImageSource.camera : ImageSource.gallery,
+          );
+        },
+      ),
     );
-    if (mounted && source != null) await _uploadProfilePhoto(source);
   }
 
   void _authStateListener(BuildContext context, AuthState state) {
@@ -112,7 +89,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   void initState() {
     super.initState();
     authCubit = context.read<AuthCubit>();
-    nameTxtCtrl.text = _accountName ?? '';
+    nameTxtCtrl.text = _currentName ?? '';
   }
 
   @override
@@ -122,145 +99,136 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
     super.dispose();
   }
 
+  Widget _profileDetail(String label, String? value, {bool balance = false}) =>
+      OverflowBar(
+        alignment: MainAxisAlignment.spaceBetween,
+        overflowAlignment: OverflowBarAlignment.start,
+        spacing: AppSpacing.small,
+        overflowSpacing: AppSpacing.xSmall,
+        children: [
+          normalText(
+            label,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+          headerText(
+            value,
+            fontSize: balance ? AppFontSize.balanceAmount : AppFontSize.label,
+            fontFamily: AppTheme.fontFamily,
+            maxLine: null,
+            textScaler: null,
+          ),
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
-    final theme = AppTheme.mainTab;
-    final scheme = theme.colorScheme;
-    return Theme(
-      data: theme,
-      child: Scaffold(
-        appBar: appPageBar(context, title: 'အကောင့်အချက်အလက်'),
-        body: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: appPagePadding,
-            child: BlocConsumer<AuthCubit, AuthState>(
-              listener: _authStateListener,
-              buildWhen: (_, state) =>
-                  state is ChangeNameState || state is ProfileDataState,
-              listenWhen: (_, state) => state is ChangeNameSuccess,
-              builder: (context, state) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
-                children: [
-                  _buildProfileCard(scheme),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(defaultPadding),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          CommonInputWidget(
-                            title: 'အမည်အသစ်',
-                            hintText: 'အမည် ရိုက်ထည့်ပါ',
+    final itemWidth = context.width * 0.65;
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      appBar: MyBalanceAppBar(title: appName),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: BlocConsumer<AuthCubit, AuthState>(
+          listener: _authStateListener,
+          buildWhen: (previous, current) =>
+              (current is ChangeNameState || current is ProfileDataState),
+          listenWhen: (previous, current) =>
+              (current is ChangeNameState || current is ProfileDataState),
+          builder: (context, state) {
+            final balance =
+                authCubit.profileData?.gem ??
+                authCubit.loginData?.gem?.toString() ??
+                '0';
+            return Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                MyCard(
+                  margin: const EdgeInsets.only(
+                    left: 4,
+                    top: 78 / 2 + 8,
+                    right: 4,
+                    bottom: 4,
+                  ),
+                  child: Container(
+                    width: double.maxFinite,
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        verticalHeight48,
+                        SizedBox(
+                          width: itemWidth,
+                          child: _profileDetail(
+                            'လက်ရှိငွေ',
+                            '${balance.toCurrencyFormat()} ကျပ်',
+                            balance: true,
+                          ),
+                        ),
+                        verticalHeight8,
+                        SizedBox(
+                          width: itemWidth,
+                          child: _profileDetail('အမည်', _currentName),
+                        ),
+                        verticalHeight8,
+                        SizedBox(
+                          width: itemWidth,
+                          child: _profileDetail(
+                            'ဖုန်းနံပါတ်',
+                            authCubit.profileData?.phone,
+                          ),
+                        ),
+                        verticalHeight24,
+                        SizedBox(
+                          width: itemWidth,
+                          child: CommonInputWidget(
+                            title: "အမည်ပြောင်းရန်",
+                            hintText: "",
                             controller: nameTxtCtrl,
                             focusNode: nameFn,
                             textInputAction: TextInputAction.done,
                             description:
                                 _nameError ??
-                                (state is ChangeNameFail
+                                (state is ProfileDataFail &&
+                                        state.err?.code == -2
                                     ? state.err?.message
                                     : null),
-                            onChanged: (_) {
-                              if (_nameError != null) {
-                                setState(() => _nameError = null);
-                              }
-                            },
                           ),
-                          verticalHeight16,
-                          AppFormSubmitButton(
-                            label: 'အမည်ပြောင်းမည်',
-                            onPressed: _onChangeName,
-                            loading: state is ChangeNameLoading,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+                        ),
 
-  Widget _buildProfileCard(ColorScheme scheme) {
-    final profile = authCubit.profileData;
-    final login = authCubit.loginData;
-    final phone = profile?.phone ?? login?.phone;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(defaultPadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                ExcludeSemantics(
-                  child: CircularProfile(
-                    size: 56,
-                    url: profile?.profileUrl,
-                    bgColor: primaryTonalColor,
-                    borderColor: scheme.outlineVariant,
-                    borderWidth: 1,
-                    errorWidget: Icon(
-                      Icons.person_outline,
-                      color: scheme.primary,
+                        verticalHeight24,
+                        SizedBox(
+                          width: itemWidth,
+                          child: AppFormSubmitButton(
+                            label: 'အမည်ပြောင်းမည်',
+                            loading: state is ChangeNameLoading,
+                            onPressed: _onChangeName,
+                          ),
+                        ),
+                        verticalHeight16,
+                      ],
                     ),
                   ),
                 ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
-                    children: [
-                      headerText(
-                        _accountName ?? 'အကောင့်',
-                        fontSize: AppFontSize.heading,
-                        textColor: scheme.onSurface,
-                        fontFamily: AppTheme.fontFamily,
-                        maxLine: null,
-                        textScaler: null,
-                      ),
-                      if (phone?.isNotEmpty == true)
-                        normalText(
-                          phone,
-                          fontSize: AppFontSize.body,
-                          textColor: scheme.onSurfaceVariant,
-                          fontFamily: AppTheme.fontFamily,
-                          maxLine: null,
-                          textScaler: null,
+                Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    CircularProfile(size: 78, url: authCubit.profileUrl),
+                    IconButton.filledTonal(
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size.square(
+                          kMinInteractiveDimension,
                         ),
-                    ],
-                  ),
+                      ),
+                      tooltip: 'ပရိုဖိုင်ပုံ ပြောင်းမည်',
+                      onPressed: _chooseImage,
+                      icon: const Icon(Icons.camera_alt_rounded),
+                    ),
+                  ],
                 ),
               ],
-            ),
-            verticalHeight12,
-            OutlinedButton.icon(
-              onPressed: _chooseImage,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
-              icon: const Icon(Icons.camera_alt_outlined),
-              label: headerText(
-                'ပရိုဖိုင်ပုံ ပြောင်းမည်',
-                fontSize: AppFontSize.label,
-                textColor: scheme.primary,
-                fontFamily: AppTheme.fontFamily,
-                maxLine: null,
-                textScaler: null,
-              ),
-            ),
-            verticalHeight12,
-            Divider(height: 1, color: scheme.outlineVariant),
-            verticalHeight12,
-            BalanceInfo(amount: profile?.gem ?? login?.gem?.toString() ?? '0'),
-          ],
+            );
+          },
         ),
       ),
     );

@@ -110,86 +110,55 @@ class BetHistoryDetailList extends StatelessWidget {
   }
 
   Widget _buildBet(GameBetModel bet, ColorScheme scheme) {
-    final isExactWin = bet.p == 1;
-    final result = isExactWin
-        ? (is3D ? 'ဒဲ့ (P)' : 'ပေါက်သီး (P)')
-        : bet.r == 1
-        ? 'တွတ် (R)'
-        : null;
-    final badge = result == null
-        ? null
-        : DecoratedBox(
-            decoration: ShapeDecoration(
-              color: isExactWin ? primaryTonalColor : infoSurfaceColor,
-              shape: const StadiumBorder(),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    final result = bet.p == 1 ? 'P' : (bet.r == 1 ? 'R' : '');
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: result.isNotEmpty ? successBackgroundColor : null,
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: Row(
+          spacing: 8,
+          children: [
+            Expanded(
               child: headerText(
-                result,
-                fontSize: AppFontSize.caption,
-                textColor: isExactWin ? scheme.primary : onInfoSurfaceColor,
+                bet.number,
+                fontSize: AppFontSize.label,
+                textColor: scheme.onSurface,
                 fontFamily: null,
                 maxLine: null,
                 textScaler: null,
               ),
             ),
-          );
-    final number = headerText(
-      bet.number,
-      fontSize: AppFontSize.label,
-      textColor: scheme.onSurface,
-      fontFamily: null,
-      maxLine: null,
-      textScaler: null,
-    );
-    final amount = normalText(
-      '${bet.amount.toCurrencyFormat()} ကျပ်',
-      fontSize: AppFontSize.body,
-      textColor: scheme.onSurface,
-      fontFamily: null,
-      maxLine: null,
-      textAlign: TextAlign.end,
-      textScaler: null,
-    );
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final stackBadge =
-                constraints.maxWidth <
-                16 *
-                    MediaQuery.textScalerOf(context).scale(AppFontSize.caption);
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 4,
-              children: [
-                Row(
-                  spacing: 8,
-                  children: [
-                    Expanded(
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          number,
-                          if (badge != null && !stackBadge) badge,
-                        ],
-                      ),
-                    ),
-                    Expanded(child: amount),
-                  ],
+            Expanded(
+              flex: 2,
+              child: normalText(
+                '${bet.amount.toCurrencyFormat()} ကျပ်',
+                fontSize: AppFontSize.body,
+                textColor: scheme.onSurface,
+                fontFamily: null,
+                maxLine: null,
+                textAlign: TextAlign.end,
+                textScaler: null,
+              ),
+            ),
+            if (result.isNotEmpty)
+              Semantics(
+                container: true,
+                label: result == 'R'
+                    ? 'တွတ် (R)'
+                    : (is3D ? 'ဒဲ့ (P)' : 'ပေါက်သီး (P)'),
+                excludeSemantics: true,
+                child: headerText(
+                  result,
+                  fontSize: AppFontSize.label,
+                  textColor: scheme.onSurface,
+                  fontFamily: null,
+                  textScaler: null,
                 ),
-                if (badge != null && stackBadge) badge,
-              ],
-            );
-          },
+              ),
+          ],
         ),
       ),
     );

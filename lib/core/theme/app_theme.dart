@@ -4,7 +4,7 @@ import 'sbo_theme.dart';
 
 /// Font sizes for the Material 3 tab layouts, before system text scaling.
 abstract final class AppFontSize {
-  static const double appBarTitle = 20;
+  static const double appBarTitle = 18;
   static const double heading = 18;
   static const double body = 14;
   static const double label = 14;

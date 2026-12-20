@@ -80,10 +80,7 @@ void main() {
       expect(details, findsOneWidget);
       expect(find.text('2,900 ကျပ်'), findsOneWidget);
 
-      final photo = find.widgetWithText(
-        OutlinedButton,
-        'ပရိုဖိုင်ပုံ ပြောင်းမည်',
-      );
+      final photo = find.byTooltip('ပရိုဖိုင်ပုံ ပြောင်းမည်');
       await tester.ensureVisible(photo);
       expect(tester.getSize(photo).height, greaterThanOrEqualTo(48));
       await tester.tap(photo);

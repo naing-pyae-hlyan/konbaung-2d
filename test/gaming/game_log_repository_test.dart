@@ -2,11 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shwebo2d_v2/core/network/dio_client.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/game_log_resp.dart';
-import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart'
-    show GameRepository;
+import 'package:shwebo2d_v2/features/gaming/data/repository/game_repository.dart';
 import 'package:shwebo2d_v2/features/gaming/utils/bet_history_totals.dart';
 
-import 'fixtures/dummy_game_logs.dart' as fixtures;
+import 'fixtures/dummy_game_logs.dart';
 
 void main() {
   test(
@@ -94,7 +93,7 @@ class _LogClient implements DioClient {
     return Response(
       requestOptions: RequestOptions(path: path),
       statusCode: 200,
-      data: fixtures.dummyGameLogResponse(
+      data: dummyGameLogResponse(
         is2D: path == '/log-2',
         isWeekly: queryParameters?['status'] == 'weekly',
       ),

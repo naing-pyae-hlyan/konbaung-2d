@@ -2,9 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shwebo2d_v2/core_exp.dart';
 import 'package:shwebo2d_v2/features/gaming/data/models/bet_model.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/bloc/bet_ui_cubit.dart';
 import 'package:shwebo2d_v2/features/gaming/presentation/widgets/2d_bet_item.dart';
-import 'package:shwebo2d_v2/features/gaming/presentation/widgets/bet_entry_page.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -57,29 +55,7 @@ void main() {
   });
 
   testWidgets('heading and data row stack together at 320dp', (tester) async {
-    _setViewport(tester, width: 320, scale: 1);
-    await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider(
-            create: (_) => AuthCubit(
-              authRepository: AuthRepository(dioClient: DioClient()),
-            ),
-          ),
-          BlocProvider(
-            create: (_) =>
-                BetUICubit()..insert(_group('07', '700', [('07', 700)])),
-          ),
-        ],
-        child: MaterialApp(
-          home: BetEntryPage(
-            is2D: true,
-            onOpenKeyboard: () {},
-            onReview: () {},
-          ),
-        ),
-      ),
-    );
+    await _pumpRow(tester, _group('07', '700', [('07', 700)]), width: 320);
     await tester.pumpAndSettle();
     final numberHeading = tester.getTopLeft(find.text('ဂဏန်း'));
     final amountHeading = tester.getTopRight(find.text('ထိုးကြေး'));
@@ -258,16 +234,18 @@ Future<void> _pumpRow(
       theme: AppTheme.mainTab,
       home: Scaffold(
         body: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+          padding: EdgeInsets.zero,
           children: [
             const BetHeader2D(),
-            BetItem2D(
-              is2D: true,
-              index: 0,
-              group: group,
-              onEdit: onEdit ?? () {},
-              onRemove: onRemove ?? () {},
-              onRemoveNumber: onRemoveNumber ?? (_) {},
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.small),
+              child: BetItem2D(
+                index: 0,
+                group: group,
+                onEdit: onEdit ?? () {},
+                onRemove: onRemove ?? () {},
+                onRemoveNumber: onRemoveNumber ?? (_) {},
+              ),
             ),
           ],
         ),

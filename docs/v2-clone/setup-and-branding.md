@@ -16,6 +16,7 @@ This document tracks what has already been rebranded on the `v2-clone` branch an
   - Play Store update URL updated to `id=com.konbaung.app2d` in `lib/core/utils/ui_ux_utils.dart`.
   - Hardcoded brand prompt removed from withdrawal password dialog in `lib/features/wallet/presentation/screens/withdraw_request_screen.dart`.
   - Web `<title>`, meta tags (`web/index.html`), and PWA manifest (`web/manifest.json`) updated to `Konbaung 2D App` / `Konbaung 2D`.
+  - Konbaung 2D artwork in `assets/icons/icon.png` supplies the in-app logo, Android launcher icons, and web icons. Regenerate launcher icons with `dart run flutter_launcher_icons` after changing the artwork.
 
 ---
 
@@ -39,17 +40,15 @@ When the Konbaung Firebase project is ready:
 ### B. Backend API Endpoint & Asset Domain
 - `lib/core/network/api_constants.dart` currently points to:
   ```dart
-  static const baseUrl = "https://shwebo2d.com/api";
+  static const baseUrl = "https://demo.amazon-asia.cc/api";
   ```
   Update `baseUrl` when the dedicated Konbaung backend domain is ready.
 - If the new backend serves bank logos from a new domain on Flutter Web, check `lib/features/widgets/images.dart` for bundled bank logo fallback rules.
 
-### C. App Icon, Native Splash & Release Keystore
-1. **App Icon & Splash:**
-   - Replace `assets/icons/icon.png` (and `web/favicon.png`, `web/icons/*`) with Konbaung 2D App artwork.
-   - Regenerate launcher icons and splash:
+### C. Native Splash & Release Keystore
+1. **Native Splash:**
+   - Regenerate the native splash after updating `flutter_native_splash.yaml`:
      ```bash
-     dart run flutter_launcher_icons
      dart run flutter_native_splash:create
      ```
 2. **Android Signing Key (`android/key.properties`):**

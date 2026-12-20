@@ -81,6 +81,42 @@ void main() {
     }
   });
 
+  testWidgets(
+    'Android Back exits when Login is the root page',
+    (tester) async {
+      final exitCalls = _recordSystemExits(tester);
+      await _pumpPage(tester, const LoginScreen());
+
+      await tester.binding.handlePopRoute();
+
+      expect(exitCalls, hasLength(1));
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
+  testWidgets(
+    'Android Back returns to the previous page when Login was pushed',
+    (tester) async {
+      final exitCalls = _recordSystemExits(tester);
+      const previousPage = ValueKey('previous-page');
+      await _pumpPage(tester, const Scaffold(key: previousPage));
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(previousPage), findsOneWidget);
+      expect(find.byType(LoginScreen), findsNothing);
+      expect(exitCalls, isEmpty);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
   testWidgets('Login loading shows progress and disables its form action', (
     tester,
   ) async {
@@ -102,6 +138,19 @@ void main() {
     expect(find.byType(ListTile), findsNothing);
     expect(tester.takeException(), isNull);
   });
+}
+
+List<MethodCall> _recordSystemExits(WidgetTester tester) {
+  final calls = <MethodCall>[];
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'SystemNavigator.pop') calls.add(call);
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  return calls;
 }
 
 Future<_OfflineAuthCubit> _pumpPage(WidgetTester tester, Widget home) async {

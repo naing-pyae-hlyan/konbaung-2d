@@ -207,17 +207,14 @@ void main() {
         }
         final badges = find.descendant(
           of: detail,
-          matching: find.textContaining(RegExp(r'\([PR]\)$')),
+          matching: find.textContaining(RegExp(r'^[PR]$')),
         );
         expect(badges, result == null ? findsNothing : findsOneWidget);
         if (result != null) {
-          final badge = find.descendant(
-            of: detail,
-            matching: find.text(result),
-          );
-          await tester.ensureVisible(badge);
+          await tester.ensureVisible(badges);
           await tester.pumpAndSettle();
-          expect(badge.hitTestable(), findsOneWidget);
+          expect(badges.hitTestable(), findsOneWidget);
+          expect(find.bySemanticsLabel(result), findsOneWidget);
         }
         expect(tester.takeException(), isNull);
 

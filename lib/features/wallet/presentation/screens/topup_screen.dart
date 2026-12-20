@@ -4,9 +4,9 @@ import 'package:shwebo2d_v2/features/wallet/data/models/wallet_payment_list_resp
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/screens/topup_request_screen.dart';
-import 'package:shwebo2d_v2/features/wallet/presentation/widgets/bank_card.dart';
 import 'package:shwebo2d_v2/features/wallet/presentation/widgets/dialogs/dialog_bank_selector.dart';
 
+// TODO : Increase to 5000, ၅၀၀၀ before release to PlayStore
 const topupLimitMM = "၅၀၀၀";
 const topupLimitEn = 5000;
 
@@ -20,8 +20,8 @@ class TopupScreen extends StatefulWidget {
 class _TopupScreenState extends State<TopupScreen> {
   final _amtTxtCtrl = TextEditingController();
   final _amtFn = FocusNode();
-  late final AuthCubit authCubit;
-  late final WalletCubit walletCubit;
+  late AuthCubit authCubit;
+  late WalletCubit walletCubit;
   bool _loadingPayments = false;
 
   Future<void> _onContinue() async {
@@ -36,9 +36,9 @@ class _TopupScreenState extends State<TopupScreen> {
       return;
     }
 
+    late List<Payment> payments;
     _amtFn.unfocus();
     setState(() => _loadingPayments = true);
-    late List<Payment> payments;
     try {
       final resp = await walletCubit.fetchTopupPayments();
       if (resp is WalletTopupPaymentListResp) {
@@ -59,7 +59,7 @@ class _TopupScreenState extends State<TopupScreen> {
     if (!mounted) return;
     final payment = await DialogBankSelector.show(
       context,
-      title: 'ငွေဖြည့်မည့် အကောင့် ရွေးပါ',
+      title: "ငွေဖြည့်မည့်အကောင့်တစ်ခုကိုရွေးပါ",
       payments: payments,
     );
     if (mounted && payment != null) {
@@ -83,67 +83,61 @@ class _TopupScreenState extends State<TopupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: AppTheme.mainTab,
-      child: Scaffold(
-        appBar: appPageBar(context, title: 'ငွေဖြည့်ရန်'),
-        body: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            padding: appPagePadding,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const BankCard(),
-                verticalHeight16,
-                BlocBuilder<WalletCubit, WalletState>(
-                  builder: _buildAmountCard,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAmountCard(BuildContext context, WalletState state) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(defaultPadding),
+    return Scaffold(
+      backgroundColor: scaffoldBackgroundColor,
+      appBar: MyBalanceAppBar(title: "ငွေဖြည့်ရန်"),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CommonInputWidget(
-              title: 'ငွေဖြည့်မည့် ပမာဏ',
-              controller: _amtTxtCtrl,
-              focusNode: _amtFn,
-              hintText: '$topupLimitEn',
-              textInputType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              description: state is WalletTopupFail && state.err.code == -1
-                  ? state.err.message
-                  : null,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExpUtils.allowPhone),
-                LengthLimitingTextInputFormatter(10),
-              ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+              child: normalText(
+                "အနည်းဆုံး $topupLimitMM ကျပ်မှ စ၍ စိတ်ကြိုက်ငွေပမာဏ ရိုက်ထည့်ပြီး ငွေသွင်းနိုင်ပါသည်။",
+                fontSize: AppFontSize.body,
+                fontFamily: AppTheme.fontFamily,
+                maxLine: null,
+                textScaler: null,
+              ),
             ),
             verticalHeight8,
-            normalText(
-              'အနည်းဆုံး $topupLimitMM ကျပ် ဖြည့်နိုင်ပါသည်။',
-              fontSize: AppFontSize.body,
-              textColor: scheme.onSurfaceVariant,
-              fontFamily: AppTheme.fontFamily,
-              maxLine: null,
-              textScaler: null,
-            ),
-            verticalHeight16,
-            AppFormSubmitButton(
-              label: 'ဆက်လုပ်မည်',
-              onPressed: _onContinue,
-              loading: _loadingPayments || state is WalletTopupLoading,
+            BlocBuilder<WalletCubit, WalletState>(
+              builder: (_, state) {
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CommonInputWidget(
+                        title: 'ငွေဖြည့်မည့် ပမာဏထည့်ပါ',
+                        controller: _amtTxtCtrl,
+                        focusNode: _amtFn,
+                        hintText: '$topupLimitEn',
+                        textInputType: TextInputType.number,
+                        textInputAction: TextInputAction.done,
+                        description: (state is WalletTopupFail)
+                            ? state.err.code == -1
+                                  ? state.err.message
+                                  : null
+                            : null,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(
+                            RegExpUtils.allowPhone,
+                          ),
+                          LengthLimitingTextInputFormatter(10),
+                        ],
+                      ),
+                      verticalHeight32,
+                      AppFormSubmitButton(
+                        onPressed: _onContinue,
+                        loading:
+                            _loadingPayments || state is WalletTopupLoading,
+                        label: "ဆက်လုပ်မည်",
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),

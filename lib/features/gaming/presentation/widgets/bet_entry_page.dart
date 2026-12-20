@@ -67,10 +67,6 @@ class BetEntryPage extends StatelessWidget {
   }
 
   Widget _buildBetList(BetUICubit bets, List<BetModelGroup> groups) {
-    final tablePadding = appPagePadding.copyWith(
-      top: AppSpacing.small,
-      bottom: AppSpacing.small,
-    );
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -78,7 +74,9 @@ class BetEntryPage extends StatelessWidget {
             color: surfaceColor,
             child: Padding(
               padding: appPagePadding.copyWith(
+                left: AppSpacing.small,
                 top: AppSpacing.xSmall,
+                right: AppSpacing.small,
                 bottom: AppSpacing.xSmall,
               ),
               child: MediaQuery.withNoTextScaling(
@@ -100,21 +98,19 @@ class BetEntryPage extends StatelessWidget {
             // Keep at least one row reachable when the heading needs to wrap.
             final minimumPinnedViewport =
                 kMinInteractiveDimension + 5 * labelSize;
-            final header = ColoredBox(
-              color: infoSurfaceColor,
-              child: Padding(
-                padding: tablePadding.copyWith(top: 0, bottom: 0),
-                child: const BetEntryHeader(),
-              ),
-            );
             if (constraints.viewportMainAxisExtent < minimumPinnedViewport) {
-              return SliverToBoxAdapter(child: header);
+              return const SliverToBoxAdapter(child: BetEntryHeader());
             }
-            return PinnedHeaderSliver(child: header);
+            return const PinnedHeaderSliver(child: BetEntryHeader());
           },
         ),
         SliverPadding(
-          padding: tablePadding,
+          padding: appPagePadding.copyWith(
+            left: AppSpacing.small,
+            top: AppSpacing.small,
+            right: AppSpacing.small,
+            bottom: AppSpacing.small,
+          ),
           sliver: SliverList.builder(
             itemCount: groups.length,
             findChildIndexCallback: (key) {

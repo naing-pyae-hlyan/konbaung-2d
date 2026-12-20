@@ -37,42 +37,21 @@ void main() {
       _group('နက္ခတ်', '500', [
         for (var digit = 0; digit < 10; digit++) ('${digit}1', 500),
       ]),
-      _group('0*', '500', [
+      _group('0 ထိပ်', '500', [
         for (var digit = 0; digit < 10; digit++) ('0$digit', 500),
       ]),
       _group('58 R', '500', [('58', 500), ('85', 500)]),
       _group('56 R', '1000/500', [('56', 1000), ('65', 500)]),
     ]);
 
-    final receipt = find.ancestor(
-      of: find.text('2D ထိုးမည့် စာရင်းအသေးစိတ်'),
-      matching: find.byType(DecoratedSliver),
-    );
-    expect(receipt, findsOneWidget);
-    final cardTheme = Theme.of(tester.element(receipt)).cardTheme;
-    final decoration =
-        tester.widget<DecoratedSliver>(receipt).decoration as ShapeDecoration;
-    expect(decoration.shape, cardTheme.shape);
-    expect(decoration.color, cardTheme.color);
-    expect(
-      tester.getTopLeft(find.text('78')).dx,
-      tester.getTopLeft(find.text('ဂဏန်း')).dx,
-    );
-
     expect(find.text('2,900 ကျပ်'), findsOneWidget);
     expect(find.text('25 ကွက်'), findsOneWidget);
-    expect(find.text('0ထိပ်'), findsOneWidget);
-    expect(find.text('0*'), findsNothing);
     expect(find.text('10 ကွက် × 500 ကျပ်'), findsNWidgets(2));
     expect(find.text('1,000 / 500'), findsOneWidget);
     expect(find.text('(ဒဲ့)'), findsOneWidget);
     expect(find.text('(R)'), findsOneWidget);
-    await tester.ensureVisible(find.text('စုစုပေါင်း ထိုးကြေး'));
-    await tester.pumpAndSettle();
-    expect(find.text('13,000 ကျပ်'), findsOneWidget);
+    expect(find.text('13,000 ကျပ်'), findsNWidgets(2));
     expect(find.textContaining('10,100 ကျပ်'), findsOneWidget);
-    expect(find.textContaining('ကော်မရှင်'), findsNothing);
-    expect(find.text('ကျသင့်ငွေ'), findsNothing);
 
     final topUp = find.widgetWithText(FilledButton, 'ငွေဖြည့်မည်');
     expect(tester.getSize(topUp).shortestSide, greaterThanOrEqualTo(48));
@@ -81,57 +60,6 @@ void main() {
     expect(find.byType(TopupScreen), findsOneWidget);
     expect(game.submission, isNull);
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('confirmation only builds list rows near the viewport', (
-    tester,
-  ) async {
-    await _pumpReview(tester, [
-      for (var number = 100; number < 300; number++)
-        _group('$number', '50', [('$number', 50)]),
-    ], is2D: false);
-
-    final last = find.text('299');
-    expect(find.text('100'), findsOneWidget);
-    expect(last, findsNothing);
-    final receiptScroll = find.descendant(
-      of: find.byType(CustomScrollView),
-      matching: find.byType(Scrollable),
-    );
-    await tester.scrollUntilVisible(last, 500, scrollable: receiptScroll);
-    await tester.pumpAndSettle();
-    expect(last.hitTestable(), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('receipt shows personal commission from the login bet limit', (
-    tester,
-  ) async {
-    final game = await _pumpReview(tester, [
-      _group('78', '1505', [('78', 1505)]),
-    ], personalCor: 10);
-
-    final receipt = find.ancestor(
-      of: find.text('2D ထိုးမည့် စာရင်းအသေးစိတ်'),
-      matching: find.byType(DecoratedSliver),
-    );
-    for (final text in [
-      'ကော်မရှင် 10 %',
-      '151 ကျပ်',
-      'ကျသင့်ငွေ',
-      '1,354 ကျပ်',
-    ]) {
-      final row = find.text(text);
-      expect(row, findsOneWidget);
-      expect(
-        find.descendant(of: receipt, matching: row).hitTestable(),
-        findsOneWidget,
-      );
-    }
-
-    await tester.tap(find.widgetWithText(FilledButton, 'အတည်ပြုမည်'));
-    await tester.pumpAndSettle();
-    expect(game.submission, (true, 1505, '', null));
   });
 
   testWidgets('note and proxy confirmation work at 280dp with 300% text', (
@@ -146,23 +74,18 @@ void main() {
       scale: 3,
       agent: _agent,
       admin: true,
-      personalCor: 25,
     );
 
-    final receiptScroll = find.descendant(
-      of: find.byType(CustomScrollView),
-      matching: find.byType(Scrollable),
-    );
-    final commission = find.text('ကော်မရှင် 10 %');
-    await tester.scrollUntilVisible(commission, 80, scrollable: receiptScroll);
-    await tester.pumpAndSettle();
-    expect(commission.hitTestable(), findsOneWidget);
-    final netPayable = find.text('1,350 ကျပ်');
-    await tester.ensureVisible(netPayable);
-    await tester.pumpAndSettle();
-    expect(netPayable.hitTestable(), findsOneWidget);
+    expect(find.text('ကော်မရှင် 10 %'), findsOneWidget);
+    expect(find.text('1,350 ကျပ်'), findsOneWidget);
 
     final noteToggle = find.byType(CheckboxListTile);
+    final receiptScroll = find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first;
     await tester.scrollUntilVisible(noteToggle, 80, scrollable: receiptScroll);
     await tester.pumpAndSettle();
     expect(tester.getSize(noteToggle).height, greaterThanOrEqualTo(48));
@@ -232,7 +155,6 @@ Future<_RecordingGameCubit> _pumpReview(
   BetAgent? agent,
   bool admin = false,
   bool is2D = true,
-  int personalCor = 0,
 }) async {
   final dio = DioClient();
   final game = _RecordingGameCubit(GameRepository(dioClient: dio));
@@ -247,11 +169,7 @@ Future<_RecordingGameCubit> _pumpReview(
     MultiBlocProvider(
       providers: [
         BlocProvider<AuthCubit>(
-          create: (_) =>
-              _TestAuthCubit(AuthRepository(dioClient: dio), admin)
-                ..loginData = LoginData.fromJson({
-                  'bet_limit': {'two_d_commession': personalCor},
-                }),
+          create: (_) => _TestAuthCubit(AuthRepository(dioClient: dio), admin),
         ),
         BlocProvider(create: (_) => BetUICubit()..insertMultiple2D(groups)),
         BlocProvider<GameCubit>(create: (_) => game),

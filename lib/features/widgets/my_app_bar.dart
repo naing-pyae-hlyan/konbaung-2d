@@ -151,34 +151,41 @@ AppBar appBalancePageBar(
       if (useBadge)
         SizedBox(
           width: badgeWidth,
-          child: AppPill(
-            color: Colors.white.withValues(alpha: 0.16),
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.32)),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 4,
-              children: [
-                const Icon(
-                  Icons.account_balance_wallet_outlined,
-                  size: 14,
-                  color: Colors.white,
-                ),
-                Flexible(
-                  child: Semantics(
-                    label: balanceLabel,
-                    excludeSemantics: true,
-                    child: headerText(
-                      '$formattedBalance ကျပ်',
-                      fontSize: AppFontSize.caption,
-                      fontFamily: AppTheme.fontFamily,
-                      textColor: Colors.white,
-                      textAlign: TextAlign.center,
-                      maxLine: null,
-                      textScaler: null,
+          child: DecoratedBox(
+            decoration: ShapeDecoration(
+              color: Colors.white.withValues(alpha: 0.16),
+              shape: StadiumBorder(
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.32)),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 4,
+                children: [
+                  const Icon(
+                    Icons.account_balance_wallet_outlined,
+                    size: 14,
+                    color: Colors.white,
+                  ),
+                  Flexible(
+                    child: Semantics(
+                      label: balanceLabel,
+                      excludeSemantics: true,
+                      child: headerText(
+                        '$formattedBalance ကျပ်',
+                        fontSize: AppFontSize.caption,
+                        fontFamily: AppTheme.fontFamily,
+                        textColor: Colors.white,
+                        textAlign: TextAlign.center,
+                        maxLine: null,
+                        textScaler: null,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

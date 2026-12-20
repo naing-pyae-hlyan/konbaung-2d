@@ -1,6 +1,6 @@
 class ApiConstants {
   // Base URL (Server လိပ်စာ)
-  static const baseUrl = "https://shwebo2d.com/api";
+  static const baseUrl = "https://demo.amazon-asia.cc/api";
 
   // Auth Endpoints
   static const login = "/login";
